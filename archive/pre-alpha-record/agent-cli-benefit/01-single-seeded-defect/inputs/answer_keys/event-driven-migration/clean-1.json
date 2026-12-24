@@ -1,0 +1,28 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "clean",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [],
+ "schema_version": 1,
+ "sites": [],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "variant_id": "event-driven-migration/clean-1",
+ "witness": null
+}

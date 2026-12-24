@@ -1,0 +1,353 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      62,
+      63
+     ],
+     "before": "**Requirement [Non-Functional] (Tamper Evidence) [@REQ-INTEGRITY]:** Any alteration of a record after the producer finalises it is detectable by the consumer, without contacting the producer's manufacturer online. [-> @REQ-TRACE (supports); @REQ-PROVENANCE (supports)]\n",
+     "file": "requirements.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      62,
+      61
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "conformance.md",
+      "line": 23,
+      "relation": "threatens",
+      "source": "@risk:unsigned-basic-producers",
+      "target": "requirements.md#@REQ-INTEGRITY"
+     },
+     {
+      "file": "security.md",
+      "line": 29,
+      "relation": "satisfies",
+      "source": "@decision:package-signature",
+      "target": "requirements.md#@REQ-INTEGRITY"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:tamper-evidence",
+    "@risk:unsigned-basic-producers",
+    "@decision:package-signature"
+   ],
+   "sites": [
+    {
+     "base_line": 62,
+     "contains": [],
+     "file": "requirements.md",
+     "line": 62,
+     "role": "removed_declaration",
+     "text": "**Requirement [Functional] (Grower Consent) [@REQ-CONSENT]:** A record is delivered to a third party only under an authorisation that the grower, or someone acting for the grower, issued and can revoke."
+    },
+    {
+     "base_line": 23,
+     "contains": [
+      "requirements.md#@REQ-INTEGRITY"
+     ],
+     "file": "conformance.md",
+     "line": 23,
+     "role": "dangling_citation",
+     "text": "  > [edge: threatens] -> requirements.md#@REQ-INTEGRITY"
+    },
+    {
+     "base_line": 29,
+     "contains": [
+      "requirements.md#@REQ-INTEGRITY"
+     ],
+     "file": "security.md",
+     "line": 29,
+     "role": "dangling_citation",
+     "text": "> [edge: satisfies] -> requirements.md#@REQ-INTEGRITY"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:tamper-evidence",
+    "targets_as_cited": [
+     "requirements.md#@REQ-INTEGRITY"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:store-and-forward"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:store-and-forward"
+    ]
+   },
+   "edits": [
+    {
+     "after": "**Sub-question [Design] (Live Preview Channel):** Contractors want to see coverage in near real time for dispatching. Should version 1.1 add an optional live preview channel that carries position only and is explicitly not a record?",
+     "base_lines": [
+      18,
+      18
+     ],
+     "before": "**Sub-question [Design] (Live Preview Channel):** Contractors want to see coverage in near real time for dispatching. Should version 1.1 add an optional live preview channel that carries position only and is explicitly not a record? [-> @DEC-STORE-FWD (qualifies)]",
+     "file": "transport.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      18,
+      18
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@sub-question:live-preview-channel"
+    ]
+   },
+   "nodes": [
+    "@sub-question:live-preview-channel"
+   ],
+   "sites": [
+    {
+     "base_line": 18,
+     "contains": [],
+     "file": "transport.md",
+     "line": 18,
+     "role": "isolated_declaration",
+     "text": "**Sub-question [Design] (Live Preview Channel):** Contractors want to see coverage in near real time for dispatching. Should version 1.1 add an optional live preview channel that carries position only and is explicitly not a record?"
+    }
+   ],
+   "witness": {
+    "node": "@sub-question:live-preview-channel"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)] This also rests on [-> @INV-MONOTONIC (depends_on)], through Channelled Streams.",
+   "base_lines": [
+    77,
+    77
+   ],
+   "before": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)]",
+   "file": "data_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    77,
+    77
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    62,
+    63
+   ],
+   "before": "**Requirement [Non-Functional] (Tamper Evidence) [@REQ-INTEGRITY]:** Any alteration of a record after the producer finalises it is detectable by the consumer, without contacting the producer's manufacturer online. [-> @REQ-TRACE (supports); @REQ-PROVENANCE (supports)]\n",
+   "file": "requirements.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    62,
+    61
+   ]
+  },
+  {
+   "after": "**Sub-question [Design] (Live Preview Channel):** Contractors want to see coverage in near real time for dispatching. Should version 1.1 add an optional live preview channel that carries position only and is explicitly not a record?",
+   "base_lines": [
+    18,
+    18
+   ],
+   "before": "**Sub-question [Design] (Live Preview Channel):** Contractors want to see coverage in near real time for dispatching. Should version 1.1 add an optional live preview channel that carries position only and is explicitly not a record? [-> @DEC-STORE-FWD (qualifies)]",
+   "file": "transport.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    18,
+    18
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "conformance.md",
+    "line": 23,
+    "relation": "threatens",
+    "source": "@risk:unsigned-basic-producers",
+    "target": "requirements.md#@REQ-INTEGRITY"
+   },
+   {
+    "file": "security.md",
+    "line": 29,
+    "relation": "satisfies",
+    "source": "@decision:package-signature",
+    "target": "requirements.md#@REQ-INTEGRITY"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@sub-question:live-preview-channel"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @INV-MONOTONIC (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @INV-MONOTONIC (depends_on)], through Channelled Streams.",
+    "shortcut_of": [
+     [
+      "@decision:position-with-quality",
+      "@decision:channelled-streams",
+      "depends_on"
+     ],
+     [
+      "@decision:channelled-streams",
+      "@invariant:monotonic-timestamps",
+      "contains"
+     ]
+    ],
+    "through": "@decision:channelled-streams"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)] This also rests on [-> @INV-MONOTONIC (depends_on)], through Channelled Streams.",
+     "base_lines": [
+      77,
+      77
+     ],
+     "before": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)]",
+     "file": "data_model.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      77,
+      77
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:position-with-quality",
+    "@invariant:monotonic-timestamps"
+   ],
+   "sites": [
+    {
+     "base_line": 77,
+     "contains": [
+      "[-> @INV-MONOTONIC (depends_on)]"
+     ],
+     "file": "data_model.md",
+     "line": 77,
+     "role": "edited_line",
+     "text": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)] This also rests on [-> @INV-MONOTONIC (depends_on)], through Channelled Streams."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:tamper-evidence",
+  "@risk:unsigned-basic-producers",
+  "@decision:package-signature",
+  "@sub-question:live-preview-channel",
+  "@decision:position-with-quality",
+  "@invariant:monotonic-timestamps"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 62,
+   "contains": [],
+   "file": "requirements.md",
+   "line": 62,
+   "role": "removed_declaration",
+   "text": "**Requirement [Functional] (Grower Consent) [@REQ-CONSENT]:** A record is delivered to a third party only under an authorisation that the grower, or someone acting for the grower, issued and can revoke."
+  },
+  {
+   "base_line": 23,
+   "contains": [
+    "requirements.md#@REQ-INTEGRITY"
+   ],
+   "file": "conformance.md",
+   "line": 23,
+   "role": "dangling_citation",
+   "text": "  > [edge: threatens] -> requirements.md#@REQ-INTEGRITY"
+  },
+  {
+   "base_line": 29,
+   "contains": [
+    "requirements.md#@REQ-INTEGRITY"
+   ],
+   "file": "security.md",
+   "line": 29,
+   "role": "dangling_citation",
+   "text": "> [edge: satisfies] -> requirements.md#@REQ-INTEGRITY"
+  },
+  {
+   "base_line": 18,
+   "contains": [],
+   "file": "transport.md",
+   "line": 18,
+   "role": "isolated_declaration",
+   "text": "**Sub-question [Design] (Live Preview Channel):** Contractors want to see coverage in near real time for dispatching. Should version 1.1 add an optional live preview channel that carries position only and is explicitly not a record?"
+  },
+  {
+   "base_line": 77,
+   "contains": [
+    "[-> @INV-MONOTONIC (depends_on)]"
+   ],
+   "file": "data_model.md",
+   "line": 77,
+   "role": "edited_line",
+   "text": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)] This also rests on [-> @INV-MONOTONIC (depends_on)], through Channelled Streams."
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "c8c6ae7b97791d8411eb1776c665e675f2ae2d5c5adc443012908c6607a5ac18",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "8c1879c495795fee8b8c99959d4be585b52e0b8017ffea097cbee6d84dfb51a8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "96fd8a5d7e76adf15600a10d1ec3d1c0ed7a498376b48fe716780b3bd86e8092"
+ },
+ "variant_id": "farm-data-standard/dangling-citation+disconnected-node-1",
+ "witness": null
+}

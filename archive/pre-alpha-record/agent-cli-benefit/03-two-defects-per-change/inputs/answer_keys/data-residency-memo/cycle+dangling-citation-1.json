@@ -1,0 +1,330 @@
+{
+ "base_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @risk:regulatory-position-shifts (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on Regulatory Position Shifts."
+   },
+   "edits": [
+    {
+     "after": "- **Sub-question [Design] (Viable Architecture) [@SQ-ARCH]:** If they cannot, which architecture lets us launch on schedule while meeting the transfer rules and our contractual commitments? This also rests on Regulatory Position Shifts. [-> @risk:regulatory-position-shifts (depends_on)]",
+     "base_lines": [
+      20,
+      20
+     ],
+     "before": "- **Sub-question [Design] (Viable Architecture) [@SQ-ARCH]:** If they cannot, which architecture lets us launch on schedule while meeting the transfer rules and our contractual commitments?",
+     "file": "data_residency_memo.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      20,
+      20
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@decision:adopt-regional-hybrid",
+     "@goal:lawful-eu-launch",
+     "@risk:regulatory-position-shifts",
+     "@sub-question:viable-architecture"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@sub-question:viable-architecture",
+    "@risk:regulatory-position-shifts",
+    "@decision:adopt-regional-hybrid"
+   ],
+   "sites": [
+    {
+     "base_line": 20,
+     "contains": [
+      "[-> @risk:regulatory-position-shifts (depends_on)]"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 20,
+     "role": "edited_line",
+     "text": "- **Sub-question [Design] (Viable Architecture) [@SQ-ARCH]:** If they cannot, which architecture lets us launch on schedule while meeting the transfer rules and our contractual commitments? This also rests on Regulatory Position Shifts. [-> @risk:regulatory-position-shifts (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@sub-question:viable-architecture",
+      "@risk:regulatory-position-shifts",
+      "depends_on"
+     ],
+     [
+      "@risk:regulatory-position-shifts",
+      "@decision:adopt-regional-hybrid",
+      "threatens"
+     ],
+     [
+      "@decision:adopt-regional-hybrid",
+      "@sub-question:viable-architecture",
+      "resolves"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      70,
+      71
+     ],
+     "before": "- **Requirement (Supplementary Measures) [@REQ-SUPP]:** Where the assessment cannot exclude such access, the exporter must adopt supplementary measures that are effective in practice. For data that must be processed in the clear at the destination, regulators have taken the view that contractual and organisational measures alone are generally not enough; the effective measures are technical ones such as encryption with keys held only in the EEA. [-> @REQ-TIA (depends_on)]\n",
+     "file": "data_residency_memo.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      70,
+      69
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "data_residency_memo.md",
+      "line": 93,
+      "relation": "depends_on",
+      "source": "@claim:safeguards-alone-insufficient",
+      "target": "@REQ-SUPP"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:supplementary-measures",
+    "@claim:safeguards-alone-insufficient"
+   ],
+   "sites": [
+    {
+     "base_line": 70,
+     "contains": [],
+     "file": "data_residency_memo.md",
+     "line": 70,
+     "role": "removed_declaration",
+     "text": "**Constraint (Data Subject Rights) [@CON-RIGHTS]:** Controllers must honour access and erasure requests within one month, and processors must assist them. This applies wherever the data sits."
+    },
+    {
+     "base_line": 95,
+     "contains": [
+      "@REQ-SUPP"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 93,
+     "role": "dangling_citation",
+     "text": "**Claim (Safeguards Alone Insufficient) [@CLM-SCC]:** The standard contractual clauses plus an assessment cannot sustain the current pipeline unchanged, because no effective supplementary measure is available for data the pipeline must read in plaintext. [-> @REQ-SUPP (depends_on); @CLM-TRANSFER (depends_on); @SQ-SAFEGUARDS (resolves)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:supplementary-measures",
+    "targets_as_cited": [
+     "@REQ-SUPP"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "- **Sub-question [Design] (Viable Architecture) [@SQ-ARCH]:** If they cannot, which architecture lets us launch on schedule while meeting the transfer rules and our contractual commitments? This also rests on Regulatory Position Shifts. [-> @risk:regulatory-position-shifts (depends_on)]",
+   "base_lines": [
+    20,
+    20
+   ],
+   "before": "- **Sub-question [Design] (Viable Architecture) [@SQ-ARCH]:** If they cannot, which architecture lets us launch on schedule while meeting the transfer rules and our contractual commitments?",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    20,
+    20
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    70,
+    71
+   ],
+   "before": "- **Requirement (Supplementary Measures) [@REQ-SUPP]:** Where the assessment cannot exclude such access, the exporter must adopt supplementary measures that are effective in practice. For data that must be processed in the clear at the destination, regulators have taken the view that contractual and organisational measures alone are generally not enough; the effective measures are technical ones such as encryption with keys held only in the EEA. [-> @REQ-TIA (depends_on)]\n",
+   "file": "data_residency_memo.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    70,
+    69
+   ]
+  },
+  {
+   "after": "  - **Argument (Commercial Test Is Stricter):** Even if a risk-based assessment were defensible before a regulator, it does not help with the 11 customers who contracted for EEA-only processing; for them, the question of sufficiency never arises. [-> @ARG-LOWRISK (refutes); @CON-DPA (depends_on)] This also rests on [-> @EV-CONTRACTS (depends_on)], through Customer DPA Commitments.",
+   "base_lines": [
+    99,
+    99
+   ],
+   "before": "  - **Argument (Commercial Test Is Stricter):** Even if a risk-based assessment were defensible before a regulator, it does not help with the 11 customers who contracted for EEA-only processing; for them, the question of sufficiency never arises. [-> @ARG-LOWRISK (refutes); @CON-DPA (depends_on)]",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    97,
+    97
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:adopt-regional-hybrid",
+   "@goal:lawful-eu-launch",
+   "@risk:regulatory-position-shifts",
+   "@sub-question:viable-architecture"
+  ],
+  "dangling_edges": [
+   {
+    "file": "data_residency_memo.md",
+    "line": 93,
+    "relation": "depends_on",
+    "source": "@claim:safeguards-alone-insufficient",
+    "target": "@REQ-SUPP"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @EV-CONTRACTS (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @EV-CONTRACTS (depends_on)], through Customer DPA Commitments.",
+    "shortcut_of": [
+     [
+      "@argument:commercial-test-is-stricter",
+      "@constraint:customer-dpa-commitments",
+      "depends_on"
+     ],
+     [
+      "@constraint:customer-dpa-commitments",
+      "@evidence:pilot-contract-review",
+      "supported_by"
+     ]
+    ],
+    "through": "@constraint:customer-dpa-commitments"
+   },
+   "edits": [
+    {
+     "after": "  - **Argument (Commercial Test Is Stricter):** Even if a risk-based assessment were defensible before a regulator, it does not help with the 11 customers who contracted for EEA-only processing; for them, the question of sufficiency never arises. [-> @ARG-LOWRISK (refutes); @CON-DPA (depends_on)] This also rests on [-> @EV-CONTRACTS (depends_on)], through Customer DPA Commitments.",
+     "base_lines": [
+      99,
+      99
+     ],
+     "before": "  - **Argument (Commercial Test Is Stricter):** Even if a risk-based assessment were defensible before a regulator, it does not help with the 11 customers who contracted for EEA-only processing; for them, the question of sufficiency never arises. [-> @ARG-LOWRISK (refutes); @CON-DPA (depends_on)]",
+     "file": "data_residency_memo.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      97,
+      97
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@argument:commercial-test-is-stricter",
+    "@evidence:pilot-contract-review"
+   ],
+   "sites": [
+    {
+     "base_line": 99,
+     "contains": [
+      "[-> @EV-CONTRACTS (depends_on)]"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 97,
+     "role": "edited_line",
+     "text": "  - **Argument (Commercial Test Is Stricter):** Even if a risk-based assessment were defensible before a regulator, it does not help with the 11 customers who contracted for EEA-only processing; for them, the question of sufficiency never arises. [-> @ARG-LOWRISK (refutes); @CON-DPA (depends_on)] This also rests on [-> @EV-CONTRACTS (depends_on)], through Customer DPA Commitments."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "data-residency-memo",
+  "seed": 1
+ },
+ "nodes": [
+  "@sub-question:viable-architecture",
+  "@risk:regulatory-position-shifts",
+  "@decision:adopt-regional-hybrid",
+  "@requirement:supplementary-measures",
+  "@claim:safeguards-alone-insufficient",
+  "@argument:commercial-test-is-stricter",
+  "@evidence:pilot-contract-review"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 20,
+   "contains": [
+    "[-> @risk:regulatory-position-shifts (depends_on)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 20,
+   "role": "edited_line",
+   "text": "- **Sub-question [Design] (Viable Architecture) [@SQ-ARCH]:** If they cannot, which architecture lets us launch on schedule while meeting the transfer rules and our contractual commitments? This also rests on Regulatory Position Shifts. [-> @risk:regulatory-position-shifts (depends_on)]"
+  },
+  {
+   "base_line": 70,
+   "contains": [],
+   "file": "data_residency_memo.md",
+   "line": 70,
+   "role": "removed_declaration",
+   "text": "**Constraint (Data Subject Rights) [@CON-RIGHTS]:** Controllers must honour access and erasure requests within one month, and processors must assist them. This applies wherever the data sits."
+  },
+  {
+   "base_line": 95,
+   "contains": [
+    "@REQ-SUPP"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 93,
+   "role": "dangling_citation",
+   "text": "**Claim (Safeguards Alone Insufficient) [@CLM-SCC]:** The standard contractual clauses plus an assessment cannot sustain the current pipeline unchanged, because no effective supplementary measure is available for data the pipeline must read in plaintext. [-> @REQ-SUPP (depends_on); @CLM-TRANSFER (depends_on); @SQ-SAFEGUARDS (resolves)]"
+  },
+  {
+   "base_line": 99,
+   "contains": [
+    "[-> @EV-CONTRACTS (depends_on)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 97,
+   "role": "edited_line",
+   "text": "  - **Argument (Commercial Test Is Stricter):** Even if a risk-based assessment were defensible before a regulator, it does not help with the 11 customers who contracted for EEA-only processing; for them, the question of sufficiency never arises. [-> @ARG-LOWRISK (refutes); @CON-DPA (depends_on)] This also rests on [-> @EV-CONTRACTS (depends_on)], through Customer DPA Commitments."
+  }
+ ],
+ "variant_files": {
+  "data_residency_memo.md": "0b647a2c153f2b72d6d0e7c3f325c604634916fc874c4d33a82051fdbc36ae64"
+ },
+ "variant_id": "data-residency-memo/cycle+dangling-citation-1",
+ "witness": null
+}

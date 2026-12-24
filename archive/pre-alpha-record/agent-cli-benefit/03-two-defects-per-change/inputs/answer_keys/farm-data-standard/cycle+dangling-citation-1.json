@@ -1,0 +1,351 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> transport.md#@risk:conflicting-re-export (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It assumes Conflicting Re-Export holds."
+   },
+   "edits": [
+    {
+     "after": "- **Constraint (Signature Verification Offline):** Verification must succeed with no network access, using the certificate chain carried in the package header and a set of trusted manufacturer roots the consumer holds. It assumes Conflicting Re-Export holds. [-> transport.md#@risk:conflicting-re-export (depends_on)]",
+     "base_lines": [
+      34,
+      34
+     ],
+     "before": "- **Constraint (Signature Verification Offline):** Verification must succeed with no network access, using the certificate chain carried in the package header and a set of trusted manufacturer roots the consumer holds.",
+     "file": "security.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      34,
+      34
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@constraint:signature-verification-offline",
+     "@decision:package-signature",
+     "@mitigation:revision-counter",
+     "@risk:conflicting-re-export"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:signature-verification-offline",
+    "@risk:conflicting-re-export",
+    "@mitigation:revision-counter",
+    "@decision:package-signature"
+   ],
+   "sites": [
+    {
+     "base_line": 34,
+     "contains": [
+      "[-> transport.md#@risk:conflicting-re-export (depends_on)]"
+     ],
+     "file": "security.md",
+     "line": 34,
+     "role": "edited_line",
+     "text": "- **Constraint (Signature Verification Offline):** Verification must succeed with no network access, using the certificate chain carried in the package header and a set of trusted manufacturer roots the consumer holds. It assumes Conflicting Re-Export holds. [-> transport.md#@risk:conflicting-re-export (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@constraint:signature-verification-offline",
+      "@risk:conflicting-re-export",
+      "depends_on"
+     ],
+     [
+      "@risk:conflicting-re-export",
+      "@mitigation:revision-counter",
+      "mitigated_by"
+     ],
+     [
+      "@mitigation:revision-counter",
+      "@decision:package-signature",
+      "depends_on"
+     ],
+     [
+      "@decision:package-signature",
+      "@constraint:signature-verification-offline",
+      "constrained_by"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      76,
+      79
+     ],
+     "before": "**Requirement [Non-Functional] (Testable Conformance) [@REQ-TESTABLE]:** Every normative statement in Parts 2 to 6 is either checkable by an automated validator or explicitly marked as untestable with a reason.\n\n> [edge: supports] -> charter.md#@G-INTEROP\n",
+     "file": "requirements.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      76,
+      75
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "conformance.md",
+      "line": 12,
+      "relation": "satisfies",
+      "source": "@decision:conformance-profiles",
+      "target": "requirements.md#@REQ-TESTABLE"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:testable-conformance",
+    "@decision:conformance-profiles"
+   ],
+   "sites": [
+    {
+     "base_line": 76,
+     "contains": [],
+     "file": "requirements.md",
+     "line": 76,
+     "role": "removed_declaration",
+     "text": "## 6. Open Questions"
+    },
+    {
+     "base_line": 12,
+     "contains": [
+      "requirements.md#@REQ-TESTABLE"
+     ],
+     "file": "conformance.md",
+     "line": 12,
+     "role": "dangling_citation",
+     "text": "> [edge: satisfies] -> requirements.md#@REQ-TESTABLE"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:testable-conformance",
+    "targets_as_cited": [
+     "requirements.md#@REQ-TESTABLE"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)] This also rests on [-> charter.md#@CON-REUSE (depends_on)], through Chunked CBOR Package.",
+   "base_lines": [
+    36,
+    36
+   ],
+   "before": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)]",
+   "file": "encoding.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    36,
+    36
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    76,
+    79
+   ],
+   "before": "**Requirement [Non-Functional] (Testable Conformance) [@REQ-TESTABLE]:** Every normative statement in Parts 2 to 6 is either checkable by an automated validator or explicitly marked as untestable with a reason.\n\n> [edge: supports] -> charter.md#@G-INTEROP\n",
+   "file": "requirements.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    76,
+    75
+   ]
+  },
+  {
+   "after": "- **Constraint (Signature Verification Offline):** Verification must succeed with no network access, using the certificate chain carried in the package header and a set of trusted manufacturer roots the consumer holds. It assumes Conflicting Re-Export holds. [-> transport.md#@risk:conflicting-re-export (depends_on)]",
+   "base_lines": [
+    34,
+    34
+   ],
+   "before": "- **Constraint (Signature Verification Offline):** Verification must succeed with no network access, using the certificate chain carried in the package header and a set of trusted manufacturer roots the consumer holds.",
+   "file": "security.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    34,
+    34
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@constraint:signature-verification-offline",
+   "@decision:package-signature",
+   "@mitigation:revision-counter",
+   "@risk:conflicting-re-export"
+  ],
+  "dangling_edges": [
+   {
+    "file": "conformance.md",
+    "line": 12,
+    "relation": "satisfies",
+    "source": "@decision:conformance-profiles",
+    "target": "requirements.md#@REQ-TESTABLE"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> charter.md#@CON-REUSE (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> charter.md#@CON-REUSE (depends_on)], through Chunked CBOR Package.",
+    "shortcut_of": [
+     [
+      "@decision:independent-chunks",
+      "@decision:chunked-cbor-package",
+      "depends_on"
+     ],
+     [
+      "@decision:chunked-cbor-package",
+      "@constraint:reuse-open-standards",
+      "depends_on"
+     ]
+    ],
+    "through": "@decision:chunked-cbor-package"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)] This also rests on [-> charter.md#@CON-REUSE (depends_on)], through Chunked CBOR Package.",
+     "base_lines": [
+      36,
+      36
+     ],
+     "before": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)]",
+     "file": "encoding.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      36,
+      36
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:independent-chunks",
+    "@constraint:reuse-open-standards"
+   ],
+   "sites": [
+    {
+     "base_line": 36,
+     "contains": [
+      "[-> charter.md#@CON-REUSE (depends_on)]"
+     ],
+     "file": "encoding.md",
+     "line": 36,
+     "role": "edited_line",
+     "text": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)] This also rests on [-> charter.md#@CON-REUSE (depends_on)], through Chunked CBOR Package."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@constraint:signature-verification-offline",
+  "@risk:conflicting-re-export",
+  "@mitigation:revision-counter",
+  "@decision:package-signature",
+  "@requirement:testable-conformance",
+  "@decision:conformance-profiles",
+  "@decision:independent-chunks",
+  "@constraint:reuse-open-standards"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 34,
+   "contains": [
+    "[-> transport.md#@risk:conflicting-re-export (depends_on)]"
+   ],
+   "file": "security.md",
+   "line": 34,
+   "role": "edited_line",
+   "text": "- **Constraint (Signature Verification Offline):** Verification must succeed with no network access, using the certificate chain carried in the package header and a set of trusted manufacturer roots the consumer holds. It assumes Conflicting Re-Export holds. [-> transport.md#@risk:conflicting-re-export (depends_on)]"
+  },
+  {
+   "base_line": 76,
+   "contains": [],
+   "file": "requirements.md",
+   "line": 76,
+   "role": "removed_declaration",
+   "text": "## 6. Open Questions"
+  },
+  {
+   "base_line": 12,
+   "contains": [
+    "requirements.md#@REQ-TESTABLE"
+   ],
+   "file": "conformance.md",
+   "line": 12,
+   "role": "dangling_citation",
+   "text": "> [edge: satisfies] -> requirements.md#@REQ-TESTABLE"
+  },
+  {
+   "base_line": 36,
+   "contains": [
+    "[-> charter.md#@CON-REUSE (depends_on)]"
+   ],
+   "file": "encoding.md",
+   "line": 36,
+   "role": "edited_line",
+   "text": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)] This also rests on [-> charter.md#@CON-REUSE (depends_on)], through Chunked CBOR Package."
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "df053c3e5368879ab73d1b6e52e4d9919321f1ef5778a01753b6d00a2a517f25",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "96f398aa93de76e2386dddb6581e3b6d4f4d002b1ee255268d4880720cab6ab5",
+  "security.md": "cac5b7531fb2d581c4bfd7abc471c2495d0b7222397c0b7ed01ad5888ba0d8fd",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/cycle+dangling-citation-1",
+ "witness": null
+}

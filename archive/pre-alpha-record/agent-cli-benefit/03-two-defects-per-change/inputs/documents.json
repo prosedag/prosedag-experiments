@@ -1,0 +1,109 @@
+{
+ "api-migration": {
+  "edges": 76,
+  "nodes": 68,
+  "sha256": {
+   "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+   "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+   "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+   "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+  },
+  "size": "large"
+ },
+ "congestion-pricing": {
+  "edges": 121,
+  "nodes": 86,
+  "sha256": {
+   "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+   "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+   "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+   "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+   "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+  },
+  "size": "large"
+ },
+ "data-residency-memo": {
+  "edges": 83,
+  "nodes": 64,
+  "sha256": {
+   "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+  },
+  "size": "large"
+ },
+ "event-driven-migration": {
+  "edges": 175,
+  "nodes": 125,
+  "sha256": {
+   "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+  },
+  "size": "large"
+ },
+ "farm-data-standard": {
+  "edges": 196,
+  "nodes": 133,
+  "sha256": {
+   "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+   "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+   "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+   "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+   "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+   "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+   "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+   "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+  },
+  "size": "large"
+ },
+ "icu-capacity": {
+  "edges": 237,
+  "nodes": 166,
+  "sha256": {
+   "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+   "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+   "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+   "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+   "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+   "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+   "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+   "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+   "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+   "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+  },
+  "size": "large"
+ },
+ "payment-outage-review": {
+  "edges": 65,
+  "nodes": 58,
+  "sha256": {
+   "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+  },
+  "size": "large"
+ },
+ "soil-carbon-grant": {
+  "edges": 71,
+  "nodes": 60,
+  "sha256": {
+   "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+  },
+  "size": "large"
+ },
+ "transfer-launch": {
+  "edges": 93,
+  "nodes": 80,
+  "sha256": {
+   "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+   "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+   "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+   "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+   "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+  },
+  "size": "large"
+ },
+ "trial-protocol-rationale": {
+  "edges": 100,
+  "nodes": 75,
+  "sha256": {
+   "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+  },
+  "size": "large"
+ }
+}

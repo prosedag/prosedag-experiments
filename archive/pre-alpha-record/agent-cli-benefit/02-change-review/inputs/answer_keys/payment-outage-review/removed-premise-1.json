@@ -1,0 +1,79 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Mitigation (Per-Region Trust Roots) [@MIT-ROOTS]:** Give `fra-2` and `ams-1` separate intermediate CAs under a cross-signed root, and rotate them at least seven days apart. [-> @REQ-FAILOVER (satisfies)]",
+   "base_lines": [
+    180,
+    180
+   ],
+   "before": "**Mitigation (Per-Region Trust Roots) [@MIT-ROOTS]:** Give `fra-2` and `ams-1` separate intermediate CAs under a cross-signed root, and rotate them at least seven days apart. [-> @REQ-FAILOVER (satisfies)] [-> @sub-question:root-per-region (depends_on)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    180,
+    180
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    197,
+    198
+   ],
+   "before": "**Sub-question [Design] (Root Per Region):** Should the regions have fully separate roots rather than separate intermediates under a shared root? Separate roots isolate failures better but double the number of rotation events and complicate cross-region calls. Security Engineering will bring a recommendation to the Council in January.\n",
+   "file": "payment_outage_review.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    197,
+    196
+   ]
+  }
+ ],
+ "eligible_sites": 10,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@sub-question:root-per-region",
+  "@mitigation:per-region-trust-roots"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 197,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 197,
+   "role": "removed_declaration",
+   "text": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)]"
+  },
+  {
+   "base_line": 180,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 180,
+   "role": "lost_citation",
+   "text": "**Mitigation (Per-Region Trust Roots) [@MIT-ROOTS]:** Give `fra-2` and `ams-1` separate intermediate CAs under a cross-signed root, and rotate them at least seven days apart. [-> @REQ-FAILOVER (satisfies)]"
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "ef561d106d18b8871efe4f9fb765fbdcf05f1fcd2da41301b68c16249f1f079f"
+ },
+ "variant_id": "payment-outage-review/removed-premise-1",
+ "witness": {
+  "removed_node": "@sub-question:root-per-region"
+ }
+}

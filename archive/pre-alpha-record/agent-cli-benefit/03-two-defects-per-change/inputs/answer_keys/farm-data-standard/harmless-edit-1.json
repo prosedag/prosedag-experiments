@@ -1,0 +1,306 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Risk (Vendor Fork) [@RISK-FORK]:** A large manufacturer could ship \"OFDI plus\" with proprietary additions that its own portal requires, recreating the fragmentation OFDI exists to end. [-> @G-INTEROP (threatens)] It also bears on [-> extensibility.md#@DEC-SEMVER (threatens)], through Extension Promotion.",
+   "base_lines": [
+    76,
+    76
+   ],
+   "before": "**Risk (Vendor Fork) [@RISK-FORK]:** A large manufacturer could ship \"OFDI plus\" with proprietary additions that its own portal requires, recreating the fragmentation OFDI exists to end. [-> @G-INTEROP (threatens)]",
+   "file": "charter.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    76,
+    76
+   ]
+  },
+  {
+   "after": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)] It also bears on [-> requirements.md#@REQ-PARTIAL (satisfies)], through Channelled Streams.",
+   "base_lines": [
+    77,
+    77
+   ],
+   "before": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)]",
+   "file": "data_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    77,
+    77
+   ]
+  },
+  {
+   "after": "**Decision (Codec Negotiation):** When opening an upload, the receiver lists the codecs it accepts; the producer re-compresses chunks only if deflate is not in the list, which no conforming receiver may omit. [-> @DEC-UPLOAD (depends_on)] This also rests on [-> extensibility.md#@DEC-CRITICAL (depends_on)], through Optional Codec Flag.",
+   "base_lines": [
+    34,
+    34
+   ],
+   "before": "**Decision (Codec Negotiation):** When opening an upload, the receiver lists the codecs it accepts; the producer re-compresses chunks only if deflate is not in the list, which no conforming receiver may omit. [-> @DEC-UPLOAD (depends_on)]",
+   "file": "transport.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    34,
+    34
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> extensibility.md#@DEC-CRITICAL (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> extensibility.md#@DEC-CRITICAL (depends_on)], through Optional Codec Flag.",
+    "shortcut_of": [
+     [
+      "@decision:codec-negotiation",
+      "@mitigation:optional-codec-flag",
+      "implements"
+     ],
+     [
+      "@mitigation:optional-codec-flag",
+      "@decision:critical-extensions",
+      "depends_on"
+     ]
+    ],
+    "through": "@mitigation:optional-codec-flag"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Codec Negotiation):** When opening an upload, the receiver lists the codecs it accepts; the producer re-compresses chunks only if deflate is not in the list, which no conforming receiver may omit. [-> @DEC-UPLOAD (depends_on)] This also rests on [-> extensibility.md#@DEC-CRITICAL (depends_on)], through Optional Codec Flag.",
+     "base_lines": [
+      34,
+      34
+     ],
+     "before": "**Decision (Codec Negotiation):** When opening an upload, the receiver lists the codecs it accepts; the producer re-compresses chunks only if deflate is not in the list, which no conforming receiver may omit. [-> @DEC-UPLOAD (depends_on)]",
+     "file": "transport.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      34,
+      34
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:codec-negotiation",
+    "@decision:critical-extensions"
+   ],
+   "sites": [
+    {
+     "base_line": 34,
+     "contains": [
+      "[-> extensibility.md#@DEC-CRITICAL (depends_on)]"
+     ],
+     "file": "transport.md",
+     "line": 34,
+     "role": "edited_line",
+     "text": "**Decision (Codec Negotiation):** When opening an upload, the receiver lists the codecs it accepts; the producer re-compresses chunks only if deflate is not in the list, which no conforming receiver may omit. [-> @DEC-UPLOAD (depends_on)] This also rests on [-> extensibility.md#@DEC-CRITICAL (depends_on)], through Optional Codec Flag."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> requirements.md#@REQ-PARTIAL (satisfies)]",
+    "relation": "satisfies",
+    "sentence": "It also bears on [-> requirements.md#@REQ-PARTIAL (satisfies)], through Channelled Streams.",
+    "shortcut_of": [
+     [
+      "@decision:position-with-quality",
+      "@decision:channelled-streams",
+      "depends_on"
+     ],
+     [
+      "@decision:channelled-streams",
+      "@requirement:partial-reading",
+      "satisfies"
+     ]
+    ],
+    "through": "@decision:channelled-streams"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)] It also bears on [-> requirements.md#@REQ-PARTIAL (satisfies)], through Channelled Streams.",
+     "base_lines": [
+      77,
+      77
+     ],
+     "before": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)]",
+     "file": "data_model.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      77,
+      77
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:position-with-quality",
+    "@requirement:partial-reading"
+   ],
+   "sites": [
+    {
+     "base_line": 77,
+     "contains": [
+      "[-> requirements.md#@REQ-PARTIAL (satisfies)]"
+     ],
+     "file": "data_model.md",
+     "line": 77,
+     "role": "edited_line",
+     "text": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)] It also bears on [-> requirements.md#@REQ-PARTIAL (satisfies)], through Channelled Streams."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> extensibility.md#@DEC-SEMVER (threatens)]",
+    "relation": "threatens",
+    "sentence": "It also bears on [-> extensibility.md#@DEC-SEMVER (threatens)], through Extension Promotion.",
+    "shortcut_of": [
+     [
+      "@risk:vendor-fork",
+      "@mitigation:extension-promotion",
+      "mitigated_by"
+     ],
+     [
+      "@mitigation:extension-promotion",
+      "@decision:semantic-versioning",
+      "depends_on"
+     ]
+    ],
+    "through": "@mitigation:extension-promotion"
+   },
+   "edits": [
+    {
+     "after": "**Risk (Vendor Fork) [@RISK-FORK]:** A large manufacturer could ship \"OFDI plus\" with proprietary additions that its own portal requires, recreating the fragmentation OFDI exists to end. [-> @G-INTEROP (threatens)] It also bears on [-> extensibility.md#@DEC-SEMVER (threatens)], through Extension Promotion.",
+     "base_lines": [
+      76,
+      76
+     ],
+     "before": "**Risk (Vendor Fork) [@RISK-FORK]:** A large manufacturer could ship \"OFDI plus\" with proprietary additions that its own portal requires, recreating the fragmentation OFDI exists to end. [-> @G-INTEROP (threatens)]",
+     "file": "charter.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      76,
+      76
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:vendor-fork",
+    "@decision:semantic-versioning"
+   ],
+   "sites": [
+    {
+     "base_line": 76,
+     "contains": [
+      "[-> extensibility.md#@DEC-SEMVER (threatens)]"
+     ],
+     "file": "charter.md",
+     "line": 76,
+     "role": "edited_line",
+     "text": "**Risk (Vendor Fork) [@RISK-FORK]:** A large manufacturer could ship \"OFDI plus\" with proprietary additions that its own portal requires, recreating the fragmentation OFDI exists to end. [-> @G-INTEROP (threatens)] It also bears on [-> extensibility.md#@DEC-SEMVER (threatens)], through Extension Promotion."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:codec-negotiation",
+  "@decision:critical-extensions",
+  "@decision:position-with-quality",
+  "@requirement:partial-reading",
+  "@risk:vendor-fork",
+  "@decision:semantic-versioning"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 34,
+   "contains": [
+    "[-> extensibility.md#@DEC-CRITICAL (depends_on)]"
+   ],
+   "file": "transport.md",
+   "line": 34,
+   "role": "edited_line",
+   "text": "**Decision (Codec Negotiation):** When opening an upload, the receiver lists the codecs it accepts; the producer re-compresses chunks only if deflate is not in the list, which no conforming receiver may omit. [-> @DEC-UPLOAD (depends_on)] This also rests on [-> extensibility.md#@DEC-CRITICAL (depends_on)], through Optional Codec Flag."
+  },
+  {
+   "base_line": 77,
+   "contains": [
+    "[-> requirements.md#@REQ-PARTIAL (satisfies)]"
+   ],
+   "file": "data_model.md",
+   "line": 77,
+   "role": "edited_line",
+   "text": "**Decision (Position With Quality) [@DEC-POSITION]:** Position is a stream with latitude, longitude and ellipsoidal height channels on WGS 84 (realisation G2139 or later), plus a fix-quality channel and an optional horizontal-accuracy channel in metres. The position reported is that of the machine's GNSS antenna; implement offsets are declared on the implement. [-> @DEC-STREAMS (depends_on)] It also bears on [-> requirements.md#@REQ-PARTIAL (satisfies)], through Channelled Streams."
+  },
+  {
+   "base_line": 76,
+   "contains": [
+    "[-> extensibility.md#@DEC-SEMVER (threatens)]"
+   ],
+   "file": "charter.md",
+   "line": 76,
+   "role": "edited_line",
+   "text": "**Risk (Vendor Fork) [@RISK-FORK]:** A large manufacturer could ship \"OFDI plus\" with proprietary additions that its own portal requires, recreating the fragmentation OFDI exists to end. [-> @G-INTEROP (threatens)] It also bears on [-> extensibility.md#@DEC-SEMVER (threatens)], through Extension Promotion."
+  }
+ ],
+ "variant_files": {
+  "charter.md": "0472c648e9aae5342db0d457f28a74d84fe2daba99115a7361e39316797eb93e",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "62de8436681c5932e4024b778bc08ea4c84c31b3b1ab43e256a779f5aff41f5c",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "3c1d0c79bee0b16830c5e2a0e3ea6fb53e4f6c3297b93513ea993ddd5292b893"
+ },
+ "variant_id": "farm-data-standard/harmless-edit-1",
+ "witness": null
+}

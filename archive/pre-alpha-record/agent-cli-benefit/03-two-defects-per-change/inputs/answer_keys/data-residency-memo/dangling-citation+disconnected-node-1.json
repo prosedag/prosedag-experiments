@@ -1,0 +1,303 @@
+{
+ "base_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      50,
+      51
+     ],
+     "before": "**Evidence (Pilot Contract Review) [@EV-CONTRACTS]:** Of the 40 signed pilot data processing agreements, 11 require that customer personal data be processed and stored only within the EEA, and all 40 require 30 days' notice of any new sub-processor with a right to object.\n",
+     "file": "data_residency_memo.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      50,
+      49
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "data_residency_memo.md",
+      "line": 74,
+      "relation": "supported_by",
+      "source": "@constraint:customer-dpa-commitments",
+      "target": "@EV-CONTRACTS"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@evidence:pilot-contract-review",
+    "@constraint:customer-dpa-commitments"
+   ],
+   "sites": [
+    {
+     "base_line": 50,
+     "contains": [],
+     "file": "data_residency_memo.md",
+     "line": 50,
+     "role": "removed_declaration",
+     "text": "From these facts we draw one threshold conclusion that the rest of the analysis rests on."
+    },
+    {
+     "base_line": 76,
+     "contains": [
+      "@EV-CONTRACTS"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 74,
+     "role": "dangling_citation",
+     "text": "**Constraint (Customer DPA Commitments) [@CON-DPA]:** Our signed pilot agreements bind us independently of the statutory rules, and a breach would be both a contract breach and a breach of our processor obligations. [-> @EV-CONTRACTS (supported_by)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@evidence:pilot-contract-review",
+    "targets_as_cited": [
+     "@EV-CONTRACTS"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:status-quo-transfers"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:status-quo-transfers"
+    ]
+   },
+   "edits": [
+    {
+     "after": "**Decision (Status Quo Transfers) [@OPT-A]:** Keep the single US pipeline, complete a transfer impact assessment, and rely on the standard contractual clauses for all EU customers. Self-certification to the adequacy arrangement is not a realistic alternative route before launch.",
+     "base_lines": [
+      119,
+      119
+     ],
+     "before": "**Decision (Status Quo Transfers) [@OPT-A]:** Keep the single US pipeline, complete a transfer impact assessment, and rely on the standard contractual clauses for all EU customers. Self-certification to the adequacy arrangement is not a realistic alternative route before launch. [-> @CON-ADEQUACY (constrained_by)]",
+     "file": "data_residency_memo.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      117,
+      117
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@constraint:adequacy-coverage-limits"
+    ]
+   },
+   "nodes": [
+    "@constraint:adequacy-coverage-limits"
+   ],
+   "sites": [
+    {
+     "base_line": 66,
+     "contains": [],
+     "file": "data_residency_memo.md",
+     "line": 64,
+     "role": "isolated_declaration",
+     "text": "**Constraint (Adequacy Coverage Limits) [@CON-ADEQUACY]:** The current US adequacy arrangement covers only organisations that self-certify to it. Larkspur has not self-certified, and two of the three pipeline sub-processors have not either. The arrangement has also been challenged and its predecessors were invalidated, so we treat it as an unstable foundation for long-lived architecture."
+    }
+   ],
+   "witness": {
+    "node": "@constraint:adequacy-coverage-limits"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    50,
+    51
+   ],
+   "before": "**Evidence (Pilot Contract Review) [@EV-CONTRACTS]:** Of the 40 signed pilot data processing agreements, 11 require that customer personal data be processed and stored only within the EEA, and all 40 require 30 days' notice of any new sub-processor with a right to object.\n",
+   "file": "data_residency_memo.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    50,
+    49
+   ]
+  },
+  {
+   "after": "- **Argument (Processor Shifts Burden) [@ARG-PROC]:** Sales has argued that, as a processor, Larkspur is merely following customer instructions, so the transfer is the customer's problem. [-> @CLM-TRANSFER (refutes)] It also bears on [-> @CLM-PERSONAL (refutes)], through Pipeline Is a Transfer.",
+   "base_lines": [
+    88,
+    88
+   ],
+   "before": "- **Argument (Processor Shifts Burden) [@ARG-PROC]:** Sales has argued that, as a processor, Larkspur is merely following customer instructions, so the transfer is the customer's problem. [-> @CLM-TRANSFER (refutes)]",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    86,
+    86
+   ]
+  },
+  {
+   "after": "**Decision (Status Quo Transfers) [@OPT-A]:** Keep the single US pipeline, complete a transfer impact assessment, and rely on the standard contractual clauses for all EU customers. Self-certification to the adequacy arrangement is not a realistic alternative route before launch.",
+   "base_lines": [
+    119,
+    119
+   ],
+   "before": "**Decision (Status Quo Transfers) [@OPT-A]:** Keep the single US pipeline, complete a transfer impact assessment, and rely on the standard contractual clauses for all EU customers. Self-certification to the adequacy arrangement is not a realistic alternative route before launch. [-> @CON-ADEQUACY (constrained_by)]",
+   "file": "data_residency_memo.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    117,
+    117
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "data_residency_memo.md",
+    "line": 74,
+    "relation": "supported_by",
+    "source": "@constraint:customer-dpa-commitments",
+    "target": "@EV-CONTRACTS"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@constraint:adequacy-coverage-limits"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLM-PERSONAL (refutes)]",
+    "relation": "refutes",
+    "sentence": "It also bears on [-> @CLM-PERSONAL (refutes)], through Pipeline Is a Transfer.",
+    "shortcut_of": [
+     [
+      "@argument:processor-shifts-burden",
+      "@claim:pipeline-is-a-transfer",
+      "refutes"
+     ],
+     [
+      "@claim:pipeline-is-a-transfer",
+      "@claim:events-are-personal-data",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:pipeline-is-a-transfer"
+   },
+   "edits": [
+    {
+     "after": "- **Argument (Processor Shifts Burden) [@ARG-PROC]:** Sales has argued that, as a processor, Larkspur is merely following customer instructions, so the transfer is the customer's problem. [-> @CLM-TRANSFER (refutes)] It also bears on [-> @CLM-PERSONAL (refutes)], through Pipeline Is a Transfer.",
+     "base_lines": [
+      88,
+      88
+     ],
+     "before": "- **Argument (Processor Shifts Burden) [@ARG-PROC]:** Sales has argued that, as a processor, Larkspur is merely following customer instructions, so the transfer is the customer's problem. [-> @CLM-TRANSFER (refutes)]",
+     "file": "data_residency_memo.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      86,
+      86
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@argument:processor-shifts-burden",
+    "@claim:events-are-personal-data"
+   ],
+   "sites": [
+    {
+     "base_line": 88,
+     "contains": [
+      "[-> @CLM-PERSONAL (refutes)]"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 86,
+     "role": "edited_line",
+     "text": "- **Argument (Processor Shifts Burden) [@ARG-PROC]:** Sales has argued that, as a processor, Larkspur is merely following customer instructions, so the transfer is the customer's problem. [-> @CLM-TRANSFER (refutes)] It also bears on [-> @CLM-PERSONAL (refutes)], through Pipeline Is a Transfer."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "data-residency-memo",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:pilot-contract-review",
+  "@constraint:customer-dpa-commitments",
+  "@constraint:adequacy-coverage-limits",
+  "@argument:processor-shifts-burden",
+  "@claim:events-are-personal-data"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 50,
+   "contains": [],
+   "file": "data_residency_memo.md",
+   "line": 50,
+   "role": "removed_declaration",
+   "text": "From these facts we draw one threshold conclusion that the rest of the analysis rests on."
+  },
+  {
+   "base_line": 76,
+   "contains": [
+    "@EV-CONTRACTS"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 74,
+   "role": "dangling_citation",
+   "text": "**Constraint (Customer DPA Commitments) [@CON-DPA]:** Our signed pilot agreements bind us independently of the statutory rules, and a breach would be both a contract breach and a breach of our processor obligations. [-> @EV-CONTRACTS (supported_by)]"
+  },
+  {
+   "base_line": 66,
+   "contains": [],
+   "file": "data_residency_memo.md",
+   "line": 64,
+   "role": "isolated_declaration",
+   "text": "**Constraint (Adequacy Coverage Limits) [@CON-ADEQUACY]:** The current US adequacy arrangement covers only organisations that self-certify to it. Larkspur has not self-certified, and two of the three pipeline sub-processors have not either. The arrangement has also been challenged and its predecessors were invalidated, so we treat it as an unstable foundation for long-lived architecture."
+  },
+  {
+   "base_line": 88,
+   "contains": [
+    "[-> @CLM-PERSONAL (refutes)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 86,
+   "role": "edited_line",
+   "text": "- **Argument (Processor Shifts Burden) [@ARG-PROC]:** Sales has argued that, as a processor, Larkspur is merely following customer instructions, so the transfer is the customer's problem. [-> @CLM-TRANSFER (refutes)] It also bears on [-> @CLM-PERSONAL (refutes)], through Pipeline Is a Transfer."
+  }
+ ],
+ "variant_files": {
+  "data_residency_memo.md": "fdbcf26eaea27a81abf0a7dc0e708c9143e2d6d5e84c5d82df77e38d1815db22"
+ },
+ "variant_id": "data-residency-memo/dangling-citation+disconnected-node-1",
+ "witness": null
+}

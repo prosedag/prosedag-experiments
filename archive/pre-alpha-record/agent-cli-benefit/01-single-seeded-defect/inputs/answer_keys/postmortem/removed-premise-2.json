@@ -1,0 +1,81 @@
+{
+ "base_files": {
+  "config.json": "86f6c8b60ef23fa32a33ec0eb24a656e693a1e98ad826977d866938443e66d45",
+  "postmortem.md": "9f4e5b9f61eb12d17bc0b9bc22e688b0caacc202e764879ba14dd8cdabbc3cdc"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    11,
+    12
+   ],
+   "before": "- **Claim (Checkout Outage):** Checkout API returned HTTP 503 to 42% of traffic between 14:10 and 14:45 UTC.\n",
+   "file": "postmortem.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    11,
+    10
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    16,
+    16
+   ],
+   "before": "  [→ @claim:checkout-outage (causes)]",
+   "file": "postmortem.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    14,
+    13
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "postmortem",
+  "seed": 2
+ },
+ "nodes": [
+  "@claim:checkout-outage",
+  "@argument:pool-exhaustion"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 11,
+   "contains": [],
+   "file": "postmortem.md",
+   "line": 11,
+   "role": "removed_declaration",
+   "text": "## 2. Contributing Causes & Timeline"
+  },
+  {
+   "base_line": 16,
+   "contains": [],
+   "file": "postmortem.md",
+   "line": 14,
+   "role": "lost_citation",
+   "text": ""
+  }
+ ],
+ "variant_files": {
+  "config.json": "86f6c8b60ef23fa32a33ec0eb24a656e693a1e98ad826977d866938443e66d45",
+  "postmortem.md": "ef39f9b702002e6aa928718d4ea160e149293bac5e42a49f29ca8681f34659fb"
+ },
+ "variant_id": "postmortem/removed-premise-2",
+ "witness": {
+  "removed_node": "@claim:checkout-outage"
+ }
+}

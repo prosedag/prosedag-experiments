@@ -1,0 +1,361 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> client_migration.md#@closure:migration-exit (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It assumes Migration Exit holds."
+   },
+   "edits": [
+    {
+     "after": "**Requirement [Functional] (Additive Minor Changes):** Within a major version, only additive changes are permitted: new endpoints, new optional request fields and new response fields. Removing or renaming a field, tightening validation or changing a default is a breaking change and needs a new major version. It assumes Migration Exit holds. [-> client_migration.md#@closure:migration-exit (depends_on)]",
+     "base_lines": [
+      17,
+      17
+     ],
+     "before": "**Requirement [Functional] (Additive Minor Changes):** Within a major version, only additive changes are permitted: new endpoints, new optional request fields and new response fields. Removing or renaming a field, tightening validation or changing a default is a breaking change and needs a new major version.",
+     "file": "versioning_policy.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      17,
+      17
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@closure:migration-exit",
+     "@decision:edge-version-router",
+     "@decision:per-key-v1-telemetry",
+     "@decision:tiered-outreach",
+     "@requirement:additive-minor-changes",
+     "@requirement:version-in-path"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:additive-minor-changes",
+    "@closure:migration-exit",
+    "@decision:tiered-outreach",
+    "@decision:per-key-v1-telemetry",
+    "@decision:edge-version-router",
+    "@requirement:version-in-path"
+   ],
+   "sites": [
+    {
+     "base_line": 17,
+     "contains": [
+      "[-> client_migration.md#@closure:migration-exit (depends_on)]"
+     ],
+     "file": "versioning_policy.md",
+     "line": 17,
+     "role": "edited_line",
+     "text": "**Requirement [Functional] (Additive Minor Changes):** Within a major version, only additive changes are permitted: new endpoints, new optional request fields and new response fields. Removing or renaming a field, tightening validation or changing a default is a breaking change and needs a new major version. It assumes Migration Exit holds. [-> client_migration.md#@closure:migration-exit (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@requirement:additive-minor-changes",
+      "@closure:migration-exit",
+      "depends_on"
+     ],
+     [
+      "@closure:migration-exit",
+      "@decision:tiered-outreach",
+      "depends_on"
+     ],
+     [
+      "@decision:tiered-outreach",
+      "@decision:per-key-v1-telemetry",
+      "depends_on"
+     ],
+     [
+      "@decision:per-key-v1-telemetry",
+      "@decision:edge-version-router",
+      "depends_on"
+     ],
+     [
+      "@decision:edge-version-router",
+      "@requirement:version-in-path",
+      "satisfies"
+     ],
+     [
+      "@requirement:version-in-path",
+      "@requirement:additive-minor-changes",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      36,
+      36
+     ],
+     "before": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry?",
+     "file": "overview.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      36,
+      35
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "client_migration.md",
+      "line": 20,
+      "relation": "resolves",
+      "source": "@evidence:contact-coverage-audit",
+      "target": "overview.md#@sub-question:unreachable-v1-callers"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@sub-question:unreachable-v1-callers",
+    "@evidence:contact-coverage-audit"
+   ],
+   "sites": [
+    {
+     "base_line": 36,
+     "contains": [],
+     "file": "overview.md",
+     "line": 36,
+     "role": "removed_declaration",
+     "text": "- **Scope (Public API Only):** The goal covers the public REST API. Webhook payload versions and the GraphQL beta have separate plans and are not part of this programme."
+    },
+    {
+     "base_line": 20,
+     "contains": [
+      "overview.md#@sub-question:unreachable-v1-callers"
+     ],
+     "file": "client_migration.md",
+     "line": 20,
+     "role": "dangling_citation",
+     "text": "  > [edge: resolves] -> overview.md#@sub-question:unreachable-v1-callers"
+    }
+   ],
+   "witness": {
+    "removed_id": "@sub-question:unreachable-v1-callers",
+    "targets_as_cited": [
+     "overview.md#@sub-question:unreachable-v1-callers"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Claim (Shim Capacity Headroom):** The edge fleet can absorb the translation work through the busiest month of the programme without new instances. This also rests on [-> @DEC-SHIM (depends_on)], through Gateway Saturation.",
+   "base_lines": [
+    47,
+    47
+   ],
+   "before": "**Claim (Shim Capacity Headroom):** The edge fleet can absorb the translation work through the busiest month of the programme without new instances.",
+   "file": "gateway_changes.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    47,
+    47
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    36,
+    36
+   ],
+   "before": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry?",
+   "file": "overview.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    36,
+    35
+   ]
+  },
+  {
+   "after": "**Requirement [Functional] (Additive Minor Changes):** Within a major version, only additive changes are permitted: new endpoints, new optional request fields and new response fields. Removing or renaming a field, tightening validation or changing a default is a breaking change and needs a new major version. It assumes Migration Exit holds. [-> client_migration.md#@closure:migration-exit (depends_on)]",
+   "base_lines": [
+    17,
+    17
+   ],
+   "before": "**Requirement [Functional] (Additive Minor Changes):** Within a major version, only additive changes are permitted: new endpoints, new optional request fields and new response fields. Removing or renaming a field, tightening validation or changing a default is a breaking change and needs a new major version.",
+   "file": "versioning_policy.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    17,
+    17
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@closure:migration-exit",
+   "@decision:edge-version-router",
+   "@decision:per-key-v1-telemetry",
+   "@decision:tiered-outreach",
+   "@requirement:additive-minor-changes",
+   "@requirement:version-in-path"
+  ],
+  "dangling_edges": [
+   {
+    "file": "client_migration.md",
+    "line": 20,
+    "relation": "resolves",
+    "source": "@evidence:contact-coverage-audit",
+    "target": "overview.md#@sub-question:unreachable-v1-callers"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @DEC-SHIM (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @DEC-SHIM (depends_on)], through Gateway Saturation.",
+    "shortcut_of": [
+     [
+      "@claim:shim-capacity-headroom",
+      "@risk:gateway-saturation",
+      "qualifies"
+     ],
+     [
+      "@risk:gateway-saturation",
+      "@decision:v1-translation-shim",
+      "threatens"
+     ]
+    ],
+    "through": "@risk:gateway-saturation"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Shim Capacity Headroom):** The edge fleet can absorb the translation work through the busiest month of the programme without new instances. This also rests on [-> @DEC-SHIM (depends_on)], through Gateway Saturation.",
+     "base_lines": [
+      47,
+      47
+     ],
+     "before": "**Claim (Shim Capacity Headroom):** The edge fleet can absorb the translation work through the busiest month of the programme without new instances.",
+     "file": "gateway_changes.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      47,
+      47
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:shim-capacity-headroom",
+    "@decision:v1-translation-shim"
+   ],
+   "sites": [
+    {
+     "base_line": 47,
+     "contains": [
+      "[-> @DEC-SHIM (depends_on)]"
+     ],
+     "file": "gateway_changes.md",
+     "line": 47,
+     "role": "edited_line",
+     "text": "**Claim (Shim Capacity Headroom):** The edge fleet can absorb the translation work through the busiest month of the programme without new instances. This also rests on [-> @DEC-SHIM (depends_on)], through Gateway Saturation."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "api-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:additive-minor-changes",
+  "@closure:migration-exit",
+  "@decision:tiered-outreach",
+  "@decision:per-key-v1-telemetry",
+  "@decision:edge-version-router",
+  "@requirement:version-in-path",
+  "@sub-question:unreachable-v1-callers",
+  "@evidence:contact-coverage-audit",
+  "@claim:shim-capacity-headroom",
+  "@decision:v1-translation-shim"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 17,
+   "contains": [
+    "[-> client_migration.md#@closure:migration-exit (depends_on)]"
+   ],
+   "file": "versioning_policy.md",
+   "line": 17,
+   "role": "edited_line",
+   "text": "**Requirement [Functional] (Additive Minor Changes):** Within a major version, only additive changes are permitted: new endpoints, new optional request fields and new response fields. Removing or renaming a field, tightening validation or changing a default is a breaking change and needs a new major version. It assumes Migration Exit holds. [-> client_migration.md#@closure:migration-exit (depends_on)]"
+  },
+  {
+   "base_line": 36,
+   "contains": [],
+   "file": "overview.md",
+   "line": 36,
+   "role": "removed_declaration",
+   "text": "- **Scope (Public API Only):** The goal covers the public REST API. Webhook payload versions and the GraphQL beta have separate plans and are not part of this programme."
+  },
+  {
+   "base_line": 20,
+   "contains": [
+    "overview.md#@sub-question:unreachable-v1-callers"
+   ],
+   "file": "client_migration.md",
+   "line": 20,
+   "role": "dangling_citation",
+   "text": "  > [edge: resolves] -> overview.md#@sub-question:unreachable-v1-callers"
+  },
+  {
+   "base_line": 47,
+   "contains": [
+    "[-> @DEC-SHIM (depends_on)]"
+   ],
+   "file": "gateway_changes.md",
+   "line": 47,
+   "role": "edited_line",
+   "text": "**Claim (Shim Capacity Headroom):** The edge fleet can absorb the translation work through the busiest month of the programme without new instances. This also rests on [-> @DEC-SHIM (depends_on)], through Gateway Saturation."
+  }
+ ],
+ "variant_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "91fa4281584a78ca9f0b5d2fbf0bf08ddf387314cfbf9b1934767131a3275f49",
+  "overview.md": "821d9619f5a65f9da8cd2be8804f5d6b04015115db77fe59f5006c53221727af",
+  "versioning_policy.md": "b4e43d574efa8b3ce7ee345ef2c49053cf8ae27aca9e1887ca170ad2b6a289bf"
+ },
+ "variant_id": "api-migration/cycle+dangling-citation-1",
+ "witness": null
+}

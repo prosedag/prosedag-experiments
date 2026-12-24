@@ -1,0 +1,87 @@
+{
+ "base_files": {
+  "hazard_analysis.md": "7a13b1673c5b8497896561876df483cafc45a5f962297ceda4df56664d387551",
+  "human_interaction.md": "b5926426311a898d701f42a861c1af8c6e4aa0c8c01af8adafd2845c3bde2488",
+  "motion_control.md": "e50781ba17db1616ee4c9ccb250934ce4897db4ddea84831a407e286f1f7f72a",
+  "perception.md": "95d4dfda8b1618ab981948d5822401544806fa0a676f797b632ae1fb14b1868f",
+  "safety_case_top.md": "8aac30400102622c5a776c36c029673ec67d51a3e74bde0b6eb386dc6867515b",
+  "verification_evidence.md": "56e30e76b895999bd44de24b241f9426fff0513600dc215611c25e9c2d30bf6a"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@argument:stop-chain-integrity",
+   "@decision:dual-channel-braking"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    83,
+    83
+   ],
+   "before": "> [edge: depends_on] -> verification_evidence.md#@E-BRAKE",
+   "file": "safety_case_top.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    83,
+    82
+   ]
+  },
+  {
+   "after": "**Evidence (Brake Endurance Test) [@E-BRAKE]:** Report FR-TR-1418. 50,000 category 1 stops on a test rig, equivalent to six years at Brennick duty. Holding torque stayed above 85 % of nominal throughout, so the daily test's 80 % threshold trips before stopping distance leaves the field margin.",
+   "base_lines": [
+    44,
+    44
+   ],
+   "before": "**Evidence (Brake Endurance Test) [@E-BRAKE]:** Report FR-TR-1418. 50,000 category 1 stops on a test rig, equivalent to six years at Brennick duty. Holding torque stayed above 85 % of nominal throughout, so the daily test's 80 % threshold trips before stopping distance leaves the field margin. [-> motion_control.md#@D-BRAKE (supports)]",
+   "file": "verification_evidence.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    44,
+    44
+   ]
+  }
+ ],
+ "eligible_sites": 41,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@evidence:brake-endurance-test"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "robot-safety-case",
+  "seed": 2
+ },
+ "nodes": [
+  "@evidence:brake-endurance-test"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 44,
+   "contains": [],
+   "file": "verification_evidence.md",
+   "line": 44,
+   "role": "isolated_declaration",
+   "text": "**Evidence (Brake Endurance Test) [@E-BRAKE]:** Report FR-TR-1418. 50,000 category 1 stops on a test rig, equivalent to six years at Brennick duty. Holding torque stayed above 85 % of nominal throughout, so the daily test's 80 % threshold trips before stopping distance leaves the field margin."
+  }
+ ],
+ "variant_files": {
+  "hazard_analysis.md": "7a13b1673c5b8497896561876df483cafc45a5f962297ceda4df56664d387551",
+  "human_interaction.md": "b5926426311a898d701f42a861c1af8c6e4aa0c8c01af8adafd2845c3bde2488",
+  "motion_control.md": "e50781ba17db1616ee4c9ccb250934ce4897db4ddea84831a407e286f1f7f72a",
+  "perception.md": "95d4dfda8b1618ab981948d5822401544806fa0a676f797b632ae1fb14b1868f",
+  "safety_case_top.md": "aba23f664557857087d2dcaf4c7ac120408662c36874b6a69dbee17b657f93b7",
+  "verification_evidence.md": "1b41e94086585a3f92f47619a2a2dd5d64694449298ab5a40f9c85abc6d465d1"
+ },
+ "variant_id": "robot-safety-case/disconnected-node-2",
+ "witness": {
+  "node": "@evidence:brake-endurance-test"
+ }
+}

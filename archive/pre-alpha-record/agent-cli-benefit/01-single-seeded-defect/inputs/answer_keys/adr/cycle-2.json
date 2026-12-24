@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "adr.md": "a03f527957baa441de8968ed190649d2e8c9c4cfd3fd02a1cebf60103aa087e1",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[→ @scope:authentication-boundary (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "This should be read with authentication boundary in mind."
+ },
+ "edits": [
+  {
+   "after": "  with existing JWT claims to prevent client library updates. This should be read with authentication boundary in mind. [→ @scope:authentication-boundary (depends_on)]",
+   "base_lines": [
+    37,
+    37
+   ],
+   "before": "  with existing JWT claims to prevent client library updates.",
+   "file": "adr.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    37,
+    37
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:distributed-redis-cluster-with-read-replicas",
+   "@invariant:token-structure",
+   "@scope:authentication-boundary"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "adr",
+  "seed": 2
+ },
+ "nodes": [
+  "@invariant:token-structure",
+  "@scope:authentication-boundary",
+  "@decision:distributed-redis-cluster-with-read-replicas"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 37,
+   "contains": [
+    "[→ @scope:authentication-boundary (depends_on)]"
+   ],
+   "file": "adr.md",
+   "line": 37,
+   "role": "edited_line",
+   "text": "  with existing JWT claims to prevent client library updates. This should be read with authentication boundary in mind. [→ @scope:authentication-boundary (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "adr.md": "c28b0a7a195ff5ead22a82ab2a6d262289ecdecc8ea3a4819e664bc79060a74a",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "variant_id": "adr/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@invariant:token-structure",
+    "@scope:authentication-boundary",
+    "depends_on"
+   ],
+   [
+    "@scope:authentication-boundary",
+    "@decision:distributed-redis-cluster-with-read-replicas",
+    "constrains"
+   ],
+   [
+    "@decision:distributed-redis-cluster-with-read-replicas",
+    "@invariant:token-structure",
+    "contains"
+   ]
+  ]
+ }
+}

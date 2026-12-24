@@ -1,0 +1,369 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> evaluation.md#@risk:transfer-coding-change (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on Transfer Coding Change."
+   },
+   "edits": [
+    {
+     "after": "**Decision (Staged Recruitment) [@DEC-RECRUIT]:** Recruit 112 WTE registered nurses in three cohorts: 48 WTE starting by January 2027 (for the Ward 7 tranche 1 opening in October 2027), 36 WTE by October 2027 and 28 WTE by January 2028 (for the Phase 2 openings in July and September 2028). This also rests on Transfer Coding Change. [-> evaluation.md#@risk:transfer-coding-change (depends_on)]",
+     "base_lines": [
+      33,
+      33
+     ],
+     "before": "**Decision (Staged Recruitment) [@DEC-RECRUIT]:** Recruit 112 WTE registered nurses in three cohorts: 48 WTE starting by January 2027 (for the Ward 7 tranche 1 opening in October 2027), 36 WTE by October 2027 and 28 WTE by January 2028 (for the Phase 2 openings in July and September 2028).",
+     "file": "staffing.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      33,
+      33
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@decision:hub-and-spoke-model",
+     "@decision:staged-recruitment",
+     "@goal:transfer-reduction",
+     "@mitigation:rotational-posts",
+     "@requirement:transfer-criterion",
+     "@risk:spoke-deskilling",
+     "@risk:transfer-coding-change"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:staged-recruitment",
+    "@risk:transfer-coding-change",
+    "@requirement:transfer-criterion",
+    "@goal:transfer-reduction",
+    "@decision:hub-and-spoke-model",
+    "@risk:spoke-deskilling",
+    "@mitigation:rotational-posts"
+   ],
+   "sites": [
+    {
+     "base_line": 33,
+     "contains": [
+      "[-> evaluation.md#@risk:transfer-coding-change (depends_on)]"
+     ],
+     "file": "staffing.md",
+     "line": 33,
+     "role": "edited_line",
+     "text": "**Decision (Staged Recruitment) [@DEC-RECRUIT]:** Recruit 112 WTE registered nurses in three cohorts: 48 WTE starting by January 2027 (for the Ward 7 tranche 1 opening in October 2027), 36 WTE by October 2027 and 28 WTE by January 2028 (for the Phase 2 openings in July and September 2028). This also rests on Transfer Coding Change. [-> evaluation.md#@risk:transfer-coding-change (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@decision:staged-recruitment",
+      "@risk:transfer-coding-change",
+      "depends_on"
+     ],
+     [
+      "@risk:transfer-coding-change",
+      "@requirement:transfer-criterion",
+      "threatens"
+     ],
+     [
+      "@requirement:transfer-criterion",
+      "@goal:transfer-reduction",
+      "depends_on"
+     ],
+     [
+      "@goal:transfer-reduction",
+      "@decision:hub-and-spoke-model",
+      "realized_by"
+     ],
+     [
+      "@decision:hub-and-spoke-model",
+      "@risk:spoke-deskilling",
+      "threatened_by"
+     ],
+     [
+      "@risk:spoke-deskilling",
+      "@mitigation:rotational-posts",
+      "mitigated_by"
+     ],
+     [
+      "@mitigation:rotational-posts",
+      "@decision:staged-recruitment",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "surge_protocol.md#@DEC-SURGE-LEVELS"
+   },
+   "edits": [
+    {
+     "after": "> [edge: realized_by] -> surge_protocol.md#@DEC-SURGE-LEVELT",
+     "base_lines": [
+      53,
+      53
+     ],
+     "before": "> [edge: realized_by] -> surge_protocol.md#@DEC-SURGE-LEVELS",
+     "file": "programme_brief.md",
+     "kind": "break_target",
+     "variant_lines": [
+      53,
+      53
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "programme_brief.md",
+      "line": 53,
+      "relation": "realized_by",
+      "source": "@goal:winter-surge-resilience",
+      "target": "surge_protocol.md#@DEC-SURGE-LEVELT"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@goal:winter-surge-resilience",
+    "@decision:four-surge-levels"
+   ],
+   "sites": [
+    {
+     "base_line": 53,
+     "contains": [
+      "surge_protocol.md#@DEC-SURGE-LEVELT"
+     ],
+     "file": "programme_brief.md",
+     "line": 53,
+     "role": "broken_citation",
+     "text": "> [edge: realized_by] -> surge_protocol.md#@DEC-SURGE-LEVELT"
+    }
+   ],
+   "witness": {
+    "broken_token": "surge_protocol.md#@DEC-SURGE-LEVELT",
+    "file": "programme_brief.md",
+    "intended_id": "@decision:four-surge-levels",
+    "line": 53
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Closure (Programme Closure Test) [@CLOSURE-TEST]:** The programme is closed as delivered when every criterion below has been met over the twelve months from 1 April 2028 to 31 March 2029, or when the Executive Committee accepts a documented explanation for any criterion missed. This also rests on [-> surge_protocol.md#@REQ-SURGE-FLOOR (depends_on)], through Surge Criterion.",
+   "base_lines": [
+    13,
+    13
+   ],
+   "before": "**Closure (Programme Closure Test) [@CLOSURE-TEST]:** The programme is closed as delivered when every criterion below has been met over the twelve months from 1 April 2028 to 31 March 2029, or when the Executive Committee accepts a documented explanation for any criterion missed.",
+   "file": "evaluation.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "after": "> [edge: realized_by] -> surge_protocol.md#@DEC-SURGE-LEVELT",
+   "base_lines": [
+    53,
+    53
+   ],
+   "before": "> [edge: realized_by] -> surge_protocol.md#@DEC-SURGE-LEVELS",
+   "file": "programme_brief.md",
+   "kind": "break_target",
+   "variant_lines": [
+    53,
+    53
+   ]
+  },
+  {
+   "after": "**Decision (Staged Recruitment) [@DEC-RECRUIT]:** Recruit 112 WTE registered nurses in three cohorts: 48 WTE starting by January 2027 (for the Ward 7 tranche 1 opening in October 2027), 36 WTE by October 2027 and 28 WTE by January 2028 (for the Phase 2 openings in July and September 2028). This also rests on Transfer Coding Change. [-> evaluation.md#@risk:transfer-coding-change (depends_on)]",
+   "base_lines": [
+    33,
+    33
+   ],
+   "before": "**Decision (Staged Recruitment) [@DEC-RECRUIT]:** Recruit 112 WTE registered nurses in three cohorts: 48 WTE starting by January 2027 (for the Ward 7 tranche 1 opening in October 2027), 36 WTE by October 2027 and 28 WTE by January 2028 (for the Phase 2 openings in July and September 2028).",
+   "file": "staffing.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    33,
+    33
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:hub-and-spoke-model",
+   "@decision:staged-recruitment",
+   "@goal:transfer-reduction",
+   "@mitigation:rotational-posts",
+   "@requirement:transfer-criterion",
+   "@risk:spoke-deskilling",
+   "@risk:transfer-coding-change"
+  ],
+  "dangling_edges": [
+   {
+    "file": "programme_brief.md",
+    "line": 53,
+    "relation": "realized_by",
+    "source": "@goal:winter-surge-resilience",
+    "target": "surge_protocol.md#@DEC-SURGE-LEVELT"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> surge_protocol.md#@REQ-SURGE-FLOOR (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> surge_protocol.md#@REQ-SURGE-FLOOR (depends_on)], through Surge Criterion.",
+    "shortcut_of": [
+     [
+      "@closure:programme-closure-test",
+      "@requirement:surge-criterion",
+      "contains"
+     ],
+     [
+      "@requirement:surge-criterion",
+      "@requirement:surge-ratio-floor",
+      "depends_on"
+     ]
+    ],
+    "through": "@requirement:surge-criterion"
+   },
+   "edits": [
+    {
+     "after": "**Closure (Programme Closure Test) [@CLOSURE-TEST]:** The programme is closed as delivered when every criterion below has been met over the twelve months from 1 April 2028 to 31 March 2029, or when the Executive Committee accepts a documented explanation for any criterion missed. This also rests on [-> surge_protocol.md#@REQ-SURGE-FLOOR (depends_on)], through Surge Criterion.",
+     "base_lines": [
+      13,
+      13
+     ],
+     "before": "**Closure (Programme Closure Test) [@CLOSURE-TEST]:** The programme is closed as delivered when every criterion below has been met over the twelve months from 1 April 2028 to 31 March 2029, or when the Executive Committee accepts a documented explanation for any criterion missed.",
+     "file": "evaluation.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      13,
+      13
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@closure:programme-closure-test",
+    "@requirement:surge-ratio-floor"
+   ],
+   "sites": [
+    {
+     "base_line": 13,
+     "contains": [
+      "[-> surge_protocol.md#@REQ-SURGE-FLOOR (depends_on)]"
+     ],
+     "file": "evaluation.md",
+     "line": 13,
+     "role": "edited_line",
+     "text": "**Closure (Programme Closure Test) [@CLOSURE-TEST]:** The programme is closed as delivered when every criterion below has been met over the twelve months from 1 April 2028 to 31 March 2029, or when the Executive Committee accepts a documented explanation for any criterion missed. This also rests on [-> surge_protocol.md#@REQ-SURGE-FLOOR (depends_on)], through Surge Criterion."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+broken-cross-file-citation",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:staged-recruitment",
+  "@risk:transfer-coding-change",
+  "@requirement:transfer-criterion",
+  "@goal:transfer-reduction",
+  "@decision:hub-and-spoke-model",
+  "@risk:spoke-deskilling",
+  "@mitigation:rotational-posts",
+  "@goal:winter-surge-resilience",
+  "@decision:four-surge-levels",
+  "@closure:programme-closure-test",
+  "@requirement:surge-ratio-floor"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 33,
+   "contains": [
+    "[-> evaluation.md#@risk:transfer-coding-change (depends_on)]"
+   ],
+   "file": "staffing.md",
+   "line": 33,
+   "role": "edited_line",
+   "text": "**Decision (Staged Recruitment) [@DEC-RECRUIT]:** Recruit 112 WTE registered nurses in three cohorts: 48 WTE starting by January 2027 (for the Ward 7 tranche 1 opening in October 2027), 36 WTE by October 2027 and 28 WTE by January 2028 (for the Phase 2 openings in July and September 2028). This also rests on Transfer Coding Change. [-> evaluation.md#@risk:transfer-coding-change (depends_on)]"
+  },
+  {
+   "base_line": 53,
+   "contains": [
+    "surge_protocol.md#@DEC-SURGE-LEVELT"
+   ],
+   "file": "programme_brief.md",
+   "line": 53,
+   "role": "broken_citation",
+   "text": "> [edge: realized_by] -> surge_protocol.md#@DEC-SURGE-LEVELT"
+  },
+  {
+   "base_line": 13,
+   "contains": [
+    "[-> surge_protocol.md#@REQ-SURGE-FLOOR (depends_on)]"
+   ],
+   "file": "evaluation.md",
+   "line": 13,
+   "role": "edited_line",
+   "text": "**Closure (Programme Closure Test) [@CLOSURE-TEST]:** The programme is closed as delivered when every criterion below has been met over the twelve months from 1 April 2028 to 31 March 2029, or when the Executive Committee accepts a documented explanation for any criterion missed. This also rests on [-> surge_protocol.md#@REQ-SURGE-FLOOR (depends_on)], through Surge Criterion."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "a27ecbc831d0e9c0f5a579c64e427c4bbae10f84e61c23f9eb0c110a72b0d0c1",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "3ff1d273e8ae0f2a1211f13d1a1019f9eb67757ae6bfa441f6ea1255ee2ddfaf",
+  "staffing.md": "f74ebe957af4c2d2416d725edd22f0ab862bc575dc1c848764313345c1214920",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "variant_id": "icu-capacity/cycle+broken-cross-file-citation-1",
+ "witness": null
+}

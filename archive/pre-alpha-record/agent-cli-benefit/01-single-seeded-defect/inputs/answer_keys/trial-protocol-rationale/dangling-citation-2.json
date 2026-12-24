@@ -1,0 +1,78 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    72,
+    72
+   ],
+   "before": "- **Constraint (Hepatic Safety Margin) [@CON-MARGIN]:** The highest dose must keep predicted exposure in the most impaired participants below the hepatic threshold with a margin of at least 1.5-fold. At eGFR 30–44, 100 mg is predicted to give a mean AUC of 13,200 ng·h/mL, a margin of 1.6-fold below 21,000 ng·h/mL. A 150 mg arm would have given a margin of about 1.06-fold and was rejected for that reason. [-> @CLM-HEPATIC (depends_on); @CLM-PK (depends_on)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    72,
+    71
+   ]
+  }
+ ],
+ "eligible_sites": 10,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "trial_protocol_rationale.md",
+    "line": 199,
+    "relation": "depends_on",
+    "source": "@requirement:egfr-30-to-59",
+    "target": "@CON-MARGIN"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "trial-protocol-rationale",
+  "seed": 2
+ },
+ "nodes": [
+  "@constraint:hepatic-safety-margin",
+  "@requirement:egfr-30-to-59"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 72,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 72,
+   "role": "removed_declaration",
+   "text": "- **Risk (Top-Dose Liver Injury) [@RISK-LIVER]:** Participants in the 100 mg arm with eGFR near 30, high body-weight-adjusted exposure, or unrecognised CYP3A4 inhibition could exceed the hepatic threshold and develop drug-induced liver injury."
+  },
+  {
+   "base_line": 200,
+   "contains": [
+    "@CON-MARGIN"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 199,
+   "role": "dangling_citation",
+   "text": "- **Requirement (eGFR 30 To 59):** eGFR (CKD-EPI 2021 creatinine equation) between 30 and 59 mL/min/1.73 m² at screening, with no change of more than 20% between two screening values at least four weeks apart. Stable kidney function is needed so that the chronic slope reflects treatment, and the lower bound keeps exposure within the margin set in Section 3.3. [-> @CON-MARGIN (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "26e067105e936c8a58485c20469be291533b9e1b9d10b8ce977f99db65c86a60"
+ },
+ "variant_id": "trial-protocol-rationale/dangling-citation-2",
+ "witness": {
+  "removed_id": "@constraint:hepatic-safety-margin",
+  "targets_as_cited": [
+   "@CON-MARGIN"
+  ]
+ }
+}

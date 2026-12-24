@@ -1,0 +1,107 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@claim:retry-amplification",
+   "@goal:prevent-recurrence",
+   "@mitigation:ledger-circuit-breaker",
+   "@mitigation:shared-retry-budget"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    22,
+    22
+   ],
+   "before": "> [edge: depends_on] -> @REQ-RETRY",
+   "file": "payment_outage_review.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    22,
+    21
+   ]
+  },
+  {
+   "after": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate.",
+   "base_lines": [
+    146,
+    146
+   ],
+   "before": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate. [-> @CLAIM-RETRY (depends_on)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    145,
+    145
+   ]
+  },
+  {
+   "after": "**Mitigation (Shared Retry Budget) [@MIT-BUDGET]:** Remove retries from the gateway layer, cut the `authz` client to one retry and make sidecar retries draw on a token bucket shared with the client, capped at 20% of the request rate.",
+   "base_lines": [
+    174,
+    174
+   ],
+   "before": "**Mitigation (Shared Retry Budget) [@MIT-BUDGET]:** Remove retries from the gateway layer, cut the `authz` client to one retry and make sidecar retries draw on a token bucket shared with the client, capped at 20% of the request rate. [-> @REQ-RETRY (satisfies)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    173,
+    173
+   ]
+  },
+  {
+   "after": "**Mitigation (Ledger Circuit Breaker):** `authz` opens a circuit to the ledger after 50% failures over 10 seconds and sends traffic to the stand-in path at once. This keeps answers within the scheme deadline instead of letting them pile up. [-> @CON-DEADLINE (satisfies)]",
+   "base_lines": [
+    178,
+    178
+   ],
+   "before": "**Mitigation (Ledger Circuit Breaker):** `authz` opens a circuit to the ledger after 50% failures over 10 seconds and sends traffic to the stand-in path at once. This keeps answers within the scheme deadline instead of letting them pile up. [-> @REQ-RETRY (implements)] [-> @CON-DEADLINE (satisfies)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    177,
+    177
+   ]
+  }
+ ],
+ "eligible_sites": 16,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:bounded-retry-budget"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:bounded-retry-budget"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 146,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 145,
+   "role": "isolated_declaration",
+   "text": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate."
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "bef7e899abb2a125468ba0fbd4019cc798c4a00ee675cb3a24433b986f2905ff"
+ },
+ "variant_id": "payment-outage-review/disconnected-node-1",
+ "witness": {
+  "node": "@requirement:bounded-retry-budget"
+ }
+}

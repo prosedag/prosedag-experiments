@@ -1,0 +1,99 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @requirement:data-retention-limit (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It assumes Data Retention Limit holds."
+ },
+ "edits": [
+  {
+   "after": "**Claim (Low-Income Driver Share) [@CLM-LOWINC]:** Households in the lowest income quintile make up 21% of Port Ellery's population but account for only 8% of weekday car entries to the central zone. Most low-income travel to the centre is already by bus or on foot. The households that do drive, however, spend a larger share of income on the trip: at $8 a day, a five-day commute would cost a bottom-quintile household about 9% of disposable income, against under 2% for the top quintile. It assumes Data Retention Limit holds. [-> @requirement:data-retention-limit (depends_on)]",
+   "base_lines": [
+    15,
+    15
+   ],
+   "before": "**Claim (Low-Income Driver Share) [@CLM-LOWINC]:** Households in the lowest income quintile make up 21% of Port Ellery's population but account for only 8% of weekday car entries to the central zone. Most low-income travel to the centre is already by bus or on foot. The households that do drive, however, spend a larger share of income on the trip: at $8 a day, a five-day commute would cost a bottom-quintile household about 9% of disposable income, against under 2% for the top quintile.",
+   "file": "equity_assessment.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    15,
+    15
+   ]
+  }
+ ],
+ "eligible_sites": 504,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:low-income-driver-share",
+   "@decision:charge-level",
+   "@requirement:camera-enforcement-network",
+   "@requirement:data-retention-limit"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "congestion-pricing",
+  "seed": 2
+ },
+ "nodes": [
+  "@claim:low-income-driver-share",
+  "@requirement:data-retention-limit",
+  "@requirement:camera-enforcement-network",
+  "@decision:charge-level"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 15,
+   "contains": [
+    "[-> @requirement:data-retention-limit (depends_on)]"
+   ],
+   "file": "equity_assessment.md",
+   "line": 15,
+   "role": "edited_line",
+   "text": "**Claim (Low-Income Driver Share) [@CLM-LOWINC]:** Households in the lowest income quintile make up 21% of Port Ellery's population but account for only 8% of weekday car entries to the central zone. Most low-income travel to the centre is already by bus or on foot. The households that do drive, however, spend a larger share of income on the trip: at $8 a day, a five-day commute would cost a bottom-quintile household about 9% of disposable income, against under 2% for the top quintile. It assumes Data Retention Limit holds. [-> @requirement:data-retention-limit (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "aa4e721c06fe8b428e055654540069a39b0992dc6e89d1df6f1693add563e74e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "variant_id": "congestion-pricing/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@claim:low-income-driver-share",
+    "@requirement:data-retention-limit",
+    "depends_on"
+   ],
+   [
+    "@requirement:data-retention-limit",
+    "@requirement:camera-enforcement-network",
+    "constrains"
+   ],
+   [
+    "@requirement:camera-enforcement-network",
+    "@decision:charge-level",
+    "implements"
+   ],
+   [
+    "@decision:charge-level",
+    "@claim:low-income-driver-share",
+    "depends_on"
+   ]
+  ]
+ }
+}

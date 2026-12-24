@@ -1,0 +1,99 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @risk:general-fund-diversion (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "This should be read with General Fund Diversion in mind."
+ },
+ "edits": [
+  {
+   "after": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)] This should be read with General Fund Diversion in mind. [-> @risk:general-fund-diversion (depends_on)]",
+   "base_lines": [
+    81,
+    81
+   ],
+   "before": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)]",
+   "file": "traffic_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    81,
+    81
+   ]
+  }
+ ],
+ "eligible_sites": 504,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:gross-revenue-estimate",
+   "@claim:net-revenue-forecast",
+   "@decision:allocation-formula",
+   "@risk:general-fund-diversion"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "congestion-pricing",
+  "seed": 1
+ },
+ "nodes": [
+  "@claim:gross-revenue-estimate",
+  "@risk:general-fund-diversion",
+  "@decision:allocation-formula",
+  "@claim:net-revenue-forecast"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 81,
+   "contains": [
+    "[-> @risk:general-fund-diversion (depends_on)]"
+   ],
+   "file": "traffic_model.md",
+   "line": 81,
+   "role": "edited_line",
+   "text": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)] This should be read with General Fund Diversion in mind. [-> @risk:general-fund-diversion (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "b923e47d1404316194463c7c2337529a758797837be187308c356aff8d6f3f1d"
+ },
+ "variant_id": "congestion-pricing/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@claim:gross-revenue-estimate",
+    "@risk:general-fund-diversion",
+    "depends_on"
+   ],
+   [
+    "@risk:general-fund-diversion",
+    "@decision:allocation-formula",
+    "threatens"
+   ],
+   [
+    "@decision:allocation-formula",
+    "@claim:net-revenue-forecast",
+    "depends_on"
+   ],
+   [
+    "@claim:net-revenue-forecast",
+    "@claim:gross-revenue-estimate",
+    "depends_on"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,366 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "requirements.md#@REQ-PARTIAL"
+   },
+   "edits": [
+    {
+     "after": "> [edge: satisfies] -> requirements.md#@REQ-PARTIAF",
+     "base_lines": [
+      47,
+      47
+     ],
+     "before": "> [edge: satisfies] -> requirements.md#@REQ-PARTIAL",
+     "file": "data_model.md",
+     "kind": "break_target",
+     "variant_lines": [
+      47,
+      47
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "data_model.md",
+      "line": 47,
+      "relation": "satisfies",
+      "source": "@decision:channelled-streams",
+      "target": "requirements.md#@REQ-PARTIAF"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:channelled-streams",
+    "@requirement:partial-reading"
+   ],
+   "sites": [
+    {
+     "base_line": 47,
+     "contains": [
+      "requirements.md#@REQ-PARTIAF"
+     ],
+     "file": "data_model.md",
+     "line": 47,
+     "role": "broken_citation",
+     "text": "> [edge: satisfies] -> requirements.md#@REQ-PARTIAF"
+    }
+   ],
+   "witness": {
+    "broken_token": "requirements.md#@REQ-PARTIAF",
+    "file": "data_model.md",
+    "intended_id": "@requirement:partial-reading",
+    "line": 47
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:package-signature",
+    "@requirement:application-traceability",
+    "@requirement:record-provenance",
+    "@risk:unsigned-basic-producers"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:package-signature",
+     "@requirement:application-traceability",
+     "@requirement:record-provenance",
+     "@risk:unsigned-basic-producers"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      23,
+      24
+     ],
+     "before": "  > [edge: threatens] -> requirements.md#@REQ-INTEGRITY\n",
+     "file": "conformance.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      23,
+      22
+     ]
+    },
+    {
+     "after": "**Requirement [Non-Functional] (Tamper Evidence) [@REQ-INTEGRITY]:** Any alteration of a record after the producer finalises it is detectable by the consumer, without contacting the producer's manufacturer online.",
+     "base_lines": [
+      62,
+      62
+     ],
+     "before": "**Requirement [Non-Functional] (Tamper Evidence) [@REQ-INTEGRITY]:** Any alteration of a record after the producer finalises it is detectable by the consumer, without contacting the producer's manufacturer online. [-> @REQ-TRACE (supports); @REQ-PROVENANCE (supports)]",
+     "file": "requirements.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      62,
+      62
+     ]
+    },
+    {
+     "after": "",
+     "base_lines": [
+      29,
+      29
+     ],
+     "before": "> [edge: satisfies] -> requirements.md#@REQ-INTEGRITY",
+     "file": "security.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      29,
+      28
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@requirement:tamper-evidence"
+    ]
+   },
+   "nodes": [
+    "@requirement:tamper-evidence"
+   ],
+   "sites": [
+    {
+     "base_line": 62,
+     "contains": [],
+     "file": "requirements.md",
+     "line": 62,
+     "role": "isolated_declaration",
+     "text": "**Requirement [Non-Functional] (Tamper Evidence) [@REQ-INTEGRITY]:** Any alteration of a record after the producer finalises it is detectable by the consumer, without contacting the producer's manufacturer online."
+    }
+   ],
+   "witness": {
+    "node": "@requirement:tamper-evidence"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    23,
+    24
+   ],
+   "before": "  > [edge: threatens] -> requirements.md#@REQ-INTEGRITY\n",
+   "file": "conformance.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    23,
+    22
+   ]
+  },
+  {
+   "after": "> [edge: satisfies] -> requirements.md#@REQ-PARTIAF",
+   "base_lines": [
+    47,
+    47
+   ],
+   "before": "> [edge: satisfies] -> requirements.md#@REQ-PARTIAL",
+   "file": "data_model.md",
+   "kind": "break_target",
+   "variant_lines": [
+    47,
+    47
+   ]
+  },
+  {
+   "after": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)] It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package.",
+   "base_lines": [
+    36,
+    36
+   ],
+   "before": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)]",
+   "file": "encoding.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    36,
+    36
+   ]
+  },
+  {
+   "after": "**Requirement [Non-Functional] (Tamper Evidence) [@REQ-INTEGRITY]:** Any alteration of a record after the producer finalises it is detectable by the consumer, without contacting the producer's manufacturer online.",
+   "base_lines": [
+    62,
+    62
+   ],
+   "before": "**Requirement [Non-Functional] (Tamper Evidence) [@REQ-INTEGRITY]:** Any alteration of a record after the producer finalises it is detectable by the consumer, without contacting the producer's manufacturer online. [-> @REQ-TRACE (supports); @REQ-PROVENANCE (supports)]",
+   "file": "requirements.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    62,
+    62
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    29,
+    29
+   ],
+   "before": "> [edge: satisfies] -> requirements.md#@REQ-INTEGRITY",
+   "file": "security.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    29,
+    28
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "data_model.md",
+    "line": 47,
+    "relation": "satisfies",
+    "source": "@decision:channelled-streams",
+    "target": "requirements.md#@REQ-PARTIAF"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:tamper-evidence"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> requirements.md#@REQ-SIZE (satisfies)]",
+    "relation": "satisfies",
+    "sentence": "It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package.",
+    "shortcut_of": [
+     [
+      "@decision:independent-chunks",
+      "@decision:chunked-cbor-package",
+      "depends_on"
+     ],
+     [
+      "@decision:chunked-cbor-package",
+      "@requirement:compact-records",
+      "satisfies"
+     ]
+    ],
+    "through": "@decision:chunked-cbor-package"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)] It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package.",
+     "base_lines": [
+      36,
+      36
+     ],
+     "before": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)]",
+     "file": "encoding.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      36,
+      36
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:independent-chunks",
+    "@requirement:compact-records"
+   ],
+   "sites": [
+    {
+     "base_line": 36,
+     "contains": [
+      "[-> requirements.md#@REQ-SIZE (satisfies)]"
+     ],
+     "file": "encoding.md",
+     "line": 36,
+     "role": "edited_line",
+     "text": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)] It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "broken-cross-file-citation+disconnected-node",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:channelled-streams",
+  "@requirement:partial-reading",
+  "@requirement:tamper-evidence",
+  "@decision:independent-chunks",
+  "@requirement:compact-records"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 47,
+   "contains": [
+    "requirements.md#@REQ-PARTIAF"
+   ],
+   "file": "data_model.md",
+   "line": 47,
+   "role": "broken_citation",
+   "text": "> [edge: satisfies] -> requirements.md#@REQ-PARTIAF"
+  },
+  {
+   "base_line": 62,
+   "contains": [],
+   "file": "requirements.md",
+   "line": 62,
+   "role": "isolated_declaration",
+   "text": "**Requirement [Non-Functional] (Tamper Evidence) [@REQ-INTEGRITY]:** Any alteration of a record after the producer finalises it is detectable by the consumer, without contacting the producer's manufacturer online."
+  },
+  {
+   "base_line": 36,
+   "contains": [
+    "[-> requirements.md#@REQ-SIZE (satisfies)]"
+   ],
+   "file": "encoding.md",
+   "line": 36,
+   "role": "edited_line",
+   "text": "**Decision (Independent Chunks) [@DEC-CHUNK-INDEP]:** Each chunk is decodable on its own: it repeats its stream identifier, the channel list and the base values from which its deltas are taken. A consumer can therefore read only the chunks of the streams it wants, and a receiver can accept chunks in any order. [-> @DEC-PACKAGE (depends_on)] It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package."
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "93373d63fbc21f30c259dd345cab72deb162c2524537e0580d3d32830e39fd88",
+  "data_model.md": "793189d821ae0b9ae81675af569bfc11ba73b7a703e1ff39e8727751585bd302",
+  "encoding.md": "9807777bb56787cee8f63064bec54f080f0cab2f39fc733d7706b4ec7d3ecc85",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "3dfd350058a363db48e1dcdf9954473c5744578cf1ccf777135fbf579d9f88cb",
+  "security.md": "32b5591e8a1ee52478ea591b3a1628dd68cf02728df42f17c464f4c2f0d797bc",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/broken-cross-file-citation+disconnected-node-1",
+ "witness": null
+}

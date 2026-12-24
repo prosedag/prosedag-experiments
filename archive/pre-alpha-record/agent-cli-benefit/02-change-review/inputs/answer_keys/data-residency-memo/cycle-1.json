@@ -1,0 +1,85 @@
+{
+ "base_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @DEC-REC (threatens)]",
+  "relation": "threatens",
+  "sentence": "This should be read with Adopt Regional Hybrid in mind."
+ },
+ "edits": [
+  {
+   "after": "- **Risk (Re-identification via Aggregates) [@RISK-REID]:** Small or overlapping cohorts, or repeated queries over shifting date ranges, could let a recipient single out individuals, in which case the exports would remain personal data and a transfer. This should be read with Adopt Regional Hybrid in mind. [-> @DEC-REC (threatens)]",
+   "base_lines": [
+    140,
+    140
+   ],
+   "before": "- **Risk (Re-identification via Aggregates) [@RISK-REID]:** Small or overlapping cohorts, or repeated queries over shifting date ranges, could let a recipient single out individuals, in which case the exports would remain personal data and a transfer.",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    140,
+    140
+   ]
+  }
+ ],
+ "eligible_sites": 139,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:adopt-regional-hybrid",
+   "@decision:regional-hybrid-pipeline",
+   "@requirement:re-identification-test-passed",
+   "@risk:re-identification-via-aggregates"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "data-residency-memo",
+  "seed": 1
+ },
+ "nodes": [
+  "@risk:re-identification-via-aggregates",
+  "@decision:adopt-regional-hybrid",
+  "@decision:regional-hybrid-pipeline"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 140,
+   "contains": [
+    "[-> @DEC-REC (threatens)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 140,
+   "role": "edited_line",
+   "text": "- **Risk (Re-identification via Aggregates) [@RISK-REID]:** Small or overlapping cohorts, or repeated queries over shifting date ranges, could let a recipient single out individuals, in which case the exports would remain personal data and a transfer. This should be read with Adopt Regional Hybrid in mind. [-> @DEC-REC (threatens)]"
+  }
+ ],
+ "variant_files": {
+  "data_residency_memo.md": "051d70d6c1b85e5764a03dddb704461d3b06372958b058bd2609dcda03d8f7a7"
+ },
+ "variant_id": "data-residency-memo/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@risk:re-identification-via-aggregates",
+    "@decision:adopt-regional-hybrid",
+    "threatens"
+   ],
+   [
+    "@decision:adopt-regional-hybrid",
+    "@decision:regional-hybrid-pipeline",
+    "depends_on"
+   ],
+   [
+    "@decision:regional-hybrid-pipeline",
+    "@risk:re-identification-via-aggregates",
+    "threatened_by"
+   ]
+  ]
+ }
+}

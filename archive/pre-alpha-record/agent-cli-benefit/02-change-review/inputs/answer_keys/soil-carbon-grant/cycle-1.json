@@ -1,0 +1,92 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @WP4 (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It holds only as long as WP4 Library and Uptake does."
+ },
+ "edits": [
+  {
+   "after": "**Claim (Threshold Rationale) [@CLM-THRESH]:** A field method is useful to the scheme if its prediction error is no more than 0.25% SOC, because at that level the scheme's uncertainty deduction on a five-year stock change is no larger than the deduction a farm already accepts with sparse laboratory sampling. It holds only as long as WP4 Library and Uptake does. [-> @WP4 (depends_on)]",
+   "base_lines": [
+    64,
+    64
+   ],
+   "before": "**Claim (Threshold Rationale) [@CLM-THRESH]:** A field method is useful to the scheme if its prediction error is no more than 0.25% SOC, because at that level the scheme's uncertainty deduction on a five-year stock change is no larger than the deduction a farm already accepts with sparse laboratory sampling.",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    64,
+    64
+   ]
+  }
+ ],
+ "eligible_sites": 237,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:threshold-rationale",
+   "@decision:accuracy-threshold",
+   "@decision:wp2-calibration-models",
+   "@decision:wp3-stock-change-design",
+   "@decision:wp4-library-and-uptake"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "soil-carbon-grant",
+  "seed": 1
+ },
+ "nodes": [
+  "@claim:threshold-rationale",
+  "@decision:wp4-library-and-uptake",
+  "@decision:wp2-calibration-models",
+  "@decision:accuracy-threshold"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 64,
+   "contains": [
+    "[-> @WP4 (depends_on)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 64,
+   "role": "edited_line",
+   "text": "**Claim (Threshold Rationale) [@CLM-THRESH]:** A field method is useful to the scheme if its prediction error is no more than 0.25% SOC, because at that level the scheme's uncertainty deduction on a five-year stock change is no larger than the deduction a farm already accepts with sparse laboratory sampling. It holds only as long as WP4 Library and Uptake does. [-> @WP4 (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "c0616a51b05f0376b6731c5c32015e6775594aee520db7ebee136e60edf5b91a"
+ },
+ "variant_id": "soil-carbon-grant/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@claim:threshold-rationale",
+    "@decision:wp4-library-and-uptake",
+    "depends_on"
+   ],
+   [
+    "@decision:wp4-library-and-uptake",
+    "@decision:wp2-calibration-models",
+    "depends_on"
+   ],
+   [
+    "@decision:wp2-calibration-models",
+    "@decision:accuracy-threshold",
+    "depends_on"
+   ],
+   [
+    "@decision:accuracy-threshold",
+    "@claim:threshold-rationale",
+    "depends_on"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1188 @@
+{
+ "containment_edges": [
+  [
+   "@claim:fraud-conclusion",
+   "@argument:pilot-not-adversarial"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@evidence:pilot-fraud-rate"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@evidence:rules-backtest"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@sub-question:loss-at-scale"
+  ],
+  [
+   "@claim:recipient-conversion",
+   "@evidence:pilot-conversion-data"
+  ],
+  [
+   "@claim:regulatory-conclusion",
+   "@argument:sender-is-the-customer"
+  ],
+  [
+   "@claim:regulatory-conclusion",
+   "@evidence:external-counsel-opinion"
+  ],
+  [
+   "@claim:security-conclusion",
+   "@scope:security-review-scope"
+  ],
+  [
+   "@claim:support-ready",
+   "@evidence:dress-rehearsal"
+  ],
+  [
+   "@claim:support-ready",
+   "@evidence:training-completion"
+  ],
+  [
+   "@constraint:mandatory-reimbursement-rule",
+   "@risk:unshared-reimbursement-cost"
+  ],
+  [
+   "@decision:conditional-go",
+   "@constraint:year-end-freeze"
+  ],
+  [
+   "@decision:conditional-go",
+   "@evidence:pilot-operating-record"
+  ],
+  [
+   "@decision:conditional-go",
+   "@risk:residual-fraud-exposure"
+  ],
+  [
+   "@decision:conditional-go",
+   "@scope:launch-envelope"
+  ],
+  [
+   "@decision:phased-rollout",
+   "@requirement:full-rollout-staffing"
+  ],
+  [
+   "@decision:phased-rollout",
+   "@requirement:phase-gate-criteria"
+  ],
+  [
+   "@decision:rules-before-model",
+   "@argument:too-little-training-data"
+  ],
+  [
+   "@decision:rules-before-model",
+   "@requirement:scoring-latency"
+  ],
+  [
+   "@goal:reach-non-customers",
+   "@claim:recipient-conversion"
+  ],
+  [
+   "@requirement:reimbursement-timeline",
+   "@constraint:mandatory-reimbursement-rule"
+  ],
+  [
+   "@requirement:unclaimed-recall",
+   "@decision:automatic-expiry-release"
+  ],
+  [
+   "@risk:card-data-logging",
+   "@mitigation:vault-tokenisation"
+  ],
+  [
+   "@risk:claim-link-guessing",
+   "@mitigation:long-random-tokens"
+  ],
+  [
+   "@risk:claim-link-guessing",
+   "@mitigation:recipient-phone-otp"
+  ],
+  [
+   "@risk:contact-volume-surge",
+   "@mitigation:claim-status-tracker"
+  ],
+  [
+   "@risk:contact-volume-surge",
+   "@mitigation:vendor-agent-wave"
+  ],
+  [
+   "@risk:lookalike-claim-pages",
+   "@mitigation:fixed-claim-domain"
+  ],
+  [
+   "@risk:mule-cash-out",
+   "@mitigation:claim-name-screening"
+  ],
+  [
+   "@risk:mule-cash-out",
+   "@mitigation:recipient-velocity-limits"
+  ],
+  [
+   "@risk:push-payment-scams",
+   "@mitigation:first-send-cap"
+  ],
+  [
+   "@risk:push-payment-scams",
+   "@mitigation:scam-warning-screens"
+  ],
+  [
+   "@risk:recipient-data-overretention",
+   "@mitigation:unclaimed-data-purge"
+  ],
+  [
+   "@risk:residual-fraud-exposure",
+   "@mitigation:loss-tripwire"
+  ],
+  [
+   "@risk:sim-swap-takeover",
+   "@mitigation:step-up-on-send"
+  ],
+  [
+   "@risk:unverifiable-recipients",
+   "@mitigation:recipient-help-flow"
+  ],
+  [
+   "@sub-question:regulator-notification",
+   "@argument:not-a-material-change"
+  ],
+  [
+   "@sub-question:regulator-notification",
+   "@closure:courtesy-notification-sent"
+  ],
+  [
+   "@sub-question:wait-for-name-check",
+   "@argument:delay-costs-more"
+  ],
+  [
+   "@sub-question:wait-for-name-check",
+   "@closure:delay-rejected"
+  ]
+ ],
+ "document": "transfer-launch",
+ "edges": [
+  [
+   "@argument:delay-costs-more",
+   "@mitigation:claim-name-screening"
+  ],
+  [
+   "@argument:pilot-not-adversarial",
+   "@evidence:pilot-fraud-rate"
+  ],
+  [
+   "@argument:sender-is-the-customer",
+   "@decision:funds-stay-with-sender"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@argument:pilot-not-adversarial"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@constraint:fraud-risk-appetite"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@evidence:pilot-fraud-rate"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@evidence:rules-backtest"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@mitigation:first-send-cap"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@mitigation:loss-monitoring-feed"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@mitigation:recipient-velocity-limits"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@scope:launch-envelope"
+  ],
+  [
+   "@claim:fraud-conclusion",
+   "@sub-question:loss-at-scale"
+  ],
+  [
+   "@claim:recipient-conversion",
+   "@evidence:pilot-conversion-data"
+  ],
+  [
+   "@claim:regulatory-conclusion",
+   "@argument:sender-is-the-customer"
+  ],
+  [
+   "@claim:regulatory-conclusion",
+   "@evidence:external-counsel-opinion"
+  ],
+  [
+   "@claim:regulatory-conclusion",
+   "@requirement:recipient-privacy-notice"
+  ],
+  [
+   "@claim:regulatory-conclusion",
+   "@requirement:recipient-sanctions-screening"
+  ],
+  [
+   "@claim:regulatory-conclusion",
+   "@requirement:reimbursement-timeline"
+  ],
+  [
+   "@claim:security-conclusion",
+   "@mitigation:long-random-tokens"
+  ],
+  [
+   "@claim:security-conclusion",
+   "@mitigation:step-up-on-send"
+  ],
+  [
+   "@claim:security-conclusion",
+   "@mitigation:vault-tokenisation"
+  ],
+  [
+   "@claim:security-conclusion",
+   "@requirement:external-retest"
+  ],
+  [
+   "@claim:security-conclusion",
+   "@scope:security-review-scope"
+  ],
+  [
+   "@claim:support-ready",
+   "@decision:dedicated-scam-queue"
+  ],
+  [
+   "@claim:support-ready",
+   "@evidence:dress-rehearsal"
+  ],
+  [
+   "@claim:support-ready",
+   "@evidence:training-completion"
+  ],
+  [
+   "@claim:support-ready",
+   "@mitigation:claim-status-tracker"
+  ],
+  [
+   "@claim:support-ready",
+   "@mitigation:recipient-help-flow"
+  ],
+  [
+   "@claim:support-ready",
+   "@mitigation:vendor-agent-wave"
+  ],
+  [
+   "@closure:courtesy-notification-sent",
+   "@claim:regulatory-conclusion"
+  ],
+  [
+   "@closure:delay-rejected",
+   "@decision:conditional-go"
+  ],
+  [
+   "@closure:post-launch-review",
+   "@scope:launch-envelope"
+  ],
+  [
+   "@constraint:mandatory-reimbursement-rule",
+   "@risk:unshared-reimbursement-cost"
+  ],
+  [
+   "@decision:automatic-expiry-release",
+   "@mitigation:claim-status-tracker"
+  ],
+  [
+   "@decision:conditional-go",
+   "@claim:fraud-conclusion"
+  ],
+  [
+   "@decision:conditional-go",
+   "@claim:regulatory-conclusion"
+  ],
+  [
+   "@decision:conditional-go",
+   "@claim:security-conclusion"
+  ],
+  [
+   "@decision:conditional-go",
+   "@claim:support-ready"
+  ],
+  [
+   "@decision:conditional-go",
+   "@constraint:year-end-freeze"
+  ],
+  [
+   "@decision:conditional-go",
+   "@evidence:pilot-operating-record"
+  ],
+  [
+   "@decision:conditional-go",
+   "@goal:reach-non-customers"
+  ],
+  [
+   "@decision:conditional-go",
+   "@risk:residual-fraud-exposure"
+  ],
+  [
+   "@decision:conditional-go",
+   "@scope:launch-envelope"
+  ],
+  [
+   "@decision:dedicated-scam-queue",
+   "@requirement:scam-victim-pathway"
+  ],
+  [
+   "@decision:phased-rollout",
+   "@decision:conditional-go"
+  ],
+  [
+   "@decision:phased-rollout",
+   "@requirement:full-rollout-staffing"
+  ],
+  [
+   "@decision:phased-rollout",
+   "@requirement:phase-gate-criteria"
+  ],
+  [
+   "@decision:rules-before-model",
+   "@argument:too-little-training-data"
+  ],
+  [
+   "@decision:rules-before-model",
+   "@requirement:scoring-latency"
+  ],
+  [
+   "@evidence:pilot-contact-rate",
+   "@risk:contact-volume-surge"
+  ],
+  [
+   "@evidence:retest-of-h-1",
+   "@mitigation:long-random-tokens"
+  ],
+  [
+   "@evidence:scoring-load-test",
+   "@requirement:scoring-latency"
+  ],
+  [
+   "@evidence:threat-model-workshop",
+   "@risk:lookalike-claim-pages"
+  ],
+  [
+   "@goal:reach-non-customers",
+   "@claim:recipient-conversion"
+  ],
+  [
+   "@mitigation:claim-name-screening",
+   "@requirement:recipient-sanctions-screening"
+  ],
+  [
+   "@mitigation:long-random-tokens",
+   "@requirement:token-entropy"
+  ],
+  [
+   "@mitigation:loss-monitoring-feed",
+   "@mitigation:loss-tripwire"
+  ],
+  [
+   "@mitigation:loss-tripwire",
+   "@constraint:fraud-risk-appetite"
+  ],
+  [
+   "@mitigation:recipient-help-flow",
+   "@mitigation:recipient-phone-otp"
+  ],
+  [
+   "@mitigation:recipient-velocity-limits",
+   "@decision:rules-before-model"
+  ],
+  [
+   "@mitigation:unclaimed-data-purge",
+   "@requirement:recipient-privacy-notice"
+  ],
+  [
+   "@mitigation:vault-tokenisation",
+   "@requirement:card-data-isolation"
+  ],
+  [
+   "@mitigation:vendor-agent-wave",
+   "@constraint:vendor-notice-period"
+  ],
+  [
+   "@requirement:full-rollout-staffing",
+   "@mitigation:vendor-agent-wave"
+  ],
+  [
+   "@requirement:reimbursement-timeline",
+   "@constraint:mandatory-reimbursement-rule"
+  ],
+  [
+   "@requirement:scam-victim-pathway",
+   "@requirement:reimbursement-timeline"
+  ],
+  [
+   "@requirement:unclaimed-recall",
+   "@decision:automatic-expiry-release"
+  ],
+  [
+   "@risk:card-data-logging",
+   "@evidence:external-penetration-test"
+  ],
+  [
+   "@risk:card-data-logging",
+   "@mitigation:vault-tokenisation"
+  ],
+  [
+   "@risk:claim-link-guessing",
+   "@evidence:external-penetration-test"
+  ],
+  [
+   "@risk:claim-link-guessing",
+   "@goal:reach-non-customers"
+  ],
+  [
+   "@risk:claim-link-guessing",
+   "@mitigation:long-random-tokens"
+  ],
+  [
+   "@risk:claim-link-guessing",
+   "@mitigation:recipient-phone-otp"
+  ],
+  [
+   "@risk:contact-volume-surge",
+   "@mitigation:claim-status-tracker"
+  ],
+  [
+   "@risk:contact-volume-surge",
+   "@mitigation:vendor-agent-wave"
+  ],
+  [
+   "@risk:funds-holding-characterisation",
+   "@decision:funds-stay-with-sender"
+  ],
+  [
+   "@risk:lookalike-claim-pages",
+   "@mitigation:fixed-claim-domain"
+  ],
+  [
+   "@risk:mule-cash-out",
+   "@mitigation:claim-name-screening"
+  ],
+  [
+   "@risk:mule-cash-out",
+   "@mitigation:recipient-velocity-limits"
+  ],
+  [
+   "@risk:push-payment-scams",
+   "@goal:reach-non-customers"
+  ],
+  [
+   "@risk:push-payment-scams",
+   "@mitigation:first-send-cap"
+  ],
+  [
+   "@risk:push-payment-scams",
+   "@mitigation:scam-warning-screens"
+  ],
+  [
+   "@risk:recipient-data-overretention",
+   "@mitigation:unclaimed-data-purge"
+  ],
+  [
+   "@risk:residual-fraud-exposure",
+   "@mitigation:loss-tripwire"
+  ],
+  [
+   "@risk:sim-swap-takeover",
+   "@goal:reach-non-customers"
+  ],
+  [
+   "@risk:sim-swap-takeover",
+   "@mitigation:step-up-on-send"
+  ],
+  [
+   "@risk:takeover-drain",
+   "@mitigation:step-up-on-send"
+  ],
+  [
+   "@risk:unshared-reimbursement-cost",
+   "@mitigation:first-send-cap"
+  ],
+  [
+   "@risk:unverifiable-recipients",
+   "@mitigation:recipient-help-flow"
+  ],
+  [
+   "@sub-question:regulator-notification",
+   "@argument:not-a-material-change"
+  ],
+  [
+   "@sub-question:regulator-notification",
+   "@closure:courtesy-notification-sent"
+  ],
+  [
+   "@sub-question:wait-for-name-check",
+   "@argument:delay-costs-more"
+  ],
+  [
+   "@sub-question:wait-for-name-check",
+   "@closure:delay-rejected"
+  ]
+ ],
+ "nodes": {
+  "@argument:delay-costs-more": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 62,
+   "topic": "Delay Costs More",
+   "type": "Argument"
+  },
+  "@argument:not-a-material-change": {
+   "aliases": [],
+   "file": "regulatory_review.md",
+   "line": 40,
+   "topic": "Not A Material Change",
+   "type": "Argument"
+  },
+  "@argument:pilot-not-adversarial": {
+   "aliases": [],
+   "file": "fraud_controls.md",
+   "line": 10,
+   "topic": "Pilot Not Adversarial",
+   "type": "Argument"
+  },
+  "@argument:sender-is-the-customer": {
+   "aliases": [],
+   "file": "regulatory_review.md",
+   "line": 10,
+   "topic": "Sender Is The Customer",
+   "type": "Argument"
+  },
+  "@argument:too-little-training-data": {
+   "aliases": [],
+   "file": "fraud_controls.md",
+   "line": 55,
+   "topic": "Too Little Training Data",
+   "type": "Argument"
+  },
+  "@claim:fraud-conclusion": {
+   "aliases": [
+    "@FRAUD-CONCL"
+   ],
+   "file": "fraud_controls.md",
+   "line": 7,
+   "topic": "Fraud Conclusion",
+   "type": "Claim"
+  },
+  "@claim:recipient-conversion": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 25,
+   "topic": "Recipient Conversion",
+   "type": "Claim"
+  },
+  "@claim:regulatory-conclusion": {
+   "aliases": [
+    "@REG-CONCL"
+   ],
+   "file": "regulatory_review.md",
+   "line": 7,
+   "topic": "Regulatory Conclusion",
+   "type": "Claim"
+  },
+  "@claim:security-conclusion": {
+   "aliases": [
+    "@SEC-CONCL"
+   ],
+   "file": "security_review.md",
+   "line": 7,
+   "topic": "Security Conclusion",
+   "type": "Claim"
+  },
+  "@claim:support-ready": {
+   "aliases": [
+    "@SUP-CONCL"
+   ],
+   "file": "support_readiness.md",
+   "line": 7,
+   "topic": "Support Ready",
+   "type": "Claim"
+  },
+  "@closure:courtesy-notification-sent": {
+   "aliases": [],
+   "file": "regulatory_review.md",
+   "line": 41,
+   "topic": "Courtesy Notification Sent",
+   "type": "Closure"
+  },
+  "@closure:delay-rejected": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 64,
+   "topic": "Delay Rejected",
+   "type": "Closure"
+  },
+  "@closure:post-launch-review": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 80,
+   "topic": "Post-Launch Review",
+   "type": "Closure"
+  },
+  "@constraint:fraud-risk-appetite": {
+   "aliases": [
+    "@CON-APPETITE"
+   ],
+   "file": "fraud_controls.md",
+   "line": 24,
+   "topic": "Fraud Risk Appetite",
+   "type": "Constraint"
+  },
+  "@constraint:mandatory-reimbursement-rule": {
+   "aliases": [],
+   "file": "regulatory_review.md",
+   "line": 32,
+   "topic": "Mandatory Reimbursement Rule",
+   "type": "Constraint"
+  },
+  "@constraint:vendor-notice-period": {
+   "aliases": [
+    "@CON-NOTICE"
+   ],
+   "file": "support_readiness.md",
+   "line": 26,
+   "topic": "Vendor Notice Period",
+   "type": "Constraint"
+  },
+  "@constraint:year-end-freeze": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 37,
+   "topic": "Year-End Freeze",
+   "type": "Constraint"
+  },
+  "@decision:automatic-expiry-release": {
+   "aliases": [],
+   "file": "support_readiness.md",
+   "line": 41,
+   "topic": "Automatic Expiry Release",
+   "type": "Decision"
+  },
+  "@decision:conditional-go": {
+   "aliases": [
+    "@DEC-GO"
+   ],
+   "file": "launch_decision.md",
+   "line": 34,
+   "topic": "Conditional Go",
+   "type": "Decision"
+  },
+  "@decision:dedicated-scam-queue": {
+   "aliases": [
+    "@DEC-SCAMQUEUE"
+   ],
+   "file": "support_readiness.md",
+   "line": 47,
+   "topic": "Dedicated Scam Queue",
+   "type": "Decision"
+  },
+  "@decision:funds-stay-with-sender": {
+   "aliases": [
+    "@DEC-FUNDS"
+   ],
+   "file": "regulatory_review.md",
+   "line": 20,
+   "topic": "Funds Stay With Sender",
+   "type": "Decision"
+  },
+  "@decision:phased-rollout": {
+   "aliases": [
+    "@DEC-PHASE"
+   ],
+   "file": "launch_decision.md",
+   "line": 68,
+   "topic": "Phased Rollout",
+   "type": "Decision"
+  },
+  "@decision:rules-before-model": {
+   "aliases": [
+    "@DEC-RULES"
+   ],
+   "file": "fraud_controls.md",
+   "line": 53,
+   "topic": "Rules Before Model",
+   "type": "Decision"
+  },
+  "@evidence:dress-rehearsal": {
+   "aliases": [],
+   "file": "support_readiness.md",
+   "line": 10,
+   "topic": "Dress Rehearsal",
+   "type": "Evidence"
+  },
+  "@evidence:external-counsel-opinion": {
+   "aliases": [],
+   "file": "regulatory_review.md",
+   "line": 9,
+   "topic": "External Counsel Opinion",
+   "type": "Evidence"
+  },
+  "@evidence:external-penetration-test": {
+   "aliases": [
+    "@EV-PENTEST"
+   ],
+   "file": "security_review.md",
+   "line": 20,
+   "topic": "External Penetration Test",
+   "type": "Evidence"
+  },
+  "@evidence:pilot-contact-rate": {
+   "aliases": [
+    "@EV-CONTACT"
+   ],
+   "file": "support_readiness.md",
+   "line": 19,
+   "topic": "Pilot Contact Rate",
+   "type": "Evidence"
+  },
+  "@evidence:pilot-conversion-data": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 26,
+   "topic": "Pilot Conversion Data",
+   "type": "Evidence"
+  },
+  "@evidence:pilot-fraud-rate": {
+   "aliases": [
+    "@EV-PILOTFRAUD"
+   ],
+   "file": "fraud_controls.md",
+   "line": 9,
+   "topic": "Pilot Fraud Rate",
+   "type": "Evidence"
+  },
+  "@evidence:pilot-operating-record": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 38,
+   "topic": "Pilot Operating Record",
+   "type": "Evidence"
+  },
+  "@evidence:retest-of-h-1": {
+   "aliases": [],
+   "file": "security_review.md",
+   "line": 37,
+   "topic": "Retest Of H-1",
+   "type": "Evidence"
+  },
+  "@evidence:rules-backtest": {
+   "aliases": [
+    "@EV-BACKTEST"
+   ],
+   "file": "fraud_controls.md",
+   "line": 11,
+   "topic": "Rules Backtest",
+   "type": "Evidence"
+  },
+  "@evidence:scoring-load-test": {
+   "aliases": [],
+   "file": "fraud_controls.md",
+   "line": 57,
+   "topic": "Scoring Load Test",
+   "type": "Evidence"
+  },
+  "@evidence:threat-model-workshop": {
+   "aliases": [],
+   "file": "security_review.md",
+   "line": 22,
+   "topic": "Threat Model Workshop",
+   "type": "Evidence"
+  },
+  "@evidence:training-completion": {
+   "aliases": [],
+   "file": "support_readiness.md",
+   "line": 9,
+   "topic": "Training Completion",
+   "type": "Evidence"
+  },
+  "@goal:reach-non-customers": {
+   "aliases": [
+    "@GOAL-P2P"
+   ],
+   "file": "launch_decision.md",
+   "line": 23,
+   "topic": "Reach Non-Customers",
+   "type": "Goal"
+  },
+  "@mitigation:claim-name-screening": {
+   "aliases": [
+    "@MIT-NAMESCREEN"
+   ],
+   "file": "fraud_controls.md",
+   "line": 42,
+   "topic": "Claim Name Screening",
+   "type": "Mitigation"
+  },
+  "@mitigation:claim-status-tracker": {
+   "aliases": [
+    "@MIT-TRACKER"
+   ],
+   "file": "support_readiness.md",
+   "line": 24,
+   "topic": "Claim Status Tracker",
+   "type": "Mitigation"
+  },
+  "@mitigation:first-send-cap": {
+   "aliases": [
+    "@MIT-FIRSTCAP"
+   ],
+   "file": "fraud_controls.md",
+   "line": 35,
+   "topic": "First Send Cap",
+   "type": "Mitigation"
+  },
+  "@mitigation:fixed-claim-domain": {
+   "aliases": [],
+   "file": "security_review.md",
+   "line": 57,
+   "topic": "Fixed Claim Domain",
+   "type": "Mitigation"
+  },
+  "@mitigation:long-random-tokens": {
+   "aliases": [
+    "@MIT-TOKENS"
+   ],
+   "file": "security_review.md",
+   "line": 34,
+   "topic": "Long Random Tokens",
+   "type": "Mitigation"
+  },
+  "@mitigation:loss-monitoring-feed": {
+   "aliases": [
+    "@MIT-FEED"
+   ],
+   "file": "fraud_controls.md",
+   "line": 59,
+   "topic": "Loss Monitoring Feed",
+   "type": "Mitigation"
+  },
+  "@mitigation:loss-tripwire": {
+   "aliases": [
+    "@MIT-TRIPWIRE"
+   ],
+   "file": "launch_decision.md",
+   "line": 40,
+   "topic": "Loss Tripwire",
+   "type": "Mitigation"
+  },
+  "@mitigation:recipient-help-flow": {
+   "aliases": [
+    "@MIT-HELPFLOW"
+   ],
+   "file": "support_readiness.md",
+   "line": 34,
+   "topic": "Recipient Help Flow",
+   "type": "Mitigation"
+  },
+  "@mitigation:recipient-phone-otp": {
+   "aliases": [
+    "@MIT-OTP"
+   ],
+   "file": "security_review.md",
+   "line": 35,
+   "topic": "Recipient Phone OTP",
+   "type": "Mitigation"
+  },
+  "@mitigation:recipient-velocity-limits": {
+   "aliases": [
+    "@MIT-VELOCITY"
+   ],
+   "file": "fraud_controls.md",
+   "line": 41,
+   "topic": "Recipient Velocity Limits",
+   "type": "Mitigation"
+  },
+  "@mitigation:scam-warning-screens": {
+   "aliases": [],
+   "file": "fraud_controls.md",
+   "line": 34,
+   "topic": "Scam Warning Screens",
+   "type": "Mitigation"
+  },
+  "@mitigation:step-up-on-send": {
+   "aliases": [
+    "@MIT-STEPUP"
+   ],
+   "file": "security_review.md",
+   "line": 51,
+   "topic": "Step-Up On Send",
+   "type": "Mitigation"
+  },
+  "@mitigation:unclaimed-data-purge": {
+   "aliases": [],
+   "file": "security_review.md",
+   "line": 63,
+   "topic": "Unclaimed Data Purge",
+   "type": "Mitigation"
+  },
+  "@mitigation:vault-tokenisation": {
+   "aliases": [
+    "@MIT-VAULT"
+   ],
+   "file": "security_review.md",
+   "line": 43,
+   "topic": "Vault Tokenisation",
+   "type": "Mitigation"
+  },
+  "@mitigation:vendor-agent-wave": {
+   "aliases": [
+    "@MIT-VENDOR"
+   ],
+   "file": "support_readiness.md",
+   "line": 23,
+   "topic": "Vendor Agent Wave",
+   "type": "Mitigation"
+  },
+  "@requirement:card-data-isolation": {
+   "aliases": [
+    "@REQ-CARDISO"
+   ],
+   "file": "security_review.md",
+   "line": 72,
+   "topic": "Card Data Isolation",
+   "type": "Requirement"
+  },
+  "@requirement:external-retest": {
+   "aliases": [
+    "@REQ-RETEST"
+   ],
+   "file": "security_review.md",
+   "line": 74,
+   "topic": "External Retest",
+   "type": "Requirement"
+  },
+  "@requirement:full-rollout-staffing": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 71,
+   "topic": "Full Rollout Staffing",
+   "type": "Requirement"
+  },
+  "@requirement:phase-gate-criteria": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 70,
+   "topic": "Phase Gate Criteria",
+   "type": "Requirement"
+  },
+  "@requirement:recipient-privacy-notice": {
+   "aliases": [
+    "@REQ-PRIVACY"
+   ],
+   "file": "regulatory_review.md",
+   "line": 26,
+   "topic": "Recipient Privacy Notice",
+   "type": "Requirement"
+  },
+  "@requirement:recipient-sanctions-screening": {
+   "aliases": [
+    "@REQ-SANCTIONS"
+   ],
+   "file": "regulatory_review.md",
+   "line": 28,
+   "topic": "Recipient Sanctions Screening",
+   "type": "Requirement"
+  },
+  "@requirement:reimbursement-timeline": {
+   "aliases": [
+    "@REQ-REIMB"
+   ],
+   "file": "regulatory_review.md",
+   "line": 30,
+   "topic": "Reimbursement Timeline",
+   "type": "Requirement"
+  },
+  "@requirement:scam-victim-pathway": {
+   "aliases": [
+    "@REQ-SCAMPATH"
+   ],
+   "file": "support_readiness.md",
+   "line": 43,
+   "topic": "Scam Victim Pathway",
+   "type": "Requirement"
+  },
+  "@requirement:scoring-latency": {
+   "aliases": [],
+   "file": "fraud_controls.md",
+   "line": 56,
+   "topic": "Scoring Latency",
+   "type": "Requirement"
+  },
+  "@requirement:token-entropy": {
+   "aliases": [
+    "@REQ-ENTROPY"
+   ],
+   "file": "security_review.md",
+   "line": 70,
+   "topic": "Token Entropy",
+   "type": "Requirement"
+  },
+  "@requirement:unclaimed-recall": {
+   "aliases": [],
+   "file": "support_readiness.md",
+   "line": 39,
+   "topic": "Unclaimed Recall",
+   "type": "Requirement"
+  },
+  "@risk:card-data-logging": {
+   "aliases": [],
+   "file": "security_review.md",
+   "line": 41,
+   "topic": "Card Data Logging",
+   "type": "Risk"
+  },
+  "@risk:claim-link-guessing": {
+   "aliases": [
+    "@RISK-LINKGUESS"
+   ],
+   "file": "security_review.md",
+   "line": 30,
+   "topic": "Claim Link Guessing",
+   "type": "Risk"
+  },
+  "@risk:contact-volume-surge": {
+   "aliases": [
+    "@RISK-SURGE"
+   ],
+   "file": "support_readiness.md",
+   "line": 21,
+   "topic": "Contact Volume Surge",
+   "type": "Risk"
+  },
+  "@risk:funds-holding-characterisation": {
+   "aliases": [],
+   "file": "regulatory_review.md",
+   "line": 22,
+   "topic": "Funds Holding Characterisation",
+   "type": "Risk"
+  },
+  "@risk:lookalike-claim-pages": {
+   "aliases": [
+    "@RISK-LOOKALIKE"
+   ],
+   "file": "security_review.md",
+   "line": 55,
+   "topic": "Lookalike Claim Pages",
+   "type": "Risk"
+  },
+  "@risk:mule-cash-out": {
+   "aliases": [
+    "@RISK-MULE"
+   ],
+   "file": "fraud_controls.md",
+   "line": 39,
+   "topic": "Mule Cash-Out",
+   "type": "Risk"
+  },
+  "@risk:push-payment-scams": {
+   "aliases": [
+    "@RISK-APP"
+   ],
+   "file": "fraud_controls.md",
+   "line": 30,
+   "topic": "Push Payment Scams",
+   "type": "Risk"
+  },
+  "@risk:recipient-data-overretention": {
+   "aliases": [],
+   "file": "security_review.md",
+   "line": 61,
+   "topic": "Recipient Data Overretention",
+   "type": "Risk"
+  },
+  "@risk:residual-fraud-exposure": {
+   "aliases": [
+    "@RISK-RESIDUAL"
+   ],
+   "file": "launch_decision.md",
+   "line": 39,
+   "topic": "Residual Fraud Exposure",
+   "type": "Risk"
+  },
+  "@risk:sim-swap-takeover": {
+   "aliases": [
+    "@RISK-SIMSWAP"
+   ],
+   "file": "security_review.md",
+   "line": 47,
+   "topic": "SIM Swap Takeover",
+   "type": "Risk"
+  },
+  "@risk:takeover-drain": {
+   "aliases": [],
+   "file": "fraud_controls.md",
+   "line": 47,
+   "topic": "Takeover Drain",
+   "type": "Risk"
+  },
+  "@risk:unshared-reimbursement-cost": {
+   "aliases": [],
+   "file": "regulatory_review.md",
+   "line": 33,
+   "topic": "Unshared Reimbursement Cost",
+   "type": "Risk"
+  },
+  "@risk:unverifiable-recipients": {
+   "aliases": [],
+   "file": "support_readiness.md",
+   "line": 32,
+   "topic": "Unverifiable Recipients",
+   "type": "Risk"
+  },
+  "@scope:launch-envelope": {
+   "aliases": [
+    "@SCOPE-ENV"
+   ],
+   "file": "launch_decision.md",
+   "line": 36,
+   "topic": "Launch Envelope",
+   "type": "Scope"
+  },
+  "@scope:security-review-scope": {
+   "aliases": [],
+   "file": "security_review.md",
+   "line": 9,
+   "topic": "Security Review Scope",
+   "type": "Scope"
+  },
+  "@sub-question:loss-at-scale": {
+   "aliases": [],
+   "file": "fraud_controls.md",
+   "line": 12,
+   "topic": "Loss At Scale",
+   "type": "Sub-question"
+  },
+  "@sub-question:regulator-notification": {
+   "aliases": [],
+   "file": "regulatory_review.md",
+   "line": 38,
+   "topic": "Regulator Notification",
+   "type": "Sub-question"
+  },
+  "@sub-question:wait-for-name-check": {
+   "aliases": [],
+   "file": "launch_decision.md",
+   "line": 60,
+   "topic": "Wait For Name Check",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

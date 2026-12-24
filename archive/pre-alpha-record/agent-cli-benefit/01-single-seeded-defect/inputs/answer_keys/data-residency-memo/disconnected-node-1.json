@@ -1,0 +1,62 @@
+{
+ "base_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@goal:lawful-eu-launch"
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Scope (EU Member States Only):** The memo addresses the EU and EEA. The United Kingdom and Switzerland have their own transfer regimes; three pilot customers have UK establishments, and a short supplementary note will follow before UK go-live.",
+   "base_lines": [
+    32,
+    32
+   ],
+   "before": "**Scope (EU Member States Only):** The memo addresses the EU and EEA. The United Kingdom and Switzerland have their own transfer regimes; three pilot customers have UK establishments, and a short supplementary note will follow before UK go-live. [-> @GOAL (qualifies)]",
+   "file": "data_residency_memo.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    32,
+    32
+   ]
+  }
+ ],
+ "eligible_sites": 13,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@scope:eu-member-states-only"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "data-residency-memo",
+  "seed": 1
+ },
+ "nodes": [
+  "@scope:eu-member-states-only"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 32,
+   "contains": [],
+   "file": "data_residency_memo.md",
+   "line": 32,
+   "role": "isolated_declaration",
+   "text": "**Scope (EU Member States Only):** The memo addresses the EU and EEA. The United Kingdom and Switzerland have their own transfer regimes; three pilot customers have UK establishments, and a short supplementary note will follow before UK go-live."
+  }
+ ],
+ "variant_files": {
+  "data_residency_memo.md": "14d7e99e155249108c9a2d3dd90abb7473999b43dcb687433a65853128c34590"
+ },
+ "variant_id": "data-residency-memo/disconnected-node-1",
+ "witness": {
+  "node": "@scope:eu-member-states-only"
+ }
+}

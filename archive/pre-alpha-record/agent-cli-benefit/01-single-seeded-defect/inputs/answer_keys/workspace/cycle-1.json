@@ -1,0 +1,88 @@
+{
+ "base_files": {
+  "auth_service.md": "bd300e0b7386dac039ffb8bae71e2eb94b3c1b9a1cf641787e2e49df1ecc7fda",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[→ billing_service.md#@risk:stale-keys (relies_on)]",
+  "relation": "relies_on",
+  "sentence": "Stale-keys bears on this as well."
+ },
+ "edits": [
+  {
+   "after": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema] Stale-keys bears on this as well. [→ billing_service.md#@risk:stale-keys (relies_on)]",
+   "base_lines": [
+    13,
+    13
+   ],
+   "before": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema]",
+   "file": "auth_service.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    13,
+    13
+   ]
+  }
+ ],
+ "eligible_sites": 2,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:local-jwks-cache",
+   "@requirement:key-rotation",
+   "@risk:stale-keys"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "workspace",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:key-rotation",
+  "@risk:stale-keys",
+  "@decision:local-jwks-cache"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 13,
+   "contains": [
+    "[→ billing_service.md#@risk:stale-keys (relies_on)]"
+   ],
+   "file": "auth_service.md",
+   "line": 13,
+   "role": "edited_line",
+   "text": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema] Stale-keys bears on this as well. [→ billing_service.md#@risk:stale-keys (relies_on)]"
+  }
+ ],
+ "variant_files": {
+  "auth_service.md": "cad49a36c18955c5a7031c1c7f1897111c2fd691b92fc080830009565e1fac5d",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "variant_id": "workspace/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@requirement:key-rotation",
+    "@risk:stale-keys",
+    "relies_on"
+   ],
+   [
+    "@risk:stale-keys",
+    "@decision:local-jwks-cache",
+    "threatens"
+   ],
+   [
+    "@decision:local-jwks-cache",
+    "@requirement:key-rotation",
+    "relies_on"
+   ]
+  ]
+ }
+}

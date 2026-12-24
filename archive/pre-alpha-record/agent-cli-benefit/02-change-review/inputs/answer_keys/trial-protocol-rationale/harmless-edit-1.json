@@ -1,0 +1,73 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @RISK-LIVER (mitigates)]",
+  "relation": "mitigates",
+  "sentence": "This should be read with Top-Dose Liver Injury in mind.",
+  "shortcut_of": [
+   [
+    "@requirement:eligibility",
+    "@requirement:no-strong-cyp3a4-drugs",
+    "contains"
+   ],
+   [
+    "@requirement:no-strong-cyp3a4-drugs",
+    "@risk:top-dose-liver-injury",
+    "mitigates"
+   ]
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Requirement (Eligibility) [@REQ-ELIG]:** Each participant must meet all inclusion criteria and none of the exclusion criteria at screening and on the day of randomisation. This should be read with Top-Dose Liver Injury in mind. [-> @RISK-LIVER (mitigates)]",
+   "base_lines": [
+    196,
+    196
+   ],
+   "before": "**Requirement (Eligibility) [@REQ-ELIG]:** Each participant must meet all inclusion criteria and none of the exclusion criteria at screening and on the day of randomisation.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    196,
+    196
+   ]
+  }
+ ],
+ "eligible_sites": 306,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "harmless-edit",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:eligibility",
+  "@risk:top-dose-liver-injury"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 196,
+   "contains": [
+    "[-> @RISK-LIVER (mitigates)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 196,
+   "role": "edited_line",
+   "text": "**Requirement (Eligibility) [@REQ-ELIG]:** Each participant must meet all inclusion criteria and none of the exclusion criteria at screening and on the day of randomisation. This should be read with Top-Dose Liver Injury in mind. [-> @RISK-LIVER (mitigates)]"
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "02d85b9fe4c5048d7407a396d73d525f8f95e01cf66c02411244b5a3fddd8e17"
+ },
+ "variant_id": "trial-protocol-rationale/harmless-edit-1",
+ "witness": null
+}

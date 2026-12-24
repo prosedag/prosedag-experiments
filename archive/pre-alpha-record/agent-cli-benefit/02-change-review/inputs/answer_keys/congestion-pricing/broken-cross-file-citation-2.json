@@ -1,0 +1,81 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "detail": {
+  "kind": "token",
+  "original_token": "@DEC-ZONE"
+ },
+ "edits": [
+  {
+   "after": "> [edge: threatens] -> @DRC-ZONE",
+   "base_lines": [
+    47,
+    47
+   ],
+   "before": "> [edge: threatens] -> @DEC-ZONE",
+   "file": "equity_assessment.md",
+   "kind": "break_target",
+   "variant_lines": [
+    47,
+    47
+   ]
+  }
+ ],
+ "eligible_sites": 48,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "equity_assessment.md",
+    "line": 47,
+    "relation": "threatens",
+    "source": "@risk:zone-resident-burden",
+    "target": "@DRC-ZONE"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "broken-cross-file-citation",
+  "document": "congestion-pricing",
+  "seed": 2
+ },
+ "nodes": [
+  "@risk:zone-resident-burden",
+  "@decision:charge-zone-boundary"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 47,
+   "contains": [
+    "@DRC-ZONE"
+   ],
+   "file": "equity_assessment.md",
+   "line": 47,
+   "role": "broken_citation",
+   "text": "> [edge: threatens] -> @DRC-ZONE"
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "064e6debbf39d38af70e5bdf6a335e2740fd597a05f90031750b2b89090b29b6",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "variant_id": "congestion-pricing/broken-cross-file-citation-2",
+ "witness": {
+  "broken_token": "@DRC-ZONE",
+  "file": "equity_assessment.md",
+  "intended_id": "@decision:charge-zone-boundary",
+  "line": 47
+ }
+}

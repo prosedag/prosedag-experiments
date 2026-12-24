@@ -1,0 +1,193 @@
+{
+ "containment_edges": [
+  [
+   "@scope:out-of-scope-case",
+   "@requirement:joint-closure-condition"
+  ],
+  [
+   "@scope:out-of-scope-case",
+   "@scope:resource-limit"
+  ],
+  [
+   "@scope:out-of-scope-case",
+   "@sub-question:measurement-gap"
+  ],
+  [
+   "@scope:out-of-scope-case",
+   "@sub-question:sufficiency-check"
+  ],
+  [
+   "@sub-question:closure-strictness",
+   "@requirement:resolution-order"
+  ],
+  [
+   "@sub-question:closure-strictness",
+   "@sub-question:coverage-completeness"
+  ]
+ ],
+ "document": "argument",
+ "edges": [
+  [
+   "@argument:primary-driver",
+   "@sub-question:driver-independence"
+  ],
+  [
+   "@argument:secondary-driver",
+   "@sub-question:closure-strictness"
+  ],
+  [
+   "@claim:central-thesis",
+   "@sub-question:boundary-measurability"
+  ],
+  [
+   "@claim:central-thesis",
+   "@sub-question:driver-independence"
+  ],
+  [
+   "@closure:joint-sufficiency",
+   "@sub-question:closure-strictness"
+  ],
+  [
+   "@scope:boundary-condition",
+   "@sub-question:boundary-measurability"
+  ],
+  [
+   "@scope:out-of-scope-case",
+   "@requirement:joint-closure-condition"
+  ],
+  [
+   "@scope:out-of-scope-case",
+   "@scope:resource-limit"
+  ],
+  [
+   "@scope:out-of-scope-case",
+   "@sub-question:measurement-gap"
+  ],
+  [
+   "@scope:out-of-scope-case",
+   "@sub-question:sufficiency-check"
+  ],
+  [
+   "@sub-question:closure-strictness",
+   "@requirement:resolution-order"
+  ],
+  [
+   "@sub-question:closure-strictness",
+   "@sub-question:coverage-completeness"
+  ]
+ ],
+ "nodes": {
+  "@argument:primary-driver": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 15,
+   "topic": "primary driver",
+   "type": "Argument"
+  },
+  "@argument:secondary-driver": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 18,
+   "topic": "secondary driver",
+   "type": "Argument"
+  },
+  "@claim:central-thesis": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 54,
+   "topic": "central thesis",
+   "type": "Claim"
+  },
+  "@closure:joint-sufficiency": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 50,
+   "topic": "joint sufficiency",
+   "type": "Closure"
+  },
+  "@requirement:joint-closure-condition": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 43,
+   "topic": "Joint closure condition",
+   "type": "Requirement"
+  },
+  "@requirement:resolution-order": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 86,
+   "topic": "Resolution order",
+   "type": "Requirement"
+  },
+  "@scope:boundary-condition": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 21,
+   "topic": "boundary condition",
+   "type": "Scope"
+  },
+  "@scope:out-of-scope-case": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 29,
+   "topic": "Out-of-scope case",
+   "type": "Scope"
+  },
+  "@scope:resource-limit": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 32,
+   "topic": "resource limit",
+   "type": "Scope"
+  },
+  "@sub-question:boundary-measurability": {
+   "aliases": [
+    "@OQ-S.1"
+   ],
+   "file": "argument.md",
+   "line": 63,
+   "topic": "Boundary measurability",
+   "type": "Sub-question"
+  },
+  "@sub-question:closure-strictness": {
+   "aliases": [
+    "@OQ-S.3"
+   ],
+   "file": "argument.md",
+   "line": 77,
+   "topic": "Closure strictness",
+   "type": "Sub-question"
+  },
+  "@sub-question:coverage-completeness": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 83,
+   "topic": "Coverage completeness",
+   "type": "Sub-question"
+  },
+  "@sub-question:driver-independence": {
+   "aliases": [
+    "@OQ-S.2"
+   ],
+   "file": "argument.md",
+   "line": 70,
+   "topic": "Driver independence",
+   "type": "Sub-question"
+  },
+  "@sub-question:measurement-gap": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 35,
+   "topic": "Measurement gap",
+   "type": "Sub-question"
+  },
+  "@sub-question:sufficiency-check": {
+   "aliases": [],
+   "file": "argument.md",
+   "line": 39,
+   "topic": "Sufficiency check",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

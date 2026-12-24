@@ -1,0 +1,81 @@
+{
+ "base_files": {
+  "adr.md": "a03f527957baa441de8968ed190649d2e8c9c4cfd3fd02a1cebf60103aa087e1",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    20,
+    22
+   ],
+   "before": "- **Requirement [Formal] (Zero-downtime rollover):** Migration must not invalidate\n  active user sessions or require scheduled platform maintenance windows.\n",
+   "file": "adr.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    20,
+    19
+   ]
+  },
+  {
+   "after": "  for 14 days prior to read cutover.",
+   "base_lines": [
+    34,
+    34
+   ],
+   "before": "  for 14 days prior to read cutover. [→ @requirement:zero-downtime-rollover (implements)]",
+   "file": "adr.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    31,
+    31
+   ]
+  }
+ ],
+ "eligible_sites": 2,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "adr",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:zero-downtime-rollover",
+  "@decision:dual-write-phase"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 20,
+   "contains": [],
+   "file": "adr.md",
+   "line": 20,
+   "role": "removed_declaration",
+   "text": "- **Scope (authentication boundary):** This decision strictly governs web session tokens;"
+  },
+  {
+   "base_line": 34,
+   "contains": [],
+   "file": "adr.md",
+   "line": 31,
+   "role": "lost_citation",
+   "text": "  for 14 days prior to read cutover."
+  }
+ ],
+ "variant_files": {
+  "adr.md": "49072301638f1077fb8aafbc319127abef34979762c43be27d4bc1b3ead2cdb6",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "variant_id": "adr/removed-premise-1",
+ "witness": {
+  "removed_node": "@requirement:zero-downtime-rollover"
+ }
+}

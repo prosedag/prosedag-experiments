@@ -1,0 +1,106 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@decision:idempotent-receipt",
+   "@decision:time-ordered-uuids",
+   "@invariant:meaning-never-changes"
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Invariant (Identifier Stability) [@INV-ID-STABLE]:** Once an identifier has been written to a finalised record, it never designates anything else and is never reissued, including after the record is edited or re-exported.",
+   "base_lines": [
+    37,
+    37
+   ],
+   "before": "**Invariant (Identifier Stability) [@INV-ID-STABLE]:** Once an identifier has been written to a finalised record, it never designates anything else and is never reissued, including after the record is edited or re-exported. [-> @DEC-IDS (depends_on)]",
+   "file": "data_model.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    37,
+    37
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    15,
+    16
+   ],
+   "before": "  > [edge: depends_on] -> data_model.md#@INV-ID-STABLE\n",
+   "file": "extensibility.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    15,
+    14
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    42,
+    43
+   ],
+   "before": "> [edge: depends_on] -> data_model.md#@INV-ID-STABLE\n",
+   "file": "transport.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    42,
+    41
+   ]
+  }
+ ],
+ "eligible_sites": 53,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@invariant:identifier-stability"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "farm-data-standard",
+  "seed": 2
+ },
+ "nodes": [
+  "@invariant:identifier-stability"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 37,
+   "contains": [],
+   "file": "data_model.md",
+   "line": 37,
+   "role": "isolated_declaration",
+   "text": "**Invariant (Identifier Stability) [@INV-ID-STABLE]:** Once an identifier has been written to a finalised record, it never designates anything else and is never reissued, including after the record is edited or re-exported."
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "3e6fcd8fcda1850db1dc9940cf2ed2cd96971c9d320c62a141cbe4309c889f47",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "8369b7848c5285fce02d7df713c8445056c2117a26221c2d8e3c209385639b6d",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "c7abc7e5f283aa718c3f27ab6b14eda052dc9a3cc3997db9a848a2784bc3859a"
+ },
+ "variant_id": "farm-data-standard/disconnected-node-2",
+ "witness": {
+  "node": "@invariant:identifier-stability"
+ }
+}

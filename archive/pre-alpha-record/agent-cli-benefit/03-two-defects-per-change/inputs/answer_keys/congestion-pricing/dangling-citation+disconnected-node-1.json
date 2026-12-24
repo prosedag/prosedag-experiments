@@ -1,0 +1,419 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      33,
+      36
+     ],
+     "before": "- **Decision (Charge Zone Boundary) [@DEC-ZONE]:** The charged zone is the area inside the Inner Ring Road, with the ring road itself left uncharged so that through traffic has a free route around the centre.\n\n  > [edge: depends_on] -> @CLM-DIVERSION\n",
+     "file": "policy_summary.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      33,
+      32
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "equity_assessment.md",
+      "line": 47,
+      "relation": "threatens",
+      "source": "@risk:zone-resident-burden",
+      "target": "@DEC-ZONE"
+     },
+     {
+      "file": "implementation_plan.md",
+      "line": 52,
+      "relation": "implements",
+      "source": "@requirement:camera-enforcement-network",
+      "target": "@DEC-ZONE"
+     },
+     {
+      "file": "policy_summary.md",
+      "line": 90,
+      "relation": "depends_on",
+      "source": "@decision:recommended-package",
+      "target": "@DEC-ZONE"
+     },
+     {
+      "file": "traffic_model.md",
+      "line": 57,
+      "relation": "threatens",
+      "source": "@risk:ring-road-saturation",
+      "target": "@DEC-ZONE"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:charge-zone-boundary",
+    "@risk:zone-resident-burden",
+    "@requirement:camera-enforcement-network",
+    "@decision:recommended-package",
+    "@risk:ring-road-saturation"
+   ],
+   "sites": [
+    {
+     "base_line": 33,
+     "contains": [],
+     "file": "policy_summary.md",
+     "line": 33,
+     "role": "removed_declaration",
+     "text": "- **Decision (Charge Level) [@DEC-CHARGE]:** A flat daily charge of $8 for cars and light vans, $16 for heavy goods vehicles, applying 07:00 to 18:30 Monday to Friday, with no charge on weekends or public holidays."
+    },
+    {
+     "base_line": 47,
+     "contains": [
+      "@DEC-ZONE"
+     ],
+     "file": "equity_assessment.md",
+     "line": 47,
+     "role": "dangling_citation",
+     "text": "> [edge: threatens] -> @DEC-ZONE"
+    },
+    {
+     "base_line": 52,
+     "contains": [
+      "@DEC-ZONE"
+     ],
+     "file": "implementation_plan.md",
+     "line": 52,
+     "role": "dangling_citation",
+     "text": "> [edge: implements] -> @DEC-ZONE"
+    },
+    {
+     "base_line": 94,
+     "contains": [
+      "@DEC-ZONE"
+     ],
+     "file": "policy_summary.md",
+     "line": 90,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> @DEC-ZONE"
+    },
+    {
+     "base_line": 57,
+     "contains": [
+      "@DEC-ZONE"
+     ],
+     "file": "traffic_model.md",
+     "line": 57,
+     "role": "dangling_citation",
+     "text": "> [edge: threatens] -> @DEC-ZONE"
+    }
+   ],
+   "witness": {
+    "removed_id": "@decision:charge-zone-boundary",
+    "targets_as_cited": [
+     "@DEC-ZONE"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:charge-level"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:charge-level"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      65,
+      66
+     ],
+     "before": "> [edge: implements] -> @DEC-CHARGE\n",
+     "file": "implementation_plan.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      65,
+      64
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@requirement:payment-channels"
+    ]
+   },
+   "nodes": [
+    "@requirement:payment-channels"
+   ],
+   "sites": [
+    {
+     "base_line": 63,
+     "contains": [],
+     "file": "implementation_plan.md",
+     "line": 63,
+     "role": "isolated_declaration",
+     "text": "**Requirement [Functional] (Payment Channels):** Drivers can pay by app, website, automated phone line or cash at 140 retail outlets, up to midnight on the day after travel, and can set up auto-pay linked to their plate."
+    }
+   ],
+   "witness": {
+    "node": "@requirement:payment-channels"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    65,
+    66
+   ],
+   "before": "> [edge: implements] -> @DEC-CHARGE\n",
+   "file": "implementation_plan.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    65,
+    64
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    33,
+    36
+   ],
+   "before": "- **Decision (Charge Zone Boundary) [@DEC-ZONE]:** The charged zone is the area inside the Inner Ring Road, with the ring road itself left uncharged so that through traffic has a free route around the centre.\n\n  > [edge: depends_on] -> @CLM-DIVERSION\n",
+   "file": "policy_summary.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    33,
+    32
+   ]
+  },
+  {
+   "after": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)] This also rests on [-> @evidence:cordon-count-2025 (depends_on)], through Traffic Reduction Forecast.",
+   "base_lines": [
+    81,
+    81
+   ],
+   "before": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)]",
+   "file": "traffic_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    81,
+    81
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "equity_assessment.md",
+    "line": 47,
+    "relation": "threatens",
+    "source": "@risk:zone-resident-burden",
+    "target": "@DEC-ZONE"
+   },
+   {
+    "file": "implementation_plan.md",
+    "line": 52,
+    "relation": "implements",
+    "source": "@requirement:camera-enforcement-network",
+    "target": "@DEC-ZONE"
+   },
+   {
+    "file": "policy_summary.md",
+    "line": 90,
+    "relation": "depends_on",
+    "source": "@decision:recommended-package",
+    "target": "@DEC-ZONE"
+   },
+   {
+    "file": "traffic_model.md",
+    "line": 57,
+    "relation": "threatens",
+    "source": "@risk:ring-road-saturation",
+    "target": "@DEC-ZONE"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:payment-channels"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @evidence:cordon-count-2025 (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @evidence:cordon-count-2025 (depends_on)], through Traffic Reduction Forecast.",
+    "shortcut_of": [
+     [
+      "@claim:gross-revenue-estimate",
+      "@claim:traffic-reduction-forecast",
+      "depends_on"
+     ],
+     [
+      "@claim:traffic-reduction-forecast",
+      "@evidence:cordon-count-2025",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:traffic-reduction-forecast"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)] This also rests on [-> @evidence:cordon-count-2025 (depends_on)], through Traffic Reduction Forecast.",
+     "base_lines": [
+      81,
+      81
+     ],
+     "before": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)]",
+     "file": "traffic_model.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      81,
+      81
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:gross-revenue-estimate",
+    "@evidence:cordon-count-2025"
+   ],
+   "sites": [
+    {
+     "base_line": 81,
+     "contains": [
+      "[-> @evidence:cordon-count-2025 (depends_on)]"
+     ],
+     "file": "traffic_model.md",
+     "line": 81,
+     "role": "edited_line",
+     "text": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)] This also rests on [-> @evidence:cordon-count-2025 (depends_on)], through Traffic Reduction Forecast."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "congestion-pricing",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:charge-zone-boundary",
+  "@risk:zone-resident-burden",
+  "@requirement:camera-enforcement-network",
+  "@decision:recommended-package",
+  "@risk:ring-road-saturation",
+  "@requirement:payment-channels",
+  "@claim:gross-revenue-estimate",
+  "@evidence:cordon-count-2025"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 33,
+   "contains": [],
+   "file": "policy_summary.md",
+   "line": 33,
+   "role": "removed_declaration",
+   "text": "- **Decision (Charge Level) [@DEC-CHARGE]:** A flat daily charge of $8 for cars and light vans, $16 for heavy goods vehicles, applying 07:00 to 18:30 Monday to Friday, with no charge on weekends or public holidays."
+  },
+  {
+   "base_line": 47,
+   "contains": [
+    "@DEC-ZONE"
+   ],
+   "file": "equity_assessment.md",
+   "line": 47,
+   "role": "dangling_citation",
+   "text": "> [edge: threatens] -> @DEC-ZONE"
+  },
+  {
+   "base_line": 52,
+   "contains": [
+    "@DEC-ZONE"
+   ],
+   "file": "implementation_plan.md",
+   "line": 52,
+   "role": "dangling_citation",
+   "text": "> [edge: implements] -> @DEC-ZONE"
+  },
+  {
+   "base_line": 94,
+   "contains": [
+    "@DEC-ZONE"
+   ],
+   "file": "policy_summary.md",
+   "line": 90,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @DEC-ZONE"
+  },
+  {
+   "base_line": 57,
+   "contains": [
+    "@DEC-ZONE"
+   ],
+   "file": "traffic_model.md",
+   "line": 57,
+   "role": "dangling_citation",
+   "text": "> [edge: threatens] -> @DEC-ZONE"
+  },
+  {
+   "base_line": 63,
+   "contains": [],
+   "file": "implementation_plan.md",
+   "line": 63,
+   "role": "isolated_declaration",
+   "text": "**Requirement [Functional] (Payment Channels):** Drivers can pay by app, website, automated phone line or cash at 140 retail outlets, up to midnight on the day after travel, and can set up auto-pay linked to their plate."
+  },
+  {
+   "base_line": 81,
+   "contains": [
+    "[-> @evidence:cordon-count-2025 (depends_on)]"
+   ],
+   "file": "traffic_model.md",
+   "line": 81,
+   "role": "edited_line",
+   "text": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)] This also rests on [-> @evidence:cordon-count-2025 (depends_on)], through Traffic Reduction Forecast."
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "21ea3795fab43b523e28cb2c69e0e3c3d1fce02594cf24e9a952a80bf774aa2e",
+  "policy_summary.md": "d10d2483ebb3a304629b318fb54753d41d5e018ba0590ed11beb1c1f0226e8b4",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "f58f2b40f09ba34c250755fde0f212301a3ead0872a221353ba01fd4de0120f8"
+ },
+ "variant_id": "congestion-pricing/dangling-citation+disconnected-node-1",
+ "witness": null
+}

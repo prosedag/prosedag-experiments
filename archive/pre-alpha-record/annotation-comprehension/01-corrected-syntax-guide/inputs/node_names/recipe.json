@@ -1,0 +1,161 @@
+{
+ "containment_edges": [
+  [
+   "@constraint:fat-exclusion",
+   "@ingredient:aged-egg-whites"
+  ],
+  [
+   "@constraint:resting-window",
+   "@risk:cracked-tops"
+  ],
+  [
+   "@step:whip-meringue",
+   "@risk:overwhipping"
+  ]
+ ],
+ "document": "recipe",
+ "edges": [
+  [
+   "@constraint:fat-exclusion",
+   "@ingredient:aged-egg-whites"
+  ],
+  [
+   "@constraint:fat-exclusion",
+   "@step:whip-meringue"
+  ],
+  [
+   "@constraint:resting-window",
+   "@risk:cracked-tops"
+  ],
+  [
+   "@constraint:resting-window",
+   "@step:bake-shells"
+  ],
+  [
+   "@step:bake-shells",
+   "@outcome:macaron-shells"
+  ],
+  [
+   "@step:macaronage",
+   "@step:pipe-rounds"
+  ],
+  [
+   "@step:pipe-rounds",
+   "@constraint:resting-window"
+  ],
+  [
+   "@step:sift-dry-mix",
+   "@ingredient:almond-flour"
+  ],
+  [
+   "@step:sift-dry-mix",
+   "@ingredient:powdered-sugar"
+  ],
+  [
+   "@step:sift-dry-mix",
+   "@step:macaronage"
+  ],
+  [
+   "@step:whip-meringue",
+   "@risk:overwhipping"
+  ],
+  [
+   "@step:whip-meringue",
+   "@step:macaronage"
+  ]
+ ],
+ "nodes": {
+  "@constraint:fat-exclusion": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 30,
+   "topic": "Fat Exclusion",
+   "type": "Constraint"
+  },
+  "@constraint:resting-window": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 64,
+   "topic": "Resting Window",
+   "type": "Constraint"
+  },
+  "@ingredient:aged-egg-whites": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 36,
+   "topic": "Aged Egg Whites",
+   "type": "Ingredient"
+  },
+  "@ingredient:almond-flour": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 16,
+   "topic": "Almond Flour",
+   "type": "Ingredient"
+  },
+  "@ingredient:powdered-sugar": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 19,
+   "topic": "Powdered Sugar",
+   "type": "Ingredient"
+  },
+  "@outcome:macaron-shells": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 75,
+   "topic": "Macaron Shells",
+   "type": "Outcome"
+  },
+  "@risk:cracked-tops": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 68,
+   "topic": "Cracked Tops",
+   "type": "Risk"
+  },
+  "@risk:overwhipping": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 43,
+   "topic": "Overwhipping",
+   "type": "Risk"
+  },
+  "@step:bake-shells": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 71,
+   "topic": "Bake Shells",
+   "type": "Step"
+  },
+  "@step:macaronage": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 51,
+   "topic": "Macaronage",
+   "type": "Step"
+  },
+  "@step:pipe-rounds": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 55,
+   "topic": "Pipe Rounds",
+   "type": "Step"
+  },
+  "@step:sift-dry-mix": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 21,
+   "topic": "Sift Dry Mix",
+   "type": "Step"
+  },
+  "@step:whip-meringue": {
+   "aliases": [],
+   "file": "recipe.md",
+   "line": 39,
+   "topic": "Whip Meringue",
+   "type": "Step"
+  }
+ },
+ "schema_version": 3
+}

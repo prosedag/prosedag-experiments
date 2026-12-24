@@ -1,0 +1,36 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "clean",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [],
+ "schema_version": 1,
+ "sites": [],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/clean-1",
+ "witness": null
+}

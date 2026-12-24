@@ -1,0 +1,79 @@
+{
+ "base_files": {
+  "urban_heat_thesis_ch4.md": "3f8451b580c0fcfcd8d153ab8ae0fad431d6880cd83bd0251ad7b2f2427fe9e3"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    32,
+    33
+   ],
+   "before": "**Constraint (Sensor Mounting Height) [@CON-HEIGHT]:** VarNet sensors are mounted on municipal lampposts at 3.0 m, not at the 2.0 m of standard synoptic practice, because the municipality's licence did not allow lower mounting on public street furniture.\n",
+   "file": "urban_heat_thesis_ch4.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    32,
+    31
+   ]
+  },
+  {
+   "after": "**Risk (Mounting Height Offset):** Sensors at 3 m may read slightly differently from 2 m, especially on calm nights when the canopy air is stratified. [-> @CLM-NOCT (threatens)]",
+   "base_lines": [
+    350,
+    350
+   ],
+   "before": "**Risk (Mounting Height Offset):** Sensors at 3 m may read slightly differently from 2 m, especially on calm nights when the canopy air is stratified. [-> @CON-HEIGHT (depends_on); @CLM-NOCT (threatens)]",
+   "file": "urban_heat_thesis_ch4.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    348,
+    348
+   ]
+  }
+ ],
+ "eligible_sites": 21,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "urban-heat-thesis",
+  "seed": 2
+ },
+ "nodes": [
+  "@constraint:sensor-mounting-height",
+  "@risk:mounting-height-offset"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 32,
+   "contains": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 32,
+   "role": "removed_declaration",
+   "text": "After quality control under the calibration invariant, 58 of the 64 VarNet stations contributed at least 90 % of possible hourly values over the campaign, and the analysis below uses those 58."
+  },
+  {
+   "base_line": 350,
+   "contains": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 348,
+   "role": "lost_citation",
+   "text": "**Risk (Mounting Height Offset):** Sensors at 3 m may read slightly differently from 2 m, especially on calm nights when the canopy air is stratified. [-> @CLM-NOCT (threatens)]"
+  }
+ ],
+ "variant_files": {
+  "urban_heat_thesis_ch4.md": "c25ecdad36a4cc90b2d7bd28257bf3682a0c7d86f6923438ed3dbb6d7ccb080b"
+ },
+ "variant_id": "urban-heat-thesis/removed-premise-2",
+ "witness": {
+  "removed_node": "@constraint:sensor-mounting-height"
+ }
+}

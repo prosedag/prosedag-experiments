@@ -1,0 +1,87 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    17,
+    17
+   ],
+   "before": "> [edge: depends_on] -> @MIT-VELOCITY",
+   "file": "fraud_controls.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    17,
+    16
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    41,
+    41
+   ],
+   "before": "- **Mitigation (Recipient Velocity Limits) [@MIT-VELOCITY]:** At claim, we count claims per card and per phone number: no more than 5 claims or £1,000 per card in 7 days. A card claimed against more than two phone numbers is held for review. [-> @DEC-RULES (depends_on)]",
+   "file": "fraud_controls.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    40,
+    39
+   ]
+  }
+ ],
+ "eligible_sites": 18,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@mitigation:recipient-velocity-limits",
+  "@claim:fraud-conclusion"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 41,
+   "contains": [],
+   "file": "fraud_controls.md",
+   "line": 40,
+   "role": "removed_declaration",
+   "text": "- **Mitigation (Claim Name Screening) [@MIT-NAMESCREEN]:** The name the recipient enters at claim is matched against the name the sender gave and screened against sanctions lists before settlement. A mismatch or a hit holds the claim for review."
+  },
+  {
+   "base_line": 17,
+   "contains": [],
+   "file": "fraud_controls.md",
+   "line": 17,
+   "role": "lost_citation",
+   "text": "> [edge: depends_on] -> @MIT-FEED"
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "4c29a231951b59897fc1bd82e9c18a0b53a8268573e50d663a505525013bdc3a",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/removed-premise-1",
+ "witness": {
+  "removed_node": "@mitigation:recipient-velocity-limits"
+ }
+}

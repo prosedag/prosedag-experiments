@@ -1,0 +1,34 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "clean",
+  "document": "api-migration",
+  "seed": 1
+ },
+ "nodes": [],
+ "schema_version": 1,
+ "sites": [],
+ "variant_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "variant_id": "api-migration/clean-1",
+ "witness": null
+}

@@ -1,0 +1,104 @@
+{
+ "base_files": {
+  "hazard_analysis.md": "7a13b1673c5b8497896561876df483cafc45a5f962297ceda4df56664d387551",
+  "human_interaction.md": "b5926426311a898d701f42a861c1af8c6e4aa0c8c01af8adafd2845c3bde2488",
+  "motion_control.md": "e50781ba17db1616ee4c9ccb250934ce4897db4ddea84831a407e286f1f7f72a",
+  "perception.md": "95d4dfda8b1618ab981948d5822401544806fa0a676f797b632ae1fb14b1868f",
+  "safety_case_top.md": "8aac30400102622c5a776c36c029673ec67d51a3e74bde0b6eb386dc6867515b",
+  "verification_evidence.md": "56e30e76b895999bd44de24b241f9426fff0513600dc215611c25e9c2d30bf6a"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> verification_evidence.md#@E-CORNER (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It assumes Corner Approach Trials holds."
+ },
+ "edits": [
+  {
+   "after": "  - **Mitigation (Zone Margin Buffer):** Every zone boundary is drawn 1.5 m beyond its nominal edge, three times the largest localisation error seen across 2.1 million logged positions in the Brennick trial, and the robot stops if its localisation confidence falls below threshold. It assumes Corner Approach Trials holds. [-> verification_evidence.md#@E-CORNER (depends_on)]",
+   "base_lines": [
+    28,
+    28
+   ],
+   "before": "  - **Mitigation (Zone Margin Buffer):** Every zone boundary is drawn 1.5 m beyond its nominal edge, three times the largest localisation error seen across 2.1 million logged positions in the Brennick trial, and the robot stops if its localisation confidence falls below threshold.",
+   "file": "motion_control.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    28,
+    28
+   ]
+  }
+ ],
+ "eligible_sites": 370,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:corner-beacons",
+   "@decision:map-speed-zones",
+   "@evidence:corner-approach-trials",
+   "@mitigation:map-corner-fallback",
+   "@mitigation:zone-margin-buffer",
+   "@risk:beacon-outage",
+   "@risk:zone-map-drift"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "robot-safety-case",
+  "seed": 2
+ },
+ "nodes": [
+  "@mitigation:zone-margin-buffer",
+  "@evidence:corner-approach-trials",
+  "@decision:map-speed-zones",
+  "@risk:zone-map-drift"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 28,
+   "contains": [
+    "[-> verification_evidence.md#@E-CORNER (depends_on)]"
+   ],
+   "file": "motion_control.md",
+   "line": 28,
+   "role": "edited_line",
+   "text": "  - **Mitigation (Zone Margin Buffer):** Every zone boundary is drawn 1.5 m beyond its nominal edge, three times the largest localisation error seen across 2.1 million logged positions in the Brennick trial, and the robot stops if its localisation confidence falls below threshold. It assumes Corner Approach Trials holds. [-> verification_evidence.md#@E-CORNER (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "hazard_analysis.md": "7a13b1673c5b8497896561876df483cafc45a5f962297ceda4df56664d387551",
+  "human_interaction.md": "b5926426311a898d701f42a861c1af8c6e4aa0c8c01af8adafd2845c3bde2488",
+  "motion_control.md": "2cf7fac3cb24bce8b9d06f9a6bc4ca501ba4b79b3b9b89279ac0dbeabe59b398",
+  "perception.md": "95d4dfda8b1618ab981948d5822401544806fa0a676f797b632ae1fb14b1868f",
+  "safety_case_top.md": "8aac30400102622c5a776c36c029673ec67d51a3e74bde0b6eb386dc6867515b",
+  "verification_evidence.md": "56e30e76b895999bd44de24b241f9426fff0513600dc215611c25e9c2d30bf6a"
+ },
+ "variant_id": "robot-safety-case/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@mitigation:zone-margin-buffer",
+    "@evidence:corner-approach-trials",
+    "depends_on"
+   ],
+   [
+    "@evidence:corner-approach-trials",
+    "@decision:map-speed-zones",
+    "supports"
+   ],
+   [
+    "@decision:map-speed-zones",
+    "@risk:zone-map-drift",
+    "threatened_by"
+   ],
+   [
+    "@risk:zone-map-drift",
+    "@mitigation:zone-margin-buffer",
+    "mitigated_by"
+   ]
+  ]
+ }
+}

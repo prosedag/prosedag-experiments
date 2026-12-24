@@ -1,0 +1,336 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @CLM-LEAKAGE (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on Exemption Leakage Limit."
+   },
+   "edits": [
+    {
+     "after": "**Claim (Elasticity Assumption) [@CLM-ELASTICITY]:** The model uses a price elasticity of car trips to the central zone of −0.35 with respect to total trip cost (charge plus parking plus fuel), applied in the mode, destination and time-of-day choice steps. This also rests on Exemption Leakage Limit. [-> @CLM-LEAKAGE (depends_on)]",
+     "base_lines": [
+      17,
+      17
+     ],
+     "before": "**Claim (Elasticity Assumption) [@CLM-ELASTICITY]:** The model uses a price elasticity of car trips to the central zone of −0.35 with respect to total trip cost (charge plus parking plus fuel), applied in the mode, destination and time-of-day choice steps.",
+     "file": "traffic_model.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      17,
+      17
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:charge-response-curve",
+     "@claim:elasticity-assumption",
+     "@claim:exemption-leakage-limit"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:elasticity-assumption",
+    "@claim:exemption-leakage-limit",
+    "@claim:charge-response-curve"
+   ],
+   "sites": [
+    {
+     "base_line": 17,
+     "contains": [
+      "[-> @CLM-LEAKAGE (depends_on)]"
+     ],
+     "file": "traffic_model.md",
+     "line": 17,
+     "role": "edited_line",
+     "text": "**Claim (Elasticity Assumption) [@CLM-ELASTICITY]:** The model uses a price elasticity of car trips to the central zone of −0.35 with respect to total trip cost (charge plus parking plus fuel), applied in the mode, destination and time-of-day choice steps. This also rests on Exemption Leakage Limit. [-> @CLM-LEAKAGE (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@claim:elasticity-assumption",
+      "@claim:exemption-leakage-limit",
+      "depends_on"
+     ],
+     [
+      "@claim:exemption-leakage-limit",
+      "@claim:charge-response-curve",
+      "depends_on"
+     ],
+     [
+      "@claim:charge-response-curve",
+      "@claim:elasticity-assumption",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      37,
+      38
+     ],
+     "before": "**Decision (Shadow Running):** For eight weeks before charging begins, cameras run live and drivers entering the zone receive an advisory letter showing what they would have paid and how to register for any discount. No charges or penalties are issued. This period tests read rates in real conditions and builds the discount register before money is at stake.\n",
+     "file": "implementation_plan.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      37,
+      36
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "implementation_plan.md",
+      "line": 29,
+      "relation": "depends_on",
+      "source": "@decision:launch-date",
+      "target": "@decision:shadow-running"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:shadow-running",
+    "@decision:launch-date"
+   ],
+   "sites": [
+    {
+     "base_line": 37,
+     "contains": [],
+     "file": "implementation_plan.md",
+     "line": 37,
+     "role": "removed_declaration",
+     "text": "## 3. Eastern improvements before launch"
+    },
+    {
+     "base_line": 29,
+     "contains": [
+      "@decision:shadow-running"
+     ],
+     "file": "implementation_plan.md",
+     "line": 29,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> @decision:shadow-running"
+    }
+   ],
+   "witness": {
+    "removed_id": "@decision:shadow-running",
+    "targets_as_cited": [
+     "@decision:shadow-running"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    37,
+    38
+   ],
+   "before": "**Decision (Shadow Running):** For eight weeks before charging begins, cameras run live and drivers entering the zone receive an advisory letter showing what they would have paid and how to register for any discount. No charges or penalties are issued. This period tests read rates in real conditions and builds the discount register before money is at stake.\n",
+   "file": "implementation_plan.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    37,
+    36
+   ]
+  },
+  {
+   "after": "**Goal (Reduce Central Congestion) [@GOAL-CONGESTION]:** Reduce weekday vehicle entries to the central zone by at least 15% against the 2025 baseline, and restore average general-traffic speeds on the radial corridors to at least 14 km/h. This also rests on [-> @CLM-DIVERSION (supported_by)], through Charge Zone Boundary.",
+   "base_lines": [
+    31,
+    31
+   ],
+   "before": "**Goal (Reduce Central Congestion) [@GOAL-CONGESTION]:** Reduce weekday vehicle entries to the central zone by at least 15% against the 2025 baseline, and restore average general-traffic speeds on the radial corridors to at least 14 km/h.",
+   "file": "policy_summary.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    31,
+    31
+   ]
+  },
+  {
+   "after": "**Claim (Elasticity Assumption) [@CLM-ELASTICITY]:** The model uses a price elasticity of car trips to the central zone of −0.35 with respect to total trip cost (charge plus parking plus fuel), applied in the mode, destination and time-of-day choice steps. This also rests on Exemption Leakage Limit. [-> @CLM-LEAKAGE (depends_on)]",
+   "base_lines": [
+    17,
+    17
+   ],
+   "before": "**Claim (Elasticity Assumption) [@CLM-ELASTICITY]:** The model uses a price elasticity of car trips to the central zone of −0.35 with respect to total trip cost (charge plus parking plus fuel), applied in the mode, destination and time-of-day choice steps.",
+   "file": "traffic_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    17,
+    17
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:charge-response-curve",
+   "@claim:elasticity-assumption",
+   "@claim:exemption-leakage-limit"
+  ],
+  "dangling_edges": [
+   {
+    "file": "implementation_plan.md",
+    "line": 29,
+    "relation": "depends_on",
+    "source": "@decision:launch-date",
+    "target": "@decision:shadow-running"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLM-DIVERSION (supported_by)]",
+    "relation": "supported_by",
+    "sentence": "This also rests on [-> @CLM-DIVERSION (supported_by)], through Charge Zone Boundary.",
+    "shortcut_of": [
+     [
+      "@goal:reduce-central-congestion",
+      "@decision:charge-zone-boundary",
+      "realized_by"
+     ],
+     [
+      "@decision:charge-zone-boundary",
+      "@claim:boundary-diversion",
+      "depends_on"
+     ]
+    ],
+    "through": "@decision:charge-zone-boundary"
+   },
+   "edits": [
+    {
+     "after": "**Goal (Reduce Central Congestion) [@GOAL-CONGESTION]:** Reduce weekday vehicle entries to the central zone by at least 15% against the 2025 baseline, and restore average general-traffic speeds on the radial corridors to at least 14 km/h. This also rests on [-> @CLM-DIVERSION (supported_by)], through Charge Zone Boundary.",
+     "base_lines": [
+      31,
+      31
+     ],
+     "before": "**Goal (Reduce Central Congestion) [@GOAL-CONGESTION]:** Reduce weekday vehicle entries to the central zone by at least 15% against the 2025 baseline, and restore average general-traffic speeds on the radial corridors to at least 14 km/h.",
+     "file": "policy_summary.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      31,
+      31
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@goal:reduce-central-congestion",
+    "@claim:boundary-diversion"
+   ],
+   "sites": [
+    {
+     "base_line": 31,
+     "contains": [
+      "[-> @CLM-DIVERSION (supported_by)]"
+     ],
+     "file": "policy_summary.md",
+     "line": 31,
+     "role": "edited_line",
+     "text": "**Goal (Reduce Central Congestion) [@GOAL-CONGESTION]:** Reduce weekday vehicle entries to the central zone by at least 15% against the 2025 baseline, and restore average general-traffic speeds on the radial corridors to at least 14 km/h. This also rests on [-> @CLM-DIVERSION (supported_by)], through Charge Zone Boundary."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "congestion-pricing",
+  "seed": 1
+ },
+ "nodes": [
+  "@claim:elasticity-assumption",
+  "@claim:exemption-leakage-limit",
+  "@claim:charge-response-curve",
+  "@decision:shadow-running",
+  "@decision:launch-date",
+  "@goal:reduce-central-congestion",
+  "@claim:boundary-diversion"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 17,
+   "contains": [
+    "[-> @CLM-LEAKAGE (depends_on)]"
+   ],
+   "file": "traffic_model.md",
+   "line": 17,
+   "role": "edited_line",
+   "text": "**Claim (Elasticity Assumption) [@CLM-ELASTICITY]:** The model uses a price elasticity of car trips to the central zone of −0.35 with respect to total trip cost (charge plus parking plus fuel), applied in the mode, destination and time-of-day choice steps. This also rests on Exemption Leakage Limit. [-> @CLM-LEAKAGE (depends_on)]"
+  },
+  {
+   "base_line": 37,
+   "contains": [],
+   "file": "implementation_plan.md",
+   "line": 37,
+   "role": "removed_declaration",
+   "text": "## 3. Eastern improvements before launch"
+  },
+  {
+   "base_line": 29,
+   "contains": [
+    "@decision:shadow-running"
+   ],
+   "file": "implementation_plan.md",
+   "line": 29,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @decision:shadow-running"
+  },
+  {
+   "base_line": 31,
+   "contains": [
+    "[-> @CLM-DIVERSION (supported_by)]"
+   ],
+   "file": "policy_summary.md",
+   "line": 31,
+   "role": "edited_line",
+   "text": "**Goal (Reduce Central Congestion) [@GOAL-CONGESTION]:** Reduce weekday vehicle entries to the central zone by at least 15% against the 2025 baseline, and restore average general-traffic speeds on the radial corridors to at least 14 km/h. This also rests on [-> @CLM-DIVERSION (supported_by)], through Charge Zone Boundary."
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "0794ca23273f12cbe877191b76dba3ce546e3dedb3ea2d78d3252339624085f7",
+  "policy_summary.md": "3d4db50fbdf86b15fe23560c6f179ba28613648fcbe2849b142020cc4e1edb94",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "118fc460a1dd6206d8c0aca6a88d92d2bea09358cda12937f3cf7a8ad1bf8c32"
+ },
+ "variant_id": "congestion-pricing/cycle+dangling-citation-1",
+ "witness": null
+}

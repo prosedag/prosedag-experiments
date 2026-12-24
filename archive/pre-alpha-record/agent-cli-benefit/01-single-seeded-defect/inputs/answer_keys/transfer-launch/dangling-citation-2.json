@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    59,
+    62
+   ],
+   "before": "**Mitigation (Loss Monitoring Feed) [@MIT-FEED]:** Confirmed fraud losses are posted daily to the risk data mart, which computes the seven-day rolling loss rate that drives the launch tripwire and the weekly report to the committee.\n\n> [edge: implements] -> launch_decision.md#@mitigation:loss-tripwire\n",
+   "file": "fraud_controls.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    59,
+    58
+   ]
+  }
+ ],
+ "eligible_sites": 20,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "fraud_controls.md",
+    "line": 18,
+    "relation": "depends_on",
+    "source": "@claim:fraud-conclusion",
+    "target": "@MIT-FEED"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "transfer-launch",
+  "seed": 2
+ },
+ "nodes": [
+  "@mitigation:loss-monitoring-feed",
+  "@claim:fraud-conclusion"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 59,
+   "contains": [],
+   "file": "fraud_controls.md",
+   "line": 59,
+   "role": "removed_declaration",
+   "text": "## 5. What we will watch"
+  },
+  {
+   "base_line": 18,
+   "contains": [
+    "@MIT-FEED"
+   ],
+   "file": "fraud_controls.md",
+   "line": 18,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @MIT-FEED"
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "6f760a48242844440c6f62ee2615f44e47de50e6cd3c7517d6a36110c7a9b7c1",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/dangling-citation-2",
+ "witness": {
+  "removed_id": "@mitigation:loss-monitoring-feed",
+  "targets_as_cited": [
+   "@MIT-FEED"
+  ]
+ }
+}

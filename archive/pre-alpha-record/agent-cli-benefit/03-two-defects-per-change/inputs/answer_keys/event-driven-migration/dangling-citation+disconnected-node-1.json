@@ -1,0 +1,369 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      74,
+      75
+     ],
+     "before": "**Constraint (Platform Team Size) [@CON-TEAM]:** The platform team has six engineers and no plans to grow during the programme. Anything we choose to operate ourselves comes out of that capacity.\n",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      74,
+      73
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "event_driven_migration_adrs.md",
+      "line": 147,
+      "relation": "depends_on",
+      "source": "@argument:ops-capacity-decides",
+      "target": "@CON-TEAM"
+     },
+     {
+      "file": "event_driven_migration_adrs.md",
+      "line": 309,
+      "relation": "depends_on",
+      "source": "@closure:platform-team-owns",
+      "target": "@CON-TEAM"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:platform-team-size",
+    "@argument:ops-capacity-decides",
+    "@closure:platform-team-owns"
+   ],
+   "sites": [
+    {
+     "base_line": 74,
+     "contains": [],
+     "file": "event_driven_migration_adrs.md",
+     "line": 74,
+     "role": "removed_declaration",
+     "text": "---"
+    },
+    {
+     "base_line": 149,
+     "contains": [
+      "@CON-TEAM"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 147,
+     "role": "dangling_citation",
+     "text": "- **Argument (Ops Capacity Decides):** Self-operation is cheaper on paper, but 1.5 engineers is a quarter of the platform team, and that team is fixed in size. [-> @CON-TEAM (depends_on)]"
+    },
+    {
+     "base_line": 311,
+     "contains": [
+      "@CON-TEAM"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 309,
+     "role": "dangling_citation",
+     "text": "  - **Closure (Platform Team Owns):** The platform team owns it for the duration of the programme, with a handover to the fulfilment team in Q1 2027. [-> @CON-TEAM (depends_on)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@constraint:platform-team-size",
+    "targets_as_cited": [
+     "@CON-TEAM"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:carrier-booking-choreography",
+    "@risk:carrier-api-latency"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:carrier-booking-choreography",
+     "@risk:carrier-api-latency"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      449,
+      450
+     ],
+     "before": "> [edge: supports] -> @RISK-CARRIER-LATENCY\n",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      447,
+      446
+     ]
+    },
+    {
+     "after": "",
+     "base_lines": [
+      456,
+      456
+     ],
+     "before": "> [edge: supported_by] -> @EV-SAGA-PRESSURE",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      452,
+      451
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@evidence:saga-instance-pressure"
+    ]
+   },
+   "nodes": [
+    "@evidence:saga-instance-pressure"
+   ],
+   "sites": [
+    {
+     "base_line": 447,
+     "contains": [],
+     "file": "event_driven_migration_adrs.md",
+     "line": 445,
+     "role": "isolated_declaration",
+     "text": "**Evidence (Saga Instance Pressure) [@EV-SAGA-PRESSURE]:** In October 2026 the orchestrator held a median of 61,000 open saga instances, 83% of them waiting on carrier booking replies. Orchestrator database storage grew from 40 GB to 310 GB in five months."
+    }
+   ],
+   "witness": {
+    "node": "@evidence:saga-instance-pressure"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    74,
+    75
+   ],
+   "before": "**Constraint (Platform Team Size) [@CON-TEAM]:** The platform team has six engineers and no plans to grow during the programme. Anything we choose to operate ourselves comes out of that capacity.\n",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    74,
+    73
+   ]
+  },
+  {
+   "after": "  - **Mitigation (ID Assigned In Outbox):** Ledgerline assigns the event ID when the outbox row is written, so relay re-publishes carry the same ID; new services do the same in their own outboxes. [-> @DEC-OUTBOX (depends_on)] This also rests on [-> @DEC-BACKBONE (depends_on)], through Transactional Outbox.",
+   "base_lines": [
+    248,
+    248
+   ],
+   "before": "  - **Mitigation (ID Assigned In Outbox):** Ledgerline assigns the event ID when the outbox row is written, so relay re-publishes carry the same ID; new services do the same in their own outboxes. [-> @DEC-OUTBOX (depends_on)]",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    246,
+    246
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    449,
+    450
+   ],
+   "before": "> [edge: supports] -> @RISK-CARRIER-LATENCY\n",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    447,
+    446
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    456,
+    456
+   ],
+   "before": "> [edge: supported_by] -> @EV-SAGA-PRESSURE",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    452,
+    451
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 147,
+    "relation": "depends_on",
+    "source": "@argument:ops-capacity-decides",
+    "target": "@CON-TEAM"
+   },
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 309,
+    "relation": "depends_on",
+    "source": "@closure:platform-team-owns",
+    "target": "@CON-TEAM"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@evidence:saga-instance-pressure"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @DEC-BACKBONE (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @DEC-BACKBONE (depends_on)], through Transactional Outbox.",
+    "shortcut_of": [
+     [
+      "@mitigation:id-assigned-in-outbox",
+      "@decision:transactional-outbox",
+      "depends_on"
+     ],
+     [
+      "@decision:transactional-outbox",
+      "@decision:managed-kafka-backbone",
+      "depends_on"
+     ]
+    ],
+    "through": "@decision:transactional-outbox"
+   },
+   "edits": [
+    {
+     "after": "  - **Mitigation (ID Assigned In Outbox):** Ledgerline assigns the event ID when the outbox row is written, so relay re-publishes carry the same ID; new services do the same in their own outboxes. [-> @DEC-OUTBOX (depends_on)] This also rests on [-> @DEC-BACKBONE (depends_on)], through Transactional Outbox.",
+     "base_lines": [
+      248,
+      248
+     ],
+     "before": "  - **Mitigation (ID Assigned In Outbox):** Ledgerline assigns the event ID when the outbox row is written, so relay re-publishes carry the same ID; new services do the same in their own outboxes. [-> @DEC-OUTBOX (depends_on)]",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      246,
+      246
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:id-assigned-in-outbox",
+    "@decision:managed-kafka-backbone"
+   ],
+   "sites": [
+    {
+     "base_line": 248,
+     "contains": [
+      "[-> @DEC-BACKBONE (depends_on)]"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 246,
+     "role": "edited_line",
+     "text": "  - **Mitigation (ID Assigned In Outbox):** Ledgerline assigns the event ID when the outbox row is written, so relay re-publishes carry the same ID; new services do the same in their own outboxes. [-> @DEC-OUTBOX (depends_on)] This also rests on [-> @DEC-BACKBONE (depends_on)], through Transactional Outbox."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@constraint:platform-team-size",
+  "@argument:ops-capacity-decides",
+  "@closure:platform-team-owns",
+  "@evidence:saga-instance-pressure",
+  "@mitigation:id-assigned-in-outbox",
+  "@decision:managed-kafka-backbone"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 74,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 74,
+   "role": "removed_declaration",
+   "text": "---"
+  },
+  {
+   "base_line": 149,
+   "contains": [
+    "@CON-TEAM"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 147,
+   "role": "dangling_citation",
+   "text": "- **Argument (Ops Capacity Decides):** Self-operation is cheaper on paper, but 1.5 engineers is a quarter of the platform team, and that team is fixed in size. [-> @CON-TEAM (depends_on)]"
+  },
+  {
+   "base_line": 311,
+   "contains": [
+    "@CON-TEAM"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 309,
+   "role": "dangling_citation",
+   "text": "  - **Closure (Platform Team Owns):** The platform team owns it for the duration of the programme, with a handover to the fulfilment team in Q1 2027. [-> @CON-TEAM (depends_on)]"
+  },
+  {
+   "base_line": 447,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 445,
+   "role": "isolated_declaration",
+   "text": "**Evidence (Saga Instance Pressure) [@EV-SAGA-PRESSURE]:** In October 2026 the orchestrator held a median of 61,000 open saga instances, 83% of them waiting on carrier booking replies. Orchestrator database storage grew from 40 GB to 310 GB in five months."
+  },
+  {
+   "base_line": 248,
+   "contains": [
+    "[-> @DEC-BACKBONE (depends_on)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 246,
+   "role": "edited_line",
+   "text": "  - **Mitigation (ID Assigned In Outbox):** Ledgerline assigns the event ID when the outbox row is written, so relay re-publishes carry the same ID; new services do the same in their own outboxes. [-> @DEC-OUTBOX (depends_on)] This also rests on [-> @DEC-BACKBONE (depends_on)], through Transactional Outbox."
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "679e3681353f6f73608d901836ef9c7968522312de41fccaad0e2bef6ff05bc1"
+ },
+ "variant_id": "event-driven-migration/dangling-citation+disconnected-node-1",
+ "witness": null
+}

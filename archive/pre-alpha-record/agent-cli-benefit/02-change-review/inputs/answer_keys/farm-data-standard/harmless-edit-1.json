@@ -1,0 +1,92 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> requirements.md#@REQ-TIME (satisfies)]",
+  "relation": "satisfies",
+  "sentence": "This should be read with UTC Timestamps in mind.",
+  "shortcut_of": [
+   [
+    "@decision:chunked-cbor-package",
+    "@decision:channelled-streams",
+    "depends_on"
+   ],
+   [
+    "@decision:channelled-streams",
+    "@invariant:monotonic-timestamps",
+    "contains"
+   ],
+   [
+    "@invariant:monotonic-timestamps",
+    "@requirement:utc-timestamps",
+    "satisfies"
+   ]
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Decision (Chunked CBOR Package) [@DEC-PACKAGE]:** An OFDI package is a sequence of CBOR (RFC 8949) items: a header item, any number of chunk items, and a closing manifest item. The header carries the operation identifier and the specification version; each chunk holds a slice of one stream; the manifest lists every chunk with its stream, row range, length and hash. [-> @EV-BENCH (supported_by)] This should be read with UTC Timestamps in mind. [-> requirements.md#@REQ-TIME (satisfies)]",
+   "base_lines": [
+    22,
+    22
+   ],
+   "before": "**Decision (Chunked CBOR Package) [@DEC-PACKAGE]:** An OFDI package is a sequence of CBOR (RFC 8949) items: a header item, any number of chunk items, and a closing manifest item. The header carries the operation identifier and the specification version; each chunk holds a slice of one stream; the manifest lists every chunk with its stream, row range, length and hash. [-> @EV-BENCH (supported_by)]",
+   "file": "encoding.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    22,
+    22
+   ]
+  }
+ ],
+ "eligible_sites": 1408,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "harmless-edit",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:chunked-cbor-package",
+  "@requirement:utc-timestamps"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 22,
+   "contains": [
+    "[-> requirements.md#@REQ-TIME (satisfies)]"
+   ],
+   "file": "encoding.md",
+   "line": 22,
+   "role": "edited_line",
+   "text": "**Decision (Chunked CBOR Package) [@DEC-PACKAGE]:** An OFDI package is a sequence of CBOR (RFC 8949) items: a header item, any number of chunk items, and a closing manifest item. The header carries the operation identifier and the specification version; each chunk holds a slice of one stream; the manifest lists every chunk with its stream, row range, length and hash. [-> @EV-BENCH (supported_by)] This should be read with UTC Timestamps in mind. [-> requirements.md#@REQ-TIME (satisfies)]"
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "10c1ec340ad3355026b71d3a67e6f7dc21140026c7a70f87e5673bf3cee5ff82",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/harmless-edit-1",
+ "witness": null
+}

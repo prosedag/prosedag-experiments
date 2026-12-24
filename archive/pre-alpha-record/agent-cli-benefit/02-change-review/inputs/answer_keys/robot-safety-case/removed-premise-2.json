@@ -1,0 +1,89 @@
+{
+ "base_files": {
+  "hazard_analysis.md": "7a13b1673c5b8497896561876df483cafc45a5f962297ceda4df56664d387551",
+  "human_interaction.md": "b5926426311a898d701f42a861c1af8c6e4aa0c8c01af8adafd2845c3bde2488",
+  "motion_control.md": "e50781ba17db1616ee4c9ccb250934ce4897db4ddea84831a407e286f1f7f72a",
+  "perception.md": "95d4dfda8b1618ab981948d5822401544806fa0a676f797b632ae1fb14b1868f",
+  "safety_case_top.md": "8aac30400102622c5a776c36c029673ec67d51a3e74bde0b6eb386dc6867515b",
+  "verification_evidence.md": "56e30e76b895999bd44de24b241f9426fff0513600dc215611c25e9c2d30bf6a"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    98,
+    98
+   ],
+   "before": "> [edge: depends_on] -> verification_evidence.md#@evidence:independent-assessment",
+   "file": "safety_case_top.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    98,
+    97
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    66,
+    67
+   ],
+   "before": "\n**Evidence (Independent Assessment):** Northgate report NFS-2026-118. The assessor reviewed the hazard analysis, the collision argument, the FMEDA and the register, raised 14 observations and closed 12; the two remaining are improvement items with no bearing on the claims.",
+   "file": "verification_evidence.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    66,
+    65
+   ]
+  }
+ ],
+ "eligible_sites": 37,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "robot-safety-case",
+  "seed": 2
+ },
+ "nodes": [
+  "@evidence:independent-assessment",
+  "@argument:residual-risk-balance"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 67,
+   "contains": [],
+   "file": "verification_evidence.md",
+   "line": 65,
+   "role": "removed_declaration",
+   "text": "**Evidence (Residual Risk Register) [@E-REGISTER]:** Register FR-RR-0300 rev 6. All 37 hazardous outcomes with their controls and residual rating. None is High; three are Medium (pedestrian collision, forklift collision, and a pick-face ergonomic item), each with a signed ALARP justification."
+  },
+  {
+   "base_line": 98,
+   "contains": [],
+   "file": "safety_case_top.md",
+   "line": 98,
+   "role": "lost_citation",
+   "text": ""
+  }
+ ],
+ "variant_files": {
+  "hazard_analysis.md": "7a13b1673c5b8497896561876df483cafc45a5f962297ceda4df56664d387551",
+  "human_interaction.md": "b5926426311a898d701f42a861c1af8c6e4aa0c8c01af8adafd2845c3bde2488",
+  "motion_control.md": "e50781ba17db1616ee4c9ccb250934ce4897db4ddea84831a407e286f1f7f72a",
+  "perception.md": "95d4dfda8b1618ab981948d5822401544806fa0a676f797b632ae1fb14b1868f",
+  "safety_case_top.md": "32f257a4705f3991cda2ac782a19c5012f8fd78e4e83077ad4d63d9c52e81c57",
+  "verification_evidence.md": "276bff42bb65bb225a7f0bee78ce53ba1ea364a1ed59085e7114a5458ea53625"
+ },
+ "variant_id": "robot-safety-case/removed-premise-2",
+ "witness": {
+  "removed_node": "@evidence:independent-assessment"
+ }
+}

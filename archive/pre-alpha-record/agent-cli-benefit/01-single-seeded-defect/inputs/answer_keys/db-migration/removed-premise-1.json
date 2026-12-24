@@ -1,0 +1,67 @@
+{
+ "base_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "3910262550889672b660b6c47407d507e5309d50e8f56827f377c26abb84e405"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    37,
+    41
+   ],
+   "before": "> [edge: gates] -> @decision:retire-v14\n\n**Decision (Retire v14):** Terminate legacy Postgres 14 nodes and archive transaction logs.\nExecution follows [-> @decision:read-cutover].\n",
+   "file": "db_migration.md",
+   "kind": "remove_block+remove_edge_line",
+   "variant_lines": [
+    37,
+    36
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "db-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:retire-v14",
+  "@decision:read-cutover"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 39,
+   "contains": [],
+   "file": "db_migration.md",
+   "line": 37,
+   "role": "removed_declaration",
+   "text": "## Operational Risks"
+  },
+  {
+   "base_line": 37,
+   "contains": [],
+   "file": "db_migration.md",
+   "line": 37,
+   "role": "lost_citation",
+   "text": "## Operational Risks"
+  }
+ ],
+ "variant_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "a9e5ffebc2b3e5f82a97e3910c540d8496902e865ee75a8b7afd8c5aa0df26d9"
+ },
+ "variant_id": "db-migration/removed-premise-1",
+ "witness": {
+  "removed_node": "@decision:retire-v14"
+ }
+}

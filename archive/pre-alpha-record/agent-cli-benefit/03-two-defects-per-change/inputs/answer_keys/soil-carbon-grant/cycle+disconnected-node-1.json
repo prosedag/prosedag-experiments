@@ -1,0 +1,350 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @mitigation:negative-result-value (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It assumes Negative Result Value holds."
+   },
+   "edits": [
+    {
+     "after": "**Decision (Dry Combustion Reference) [@DEC-REF]:** Every calibration and validation core will be analysed for SOC by dry combustion at the Westbrook Soil Analytical Unit, which holds ISO 17025 accreditation for ISO 10694, after removal of carbonates by acid fumigation. [-> @REQ-REF (satisfies)] It assumes Negative Result Value holds. [-> @mitigation:negative-result-value (depends_on)]",
+     "base_lines": [
+      86,
+      86
+     ],
+     "before": "**Decision (Dry Combustion Reference) [@DEC-REF]:** Every calibration and validation core will be analysed for SOC by dry combustion at the Westbrook Soil Analytical Unit, which holds ISO 17025 accreditation for ISO 10694, after removal of carbonates by acid fumigation. [-> @REQ-REF (satisfies)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      86,
+      86
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@decision:dry-combustion-reference",
+     "@decision:farm-level-validation",
+     "@decision:stratified-farm-sample",
+     "@decision:wp1-reference-dataset",
+     "@decision:wp2-calibration-models",
+     "@decision:wp3-stock-change-design",
+     "@mitigation:negative-result-value"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:dry-combustion-reference",
+    "@mitigation:negative-result-value",
+    "@decision:wp3-stock-change-design",
+    "@decision:wp2-calibration-models",
+    "@decision:wp1-reference-dataset"
+   ],
+   "sites": [
+    {
+     "base_line": 86,
+     "contains": [
+      "[-> @mitigation:negative-result-value (depends_on)]"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 86,
+     "role": "edited_line",
+     "text": "**Decision (Dry Combustion Reference) [@DEC-REF]:** Every calibration and validation core will be analysed for SOC by dry combustion at the Westbrook Soil Analytical Unit, which holds ISO 17025 accreditation for ISO 10694, after removal of carbonates by acid fumigation. [-> @REQ-REF (satisfies)] It assumes Negative Result Value holds. [-> @mitigation:negative-result-value (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@decision:dry-combustion-reference",
+      "@mitigation:negative-result-value",
+      "depends_on"
+     ],
+     [
+      "@mitigation:negative-result-value",
+      "@decision:wp3-stock-change-design",
+      "depends_on"
+     ],
+     [
+      "@decision:wp3-stock-change-design",
+      "@decision:wp2-calibration-models",
+      "depends_on"
+     ],
+     [
+      "@decision:wp2-calibration-models",
+      "@decision:wp1-reference-dataset",
+      "depends_on"
+     ],
+     [
+      "@decision:wp1-reference-dataset",
+      "@decision:dry-combustion-reference",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:budget-allocation",
+    "@decision:dual-instrument-comparison"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:budget-allocation",
+     "@decision:dual-instrument-comparison"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      97,
+      98
+     ],
+     "before": "> [edge: constrained_by] -> @CON-BUDGET\n",
+     "file": "soil_carbon_grant.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      97,
+      96
+     ]
+    },
+    {
+     "after": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @DEC-INSTR (depends_on); @DEC-REF (depends_on)]",
+     "base_lines": [
+      191,
+      191
+     ],
+     "before": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      189,
+      189
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@constraint:budget-ceiling"
+    ]
+   },
+   "nodes": [
+    "@constraint:budget-ceiling"
+   ],
+   "sites": [
+    {
+     "base_line": 80,
+     "contains": [],
+     "file": "soil_carbon_grant.md",
+     "line": 80,
+     "role": "isolated_declaration",
+     "text": "**Constraint (Budget Ceiling) [@CON-BUDGET]:** The CNRF contribution may not exceed ₡1,500,000, and no more than 25% of it may be spent on equipment."
+    }
+   ],
+   "witness": {
+    "node": "@constraint:budget-ceiling"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Dry Combustion Reference) [@DEC-REF]:** Every calibration and validation core will be analysed for SOC by dry combustion at the Westbrook Soil Analytical Unit, which holds ISO 17025 accreditation for ISO 10694, after removal of carbonates by acid fumigation. [-> @REQ-REF (satisfies)] It assumes Negative Result Value holds. [-> @mitigation:negative-result-value (depends_on)]",
+   "base_lines": [
+    86,
+    86
+   ],
+   "before": "**Decision (Dry Combustion Reference) [@DEC-REF]:** Every calibration and validation core will be analysed for SOC by dry combustion at the Westbrook Soil Analytical Unit, which holds ISO 17025 accreditation for ISO 10694, after removal of carbonates by acid fumigation. [-> @REQ-REF (satisfies)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    86,
+    86
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    97,
+    98
+   ],
+   "before": "> [edge: constrained_by] -> @CON-BUDGET\n",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    97,
+    96
+   ]
+  },
+  {
+   "after": "**Decision (Moisture Correction Method) [@DEC-EPO]:** Field spectra will be corrected with EPO projections learned from paired field-moist and air-dried scans of 15% of cores, before calibration with partial least squares and with memory-based local regression, the better of which is selected on validation error. [-> @CLM-EPO (depends_on)] This also rests on [-> @argument:physical-basis (depends_on)], through Moisture Is Correctable.",
+   "base_lines": [
+    110,
+    110
+   ],
+   "before": "**Decision (Moisture Correction Method) [@DEC-EPO]:** Field spectra will be corrected with EPO projections learned from paired field-moist and air-dried scans of 15% of cores, before calibration with partial least squares and with memory-based local regression, the better of which is selected on validation error. [-> @CLM-EPO (depends_on)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    108,
+    108
+   ]
+  },
+  {
+   "after": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @DEC-INSTR (depends_on); @DEC-REF (depends_on)]",
+   "base_lines": [
+    191,
+    191
+   ],
+   "before": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    189,
+    189
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:dry-combustion-reference",
+   "@decision:farm-level-validation",
+   "@decision:stratified-farm-sample",
+   "@decision:wp1-reference-dataset",
+   "@decision:wp2-calibration-models",
+   "@decision:wp3-stock-change-design",
+   "@mitigation:negative-result-value"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@constraint:budget-ceiling"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @argument:physical-basis (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @argument:physical-basis (depends_on)], through Moisture Is Correctable.",
+    "shortcut_of": [
+     [
+      "@decision:moisture-correction-method",
+      "@claim:moisture-is-correctable",
+      "depends_on"
+     ],
+     [
+      "@claim:moisture-is-correctable",
+      "@argument:physical-basis",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:moisture-is-correctable"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Moisture Correction Method) [@DEC-EPO]:** Field spectra will be corrected with EPO projections learned from paired field-moist and air-dried scans of 15% of cores, before calibration with partial least squares and with memory-based local regression, the better of which is selected on validation error. [-> @CLM-EPO (depends_on)] This also rests on [-> @argument:physical-basis (depends_on)], through Moisture Is Correctable.",
+     "base_lines": [
+      110,
+      110
+     ],
+     "before": "**Decision (Moisture Correction Method) [@DEC-EPO]:** Field spectra will be corrected with EPO projections learned from paired field-moist and air-dried scans of 15% of cores, before calibration with partial least squares and with memory-based local regression, the better of which is selected on validation error. [-> @CLM-EPO (depends_on)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      108,
+      108
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:moisture-correction-method",
+    "@argument:physical-basis"
+   ],
+   "sites": [
+    {
+     "base_line": 110,
+     "contains": [
+      "[-> @argument:physical-basis (depends_on)]"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 108,
+     "role": "edited_line",
+     "text": "**Decision (Moisture Correction Method) [@DEC-EPO]:** Field spectra will be corrected with EPO projections learned from paired field-moist and air-dried scans of 15% of cores, before calibration with partial least squares and with memory-based local regression, the better of which is selected on validation error. [-> @CLM-EPO (depends_on)] This also rests on [-> @argument:physical-basis (depends_on)], through Moisture Is Correctable."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "soil-carbon-grant",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:dry-combustion-reference",
+  "@mitigation:negative-result-value",
+  "@decision:wp3-stock-change-design",
+  "@decision:wp2-calibration-models",
+  "@decision:wp1-reference-dataset",
+  "@constraint:budget-ceiling",
+  "@decision:moisture-correction-method",
+  "@argument:physical-basis"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 86,
+   "contains": [
+    "[-> @mitigation:negative-result-value (depends_on)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 86,
+   "role": "edited_line",
+   "text": "**Decision (Dry Combustion Reference) [@DEC-REF]:** Every calibration and validation core will be analysed for SOC by dry combustion at the Westbrook Soil Analytical Unit, which holds ISO 17025 accreditation for ISO 10694, after removal of carbonates by acid fumigation. [-> @REQ-REF (satisfies)] It assumes Negative Result Value holds. [-> @mitigation:negative-result-value (depends_on)]"
+  },
+  {
+   "base_line": 80,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 80,
+   "role": "isolated_declaration",
+   "text": "**Constraint (Budget Ceiling) [@CON-BUDGET]:** The CNRF contribution may not exceed ₡1,500,000, and no more than 25% of it may be spent on equipment."
+  },
+  {
+   "base_line": 110,
+   "contains": [
+    "[-> @argument:physical-basis (depends_on)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 108,
+   "role": "edited_line",
+   "text": "**Decision (Moisture Correction Method) [@DEC-EPO]:** Field spectra will be corrected with EPO projections learned from paired field-moist and air-dried scans of 15% of cores, before calibration with partial least squares and with memory-based local regression, the better of which is selected on validation error. [-> @CLM-EPO (depends_on)] This also rests on [-> @argument:physical-basis (depends_on)], through Moisture Is Correctable."
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "55617d30d4c6e3c2fe5b2c177de07f4456337b65a130c6e9e2767d853fbc4121"
+ },
+ "variant_id": "soil-carbon-grant/cycle+disconnected-node-1",
+ "witness": null
+}

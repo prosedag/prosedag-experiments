@@ -1,0 +1,310 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Ventilator Standardisation) [@DEC-VENT]:** Buy 34 new ventilators of a single model through the regional procurement framework, retire the 31 end-of-life units, and keep the 15 newest existing units as surge and transfer reserve. This gives 72 level 3-capable ventilators on one platform at CRI and HMG, plus reserve. This also rests on [-> demand_forecast.md#@evidence:winter-excess-ratio (depends_on)], through Winter Peak Demand.",
+   "base_lines": [
+    15,
+    15
+   ],
+   "before": "**Decision (Ventilator Standardisation) [@DEC-VENT]:** Buy 34 new ventilators of a single model through the regional procurement framework, retire the 31 end-of-life units, and keep the 15 newest existing units as surge and transfer reserve. This gives 72 level 3-capable ventilators on one platform at CRI and HMG, plus reserve.",
+   "file": "equipment.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "after": "- **Requirement (Financial Criterion):** Capital spend within £14.2m and the recurrent cost within the commissioner ceiling. [-> finance.md#@CON-CAPITAL (depends_on); finance.md#@CON-REVENUE (depends_on)] This also rests on [-> finance.md#@risk:charity-appeal-shortfall (depends_on)], through Capital Envelope.",
+   "base_lines": [
+    20,
+    20
+   ],
+   "before": "- **Requirement (Financial Criterion):** Capital spend within £14.2m and the recurrent cost within the commissioner ceiling. [-> finance.md#@CON-CAPITAL (depends_on); finance.md#@CON-REVENUE (depends_on)]",
+   "file": "evaluation.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    20,
+    20
+   ]
+  },
+  {
+   "after": "**Decision (Trigger Thresholds) [@DEC-TRIGGERS]:** Levels are triggered by measured values, not by judgement alone: This also rests on [-> demand_forecast.md#@evidence:queueing-analysis (depends_on)], through 85 Percent Target.",
+   "base_lines": [
+    25,
+    25
+   ],
+   "before": "**Decision (Trigger Thresholds) [@DEC-TRIGGERS]:** Levels are triggered by measured values, not by judgement alone:",
+   "file": "surge_protocol.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    25,
+    25
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> finance.md#@risk:charity-appeal-shortfall (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> finance.md#@risk:charity-appeal-shortfall (depends_on)], through Capital Envelope.",
+    "shortcut_of": [
+     [
+      "@requirement:financial-criterion",
+      "@constraint:capital-envelope",
+      "depends_on"
+     ],
+     [
+      "@constraint:capital-envelope",
+      "@risk:charity-appeal-shortfall",
+      "contains"
+     ]
+    ],
+    "through": "@constraint:capital-envelope"
+   },
+   "edits": [
+    {
+     "after": "- **Requirement (Financial Criterion):** Capital spend within £14.2m and the recurrent cost within the commissioner ceiling. [-> finance.md#@CON-CAPITAL (depends_on); finance.md#@CON-REVENUE (depends_on)] This also rests on [-> finance.md#@risk:charity-appeal-shortfall (depends_on)], through Capital Envelope.",
+     "base_lines": [
+      20,
+      20
+     ],
+     "before": "- **Requirement (Financial Criterion):** Capital spend within £14.2m and the recurrent cost within the commissioner ceiling. [-> finance.md#@CON-CAPITAL (depends_on); finance.md#@CON-REVENUE (depends_on)]",
+     "file": "evaluation.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      20,
+      20
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:financial-criterion",
+    "@risk:charity-appeal-shortfall"
+   ],
+   "sites": [
+    {
+     "base_line": 20,
+     "contains": [
+      "[-> finance.md#@risk:charity-appeal-shortfall (depends_on)]"
+     ],
+     "file": "evaluation.md",
+     "line": 20,
+     "role": "edited_line",
+     "text": "- **Requirement (Financial Criterion):** Capital spend within £14.2m and the recurrent cost within the commissioner ceiling. [-> finance.md#@CON-CAPITAL (depends_on); finance.md#@CON-REVENUE (depends_on)] This also rests on [-> finance.md#@risk:charity-appeal-shortfall (depends_on)], through Capital Envelope."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> demand_forecast.md#@evidence:winter-excess-ratio (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> demand_forecast.md#@evidence:winter-excess-ratio (depends_on)], through Winter Peak Demand.",
+    "shortcut_of": [
+     [
+      "@decision:ventilator-standardisation",
+      "@claim:winter-peak-demand",
+      "depends_on"
+     ],
+     [
+      "@claim:winter-peak-demand",
+      "@evidence:winter-excess-ratio",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:winter-peak-demand"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Ventilator Standardisation) [@DEC-VENT]:** Buy 34 new ventilators of a single model through the regional procurement framework, retire the 31 end-of-life units, and keep the 15 newest existing units as surge and transfer reserve. This gives 72 level 3-capable ventilators on one platform at CRI and HMG, plus reserve. This also rests on [-> demand_forecast.md#@evidence:winter-excess-ratio (depends_on)], through Winter Peak Demand.",
+     "base_lines": [
+      15,
+      15
+     ],
+     "before": "**Decision (Ventilator Standardisation) [@DEC-VENT]:** Buy 34 new ventilators of a single model through the regional procurement framework, retire the 31 end-of-life units, and keep the 15 newest existing units as surge and transfer reserve. This gives 72 level 3-capable ventilators on one platform at CRI and HMG, plus reserve.",
+     "file": "equipment.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      15,
+      15
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:ventilator-standardisation",
+    "@evidence:winter-excess-ratio"
+   ],
+   "sites": [
+    {
+     "base_line": 15,
+     "contains": [
+      "[-> demand_forecast.md#@evidence:winter-excess-ratio (depends_on)]"
+     ],
+     "file": "equipment.md",
+     "line": 15,
+     "role": "edited_line",
+     "text": "**Decision (Ventilator Standardisation) [@DEC-VENT]:** Buy 34 new ventilators of a single model through the regional procurement framework, retire the 31 end-of-life units, and keep the 15 newest existing units as surge and transfer reserve. This gives 72 level 3-capable ventilators on one platform at CRI and HMG, plus reserve. This also rests on [-> demand_forecast.md#@evidence:winter-excess-ratio (depends_on)], through Winter Peak Demand."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> demand_forecast.md#@evidence:queueing-analysis (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> demand_forecast.md#@evidence:queueing-analysis (depends_on)], through 85 Percent Target.",
+    "shortcut_of": [
+     [
+      "@decision:trigger-thresholds",
+      "@argument:85-percent-target",
+      "depends_on"
+     ],
+     [
+      "@argument:85-percent-target",
+      "@evidence:queueing-analysis",
+      "contains"
+     ]
+    ],
+    "through": "@argument:85-percent-target"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Trigger Thresholds) [@DEC-TRIGGERS]:** Levels are triggered by measured values, not by judgement alone: This also rests on [-> demand_forecast.md#@evidence:queueing-analysis (depends_on)], through 85 Percent Target.",
+     "base_lines": [
+      25,
+      25
+     ],
+     "before": "**Decision (Trigger Thresholds) [@DEC-TRIGGERS]:** Levels are triggered by measured values, not by judgement alone:",
+     "file": "surge_protocol.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      25,
+      25
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:trigger-thresholds",
+    "@evidence:queueing-analysis"
+   ],
+   "sites": [
+    {
+     "base_line": 25,
+     "contains": [
+      "[-> demand_forecast.md#@evidence:queueing-analysis (depends_on)]"
+     ],
+     "file": "surge_protocol.md",
+     "line": 25,
+     "role": "edited_line",
+     "text": "**Decision (Trigger Thresholds) [@DEC-TRIGGERS]:** Levels are triggered by measured values, not by judgement alone: This also rests on [-> demand_forecast.md#@evidence:queueing-analysis (depends_on)], through 85 Percent Target."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:financial-criterion",
+  "@risk:charity-appeal-shortfall",
+  "@decision:ventilator-standardisation",
+  "@evidence:winter-excess-ratio",
+  "@decision:trigger-thresholds",
+  "@evidence:queueing-analysis"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 20,
+   "contains": [
+    "[-> finance.md#@risk:charity-appeal-shortfall (depends_on)]"
+   ],
+   "file": "evaluation.md",
+   "line": 20,
+   "role": "edited_line",
+   "text": "- **Requirement (Financial Criterion):** Capital spend within £14.2m and the recurrent cost within the commissioner ceiling. [-> finance.md#@CON-CAPITAL (depends_on); finance.md#@CON-REVENUE (depends_on)] This also rests on [-> finance.md#@risk:charity-appeal-shortfall (depends_on)], through Capital Envelope."
+  },
+  {
+   "base_line": 15,
+   "contains": [
+    "[-> demand_forecast.md#@evidence:winter-excess-ratio (depends_on)]"
+   ],
+   "file": "equipment.md",
+   "line": 15,
+   "role": "edited_line",
+   "text": "**Decision (Ventilator Standardisation) [@DEC-VENT]:** Buy 34 new ventilators of a single model through the regional procurement framework, retire the 31 end-of-life units, and keep the 15 newest existing units as surge and transfer reserve. This gives 72 level 3-capable ventilators on one platform at CRI and HMG, plus reserve. This also rests on [-> demand_forecast.md#@evidence:winter-excess-ratio (depends_on)], through Winter Peak Demand."
+  },
+  {
+   "base_line": 25,
+   "contains": [
+    "[-> demand_forecast.md#@evidence:queueing-analysis (depends_on)]"
+   ],
+   "file": "surge_protocol.md",
+   "line": 25,
+   "role": "edited_line",
+   "text": "**Decision (Trigger Thresholds) [@DEC-TRIGGERS]:** Levels are triggered by measured values, not by judgement alone: This also rests on [-> demand_forecast.md#@evidence:queueing-analysis (depends_on)], through 85 Percent Target."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "162695b327a89151d24d5176366fa1a22f0d435637058b451bd9a7bad17cbe50",
+  "evaluation.md": "49cd533c82d7097280199053602920d1707efbc260196df0a10c65f77223aafc",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "50eee94fa6d47f7709d9c71513b0f430d4271b4d067063a612e0feb41d2c7d89",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "variant_id": "icu-capacity/harmless-edit-1",
+ "witness": null
+}

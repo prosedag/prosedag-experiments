@@ -1,0 +1,91 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @mitigation:failure-event-restarts-saga (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "Failure Event Restarts Saga bears on this as well."
+ },
+ "edits": [
+  {
+   "after": "- **Risk (Partition Limit Pricing):** The managed tier prices by partition; an undisciplined topic layout could exceed the budget line. Failure Event Restarts Saga bears on this as well. [-> @mitigation:failure-event-restarts-saga (depends_on)]",
+   "base_lines": [
+    152,
+    152
+   ],
+   "before": "- **Risk (Partition Limit Pricing):** The managed tier prices by partition; an undisciplined topic layout could exceed the budget line.",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    152,
+    152
+   ]
+  }
+ ],
+ "eligible_sites": 1278,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:managed-kafka-backbone",
+   "@decision:order-id-partitioning",
+   "@mitigation:failure-event-restarts-saga",
+   "@risk:partition-limit-pricing"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@risk:partition-limit-pricing",
+  "@mitigation:failure-event-restarts-saga",
+  "@decision:order-id-partitioning",
+  "@decision:managed-kafka-backbone"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 152,
+   "contains": [
+    "[-> @mitigation:failure-event-restarts-saga (depends_on)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 152,
+   "role": "edited_line",
+   "text": "- **Risk (Partition Limit Pricing):** The managed tier prices by partition; an undisciplined topic layout could exceed the budget line. Failure Event Restarts Saga bears on this as well. [-> @mitigation:failure-event-restarts-saga (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "bc9be2c44c2b99f1f2a785c1967599e20199af90f3476ef393ba14eac81a67eb"
+ },
+ "variant_id": "event-driven-migration/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@risk:partition-limit-pricing",
+    "@mitigation:failure-event-restarts-saga",
+    "depends_on"
+   ],
+   [
+    "@mitigation:failure-event-restarts-saga",
+    "@decision:order-id-partitioning",
+    "depends_on"
+   ],
+   [
+    "@decision:order-id-partitioning",
+    "@decision:managed-kafka-backbone",
+    "depends_on"
+   ],
+   [
+    "@decision:managed-kafka-backbone",
+    "@risk:partition-limit-pricing",
+    "threatened_by"
+   ]
+  ]
+ }
+}

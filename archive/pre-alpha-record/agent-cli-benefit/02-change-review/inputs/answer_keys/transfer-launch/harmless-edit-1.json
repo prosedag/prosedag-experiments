@@ -1,0 +1,96 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> fraud_controls.md#@DEC-RULES (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It assumes Rules Before Model holds.",
+  "shortcut_of": [
+   [
+    "@sub-question:wait-for-name-check",
+    "@closure:delay-rejected",
+    "defended_by"
+   ],
+   [
+    "@closure:delay-rejected",
+    "@decision:conditional-go",
+    "supports"
+   ],
+   [
+    "@decision:conditional-go",
+    "@claim:fraud-conclusion",
+    "depends_on"
+   ],
+   [
+    "@claim:fraud-conclusion",
+    "@mitigation:recipient-velocity-limits",
+    "depends_on"
+   ],
+   [
+    "@mitigation:recipient-velocity-limits",
+    "@decision:rules-before-model",
+    "depends_on"
+   ]
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Sub-question [Design] (Wait For Name Check):** Should launch wait until the scheme's recipient name-check service supports push-to-card claims, currently expected in Q2 2027? It assumes Rules Before Model holds. [-> fraud_controls.md#@DEC-RULES (depends_on)]",
+   "base_lines": [
+    60,
+    60
+   ],
+   "before": "**Sub-question [Design] (Wait For Name Check):** Should launch wait until the scheme's recipient name-check service supports push-to-card claims, currently expected in Q2 2027?",
+   "file": "launch_decision.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    60,
+    60
+   ]
+  }
+ ],
+ "eligible_sites": 227,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "harmless-edit",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@sub-question:wait-for-name-check",
+  "@decision:rules-before-model"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 60,
+   "contains": [
+    "[-> fraud_controls.md#@DEC-RULES (depends_on)]"
+   ],
+   "file": "launch_decision.md",
+   "line": 60,
+   "role": "edited_line",
+   "text": "**Sub-question [Design] (Wait For Name Check):** Should launch wait until the scheme's recipient name-check service supports push-to-card claims, currently expected in Q2 2027? It assumes Rules Before Model holds. [-> fraud_controls.md#@DEC-RULES (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "4b6fb7e5215c1e95fbacbc78014d26be7c1e47eee28bae736075a2ae286f3d88",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/harmless-edit-1",
+ "witness": null
+}

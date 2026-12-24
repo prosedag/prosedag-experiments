@@ -1,0 +1,81 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {
+  "kind": "token",
+  "original_token": "regulatory_review.md#@requirement:reimbursement-timeline"
+ },
+ "edits": [
+  {
+   "after": "> [edge: depends_on] -> regulatory_review.md#@requirement:reimbursement-tixeline",
+   "base_lines": [
+    45,
+    45
+   ],
+   "before": "> [edge: depends_on] -> regulatory_review.md#@requirement:reimbursement-timeline",
+   "file": "support_readiness.md",
+   "kind": "break_target",
+   "variant_lines": [
+    45,
+    45
+   ]
+  }
+ ],
+ "eligible_sites": 18,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "support_readiness.md",
+    "line": 45,
+    "relation": "depends_on",
+    "source": "@requirement:scam-victim-pathway",
+    "target": "regulatory_review.md#@requirement:reimbursement-tixeline"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "broken-cross-file-citation",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:scam-victim-pathway",
+  "@requirement:reimbursement-timeline"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 45,
+   "contains": [
+    "regulatory_review.md#@requirement:reimbursement-tixeline"
+   ],
+   "file": "support_readiness.md",
+   "line": 45,
+   "role": "broken_citation",
+   "text": "> [edge: depends_on] -> regulatory_review.md#@requirement:reimbursement-tixeline"
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "9f1cacf1cbc5a046e035faaa133356fbd444577dd88d7e456529b4f2dcc54b8e"
+ },
+ "variant_id": "transfer-launch/broken-cross-file-citation-1",
+ "witness": {
+  "broken_token": "regulatory_review.md#@requirement:reimbursement-tixeline",
+  "file": "support_readiness.md",
+  "intended_id": "@requirement:reimbursement-timeline",
+  "line": 45
+ }
+}

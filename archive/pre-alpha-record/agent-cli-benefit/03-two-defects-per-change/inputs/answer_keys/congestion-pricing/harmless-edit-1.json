@@ -1,0 +1,300 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Claim (Exemption Leakage Limit) [@CLM-LEAKAGE]:** If more than about 12% of weekday entries are exempt or discounted, the forecast reduction at $8 falls below the 15% goal at the central elasticity. The proposed package of Blue Badge, Housing Support Credit and resident relief covers an estimated 7.8% of entries, leaving a margin of about four percentage points. This also rests on [-> @CLM-ELASTICITY (depends_on)], through Charge Response Curve.",
+   "base_lines": [
+    63,
+    63
+   ],
+   "before": "**Claim (Exemption Leakage Limit) [@CLM-LEAKAGE]:** If more than about 12% of weekday entries are exempt or discounted, the forecast reduction at $8 falls below the 15% goal at the central elasticity. The proposed package of Blue Badge, Housing Support Credit and resident relief covers an estimated 7.8% of entries, leaving a margin of about four percentage points.",
+   "file": "equity_assessment.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    63,
+    63
+   ]
+  },
+  {
+   "after": "- **Decision (Charge Level) [@DEC-CHARGE]:** A flat daily charge of $8 for cars and light vans, $16 for heavy goods vehicles, applying 07:00 to 18:30 Monday to Friday, with no charge on weekends or public holidays. This also rests on [-> @evidence:household-travel-survey (depends_on)], through Low-Income Driver Share.",
+   "base_lines": [
+    37,
+    37
+   ],
+   "before": "- **Decision (Charge Level) [@DEC-CHARGE]:** A flat daily charge of $8 for cars and light vans, $16 for heavy goods vehicles, applying 07:00 to 18:30 Monday to Friday, with no charge on weekends or public holidays.",
+   "file": "policy_summary.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    37,
+    37
+   ]
+  },
+  {
+   "after": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone. This also rests on [-> @CLM-REDUCTION (depends_on)], through Gross Revenue Estimate.",
+   "base_lines": [
+    14,
+    14
+   ],
+   "before": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone.",
+   "file": "revenue_use.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    14,
+    14
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLM-REDUCTION (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @CLM-REDUCTION (depends_on)], through Gross Revenue Estimate.",
+    "shortcut_of": [
+     [
+      "@claim:net-revenue-forecast",
+      "@claim:gross-revenue-estimate",
+      "depends_on"
+     ],
+     [
+      "@claim:gross-revenue-estimate",
+      "@claim:traffic-reduction-forecast",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:gross-revenue-estimate"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone. This also rests on [-> @CLM-REDUCTION (depends_on)], through Gross Revenue Estimate.",
+     "base_lines": [
+      14,
+      14
+     ],
+     "before": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone.",
+     "file": "revenue_use.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      14,
+      14
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:net-revenue-forecast",
+    "@claim:traffic-reduction-forecast"
+   ],
+   "sites": [
+    {
+     "base_line": 14,
+     "contains": [
+      "[-> @CLM-REDUCTION (depends_on)]"
+     ],
+     "file": "revenue_use.md",
+     "line": 14,
+     "role": "edited_line",
+     "text": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone. This also rests on [-> @CLM-REDUCTION (depends_on)], through Gross Revenue Estimate."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @evidence:household-travel-survey (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @evidence:household-travel-survey (depends_on)], through Low-Income Driver Share.",
+    "shortcut_of": [
+     [
+      "@decision:charge-level",
+      "@claim:low-income-driver-share",
+      "depends_on"
+     ],
+     [
+      "@claim:low-income-driver-share",
+      "@evidence:household-travel-survey",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:low-income-driver-share"
+   },
+   "edits": [
+    {
+     "after": "- **Decision (Charge Level) [@DEC-CHARGE]:** A flat daily charge of $8 for cars and light vans, $16 for heavy goods vehicles, applying 07:00 to 18:30 Monday to Friday, with no charge on weekends or public holidays. This also rests on [-> @evidence:household-travel-survey (depends_on)], through Low-Income Driver Share.",
+     "base_lines": [
+      37,
+      37
+     ],
+     "before": "- **Decision (Charge Level) [@DEC-CHARGE]:** A flat daily charge of $8 for cars and light vans, $16 for heavy goods vehicles, applying 07:00 to 18:30 Monday to Friday, with no charge on weekends or public holidays.",
+     "file": "policy_summary.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      37,
+      37
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:charge-level",
+    "@evidence:household-travel-survey"
+   ],
+   "sites": [
+    {
+     "base_line": 37,
+     "contains": [
+      "[-> @evidence:household-travel-survey (depends_on)]"
+     ],
+     "file": "policy_summary.md",
+     "line": 37,
+     "role": "edited_line",
+     "text": "- **Decision (Charge Level) [@DEC-CHARGE]:** A flat daily charge of $8 for cars and light vans, $16 for heavy goods vehicles, applying 07:00 to 18:30 Monday to Friday, with no charge on weekends or public holidays. This also rests on [-> @evidence:household-travel-survey (depends_on)], through Low-Income Driver Share."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLM-ELASTICITY (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @CLM-ELASTICITY (depends_on)], through Charge Response Curve.",
+    "shortcut_of": [
+     [
+      "@claim:exemption-leakage-limit",
+      "@claim:charge-response-curve",
+      "depends_on"
+     ],
+     [
+      "@claim:charge-response-curve",
+      "@claim:elasticity-assumption",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:charge-response-curve"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Exemption Leakage Limit) [@CLM-LEAKAGE]:** If more than about 12% of weekday entries are exempt or discounted, the forecast reduction at $8 falls below the 15% goal at the central elasticity. The proposed package of Blue Badge, Housing Support Credit and resident relief covers an estimated 7.8% of entries, leaving a margin of about four percentage points. This also rests on [-> @CLM-ELASTICITY (depends_on)], through Charge Response Curve.",
+     "base_lines": [
+      63,
+      63
+     ],
+     "before": "**Claim (Exemption Leakage Limit) [@CLM-LEAKAGE]:** If more than about 12% of weekday entries are exempt or discounted, the forecast reduction at $8 falls below the 15% goal at the central elasticity. The proposed package of Blue Badge, Housing Support Credit and resident relief covers an estimated 7.8% of entries, leaving a margin of about four percentage points.",
+     "file": "equity_assessment.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      63,
+      63
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:exemption-leakage-limit",
+    "@claim:elasticity-assumption"
+   ],
+   "sites": [
+    {
+     "base_line": 63,
+     "contains": [
+      "[-> @CLM-ELASTICITY (depends_on)]"
+     ],
+     "file": "equity_assessment.md",
+     "line": 63,
+     "role": "edited_line",
+     "text": "**Claim (Exemption Leakage Limit) [@CLM-LEAKAGE]:** If more than about 12% of weekday entries are exempt or discounted, the forecast reduction at $8 falls below the 15% goal at the central elasticity. The proposed package of Blue Badge, Housing Support Credit and resident relief covers an estimated 7.8% of entries, leaving a margin of about four percentage points. This also rests on [-> @CLM-ELASTICITY (depends_on)], through Charge Response Curve."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "congestion-pricing",
+  "seed": 1
+ },
+ "nodes": [
+  "@claim:net-revenue-forecast",
+  "@claim:traffic-reduction-forecast",
+  "@decision:charge-level",
+  "@evidence:household-travel-survey",
+  "@claim:exemption-leakage-limit",
+  "@claim:elasticity-assumption"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 14,
+   "contains": [
+    "[-> @CLM-REDUCTION (depends_on)]"
+   ],
+   "file": "revenue_use.md",
+   "line": 14,
+   "role": "edited_line",
+   "text": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone. This also rests on [-> @CLM-REDUCTION (depends_on)], through Gross Revenue Estimate."
+  },
+  {
+   "base_line": 37,
+   "contains": [
+    "[-> @evidence:household-travel-survey (depends_on)]"
+   ],
+   "file": "policy_summary.md",
+   "line": 37,
+   "role": "edited_line",
+   "text": "- **Decision (Charge Level) [@DEC-CHARGE]:** A flat daily charge of $8 for cars and light vans, $16 for heavy goods vehicles, applying 07:00 to 18:30 Monday to Friday, with no charge on weekends or public holidays. This also rests on [-> @evidence:household-travel-survey (depends_on)], through Low-Income Driver Share."
+  },
+  {
+   "base_line": 63,
+   "contains": [
+    "[-> @CLM-ELASTICITY (depends_on)]"
+   ],
+   "file": "equity_assessment.md",
+   "line": 63,
+   "role": "edited_line",
+   "text": "**Claim (Exemption Leakage Limit) [@CLM-LEAKAGE]:** If more than about 12% of weekday entries are exempt or discounted, the forecast reduction at $8 falls below the 15% goal at the central elasticity. The proposed package of Blue Badge, Housing Support Credit and resident relief covers an estimated 7.8% of entries, leaving a margin of about four percentage points. This also rests on [-> @CLM-ELASTICITY (depends_on)], through Charge Response Curve."
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "c469e18dca885aa834e8d2dce052ee5d56c93631f10ce859b31f253a47b13caa",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "d512b12cf5522f5cd32145099c95fb6794ca6833349cd69c54a18473c710e8bf",
+  "revenue_use.md": "4a67f32329f6c6624509989f7129f3139b7431f279d7b574efc07408e52bdf96",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "variant_id": "congestion-pricing/harmless-edit-1",
+ "witness": null
+}

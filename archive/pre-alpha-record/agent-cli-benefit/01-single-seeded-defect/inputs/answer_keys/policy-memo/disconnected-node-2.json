@@ -1,0 +1,64 @@
+{
+ "base_files": {
+  "config.json": "ce5ae83ba65b104aa335a9e27dfa7f246bcf39451dc9d54c9d1b696e7bd0845d",
+  "policy_memo.md": "c9cc737d6edb36dfef5632a142fc67a61ca2da23e388623649f584d7fe91cfc0"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "neighbours": [
+   "@claim:operating-cost-parity"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    52,
+    52
+   ],
+   "before": "[→ @claim:operating-cost-parity (challenges)]",
+   "file": "policy_memo.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    52,
+    51
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@sub-question:resale-value-volatility"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "policy-memo",
+  "seed": 2
+ },
+ "nodes": [
+  "@sub-question:resale-value-volatility"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 50,
+   "contains": [],
+   "file": "policy_memo.md",
+   "line": 50,
+   "role": "isolated_declaration",
+   "text": "**Sub-question [Design] (Resale Value Volatility) [@OQ-CAP.2]:** Does battery degradation after"
+  }
+ ],
+ "variant_files": {
+  "config.json": "ce5ae83ba65b104aa335a9e27dfa7f246bcf39451dc9d54c9d1b696e7bd0845d",
+  "policy_memo.md": "238dd80d9f3a58f8e4bbe12f1a28f6d947f417b4d32fb2c537486f17a1c024be"
+ },
+ "variant_id": "policy-memo/disconnected-node-2",
+ "witness": {
+  "node": "@sub-question:resale-value-volatility"
+ }
+}

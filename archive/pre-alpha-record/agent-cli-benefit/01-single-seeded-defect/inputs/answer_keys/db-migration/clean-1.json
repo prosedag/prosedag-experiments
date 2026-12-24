@@ -1,0 +1,30 @@
+{
+ "base_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "3910262550889672b660b6c47407d507e5309d50e8f56827f377c26abb84e405"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "clean",
+  "document": "db-migration",
+  "seed": 1
+ },
+ "nodes": [],
+ "schema_version": 1,
+ "sites": [],
+ "variant_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "3910262550889672b660b6c47407d507e5309d50e8f56827f377c26abb84e405"
+ },
+ "variant_id": "db-migration/clean-1",
+ "witness": null
+}

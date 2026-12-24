@@ -1,0 +1,292 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "- **Claim (Assumed Treatment Effect) [@CLM-EFFECT]:** The sample size assumes a placebo-corrected 30% reduction in UACR at 100 mg (a difference in log UACR of −0.357) and a standard deviation of the change in log UACR of 0.75. This also rests on [-> @EV-UACR-CV (depends_on)], through Triplicate Narrows SD.",
+   "base_lines": [
+    138,
+    138
+   ],
+   "before": "- **Claim (Assumed Treatment Effect) [@CLM-EFFECT]:** The sample size assumes a placebo-corrected 30% reduction in UACR at 100 mg (a difference in log UACR of −0.357) and a standard deviation of the change in log UACR of 0.75.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    138,
+    138
+   ]
+  },
+  {
+   "after": "- **Closure (No Efficacy Stopping):** The study will not stop early for efficacy. Stopping early would leave the dose–response poorly estimated, which is the study's purpose, and the 24-week duration limits each participant's exposure in any case. [-> @DEC-MCPMOD (depends_on)] This also rests on [-> @DEC-DOSE (depends_on)], through MCP-Mod Analysis.",
+   "base_lines": [
+    182,
+    182
+   ],
+   "before": "- **Closure (No Efficacy Stopping):** The study will not stop early for efficacy. Stopping early would leave the dose–response poorly estimated, which is the study's purpose, and the 24-week duration limits each participant's exposure in any case. [-> @DEC-MCPMOD (depends_on)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    182,
+    182
+   ]
+  },
+  {
+   "after": "**Invariant (Sponsor Stays Blinded) [@INV-BLIND]:** No member of the sponsor study team has access to treatment-level results before database lock, except through the DMC's recommendations and individual emergency unblinding of a participant for medical care. This also rests on [-> @requirement:emergency-unblinding (depends_on)], through Double-Blind Placebo Control.",
+   "base_lines": [
+    186,
+    186
+   ],
+   "before": "**Invariant (Sponsor Stays Blinded) [@INV-BLIND]:** No member of the sponsor study team has access to treatment-level results before database lock, except through the DMC's recommendations and individual emergency unblinding of a participant for medical care.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    186,
+    186
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @EV-UACR-CV (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @EV-UACR-CV (depends_on)], through Triplicate Narrows SD.",
+    "shortcut_of": [
+     [
+      "@claim:assumed-treatment-effect",
+      "@argument:triplicate-narrows-sd",
+      "supported_by"
+     ],
+     [
+      "@argument:triplicate-narrows-sd",
+      "@evidence:uacr-variability",
+      "depends_on"
+     ]
+    ],
+    "through": "@argument:triplicate-narrows-sd"
+   },
+   "edits": [
+    {
+     "after": "- **Claim (Assumed Treatment Effect) [@CLM-EFFECT]:** The sample size assumes a placebo-corrected 30% reduction in UACR at 100 mg (a difference in log UACR of −0.357) and a standard deviation of the change in log UACR of 0.75. This also rests on [-> @EV-UACR-CV (depends_on)], through Triplicate Narrows SD.",
+     "base_lines": [
+      138,
+      138
+     ],
+     "before": "- **Claim (Assumed Treatment Effect) [@CLM-EFFECT]:** The sample size assumes a placebo-corrected 30% reduction in UACR at 100 mg (a difference in log UACR of −0.357) and a standard deviation of the change in log UACR of 0.75.",
+     "file": "trial_protocol_rationale.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      138,
+      138
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:assumed-treatment-effect",
+    "@evidence:uacr-variability"
+   ],
+   "sites": [
+    {
+     "base_line": 138,
+     "contains": [
+      "[-> @EV-UACR-CV (depends_on)]"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 138,
+     "role": "edited_line",
+     "text": "- **Claim (Assumed Treatment Effect) [@CLM-EFFECT]:** The sample size assumes a placebo-corrected 30% reduction in UACR at 100 mg (a difference in log UACR of −0.357) and a standard deviation of the change in log UACR of 0.75. This also rests on [-> @EV-UACR-CV (depends_on)], through Triplicate Narrows SD."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @DEC-DOSE (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @DEC-DOSE (depends_on)], through MCP-Mod Analysis.",
+    "shortcut_of": [
+     [
+      "@closure:no-efficacy-stopping",
+      "@decision:mcp-mod-analysis",
+      "depends_on"
+     ],
+     [
+      "@decision:mcp-mod-analysis",
+      "@decision:three-active-doses",
+      "depends_on"
+     ]
+    ],
+    "through": "@decision:mcp-mod-analysis"
+   },
+   "edits": [
+    {
+     "after": "- **Closure (No Efficacy Stopping):** The study will not stop early for efficacy. Stopping early would leave the dose–response poorly estimated, which is the study's purpose, and the 24-week duration limits each participant's exposure in any case. [-> @DEC-MCPMOD (depends_on)] This also rests on [-> @DEC-DOSE (depends_on)], through MCP-Mod Analysis.",
+     "base_lines": [
+      182,
+      182
+     ],
+     "before": "- **Closure (No Efficacy Stopping):** The study will not stop early for efficacy. Stopping early would leave the dose–response poorly estimated, which is the study's purpose, and the 24-week duration limits each participant's exposure in any case. [-> @DEC-MCPMOD (depends_on)]",
+     "file": "trial_protocol_rationale.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      182,
+      182
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@closure:no-efficacy-stopping",
+    "@decision:three-active-doses"
+   ],
+   "sites": [
+    {
+     "base_line": 182,
+     "contains": [
+      "[-> @DEC-DOSE (depends_on)]"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 182,
+     "role": "edited_line",
+     "text": "- **Closure (No Efficacy Stopping):** The study will not stop early for efficacy. Stopping early would leave the dose–response poorly estimated, which is the study's purpose, and the 24-week duration limits each participant's exposure in any case. [-> @DEC-MCPMOD (depends_on)] This also rests on [-> @DEC-DOSE (depends_on)], through MCP-Mod Analysis."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @requirement:emergency-unblinding (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @requirement:emergency-unblinding (depends_on)], through Double-Blind Placebo Control.",
+    "shortcut_of": [
+     [
+      "@invariant:sponsor-stays-blinded",
+      "@decision:double-blind-placebo-control",
+      "implements"
+     ],
+     [
+      "@decision:double-blind-placebo-control",
+      "@requirement:emergency-unblinding",
+      "contains"
+     ]
+    ],
+    "through": "@decision:double-blind-placebo-control"
+   },
+   "edits": [
+    {
+     "after": "**Invariant (Sponsor Stays Blinded) [@INV-BLIND]:** No member of the sponsor study team has access to treatment-level results before database lock, except through the DMC's recommendations and individual emergency unblinding of a participant for medical care. This also rests on [-> @requirement:emergency-unblinding (depends_on)], through Double-Blind Placebo Control.",
+     "base_lines": [
+      186,
+      186
+     ],
+     "before": "**Invariant (Sponsor Stays Blinded) [@INV-BLIND]:** No member of the sponsor study team has access to treatment-level results before database lock, except through the DMC's recommendations and individual emergency unblinding of a participant for medical care.",
+     "file": "trial_protocol_rationale.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      186,
+      186
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@invariant:sponsor-stays-blinded",
+    "@requirement:emergency-unblinding"
+   ],
+   "sites": [
+    {
+     "base_line": 186,
+     "contains": [
+      "[-> @requirement:emergency-unblinding (depends_on)]"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 186,
+     "role": "edited_line",
+     "text": "**Invariant (Sponsor Stays Blinded) [@INV-BLIND]:** No member of the sponsor study team has access to treatment-level results before database lock, except through the DMC's recommendations and individual emergency unblinding of a participant for medical care. This also rests on [-> @requirement:emergency-unblinding (depends_on)], through Double-Blind Placebo Control."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@claim:assumed-treatment-effect",
+  "@evidence:uacr-variability",
+  "@closure:no-efficacy-stopping",
+  "@decision:three-active-doses",
+  "@invariant:sponsor-stays-blinded",
+  "@requirement:emergency-unblinding"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 138,
+   "contains": [
+    "[-> @EV-UACR-CV (depends_on)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 138,
+   "role": "edited_line",
+   "text": "- **Claim (Assumed Treatment Effect) [@CLM-EFFECT]:** The sample size assumes a placebo-corrected 30% reduction in UACR at 100 mg (a difference in log UACR of −0.357) and a standard deviation of the change in log UACR of 0.75. This also rests on [-> @EV-UACR-CV (depends_on)], through Triplicate Narrows SD."
+  },
+  {
+   "base_line": 182,
+   "contains": [
+    "[-> @DEC-DOSE (depends_on)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 182,
+   "role": "edited_line",
+   "text": "- **Closure (No Efficacy Stopping):** The study will not stop early for efficacy. Stopping early would leave the dose–response poorly estimated, which is the study's purpose, and the 24-week duration limits each participant's exposure in any case. [-> @DEC-MCPMOD (depends_on)] This also rests on [-> @DEC-DOSE (depends_on)], through MCP-Mod Analysis."
+  },
+  {
+   "base_line": 186,
+   "contains": [
+    "[-> @requirement:emergency-unblinding (depends_on)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 186,
+   "role": "edited_line",
+   "text": "**Invariant (Sponsor Stays Blinded) [@INV-BLIND]:** No member of the sponsor study team has access to treatment-level results before database lock, except through the DMC's recommendations and individual emergency unblinding of a participant for medical care. This also rests on [-> @requirement:emergency-unblinding (depends_on)], through Double-Blind Placebo Control."
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "f8f7e0d651afd309e142fd86d09acc4a346e95e582dc67615e5b915fd27893d5"
+ },
+ "variant_id": "trial-protocol-rationale/harmless-edit-1",
+ "witness": null
+}

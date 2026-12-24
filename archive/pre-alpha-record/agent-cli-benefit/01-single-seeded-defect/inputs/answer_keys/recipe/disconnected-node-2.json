@@ -1,0 +1,64 @@
+{
+ "base_files": {
+  "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+  "recipe.md": "15da1df1917a572b1cd93caa7da8021d4d40456cbefcd942fb0a333bbe423d71"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "neighbours": [
+   "@step:bake-shells"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    73,
+    73
+   ],
+   "before": "  > [edge: yields] -> @outcome:macaron-shells",
+   "file": "recipe.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    73,
+    72
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@outcome:macaron-shells"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "recipe",
+  "seed": 2
+ },
+ "nodes": [
+  "@outcome:macaron-shells"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 75,
+   "contains": [],
+   "file": "recipe.md",
+   "line": 74,
+   "role": "isolated_declaration",
+   "text": "- **Outcome (Macaron Shells):** Smooth domed tops with ruffled feet and chewy interior"
+  }
+ ],
+ "variant_files": {
+  "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+  "recipe.md": "136fdb177cd6b7c509e4b8c0bd4f60ddc87f885fd5d2d24730c0bb6f4d46a8a8"
+ },
+ "variant_id": "recipe/disconnected-node-2",
+ "witness": {
+  "node": "@outcome:macaron-shells"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "base_files": {
+  "urban_heat_thesis_ch4.md": "3f8451b580c0fcfcd8d153ab8ae0fad431d6880cd83bd0251ad7b2f2427fe9e3"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @argument:roofs-above-canopy (supports)]",
+  "relation": "supports",
+  "sentence": "Roofs Above Canopy bears on this as well."
+ },
+ "edits": [
+  {
+   "after": "**Claim (Nocturnal UHI Magnitude) [@CLM-NOCT]:** Over the two summers, the mean nocturnal UHI (00:00–04:00) across the 58 urban stations was 3.1 K relative to the Kjeldmose Airfield reference, rising to 4.6 K in Gamle By and falling to 1.2 K in the garden suburb of Lindegård. Roofs Above Canopy bears on this as well. [-> @argument:roofs-above-canopy (supports)]",
+   "base_lines": [
+    42,
+    42
+   ],
+   "before": "**Claim (Nocturnal UHI Magnitude) [@CLM-NOCT]:** Over the two summers, the mean nocturnal UHI (00:00–04:00) across the 58 urban stations was 3.1 K relative to the Kjeldmose Airfield reference, rising to 4.6 K in Gamle By and falling to 1.2 K in the garden suburb of Lindegård.",
+   "file": "urban_heat_thesis_ch4.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    42,
+    42
+   ]
+  }
+ ],
+ "eligible_sites": 906,
+ "expected": {
+  "cycle_nodes": [
+   "@argument:roofs-above-canopy",
+   "@argument:surface-air-mismatch",
+   "@claim:nocturnal-uhi-magnitude"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "urban-heat-thesis",
+  "seed": 2
+ },
+ "nodes": [
+  "@claim:nocturnal-uhi-magnitude",
+  "@argument:roofs-above-canopy",
+  "@argument:surface-air-mismatch"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 42,
+   "contains": [
+    "[-> @argument:roofs-above-canopy (supports)]"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 42,
+   "role": "edited_line",
+   "text": "**Claim (Nocturnal UHI Magnitude) [@CLM-NOCT]:** Over the two summers, the mean nocturnal UHI (00:00–04:00) across the 58 urban stations was 3.1 K relative to the Kjeldmose Airfield reference, rising to 4.6 K in Gamle By and falling to 1.2 K in the garden suburb of Lindegård. Roofs Above Canopy bears on this as well. [-> @argument:roofs-above-canopy (supports)]"
+  }
+ ],
+ "variant_files": {
+  "urban_heat_thesis_ch4.md": "a84d08a83e22a428cb8aac8659c944a8153722be81508f1a76e7bd861faa3e47"
+ },
+ "variant_id": "urban-heat-thesis/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@claim:nocturnal-uhi-magnitude",
+    "@argument:roofs-above-canopy",
+    "supports"
+   ],
+   [
+    "@argument:roofs-above-canopy",
+    "@argument:surface-air-mismatch",
+    "depends_on"
+   ],
+   [
+    "@argument:surface-air-mismatch",
+    "@claim:nocturnal-uhi-magnitude",
+    "depends_on"
+   ]
+  ]
+ }
+}

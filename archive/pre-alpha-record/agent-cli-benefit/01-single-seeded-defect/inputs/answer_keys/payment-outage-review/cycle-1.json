@@ -1,0 +1,105 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @mitigation:handshake-alerting (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "Handshake Alerting bears on this as well."
+ },
+ "edits": [
+  {
+   "after": "- **Evidence (Proxy Version Pin):** In March 2025 the `ledger` namespace pinned its sidecar proxy to v1.19 while a connection-draining defect was being investigated. Trust-bundle hot reload arrived in v1.21. The pin was never removed, and no other namespace runs below v1.23. Handshake Alerting bears on this as well. [-> @mitigation:handshake-alerting (depends_on)]",
+   "base_lines": [
+    84,
+    84
+   ],
+   "before": "- **Evidence (Proxy Version Pin):** In March 2025 the `ledger` namespace pinned its sidecar proxy to v1.19 while a connection-draining defect was being investigated. Trust-bundle hot reload arrived in v1.21. The pin was never removed, and no other namespace runs below v1.23.",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    84,
+    84
+   ]
+  }
+ ],
+ "eligible_sites": 192,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:bundle-propagation-gap",
+   "@claim:detection-gap",
+   "@claim:trust-bundle-mismatch",
+   "@evidence:proxy-version-pin",
+   "@mitigation:handshake-alerting",
+   "@requirement:failure-mode-detection"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:proxy-version-pin",
+  "@mitigation:handshake-alerting",
+  "@requirement:failure-mode-detection",
+  "@claim:detection-gap",
+  "@claim:trust-bundle-mismatch",
+  "@claim:bundle-propagation-gap"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 84,
+   "contains": [
+    "[-> @mitigation:handshake-alerting (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 84,
+   "role": "edited_line",
+   "text": "- **Evidence (Proxy Version Pin):** In March 2025 the `ledger` namespace pinned its sidecar proxy to v1.19 while a connection-draining defect was being investigated. Trust-bundle hot reload arrived in v1.21. The pin was never removed, and no other namespace runs below v1.23. Handshake Alerting bears on this as well. [-> @mitigation:handshake-alerting (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "13bc93a16dff69472bf3374dd9cccdab121d6d397c49943ffb2c52c8187c46e0"
+ },
+ "variant_id": "payment-outage-review/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@evidence:proxy-version-pin",
+    "@mitigation:handshake-alerting",
+    "depends_on"
+   ],
+   [
+    "@mitigation:handshake-alerting",
+    "@requirement:failure-mode-detection",
+    "satisfies"
+   ],
+   [
+    "@requirement:failure-mode-detection",
+    "@claim:detection-gap",
+    "depends_on"
+   ],
+   [
+    "@claim:detection-gap",
+    "@claim:trust-bundle-mismatch",
+    "depends_on"
+   ],
+   [
+    "@claim:trust-bundle-mismatch",
+    "@claim:bundle-propagation-gap",
+    "depends_on"
+   ],
+   [
+    "@claim:bundle-propagation-gap",
+    "@evidence:proxy-version-pin",
+    "supported_by"
+   ]
+  ]
+ }
+}

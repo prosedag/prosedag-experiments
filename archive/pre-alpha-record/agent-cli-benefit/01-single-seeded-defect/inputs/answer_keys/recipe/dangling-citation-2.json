@@ -1,0 +1,116 @@
+{
+ "base_files": {
+  "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+  "recipe.md": "15da1df1917a572b1cd93caa7da8021d4d40456cbefcd942fb0a333bbe423d71"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    51,
+    54
+   ],
+   "before": "- **Step (Macaronage):** Fold sifted dry mix into meringue until batter falls in a\n  continuous ribbon (figure-8 test passes). [→ @step:sift-dry-mix, @step:whip-meringue]\n  > [edge: enables] -> @step:pipe-rounds\n",
+   "file": "recipe.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    51,
+    50
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "recipe.md",
+    "line": 23,
+    "relation": "feeds",
+    "source": "@step:sift-dry-mix",
+    "target": "@step:macaronage"
+   },
+   {
+    "file": "recipe.md",
+    "line": 41,
+    "relation": "feeds",
+    "source": "@step:whip-meringue",
+    "target": "@step:macaronage"
+   }
+  ],
+  "dangling_refs": [
+   {
+    "file": "recipe.md",
+    "line": 52,
+    "source": "@step:pipe-rounds",
+    "target": "@step:macaronage"
+   }
+  ],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "recipe",
+  "seed": 2
+ },
+ "nodes": [
+  "@step:macaronage",
+  "@step:sift-dry-mix",
+  "@step:whip-meringue",
+  "@step:pipe-rounds"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 51,
+   "contains": [],
+   "file": "recipe.md",
+   "line": 51,
+   "role": "removed_declaration",
+   "text": "- **Step (Pipe Rounds):** Pipe 1.5-inch rounds onto heavy silicone baking sheets,"
+  },
+  {
+   "base_line": 23,
+   "contains": [
+    "@step:macaronage"
+   ],
+   "file": "recipe.md",
+   "line": 23,
+   "role": "dangling_citation",
+   "text": "  > [edge: feeds] -> @step:macaronage"
+  },
+  {
+   "base_line": 41,
+   "contains": [
+    "@step:macaronage"
+   ],
+   "file": "recipe.md",
+   "line": 41,
+   "role": "dangling_citation",
+   "text": "  > [edge: feeds] -> @step:macaronage"
+  },
+  {
+   "base_line": 56,
+   "contains": [
+    "@step:macaronage"
+   ],
+   "file": "recipe.md",
+   "line": 52,
+   "role": "dangling_citation",
+   "text": "  tapping sheet firmly to release trapped air. [→ @step:macaronage]"
+  }
+ ],
+ "variant_files": {
+  "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+  "recipe.md": "56544cc24ca000235633bf02849753d6bb16788edea724000a6e482eda0f552c"
+ },
+ "variant_id": "recipe/dangling-citation-2",
+ "witness": {
+  "removed_id": "@step:macaronage",
+  "targets_as_cited": [
+   "@step:macaronage"
+  ]
+ }
+}

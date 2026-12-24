@@ -1,0 +1,102 @@
+{
+ "base_files": {
+  "config.json": "86f6c8b60ef23fa32a33ec0eb24a656e693a1e98ad826977d866938443e66d45",
+  "postmortem.md": "9f4e5b9f61eb12d17bc0b9bc22e688b0caacc202e764879ba14dd8cdabbc3cdc"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[→ @closure:resilience-guarantee (contributes)]",
+  "relation": "contributes",
+  "sentence": "This should be read with Resilience Guarantee in mind."
+ },
+ "edits": [
+  {
+   "after": "- **Claim (Checkout Outage):** Checkout API returned HTTP 503 to 42% of traffic between 14:10 and 14:45 UTC. This should be read with Resilience Guarantee in mind. [→ @closure:resilience-guarantee (contributes)]",
+   "base_lines": [
+    11,
+    11
+   ],
+   "before": "- **Claim (Checkout Outage):** Checkout API returned HTTP 503 to 42% of traffic between 14:10 and 14:45 UTC.",
+   "file": "postmortem.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    11,
+    11
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@argument:pool-exhaustion",
+   "@argument:retry-amplification",
+   "@argument:slow-third-party",
+   "@claim:checkout-outage",
+   "@closure:resilience-guarantee",
+   "@requirement:circuit-breaker",
+   "@requirement:jittered-backoff"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "postmortem",
+  "seed": 1
+ },
+ "nodes": [
+  "@claim:checkout-outage",
+  "@closure:resilience-guarantee",
+  "@requirement:circuit-breaker",
+  "@argument:slow-third-party",
+  "@argument:pool-exhaustion"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 11,
+   "contains": [
+    "[→ @closure:resilience-guarantee (contributes)]"
+   ],
+   "file": "postmortem.md",
+   "line": 11,
+   "role": "edited_line",
+   "text": "- **Claim (Checkout Outage):** Checkout API returned HTTP 503 to 42% of traffic between 14:10 and 14:45 UTC. This should be read with Resilience Guarantee in mind. [→ @closure:resilience-guarantee (contributes)]"
+  }
+ ],
+ "variant_files": {
+  "config.json": "86f6c8b60ef23fa32a33ec0eb24a656e693a1e98ad826977d866938443e66d45",
+  "postmortem.md": "8b63c0ac083e454555cdcd56e1ef8e3377b733d7387ff4f9e543dbe228fc979d"
+ },
+ "variant_id": "postmortem/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@claim:checkout-outage",
+    "@closure:resilience-guarantee",
+    "contributes"
+   ],
+   [
+    "@closure:resilience-guarantee",
+    "@requirement:circuit-breaker",
+    "validates"
+   ],
+   [
+    "@requirement:circuit-breaker",
+    "@argument:slow-third-party",
+    "hardens"
+   ],
+   [
+    "@argument:slow-third-party",
+    "@argument:pool-exhaustion",
+    "contributes"
+   ],
+   [
+    "@argument:pool-exhaustion",
+    "@claim:checkout-outage",
+    "causes"
+   ]
+  ]
+ }
+}

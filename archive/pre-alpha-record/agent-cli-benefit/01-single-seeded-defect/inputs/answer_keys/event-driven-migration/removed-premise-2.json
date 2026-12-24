@@ -1,0 +1,102 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    32,
+    33
+   ],
+   "before": "**Goal (Decouple Order Domain) [@GOAL-DECOUPLE]:** Split the order lifecycle into independently owned services that communicate through published events, so that no team needs to change another team's code to ship a change to its own part of the lifecycle.\n",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    32,
+    31
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    112,
+    112
+   ],
+   "before": "> [edge: satisfies] -> @GOAL-DECOUPLE",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    110,
+    109
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    300,
+    300
+   ],
+   "before": "> [edge: satisfies] -> @GOAL-DECOUPLE",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    297,
+    296
+   ]
+  }
+ ],
+ "eligible_sites": 32,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "event-driven-migration",
+  "seed": 2
+ },
+ "nodes": [
+  "@goal:decouple-order-domain",
+  "@decision:strangler-fig-migration",
+  "@decision:fulfilment-saga-orchestrator"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 32,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 32,
+   "role": "removed_declaration",
+   "text": "**Goal (Peak Season Scale) [@GOAL-SCALE]:** Sustain 4,000 order writes per minute with headroom for 2x bursts by the Q4 2026 peak, without the booking timeouts seen in 2024."
+  },
+  {
+   "base_line": 112,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 110,
+   "role": "lost_citation",
+   "text": "> [edge: satisfies] -> @GOAL-RELEASE"
+  },
+  {
+   "base_line": 300,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 297,
+   "role": "lost_citation",
+   "text": "> [edge: satisfies] -> @INV-SINGLE-WRITER"
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "5cb7b735c50badd6e5b21ad7a8408a888f522c8fe78c3f2173dfdabd7102f7be"
+ },
+ "variant_id": "event-driven-migration/removed-premise-2",
+ "witness": {
+  "removed_node": "@goal:decouple-order-domain"
+ }
+}

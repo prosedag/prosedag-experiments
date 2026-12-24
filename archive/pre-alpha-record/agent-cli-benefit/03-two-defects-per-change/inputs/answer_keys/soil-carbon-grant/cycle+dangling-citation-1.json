@@ -1,0 +1,352 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @WP4 (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "WP4 Library and Uptake bears on this as well."
+   },
+   "edits": [
+    {
+     "after": "**Requirement [Non-Functional] (Reference Method Traceability) [@REQ-REF]:** All SOC reference values must be produced by a method traceable to ISO 10694 dry combustion in a laboratory accredited for that method. WP4 Library and Uptake bears on this as well. [-> @WP4 (depends_on)]",
+     "base_lines": [
+      72,
+      72
+     ],
+     "before": "**Requirement [Non-Functional] (Reference Method Traceability) [@REQ-REF]:** All SOC reference values must be produced by a method traceable to ISO 10694 dry combustion in a laboratory accredited for that method.",
+     "file": "soil_carbon_grant.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      72,
+      72
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@decision:dry-combustion-reference",
+     "@decision:farm-level-validation",
+     "@decision:stratified-farm-sample",
+     "@decision:wp1-reference-dataset",
+     "@decision:wp2-calibration-models",
+     "@decision:wp3-stock-change-design",
+     "@decision:wp4-library-and-uptake",
+     "@requirement:reference-method-traceability"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:reference-method-traceability",
+    "@decision:wp4-library-and-uptake",
+    "@decision:wp2-calibration-models",
+    "@decision:wp1-reference-dataset",
+    "@decision:dry-combustion-reference"
+   ],
+   "sites": [
+    {
+     "base_line": 72,
+     "contains": [
+      "[-> @WP4 (depends_on)]"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 72,
+     "role": "edited_line",
+     "text": "**Requirement [Non-Functional] (Reference Method Traceability) [@REQ-REF]:** All SOC reference values must be produced by a method traceable to ISO 10694 dry combustion in a laboratory accredited for that method. WP4 Library and Uptake bears on this as well. [-> @WP4 (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@requirement:reference-method-traceability",
+      "@decision:wp4-library-and-uptake",
+      "depends_on"
+     ],
+     [
+      "@decision:wp4-library-and-uptake",
+      "@decision:wp2-calibration-models",
+      "depends_on"
+     ],
+     [
+      "@decision:wp2-calibration-models",
+      "@decision:wp1-reference-dataset",
+      "depends_on"
+     ],
+     [
+      "@decision:wp1-reference-dataset",
+      "@decision:dry-combustion-reference",
+      "depends_on"
+     ],
+     [
+      "@decision:dry-combustion-reference",
+      "@requirement:reference-method-traceability",
+      "satisfies"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      103,
+      103
+     ],
+     "before": "- **Constraint (Field Access Windows):** Cooperative members will permit sampling only after harvest and before drilling (mid-September to late November) and in March on grassland, which confines each campaign to about 13 weeks.",
+     "file": "soil_carbon_grant.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      103,
+      102
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "soil_carbon_grant.md",
+      "line": 178,
+      "relation": "depends_on",
+      "source": "@mitigation:spring-catch-up-window",
+      "target": "@constraint:field-access-windows"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:field-access-windows",
+    "@mitigation:spring-catch-up-window"
+   ],
+   "sites": [
+    {
+     "base_line": 103,
+     "contains": [],
+     "file": "soil_carbon_grant.md",
+     "line": 103,
+     "role": "removed_declaration",
+     "text": "- **Argument (Stratum Balance):** Three farms per cell is the minimum that allows leave-one-farm-out validation within every soil and land-use combination."
+    },
+    {
+     "base_line": 179,
+     "contains": [
+      "@constraint:field-access-windows"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 178,
+     "role": "dangling_citation",
+     "text": "  > [edge: depends_on] -> @constraint:field-access-windows"
+    }
+   ],
+   "witness": {
+    "removed_id": "@constraint:field-access-windows",
+    "targets_as_cited": [
+     "@constraint:field-access-windows"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Goal (Validated Field Protocol) [@GOAL-MAIN]:** By March 2030, deliver an independently validated, openly published protocol that tells a farm adviser whether, and how, in-field spectroscopy can replace laboratory analysis for estimating SOC stocks and their change on Caldera's working farms. This also rests on [-> @evidence:cooperative-cost-survey (depends_on)], through Lab Cost Barrier.",
+   "base_lines": [
+    24,
+    24
+   ],
+   "before": "**Goal (Validated Field Protocol) [@GOAL-MAIN]:** By March 2030, deliver an independently validated, openly published protocol that tells a farm adviser whether, and how, in-field spectroscopy can replace laboratory analysis for estimating SOC stocks and their change on Caldera's working farms.",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    24,
+    24
+   ]
+  },
+  {
+   "after": "**Requirement [Non-Functional] (Reference Method Traceability) [@REQ-REF]:** All SOC reference values must be produced by a method traceable to ISO 10694 dry combustion in a laboratory accredited for that method. WP4 Library and Uptake bears on this as well. [-> @WP4 (depends_on)]",
+   "base_lines": [
+    72,
+    72
+   ],
+   "before": "**Requirement [Non-Functional] (Reference Method Traceability) [@REQ-REF]:** All SOC reference values must be produced by a method traceable to ISO 10694 dry combustion in a laboratory accredited for that method.",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    72,
+    72
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    103,
+    103
+   ],
+   "before": "- **Constraint (Field Access Windows):** Cooperative members will permit sampling only after harvest and before drilling (mid-September to late November) and in March on grassland, which confines each campaign to about 13 weeks.",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    103,
+    102
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:dry-combustion-reference",
+   "@decision:farm-level-validation",
+   "@decision:stratified-farm-sample",
+   "@decision:wp1-reference-dataset",
+   "@decision:wp2-calibration-models",
+   "@decision:wp3-stock-change-design",
+   "@decision:wp4-library-and-uptake",
+   "@requirement:reference-method-traceability"
+  ],
+  "dangling_edges": [
+   {
+    "file": "soil_carbon_grant.md",
+    "line": 178,
+    "relation": "depends_on",
+    "source": "@mitigation:spring-catch-up-window",
+    "target": "@constraint:field-access-windows"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @evidence:cooperative-cost-survey (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @evidence:cooperative-cost-survey (depends_on)], through Lab Cost Barrier.",
+    "shortcut_of": [
+     [
+      "@goal:validated-field-protocol",
+      "@claim:lab-cost-barrier",
+      "supported_by"
+     ],
+     [
+      "@claim:lab-cost-barrier",
+      "@evidence:cooperative-cost-survey",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:lab-cost-barrier"
+   },
+   "edits": [
+    {
+     "after": "**Goal (Validated Field Protocol) [@GOAL-MAIN]:** By March 2030, deliver an independently validated, openly published protocol that tells a farm adviser whether, and how, in-field spectroscopy can replace laboratory analysis for estimating SOC stocks and their change on Caldera's working farms. This also rests on [-> @evidence:cooperative-cost-survey (depends_on)], through Lab Cost Barrier.",
+     "base_lines": [
+      24,
+      24
+     ],
+     "before": "**Goal (Validated Field Protocol) [@GOAL-MAIN]:** By March 2030, deliver an independently validated, openly published protocol that tells a farm adviser whether, and how, in-field spectroscopy can replace laboratory analysis for estimating SOC stocks and their change on Caldera's working farms.",
+     "file": "soil_carbon_grant.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      24,
+      24
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@goal:validated-field-protocol",
+    "@evidence:cooperative-cost-survey"
+   ],
+   "sites": [
+    {
+     "base_line": 24,
+     "contains": [
+      "[-> @evidence:cooperative-cost-survey (depends_on)]"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 24,
+     "role": "edited_line",
+     "text": "**Goal (Validated Field Protocol) [@GOAL-MAIN]:** By March 2030, deliver an independently validated, openly published protocol that tells a farm adviser whether, and how, in-field spectroscopy can replace laboratory analysis for estimating SOC stocks and their change on Caldera's working farms. This also rests on [-> @evidence:cooperative-cost-survey (depends_on)], through Lab Cost Barrier."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "soil-carbon-grant",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:reference-method-traceability",
+  "@decision:wp4-library-and-uptake",
+  "@decision:wp2-calibration-models",
+  "@decision:wp1-reference-dataset",
+  "@decision:dry-combustion-reference",
+  "@constraint:field-access-windows",
+  "@mitigation:spring-catch-up-window",
+  "@goal:validated-field-protocol",
+  "@evidence:cooperative-cost-survey"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 72,
+   "contains": [
+    "[-> @WP4 (depends_on)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 72,
+   "role": "edited_line",
+   "text": "**Requirement [Non-Functional] (Reference Method Traceability) [@REQ-REF]:** All SOC reference values must be produced by a method traceable to ISO 10694 dry combustion in a laboratory accredited for that method. WP4 Library and Uptake bears on this as well. [-> @WP4 (depends_on)]"
+  },
+  {
+   "base_line": 103,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 103,
+   "role": "removed_declaration",
+   "text": "- **Argument (Stratum Balance):** Three farms per cell is the minimum that allows leave-one-farm-out validation within every soil and land-use combination."
+  },
+  {
+   "base_line": 179,
+   "contains": [
+    "@constraint:field-access-windows"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 178,
+   "role": "dangling_citation",
+   "text": "  > [edge: depends_on] -> @constraint:field-access-windows"
+  },
+  {
+   "base_line": 24,
+   "contains": [
+    "[-> @evidence:cooperative-cost-survey (depends_on)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 24,
+   "role": "edited_line",
+   "text": "**Goal (Validated Field Protocol) [@GOAL-MAIN]:** By March 2030, deliver an independently validated, openly published protocol that tells a farm adviser whether, and how, in-field spectroscopy can replace laboratory analysis for estimating SOC stocks and their change on Caldera's working farms. This also rests on [-> @evidence:cooperative-cost-survey (depends_on)], through Lab Cost Barrier."
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "398242c4c1e41c1d0b72c5ccbea164da8f492fde843ba7639c16732d061d1bf7"
+ },
+ "variant_id": "soil-carbon-grant/cycle+dangling-citation-1",
+ "witness": null
+}

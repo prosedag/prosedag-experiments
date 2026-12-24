@@ -1,0 +1,83 @@
+{
+ "base_files": {
+  "hazard_analysis.md": "7a13b1673c5b8497896561876df483cafc45a5f962297ceda4df56664d387551",
+  "human_interaction.md": "b5926426311a898d701f42a861c1af8c6e4aa0c8c01af8adafd2845c3bde2488",
+  "motion_control.md": "e50781ba17db1616ee4c9ccb250934ce4897db4ddea84831a407e286f1f7f72a",
+  "perception.md": "95d4dfda8b1618ab981948d5822401544806fa0a676f797b632ae1fb14b1868f",
+  "safety_case_top.md": "8aac30400102622c5a776c36c029673ec67d51a3e74bde0b6eb386dc6867515b",
+  "verification_evidence.md": "56e30e76b895999bd44de24b241f9426fff0513600dc215611c25e9c2d30bf6a"
+ },
+ "config_file": null,
+ "detail": {
+  "kind": "token",
+  "original_token": "hazard_analysis.md#@SR-04"
+ },
+ "edits": [
+  {
+   "after": "**Decision (Safety Controller Split) [@D-SPLIT]:** All safety functions run on a dedicated two-channel safety controller, physically separate from the navigation computer. The navigation computer sends a requested velocity; the safety controller applies the speed limits, monitors wheel speed on independent encoders, and owns the stop outputs to drives and brakes. [-> hazard_analysis.md#@SA-04 (satisfies)]",
+   "base_lines": [
+    11,
+    11
+   ],
+   "before": "**Decision (Safety Controller Split) [@D-SPLIT]:** All safety functions run on a dedicated two-channel safety controller, physically separate from the navigation computer. The navigation computer sends a requested velocity; the safety controller applies the speed limits, monitors wheel speed on independent encoders, and owns the stop outputs to drives and brakes. [-> hazard_analysis.md#@SR-04 (satisfies)]",
+   "file": "motion_control.md",
+   "kind": "break_target",
+   "variant_lines": [
+    11,
+    11
+   ]
+  }
+ ],
+ "eligible_sites": 59,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "motion_control.md",
+    "line": 11,
+    "relation": "satisfies",
+    "source": "@decision:safety-controller-split",
+    "target": "hazard_analysis.md#@SA-04"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "broken-cross-file-citation",
+  "document": "robot-safety-case",
+  "seed": 2
+ },
+ "nodes": [
+  "@decision:safety-controller-split",
+  "@requirement:stop-integrity"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 11,
+   "contains": [
+    "hazard_analysis.md#@SA-04"
+   ],
+   "file": "motion_control.md",
+   "line": 11,
+   "role": "broken_citation",
+   "text": "**Decision (Safety Controller Split) [@D-SPLIT]:** All safety functions run on a dedicated two-channel safety controller, physically separate from the navigation computer. The navigation computer sends a requested velocity; the safety controller applies the speed limits, monitors wheel speed on independent encoders, and owns the stop outputs to drives and brakes. [-> hazard_analysis.md#@SA-04 (satisfies)]"
+  }
+ ],
+ "variant_files": {
+  "hazard_analysis.md": "7a13b1673c5b8497896561876df483cafc45a5f962297ceda4df56664d387551",
+  "human_interaction.md": "b5926426311a898d701f42a861c1af8c6e4aa0c8c01af8adafd2845c3bde2488",
+  "motion_control.md": "7c7ad766524b025e2e16a9d81c67c7832f4b4c8ab856a607788861c4bc8aeb94",
+  "perception.md": "95d4dfda8b1618ab981948d5822401544806fa0a676f797b632ae1fb14b1868f",
+  "safety_case_top.md": "8aac30400102622c5a776c36c029673ec67d51a3e74bde0b6eb386dc6867515b",
+  "verification_evidence.md": "56e30e76b895999bd44de24b241f9426fff0513600dc215611c25e9c2d30bf6a"
+ },
+ "variant_id": "robot-safety-case/broken-cross-file-citation-2",
+ "witness": {
+  "broken_token": "hazard_analysis.md#@SA-04",
+  "file": "motion_control.md",
+  "intended_id": "@requirement:stop-integrity",
+  "line": 11
+ }
+}

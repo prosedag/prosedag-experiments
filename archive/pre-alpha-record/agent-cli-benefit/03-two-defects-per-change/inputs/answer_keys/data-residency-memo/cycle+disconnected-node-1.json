@@ -1,0 +1,307 @@
+{
+ "base_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @REQ-REID-TEST (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It holds only as long as Re-identification Test Passed does."
+   },
+   "edits": [
+    {
+     "after": "- **Constraint (Aggregate Export Rules) [@CON-EXPORT]:** Exported aggregates must cover cohorts of at least 50 distinct end users, must carry no row-level or user-level identifiers, and must be computed in the EU before export. It holds only as long as Re-identification Test Passed does. [-> @REQ-REID-TEST (depends_on)]",
+     "base_lines": [
+      139,
+      139
+     ],
+     "before": "- **Constraint (Aggregate Export Rules) [@CON-EXPORT]:** Exported aggregates must cover cohorts of at least 50 distinct end users, must carry no row-level or user-level identifiers, and must be computed in the EU before export.",
+     "file": "data_residency_memo.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      139,
+      139
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@constraint:aggregate-export-rules",
+     "@mitigation:cohort-floor-and-noise",
+     "@requirement:re-identification-test-passed",
+     "@risk:re-identification-via-aggregates"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:aggregate-export-rules",
+    "@requirement:re-identification-test-passed",
+    "@risk:re-identification-via-aggregates",
+    "@mitigation:cohort-floor-and-noise"
+   ],
+   "sites": [
+    {
+     "base_line": 139,
+     "contains": [
+      "[-> @REQ-REID-TEST (depends_on)]"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 139,
+     "role": "edited_line",
+     "text": "- **Constraint (Aggregate Export Rules) [@CON-EXPORT]:** Exported aggregates must cover cohorts of at least 50 distinct end users, must carry no row-level or user-level identifiers, and must be computed in the EU before export. It holds only as long as Re-identification Test Passed does. [-> @REQ-REID-TEST (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@constraint:aggregate-export-rules",
+      "@requirement:re-identification-test-passed",
+      "depends_on"
+     ],
+     [
+      "@requirement:re-identification-test-passed",
+      "@risk:re-identification-via-aggregates",
+      "mitigates"
+     ],
+     [
+      "@risk:re-identification-via-aggregates",
+      "@mitigation:cohort-floor-and-noise",
+      "mitigated_by"
+     ],
+     [
+      "@mitigation:cohort-floor-and-noise",
+      "@constraint:aggregate-export-rules",
+      "implements"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@constraint:customer-dpa-commitments"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@constraint:customer-dpa-commitments"
+    ]
+   },
+   "edits": [
+    {
+     "after": "**Constraint (Customer DPA Commitments) [@CON-DPA]:** Our signed pilot agreements bind us independently of the statutory rules, and a breach would be both a contract breach and a breach of our processor obligations.",
+     "base_lines": [
+      76,
+      76
+     ],
+     "before": "**Constraint (Customer DPA Commitments) [@CON-DPA]:** Our signed pilot agreements bind us independently of the statutory rules, and a breach would be both a contract breach and a breach of our processor obligations. [-> @EV-CONTRACTS (supported_by)]",
+     "file": "data_residency_memo.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      76,
+      76
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@evidence:pilot-contract-review"
+    ]
+   },
+   "nodes": [
+    "@evidence:pilot-contract-review"
+   ],
+   "sites": [
+    {
+     "base_line": 50,
+     "contains": [],
+     "file": "data_residency_memo.md",
+     "line": 50,
+     "role": "isolated_declaration",
+     "text": "**Evidence (Pilot Contract Review) [@EV-CONTRACTS]:** Of the 40 signed pilot data processing agreements, 11 require that customer personal data be processed and stored only within the EEA, and all 40 require 30 days' notice of any new sub-processor with a right to object."
+    }
+   ],
+   "witness": {
+    "node": "@evidence:pilot-contract-review"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Constraint (Customer DPA Commitments) [@CON-DPA]:** Our signed pilot agreements bind us independently of the statutory rules, and a breach would be both a contract breach and a breach of our processor obligations.",
+   "base_lines": [
+    76,
+    76
+   ],
+   "before": "**Constraint (Customer DPA Commitments) [@CON-DPA]:** Our signed pilot agreements bind us independently of the statutory rules, and a breach would be both a contract breach and a breach of our processor obligations. [-> @EV-CONTRACTS (supported_by)]",
+   "file": "data_residency_memo.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    76,
+    76
+   ]
+  },
+  {
+   "after": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)] This also rests on [-> @EV-AUDIT (supported_by)], through Events Are Personal Data.",
+   "base_lines": [
+    85,
+    85
+   ],
+   "before": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)]",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    85,
+    85
+   ]
+  },
+  {
+   "after": "- **Constraint (Aggregate Export Rules) [@CON-EXPORT]:** Exported aggregates must cover cohorts of at least 50 distinct end users, must carry no row-level or user-level identifiers, and must be computed in the EU before export. It holds only as long as Re-identification Test Passed does. [-> @REQ-REID-TEST (depends_on)]",
+   "base_lines": [
+    139,
+    139
+   ],
+   "before": "- **Constraint (Aggregate Export Rules) [@CON-EXPORT]:** Exported aggregates must cover cohorts of at least 50 distinct end users, must carry no row-level or user-level identifiers, and must be computed in the EU before export.",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    139,
+    139
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@constraint:aggregate-export-rules",
+   "@mitigation:cohort-floor-and-noise",
+   "@requirement:re-identification-test-passed",
+   "@risk:re-identification-via-aggregates"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@evidence:pilot-contract-review"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @EV-AUDIT (supported_by)]",
+    "relation": "supported_by",
+    "sentence": "This also rests on [-> @EV-AUDIT (supported_by)], through Events Are Personal Data.",
+    "shortcut_of": [
+     [
+      "@claim:pipeline-is-a-transfer",
+      "@claim:events-are-personal-data",
+      "depends_on"
+     ],
+     [
+      "@claim:events-are-personal-data",
+      "@evidence:event-payload-audit",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:events-are-personal-data"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)] This also rests on [-> @EV-AUDIT (supported_by)], through Events Are Personal Data.",
+     "base_lines": [
+      85,
+      85
+     ],
+     "before": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)]",
+     "file": "data_residency_memo.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      85,
+      85
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:pipeline-is-a-transfer",
+    "@evidence:event-payload-audit"
+   ],
+   "sites": [
+    {
+     "base_line": 85,
+     "contains": [
+      "[-> @EV-AUDIT (supported_by)]"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 85,
+     "role": "edited_line",
+     "text": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)] This also rests on [-> @EV-AUDIT (supported_by)], through Events Are Personal Data."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "data-residency-memo",
+  "seed": 1
+ },
+ "nodes": [
+  "@constraint:aggregate-export-rules",
+  "@requirement:re-identification-test-passed",
+  "@risk:re-identification-via-aggregates",
+  "@mitigation:cohort-floor-and-noise",
+  "@evidence:pilot-contract-review",
+  "@claim:pipeline-is-a-transfer",
+  "@evidence:event-payload-audit"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 139,
+   "contains": [
+    "[-> @REQ-REID-TEST (depends_on)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 139,
+   "role": "edited_line",
+   "text": "- **Constraint (Aggregate Export Rules) [@CON-EXPORT]:** Exported aggregates must cover cohorts of at least 50 distinct end users, must carry no row-level or user-level identifiers, and must be computed in the EU before export. It holds only as long as Re-identification Test Passed does. [-> @REQ-REID-TEST (depends_on)]"
+  },
+  {
+   "base_line": 50,
+   "contains": [],
+   "file": "data_residency_memo.md",
+   "line": 50,
+   "role": "isolated_declaration",
+   "text": "**Evidence (Pilot Contract Review) [@EV-CONTRACTS]:** Of the 40 signed pilot data processing agreements, 11 require that customer personal data be processed and stored only within the EEA, and all 40 require 30 days' notice of any new sub-processor with a right to object."
+  },
+  {
+   "base_line": 85,
+   "contains": [
+    "[-> @EV-AUDIT (supported_by)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 85,
+   "role": "edited_line",
+   "text": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)] This also rests on [-> @EV-AUDIT (supported_by)], through Events Are Personal Data."
+  }
+ ],
+ "variant_files": {
+  "data_residency_memo.md": "c7a24ab3ba5b56aff5578775f13509a7e28b74244980932569e65b757f441c68"
+ },
+ "variant_id": "data-residency-memo/cycle+disconnected-node-1",
+ "witness": null
+}

@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "config.json": "ce5ae83ba65b104aa335a9e27dfa7f246bcf39451dc9d54c9d1b696e7bd0845d",
+  "policy_memo.md": "c9cc737d6edb36dfef5632a142fc67a61ca2da23e388623649f584d7fe91cfc0"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[→ @OQ-CAP.1 (challenges)]",
+  "relation": "challenges",
+  "sentence": "Grid Interconnection Delays bears on this as well."
+ },
+ "edits": [
+  {
+   "after": "  reduce per-mile energy expenditure by 58% compared to commercial diesel. Grid Interconnection Delays bears on this as well. [→ @OQ-CAP.1 (challenges)]",
+   "base_lines": [
+    22,
+    22
+   ],
+   "before": "  reduce per-mile energy expenditure by 58% compared to commercial diesel.",
+   "file": "policy_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    22,
+    22
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [
+   "@argument:fuel-cost-savings",
+   "@claim:operating-cost-parity",
+   "@sub-question:grid-interconnection-delays"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "policy-memo",
+  "seed": 1
+ },
+ "nodes": [
+  "@argument:fuel-cost-savings",
+  "@sub-question:grid-interconnection-delays",
+  "@claim:operating-cost-parity"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 22,
+   "contains": [
+    "[→ @OQ-CAP.1 (challenges)]"
+   ],
+   "file": "policy_memo.md",
+   "line": 22,
+   "role": "edited_line",
+   "text": "  reduce per-mile energy expenditure by 58% compared to commercial diesel. Grid Interconnection Delays bears on this as well. [→ @OQ-CAP.1 (challenges)]"
+  }
+ ],
+ "variant_files": {
+  "config.json": "ce5ae83ba65b104aa335a9e27dfa7f246bcf39451dc9d54c9d1b696e7bd0845d",
+  "policy_memo.md": "f818cac91e74c8804933f5e17af833c40a552ef55ae4f374eb9b98c4cf598b40"
+ },
+ "variant_id": "policy-memo/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@argument:fuel-cost-savings",
+    "@sub-question:grid-interconnection-delays",
+    "challenges"
+   ],
+   [
+    "@sub-question:grid-interconnection-delays",
+    "@claim:operating-cost-parity",
+    "challenges"
+   ],
+   [
+    "@claim:operating-cost-parity",
+    "@argument:fuel-cost-savings",
+    "supported_by"
+   ]
+  ]
+ }
+}

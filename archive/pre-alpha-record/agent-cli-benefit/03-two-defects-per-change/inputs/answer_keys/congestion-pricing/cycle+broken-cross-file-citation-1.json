@@ -1,0 +1,341 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @RISK-REGRESSIVE (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "Regressive Burden bears on this as well."
+   },
+   "edits": [
+    {
+     "after": "- **Evidence (Peer City Outturn):** Published outturn from three comparable mid-sized port cities with cordon charges gives short-run elasticities between −0.28 and −0.45, with a median of −0.36. Regressive Burden bears on this as well. [-> @RISK-REGRESSIVE (depends_on)]",
+     "base_lines": [
+      20,
+      20
+     ],
+     "before": "- **Evidence (Peer City Outturn):** Published outturn from three comparable mid-sized port cities with cordon charges gives short-run elasticities between −0.28 and −0.45, with a median of −0.36.",
+     "file": "traffic_model.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      20,
+      20
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:charge-response-curve",
+     "@claim:elasticity-assumption",
+     "@decision:charge-level",
+     "@evidence:peer-city-outturn",
+     "@risk:regressive-burden"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@evidence:peer-city-outturn",
+    "@risk:regressive-burden",
+    "@decision:charge-level",
+    "@claim:charge-response-curve",
+    "@claim:elasticity-assumption"
+   ],
+   "sites": [
+    {
+     "base_line": 20,
+     "contains": [
+      "[-> @RISK-REGRESSIVE (depends_on)]"
+     ],
+     "file": "traffic_model.md",
+     "line": 20,
+     "role": "edited_line",
+     "text": "- **Evidence (Peer City Outturn):** Published outturn from three comparable mid-sized port cities with cordon charges gives short-run elasticities between −0.28 and −0.45, with a median of −0.36. Regressive Burden bears on this as well. [-> @RISK-REGRESSIVE (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@evidence:peer-city-outturn",
+      "@risk:regressive-burden",
+      "depends_on"
+     ],
+     [
+      "@risk:regressive-burden",
+      "@decision:charge-level",
+      "threatens"
+     ],
+     [
+      "@decision:charge-level",
+      "@claim:charge-response-curve",
+      "depends_on"
+     ],
+     [
+      "@claim:charge-response-curve",
+      "@claim:elasticity-assumption",
+      "depends_on"
+     ],
+     [
+      "@claim:elasticity-assumption",
+      "@evidence:peer-city-outturn",
+      "supported_by"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "@DEC-ZONE"
+   },
+   "edits": [
+    {
+     "after": "> [edge: implements] -> @ZEC-ZONE",
+     "base_lines": [
+      52,
+      52
+     ],
+     "before": "> [edge: implements] -> @DEC-ZONE",
+     "file": "implementation_plan.md",
+     "kind": "break_target",
+     "variant_lines": [
+      52,
+      52
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "implementation_plan.md",
+      "line": 52,
+      "relation": "implements",
+      "source": "@requirement:camera-enforcement-network",
+      "target": "@ZEC-ZONE"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:camera-enforcement-network",
+    "@decision:charge-zone-boundary"
+   ],
+   "sites": [
+    {
+     "base_line": 52,
+     "contains": [
+      "@ZEC-ZONE"
+     ],
+     "file": "implementation_plan.md",
+     "line": 52,
+     "role": "broken_citation",
+     "text": "> [edge: implements] -> @ZEC-ZONE"
+    }
+   ],
+   "witness": {
+    "broken_token": "@ZEC-ZONE",
+    "file": "implementation_plan.md",
+    "intended_id": "@decision:charge-zone-boundary",
+    "line": 52
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "> [edge: implements] -> @ZEC-ZONE",
+   "base_lines": [
+    52,
+    52
+   ],
+   "before": "> [edge: implements] -> @DEC-ZONE",
+   "file": "implementation_plan.md",
+   "kind": "break_target",
+   "variant_lines": [
+    52,
+    52
+   ]
+  },
+  {
+   "after": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone. This also rests on [-> @DEC-EXEMPT (depends_on)], through Gross Revenue Estimate.",
+   "base_lines": [
+    14,
+    14
+   ],
+   "before": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone.",
+   "file": "revenue_use.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    14,
+    14
+   ]
+  },
+  {
+   "after": "- **Evidence (Peer City Outturn):** Published outturn from three comparable mid-sized port cities with cordon charges gives short-run elasticities between −0.28 and −0.45, with a median of −0.36. Regressive Burden bears on this as well. [-> @RISK-REGRESSIVE (depends_on)]",
+   "base_lines": [
+    20,
+    20
+   ],
+   "before": "- **Evidence (Peer City Outturn):** Published outturn from three comparable mid-sized port cities with cordon charges gives short-run elasticities between −0.28 and −0.45, with a median of −0.36.",
+   "file": "traffic_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    20,
+    20
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:charge-response-curve",
+   "@claim:elasticity-assumption",
+   "@decision:charge-level",
+   "@evidence:peer-city-outturn",
+   "@risk:regressive-burden"
+  ],
+  "dangling_edges": [
+   {
+    "file": "implementation_plan.md",
+    "line": 52,
+    "relation": "implements",
+    "source": "@requirement:camera-enforcement-network",
+    "target": "@ZEC-ZONE"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @DEC-EXEMPT (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @DEC-EXEMPT (depends_on)], through Gross Revenue Estimate.",
+    "shortcut_of": [
+     [
+      "@claim:net-revenue-forecast",
+      "@claim:gross-revenue-estimate",
+      "depends_on"
+     ],
+     [
+      "@claim:gross-revenue-estimate",
+      "@decision:exemption-package",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:gross-revenue-estimate"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone. This also rests on [-> @DEC-EXEMPT (depends_on)], through Gross Revenue Estimate.",
+     "base_lines": [
+      14,
+      14
+     ],
+     "before": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone.",
+     "file": "revenue_use.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      14,
+      14
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:net-revenue-forecast",
+    "@decision:exemption-package"
+   ],
+   "sites": [
+    {
+     "base_line": 14,
+     "contains": [
+      "[-> @DEC-EXEMPT (depends_on)]"
+     ],
+     "file": "revenue_use.md",
+     "line": 14,
+     "role": "edited_line",
+     "text": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone. This also rests on [-> @DEC-EXEMPT (depends_on)], through Gross Revenue Estimate."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+broken-cross-file-citation",
+  "document": "congestion-pricing",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:peer-city-outturn",
+  "@risk:regressive-burden",
+  "@decision:charge-level",
+  "@claim:charge-response-curve",
+  "@claim:elasticity-assumption",
+  "@requirement:camera-enforcement-network",
+  "@decision:charge-zone-boundary",
+  "@claim:net-revenue-forecast",
+  "@decision:exemption-package"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 20,
+   "contains": [
+    "[-> @RISK-REGRESSIVE (depends_on)]"
+   ],
+   "file": "traffic_model.md",
+   "line": 20,
+   "role": "edited_line",
+   "text": "- **Evidence (Peer City Outturn):** Published outturn from three comparable mid-sized port cities with cordon charges gives short-run elasticities between −0.28 and −0.45, with a median of −0.36. Regressive Burden bears on this as well. [-> @RISK-REGRESSIVE (depends_on)]"
+  },
+  {
+   "base_line": 52,
+   "contains": [
+    "@ZEC-ZONE"
+   ],
+   "file": "implementation_plan.md",
+   "line": 52,
+   "role": "broken_citation",
+   "text": "> [edge: implements] -> @ZEC-ZONE"
+  },
+  {
+   "base_line": 14,
+   "contains": [
+    "[-> @DEC-EXEMPT (depends_on)]"
+   ],
+   "file": "revenue_use.md",
+   "line": 14,
+   "role": "edited_line",
+   "text": "**Claim (Net Revenue Forecast) [@CLM-NET-REV]:** Net revenue in the first full year is forecast at $30.5 million: gross charges of $46.2 million, less $11.8 million in operating costs and $3.9 million in discounts forgone. This also rests on [-> @DEC-EXEMPT (depends_on)], through Gross Revenue Estimate."
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "4beee21960585e4c5582a62f0427a61cca321eebcc034af555d5f76f0c675451",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "86387438907e841fe480130c30dca467a7533c2a30c8765b5a46482e2414c59c",
+  "traffic_model.md": "38d8c0591cb9e0ab2322077f56e9af7f3343c314f8a073cf9fa68f461c345cba"
+ },
+ "variant_id": "congestion-pricing/cycle+broken-cross-file-citation-1",
+ "witness": null
+}

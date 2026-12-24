@@ -1,0 +1,91 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @requirement:normal-liver-tests (satisfies)]",
+  "relation": "satisfies",
+  "sentence": "Normal Liver Tests bears on this as well."
+ },
+ "edits": [
+  {
+   "after": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)] Normal Liver Tests bears on this as well. [-> @requirement:normal-liver-tests (satisfies)]",
+   "base_lines": [
+    162,
+    162
+   ],
+   "before": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    162,
+    162
+   ]
+  }
+ ],
+ "eligible_sites": 306,
+ "expected": {
+  "cycle_nodes": [
+   "@mitigation:liver-test-schedule",
+   "@requirement:hepatic-stopping-rule",
+   "@requirement:normal-liver-tests",
+   "@risk:top-dose-liver-injury"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:hepatic-stopping-rule",
+  "@requirement:normal-liver-tests",
+  "@risk:top-dose-liver-injury",
+  "@mitigation:liver-test-schedule"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 162,
+   "contains": [
+    "[-> @requirement:normal-liver-tests (satisfies)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 162,
+   "role": "edited_line",
+   "text": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)] Normal Liver Tests bears on this as well. [-> @requirement:normal-liver-tests (satisfies)]"
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "680cb74b1b5f1875115ebea61b9823bdb0aa18b0abd2a50d988c106611e03455"
+ },
+ "variant_id": "trial-protocol-rationale/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@requirement:hepatic-stopping-rule",
+    "@requirement:normal-liver-tests",
+    "satisfies"
+   ],
+   [
+    "@requirement:normal-liver-tests",
+    "@risk:top-dose-liver-injury",
+    "mitigates"
+   ],
+   [
+    "@risk:top-dose-liver-injury",
+    "@mitigation:liver-test-schedule",
+    "mitigated_by"
+   ],
+   [
+    "@mitigation:liver-test-schedule",
+    "@requirement:hepatic-stopping-rule",
+    "satisfies"
+   ]
+  ]
+ }
+}

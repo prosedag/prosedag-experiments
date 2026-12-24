@@ -1,0 +1,78 @@
+{
+ "containment_edges": [],
+ "document": "workspace",
+ "edges": [
+  [
+   "@decision:local-jwks-cache",
+   "@requirement:key-rotation"
+  ],
+  [
+   "@mitigation:webhook-invalidation",
+   "@risk:stale-keys"
+  ],
+  [
+   "@requirement:tenant-isolation",
+   "@invariant:jwt-schema"
+  ],
+  [
+   "@risk:stale-keys",
+   "@decision:local-jwks-cache"
+  ],
+  [
+   "@scope:token-lifetime",
+   "@invariant:jwt-schema"
+  ]
+ ],
+ "nodes": {
+  "@decision:local-jwks-cache": {
+   "aliases": [],
+   "file": "billing_service.md",
+   "line": 15,
+   "topic": "local-jwks-cache",
+   "type": "Decision"
+  },
+  "@invariant:jwt-schema": {
+   "aliases": [],
+   "file": "auth_service.md",
+   "line": 11,
+   "topic": "jwt-schema",
+   "type": "Invariant"
+  },
+  "@mitigation:webhook-invalidation": {
+   "aliases": [],
+   "file": "billing_service.md",
+   "line": 23,
+   "topic": "webhook-invalidation",
+   "type": "Mitigation"
+  },
+  "@requirement:key-rotation": {
+   "aliases": [],
+   "file": "auth_service.md",
+   "line": 13,
+   "topic": "key-rotation",
+   "type": "Requirement"
+  },
+  "@requirement:tenant-isolation": {
+   "aliases": [],
+   "file": "billing_service.md",
+   "line": 11,
+   "topic": "tenant-isolation",
+   "type": "Requirement"
+  },
+  "@risk:stale-keys": {
+   "aliases": [],
+   "file": "billing_service.md",
+   "line": 19,
+   "topic": "stale-keys",
+   "type": "Risk"
+  },
+  "@scope:token-lifetime": {
+   "aliases": [],
+   "file": "auth_service.md",
+   "line": 15,
+   "topic": "token-lifetime",
+   "type": "Scope"
+  }
+ },
+ "schema_version": 3
+}

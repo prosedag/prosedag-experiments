@@ -1,0 +1,333 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      54,
+      54
+     ],
+     "before": "- **Evidence (Pilot Field Spectra) [@EV-PILOT]:** In our 2025 pilot (CNRF seed grant SG-25-117), 180 cores from 6 Fenwold farms gave a root mean square error of 0.21% SOC when scanned dry in the laboratory and 0.42% SOC when the same locations were scanned in the field with the same vis-NIR instrument.",
+     "file": "soil_carbon_grant.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      54,
+      53
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "soil_carbon_grant.md",
+      "line": 58,
+      "relation": "depends_on",
+      "source": "@evidence:epo-pilot-result",
+      "target": "@EV-PILOT"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@evidence:pilot-field-spectra",
+    "@evidence:epo-pilot-result"
+   ],
+   "sites": [
+    {
+     "base_line": 54,
+     "contains": [],
+     "file": "soil_carbon_grant.md",
+     "line": 54,
+     "role": "removed_declaration",
+     "text": "- **Evidence (Literature Synthesis):** Of 64 peer-reviewed studies of portable vis-NIR or MIR for SOC published 2015 to 2026, 51 report laboratory scans only, 11 report field scans on fewer than 300 samples, and 2 report field scans at larger scale, both funded by instrument manufacturers."
+    },
+    {
+     "base_line": 59,
+     "contains": [
+      "@EV-PILOT"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 58,
+     "role": "dangling_citation",
+     "text": "- **Evidence (EPO Pilot Result):** Applying external parameter orthogonalisation (EPO), learned from 40 paired scans, to the pilot field spectra reduced the field error from 0.42% to 0.27% SOC. [-> @EV-PILOT (depends_on)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@evidence:pilot-field-spectra",
+    "targets_as_cited": [
+     "@EV-PILOT"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@claim:threshold-rationale",
+    "@decision:wp2-calibration-models"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@claim:threshold-rationale",
+     "@decision:wp2-calibration-models"
+    ]
+   },
+   "edits": [
+    {
+     "after": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation.",
+     "base_lines": [
+      115,
+      115
+     ],
+     "before": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation. [-> @CLM-THRESH (depends_on)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      114,
+      114
+     ]
+    },
+    {
+     "after": "**Decision (WP2 Calibration Models) [@WP2]:** WP2 builds and validates the calibration models for both instruments, reporting accuracy against the threshold per region and land use (deliverable D2.2, month 30). [-> @WP1 (depends_on); @DEC-EPO (depends_on); @DEC-VALID (depends_on); @DEC-INSTR (depends_on); @AIM-1 (implements)]",
+     "base_lines": [
+      155,
+      155
+     ],
+     "before": "**Decision (WP2 Calibration Models) [@WP2]:** WP2 builds and validates the calibration models for both instruments, reporting accuracy against the threshold per region and land use (deliverable D2.2, month 30). [-> @WP1 (depends_on); @DEC-EPO (depends_on); @DEC-VALID (depends_on); @DEC-THRESH (depends_on); @DEC-INSTR (depends_on); @AIM-1 (implements)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      154,
+      154
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@decision:accuracy-threshold"
+    ]
+   },
+   "nodes": [
+    "@decision:accuracy-threshold"
+   ],
+   "sites": [
+    {
+     "base_line": 115,
+     "contains": [],
+     "file": "soil_carbon_grant.md",
+     "line": 114,
+     "role": "isolated_declaration",
+     "text": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation."
+    }
+   ],
+   "witness": {
+    "node": "@decision:accuracy-threshold"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    54,
+    54
+   ],
+   "before": "- **Evidence (Pilot Field Spectra) [@EV-PILOT]:** In our 2025 pilot (CNRF seed grant SG-25-117), 180 cores from 6 Fenwold farms gave a root mean square error of 0.21% SOC when scanned dry in the laboratory and 0.42% SOC when the same locations were scanned in the field with the same vis-NIR instrument.",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    54,
+    53
+   ]
+  },
+  {
+   "after": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation.",
+   "base_lines": [
+    115,
+    115
+   ],
+   "before": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation. [-> @CLM-THRESH (depends_on)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    114,
+    114
+   ]
+  },
+  {
+   "after": "**Decision (WP2 Calibration Models) [@WP2]:** WP2 builds and validates the calibration models for both instruments, reporting accuracy against the threshold per region and land use (deliverable D2.2, month 30). [-> @WP1 (depends_on); @DEC-EPO (depends_on); @DEC-VALID (depends_on); @DEC-INSTR (depends_on); @AIM-1 (implements)]",
+   "base_lines": [
+    155,
+    155
+   ],
+   "before": "**Decision (WP2 Calibration Models) [@WP2]:** WP2 builds and validates the calibration models for both instruments, reporting accuracy against the threshold per region and land use (deliverable D2.2, month 30). [-> @WP1 (depends_on); @DEC-EPO (depends_on); @DEC-VALID (depends_on); @DEC-THRESH (depends_on); @DEC-INSTR (depends_on); @AIM-1 (implements)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    154,
+    154
+   ]
+  },
+  {
+   "after": "- **Mitigation (Reserve Farm Panel):** The cooperative has identified a reserve farm for each of the twelve cells, which will be enrolled and briefed in year 1. [-> @risk:farm-withdrawal (mitigates)] This also rests on [-> @DEC-SAMPLE (depends_on)], through Farm Withdrawal.",
+   "base_lines": [
+    173,
+    173
+   ],
+   "before": "- **Mitigation (Reserve Farm Panel):** The cooperative has identified a reserve farm for each of the twelve cells, which will be enrolled and briefed in year 1. [-> @risk:farm-withdrawal (mitigates)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    172,
+    172
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "soil_carbon_grant.md",
+    "line": 58,
+    "relation": "depends_on",
+    "source": "@evidence:epo-pilot-result",
+    "target": "@EV-PILOT"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@decision:accuracy-threshold"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @DEC-SAMPLE (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @DEC-SAMPLE (depends_on)], through Farm Withdrawal.",
+    "shortcut_of": [
+     [
+      "@mitigation:reserve-farm-panel",
+      "@risk:farm-withdrawal",
+      "mitigates"
+     ],
+     [
+      "@risk:farm-withdrawal",
+      "@decision:stratified-farm-sample",
+      "threatens"
+     ]
+    ],
+    "through": "@risk:farm-withdrawal"
+   },
+   "edits": [
+    {
+     "after": "- **Mitigation (Reserve Farm Panel):** The cooperative has identified a reserve farm for each of the twelve cells, which will be enrolled and briefed in year 1. [-> @risk:farm-withdrawal (mitigates)] This also rests on [-> @DEC-SAMPLE (depends_on)], through Farm Withdrawal.",
+     "base_lines": [
+      173,
+      173
+     ],
+     "before": "- **Mitigation (Reserve Farm Panel):** The cooperative has identified a reserve farm for each of the twelve cells, which will be enrolled and briefed in year 1. [-> @risk:farm-withdrawal (mitigates)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      172,
+      172
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:reserve-farm-panel",
+    "@decision:stratified-farm-sample"
+   ],
+   "sites": [
+    {
+     "base_line": 173,
+     "contains": [
+      "[-> @DEC-SAMPLE (depends_on)]"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 172,
+     "role": "edited_line",
+     "text": "- **Mitigation (Reserve Farm Panel):** The cooperative has identified a reserve farm for each of the twelve cells, which will be enrolled and briefed in year 1. [-> @risk:farm-withdrawal (mitigates)] This also rests on [-> @DEC-SAMPLE (depends_on)], through Farm Withdrawal."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "soil-carbon-grant",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:pilot-field-spectra",
+  "@evidence:epo-pilot-result",
+  "@decision:accuracy-threshold",
+  "@mitigation:reserve-farm-panel",
+  "@decision:stratified-farm-sample"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 54,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 54,
+   "role": "removed_declaration",
+   "text": "- **Evidence (Literature Synthesis):** Of 64 peer-reviewed studies of portable vis-NIR or MIR for SOC published 2015 to 2026, 51 report laboratory scans only, 11 report field scans on fewer than 300 samples, and 2 report field scans at larger scale, both funded by instrument manufacturers."
+  },
+  {
+   "base_line": 59,
+   "contains": [
+    "@EV-PILOT"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 58,
+   "role": "dangling_citation",
+   "text": "- **Evidence (EPO Pilot Result):** Applying external parameter orthogonalisation (EPO), learned from 40 paired scans, to the pilot field spectra reduced the field error from 0.42% to 0.27% SOC. [-> @EV-PILOT (depends_on)]"
+  },
+  {
+   "base_line": 115,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 114,
+   "role": "isolated_declaration",
+   "text": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation."
+  },
+  {
+   "base_line": 173,
+   "contains": [
+    "[-> @DEC-SAMPLE (depends_on)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 172,
+   "role": "edited_line",
+   "text": "- **Mitigation (Reserve Farm Panel):** The cooperative has identified a reserve farm for each of the twelve cells, which will be enrolled and briefed in year 1. [-> @risk:farm-withdrawal (mitigates)] This also rests on [-> @DEC-SAMPLE (depends_on)], through Farm Withdrawal."
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "36d1cf24368b1031afdc2945d2f697ea47d9cb97e5c8c6515021dd77b5089fbf"
+ },
+ "variant_id": "soil-carbon-grant/dangling-citation+disconnected-node-1",
+ "witness": null
+}

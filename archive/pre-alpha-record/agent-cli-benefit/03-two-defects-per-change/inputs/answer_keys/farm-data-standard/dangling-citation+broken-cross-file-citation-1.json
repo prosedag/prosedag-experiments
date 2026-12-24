@@ -1,0 +1,333 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      21,
+      24
+     ],
+     "before": "**Risk (Stale Consent):** A grower revokes a contractor's or advisor's access, but packages already queued on a machine or held by an intermediate receiver continue to flow to them.\n\n> [edge: threatens] -> requirements.md#@REQ-CONSENT\n",
+     "file": "security.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      21,
+      20
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "security.md",
+      "line": 54,
+      "relation": "mitigates",
+      "source": "@mitigation:short-grant-validity",
+      "target": "@risk:stale-consent"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:stale-consent",
+    "@mitigation:short-grant-validity"
+   ],
+   "sites": [
+    {
+     "base_line": 21,
+     "contains": [],
+     "file": "security.md",
+     "line": 21,
+     "role": "removed_declaration",
+     "text": "## 2. Package Signature"
+    },
+    {
+     "base_line": 58,
+     "contains": [
+      "@risk:stale-consent"
+     ],
+     "file": "security.md",
+     "line": 54,
+     "role": "dangling_citation",
+     "text": "- **Mitigation (Short Grant Validity):** Grants are valid for at most one season and must be refreshed online at least every 30 days. A revoked grant therefore stops delivery within 30 days, even to a machine that never learns of the revocation directly. [-> @risk:stale-consent (mitigates)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@risk:stale-consent",
+    "targets_as_cited": [
+     "@risk:stale-consent"
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "requirements.md#@REQ-OFFLINE"
+   },
+   "edits": [
+    {
+     "after": "> [edge: satisfies] -> requirements.md#@REQ-OFFLIEN",
+     "base_lines": [
+      32,
+      32
+     ],
+     "before": "> [edge: satisfies] -> requirements.md#@REQ-OFFLINE",
+     "file": "data_model.md",
+     "kind": "break_target",
+     "variant_lines": [
+      32,
+      32
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "data_model.md",
+      "line": 32,
+      "relation": "satisfies",
+      "source": "@decision:time-ordered-uuids",
+      "target": "requirements.md#@REQ-OFFLIEN"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:time-ordered-uuids",
+    "@requirement:offline-operation"
+   ],
+   "sites": [
+    {
+     "base_line": 32,
+     "contains": [
+      "requirements.md#@REQ-OFFLIEN"
+     ],
+     "file": "data_model.md",
+     "line": 32,
+     "role": "broken_citation",
+     "text": "> [edge: satisfies] -> requirements.md#@REQ-OFFLIEN"
+    }
+   ],
+   "witness": {
+    "broken_token": "requirements.md#@REQ-OFFLIEN",
+    "file": "data_model.md",
+    "intended_id": "@requirement:offline-operation",
+    "line": 32
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "> [edge: satisfies] -> requirements.md#@REQ-OFFLIEN",
+   "base_lines": [
+    32,
+    32
+   ],
+   "before": "> [edge: satisfies] -> requirements.md#@REQ-OFFLINE",
+   "file": "data_model.md",
+   "kind": "break_target",
+   "variant_lines": [
+    32,
+    32
+   ]
+  },
+  {
+   "after": "**Decision (Deflate Baseline) [@DEC-DEFLATE]:** Chunks are compressed with deflate (RFC 1951). Every consumer must support it, and a producer that compresses at all must offer it. [-> @DEC-PACKAGE (depends_on)] It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package.",
+   "base_lines": [
+    60,
+    60
+   ],
+   "before": "**Decision (Deflate Baseline) [@DEC-DEFLATE]:** Chunks are compressed with deflate (RFC 1951). Every consumer must support it, and a producer that compresses at all must offer it. [-> @DEC-PACKAGE (depends_on)]",
+   "file": "encoding.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    60,
+    60
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    21,
+    24
+   ],
+   "before": "**Risk (Stale Consent):** A grower revokes a contractor's or advisor's access, but packages already queued on a machine or held by an intermediate receiver continue to flow to them.\n\n> [edge: threatens] -> requirements.md#@REQ-CONSENT\n",
+   "file": "security.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    21,
+    20
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "security.md",
+    "line": 54,
+    "relation": "mitigates",
+    "source": "@mitigation:short-grant-validity",
+    "target": "@risk:stale-consent"
+   },
+   {
+    "file": "data_model.md",
+    "line": 32,
+    "relation": "satisfies",
+    "source": "@decision:time-ordered-uuids",
+    "target": "requirements.md#@REQ-OFFLIEN"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> requirements.md#@REQ-SIZE (satisfies)]",
+    "relation": "satisfies",
+    "sentence": "It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package.",
+    "shortcut_of": [
+     [
+      "@decision:deflate-baseline",
+      "@decision:chunked-cbor-package",
+      "depends_on"
+     ],
+     [
+      "@decision:chunked-cbor-package",
+      "@requirement:compact-records",
+      "satisfies"
+     ]
+    ],
+    "through": "@decision:chunked-cbor-package"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Deflate Baseline) [@DEC-DEFLATE]:** Chunks are compressed with deflate (RFC 1951). Every consumer must support it, and a producer that compresses at all must offer it. [-> @DEC-PACKAGE (depends_on)] It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package.",
+     "base_lines": [
+      60,
+      60
+     ],
+     "before": "**Decision (Deflate Baseline) [@DEC-DEFLATE]:** Chunks are compressed with deflate (RFC 1951). Every consumer must support it, and a producer that compresses at all must offer it. [-> @DEC-PACKAGE (depends_on)]",
+     "file": "encoding.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      60,
+      60
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:deflate-baseline",
+    "@requirement:compact-records"
+   ],
+   "sites": [
+    {
+     "base_line": 60,
+     "contains": [
+      "[-> requirements.md#@REQ-SIZE (satisfies)]"
+     ],
+     "file": "encoding.md",
+     "line": 60,
+     "role": "edited_line",
+     "text": "**Decision (Deflate Baseline) [@DEC-DEFLATE]:** Chunks are compressed with deflate (RFC 1951). Every consumer must support it, and a producer that compresses at all must offer it. [-> @DEC-PACKAGE (depends_on)] It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+broken-cross-file-citation",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@risk:stale-consent",
+  "@mitigation:short-grant-validity",
+  "@decision:time-ordered-uuids",
+  "@requirement:offline-operation",
+  "@decision:deflate-baseline",
+  "@requirement:compact-records"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 21,
+   "contains": [],
+   "file": "security.md",
+   "line": 21,
+   "role": "removed_declaration",
+   "text": "## 2. Package Signature"
+  },
+  {
+   "base_line": 58,
+   "contains": [
+    "@risk:stale-consent"
+   ],
+   "file": "security.md",
+   "line": 54,
+   "role": "dangling_citation",
+   "text": "- **Mitigation (Short Grant Validity):** Grants are valid for at most one season and must be refreshed online at least every 30 days. A revoked grant therefore stops delivery within 30 days, even to a machine that never learns of the revocation directly. [-> @risk:stale-consent (mitigates)]"
+  },
+  {
+   "base_line": 32,
+   "contains": [
+    "requirements.md#@REQ-OFFLIEN"
+   ],
+   "file": "data_model.md",
+   "line": 32,
+   "role": "broken_citation",
+   "text": "> [edge: satisfies] -> requirements.md#@REQ-OFFLIEN"
+  },
+  {
+   "base_line": 60,
+   "contains": [
+    "[-> requirements.md#@REQ-SIZE (satisfies)]"
+   ],
+   "file": "encoding.md",
+   "line": 60,
+   "role": "edited_line",
+   "text": "**Decision (Deflate Baseline) [@DEC-DEFLATE]:** Chunks are compressed with deflate (RFC 1951). Every consumer must support it, and a producer that compresses at all must offer it. [-> @DEC-PACKAGE (depends_on)] It also bears on [-> requirements.md#@REQ-SIZE (satisfies)], through Chunked CBOR Package."
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "c439fce0dd9529ebe77b009b73748c8a11645f0ce36602f35f74ac31ba35458f",
+  "encoding.md": "5ea470ed1594b41d5b839c56e57e7d7a39b9fee07d59f60746cadb2fd14e7c15",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "916f57f2f35bbe36127dbba4025a17edba734426e47b85277c0415147f60f28c",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/dangling-citation+broken-cross-file-citation-1",
+ "witness": null
+}

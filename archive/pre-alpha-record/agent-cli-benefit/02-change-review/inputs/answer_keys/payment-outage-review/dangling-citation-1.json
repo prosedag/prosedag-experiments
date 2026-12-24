@@ -1,0 +1,114 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    148,
+    149
+   ],
+   "before": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path. [-> @RISK-SHARED (mitigates)]\n",
+   "file": "payment_outage_review.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    148,
+    147
+   ]
+  }
+ ],
+ "eligible_sites": 11,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "payment_outage_review.md",
+    "line": 23,
+    "relation": "depends_on",
+    "source": "@goal:prevent-recurrence",
+    "target": "@REQ-FAILOVER"
+   },
+   {
+    "file": "payment_outage_review.md",
+    "line": 178,
+    "relation": "satisfies",
+    "source": "@mitigation:per-region-trust-roots",
+    "target": "@REQ-FAILOVER"
+   },
+   {
+    "file": "payment_outage_review.md",
+    "line": 180,
+    "relation": "implements",
+    "source": "@mitigation:failover-pre-check",
+    "target": "@REQ-FAILOVER"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:independent-failover-domain",
+  "@goal:prevent-recurrence",
+  "@mitigation:per-region-trust-roots",
+  "@mitigation:failover-pre-check"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 148,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 148,
+   "role": "removed_declaration",
+   "text": "**Requirement [Non-Functional] (Failure Mode Detection) [@REQ-DETECT]:** A complete failure of service-to-service authentication on a payment path must page within 3 minutes and name the failure mode in the alert. [-> @CLAIM-DETECT (depends_on)]"
+  },
+  {
+   "base_line": 23,
+   "contains": [
+    "@REQ-FAILOVER"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 23,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @REQ-FAILOVER"
+  },
+  {
+   "base_line": 180,
+   "contains": [
+    "@REQ-FAILOVER"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 178,
+   "role": "dangling_citation",
+   "text": "**Mitigation (Per-Region Trust Roots) [@MIT-ROOTS]:** Give `fra-2` and `ams-1` separate intermediate CAs under a cross-signed root, and rotate them at least seven days apart. [-> @REQ-FAILOVER (satisfies)] [-> @sub-question:root-per-region (depends_on)]"
+  },
+  {
+   "base_line": 182,
+   "contains": [
+    "@REQ-FAILOVER"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 180,
+   "role": "dangling_citation",
+   "text": "**Mitigation (Failover Pre-Check):** RB-LED-07 now requires a synthetic `authz`-to-ledger transaction against the target region before any traffic moves, and adds a check of the trust bundle to the \"saturated\" diagnosis branch. [-> @REQ-FAILOVER (implements)] [-> @RISK-SHARED (mitigates)]"
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "fffc559a380b6a6dbecf17c1c8e461c81c76d0afb0973711cd94bee75cfbe170"
+ },
+ "variant_id": "payment-outage-review/dangling-citation-1",
+ "witness": {
+  "removed_id": "@requirement:independent-failover-domain",
+  "targets_as_cited": [
+   "@REQ-FAILOVER"
+  ]
+ }
+}

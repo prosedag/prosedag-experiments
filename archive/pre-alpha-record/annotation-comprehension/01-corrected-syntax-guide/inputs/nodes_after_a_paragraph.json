@@ -1,0 +1,57 @@
+{
+ "adr": {
+  "children": [
+   "@decision:dual-write-phase",
+   "@invariant:token-structure"
+  ],
+  "parents": [
+   "@decision:distributed-redis-cluster-with-read-replicas"
+  ]
+ },
+ "adr-agent-transduction": {
+  "children": [
+   "@decision:four-pass-xml-scaffolding",
+   "@risk:char-offset-truncation-drift",
+   "@risk:scopestack-desync",
+   "@risk:single-pass-scan-collapse"
+  ],
+  "parents": [
+   "@goal:reliable-agent-transduction"
+  ]
+ },
+ "argument": {
+  "children": [
+   "@requirement:joint-closure-condition",
+   "@requirement:resolution-order",
+   "@scope:resource-limit",
+   "@sub-question:coverage-completeness",
+   "@sub-question:measurement-gap",
+   "@sub-question:sufficiency-check"
+  ],
+  "parents": [
+   "@scope:out-of-scope-case",
+   "@sub-question:closure-strictness"
+  ]
+ },
+ "policy-memo": {
+  "children": [
+   "@argument:fuel-cost-savings",
+   "@argument:maintenance-reduction",
+   "@requirement:battery-supply-contract",
+   "@scope:capital-cap"
+  ],
+  "parents": [
+   "@claim:operating-cost-parity",
+   "@scope:urban-depot-restriction"
+  ]
+ },
+ "recipe": {
+  "children": [
+   "@ingredient:aged-egg-whites",
+   "@step:whip-meringue"
+  ],
+  "parents": [
+   "@constraint:fat-exclusion"
+  ]
+ }
+}

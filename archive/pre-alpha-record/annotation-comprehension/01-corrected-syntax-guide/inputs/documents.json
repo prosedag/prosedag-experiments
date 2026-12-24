@@ -1,0 +1,47 @@
+{
+ "adr": {
+  "edges": 7,
+  "nodes": 10,
+  "sha256": {
+   "adr.md": "a03f527957baa441de8968ed190649d2e8c9c4cfd3fd02a1cebf60103aa087e1",
+   "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+  },
+  "size": "small"
+ },
+ "adr-agent-transduction": {
+  "edges": 11,
+  "nodes": 9,
+  "sha256": {
+   "adr_agent_transduction.md": "5c8ffdf07c904ec47f9adb5ef6bab50efb228d487f2f113c17a38b0addaffca0",
+   "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+  },
+  "size": "small"
+ },
+ "argument": {
+  "edges": 12,
+  "nodes": 15,
+  "sha256": {
+   "argument.md": "f50a28885396d81ece5ed030e6c557556287d2599c1bb223650deff97ca218e1",
+   "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+  },
+  "size": "small"
+ },
+ "policy-memo": {
+  "edges": 8,
+  "nodes": 9,
+  "sha256": {
+   "config.json": "ce5ae83ba65b104aa335a9e27dfa7f246bcf39451dc9d54c9d1b696e7bd0845d",
+   "policy_memo.md": "c9cc737d6edb36dfef5632a142fc67a61ca2da23e388623649f584d7fe91cfc0"
+  },
+  "size": "small"
+ },
+ "recipe": {
+  "edges": 12,
+  "nodes": 13,
+  "sha256": {
+   "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+   "recipe.md": "15da1df1917a572b1cd93caa7da8021d4d40456cbefcd942fb0a333bbe423d71"
+  },
+  "size": "small"
+ }
+}

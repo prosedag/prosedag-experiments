@@ -1,0 +1,464 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> staffing.md#@mitigation:pre-agreed-release (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This should be read with Pre-Agreed Release in mind."
+   },
+   "edits": [
+    {
+     "after": "**Claim (Winter Peak Demand) [@CLM-WINTER-PEAK]:** The 90th-percentile winter peak in 2027/28 will be about 69 occupied beds (fortnight mean), rising to 72 by 2028/29. Against a core of 58, CVH must therefore be able to open 11 to 14 surge beds for several weeks each winter. This should be read with Pre-Agreed Release in mind. [-> staffing.md#@mitigation:pre-agreed-release (depends_on)]",
+     "base_lines": [
+      66,
+      66
+     ],
+     "before": "**Claim (Winter Peak Demand) [@CLM-WINTER-PEAK]:** The 90th-percentile winter peak in 2027/28 will be about 69 occupied beds (fortnight mean), rising to 72 by 2028/29. Against a core of 58, CVH must therefore be able to open 11 to 14 surge beds for several weeks each winter.",
+     "file": "demand_forecast.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      66,
+      66
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:winter-peak-demand",
+     "@decision:four-surge-levels",
+     "@decision:trigger-thresholds",
+     "@mitigation:pre-agreed-release"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:winter-peak-demand",
+    "@mitigation:pre-agreed-release",
+    "@decision:trigger-thresholds",
+    "@decision:four-surge-levels"
+   ],
+   "sites": [
+    {
+     "base_line": 66,
+     "contains": [
+      "[-> staffing.md#@mitigation:pre-agreed-release (depends_on)]"
+     ],
+     "file": "demand_forecast.md",
+     "line": 66,
+     "role": "edited_line",
+     "text": "**Claim (Winter Peak Demand) [@CLM-WINTER-PEAK]:** The 90th-percentile winter peak in 2027/28 will be about 69 occupied beds (fortnight mean), rising to 72 by 2028/29. Against a core of 58, CVH must therefore be able to open 11 to 14 surge beds for several weeks each winter. This should be read with Pre-Agreed Release in mind. [-> staffing.md#@mitigation:pre-agreed-release (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@claim:winter-peak-demand",
+      "@mitigation:pre-agreed-release",
+      "depends_on"
+     ],
+     [
+      "@mitigation:pre-agreed-release",
+      "@decision:trigger-thresholds",
+      "depends_on"
+     ],
+     [
+      "@decision:trigger-thresholds",
+      "@decision:four-surge-levels",
+      "implements"
+     ],
+     [
+      "@decision:four-surge-levels",
+      "@claim:winter-peak-demand",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      20,
+      21
+     ],
+     "before": "**Requirement (Monthly Reporting) [@REQ-REPORTING]:** The Programme Board receives a monthly dashboard showing, for each site: core and surge occupancy, beds open against plan, nursing WTE in post against trajectory, shifts below ratio, non-clinical transfers, elective cancellations for want of a critical care bed, capital spend against profile and forecast variance.\n",
+     "file": "governance.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      20,
+      19
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "demand_forecast.md",
+      "line": 38,
+      "relation": "depends_on",
+      "source": "@mitigation:quarterly-reforecast",
+      "target": "governance.md#@REQ-REPORTING"
+     },
+     {
+      "file": "evaluation.md",
+      "line": 64,
+      "relation": "depends_on",
+      "source": "@decision:interim-evaluation-points",
+      "target": "governance.md#@REQ-REPORTING"
+     },
+     {
+      "file": "governance.md",
+      "line": 38,
+      "relation": "satisfies",
+      "source": "@decision:programme-board",
+      "target": "@REQ-REPORTING"
+     },
+     {
+      "file": "programme_brief.md",
+      "line": 70,
+      "relation": "depends_on",
+      "source": "@requirement:goal-ownership",
+      "target": "governance.md#@REQ-REPORTING"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:monthly-reporting",
+    "@mitigation:quarterly-reforecast",
+    "@decision:interim-evaluation-points",
+    "@decision:programme-board",
+    "@requirement:goal-ownership"
+   ],
+   "sites": [
+    {
+     "base_line": 20,
+     "contains": [],
+     "file": "governance.md",
+     "line": 20,
+     "role": "removed_declaration",
+     "text": "**Requirement (Surge Declaration Log) [@REQ-SURGE-LOG]:** Every surge declaration and de-escalation is logged within 2 hours with the trigger values, the person declaring it and the actions taken, so that thresholds can be tested afterwards."
+    },
+    {
+     "base_line": 38,
+     "contains": [
+      "governance.md#@REQ-REPORTING"
+     ],
+     "file": "demand_forecast.md",
+     "line": 38,
+     "role": "dangling_citation",
+     "text": "  - **Mitigation (Quarterly Reforecast):** The Clinical Intelligence Unit reruns the forecast every quarter and reports variance against this baseline through the programme dashboard, so that Gate B can adjust Phase 2 bed numbers. [-> governance.md#@REQ-REPORTING (depends_on)]"
+    },
+    {
+     "base_line": 64,
+     "contains": [
+      "governance.md#@REQ-REPORTING"
+     ],
+     "file": "evaluation.md",
+     "line": 64,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> governance.md#@REQ-REPORTING"
+    },
+    {
+     "base_line": 40,
+     "contains": [
+      "@REQ-REPORTING"
+     ],
+     "file": "governance.md",
+     "line": 38,
+     "role": "dangling_citation",
+     "text": "> [edge: satisfies] -> @REQ-REPORTING"
+    },
+    {
+     "base_line": 70,
+     "contains": [
+      "governance.md#@REQ-REPORTING"
+     ],
+     "file": "programme_brief.md",
+     "line": 70,
+     "role": "dangling_citation",
+     "text": "**Requirement (Goal Ownership):** Each goal has a named executive owner (capacity: Chief Operating Officer; surge: Group Medical Director; transfers: Clinical Director for Critical Care; staffing: Chief Nurse; electives: Director of Surgery) who reports progress against it to the Programme Board every month. [-> governance.md#@REQ-REPORTING (depends_on)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:monthly-reporting",
+    "targets_as_cited": [
+     "@REQ-REPORTING",
+     "governance.md#@REQ-REPORTING"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Claim (Winter Peak Demand) [@CLM-WINTER-PEAK]:** The 90th-percentile winter peak in 2027/28 will be about 69 occupied beds (fortnight mean), rising to 72 by 2028/29. Against a core of 58, CVH must therefore be able to open 11 to 14 surge beds for several weeks each winter. This should be read with Pre-Agreed Release in mind. [-> staffing.md#@mitigation:pre-agreed-release (depends_on)]",
+   "base_lines": [
+    66,
+    66
+   ],
+   "before": "**Claim (Winter Peak Demand) [@CLM-WINTER-PEAK]:** The 90th-percentile winter peak in 2027/28 will be about 69 occupied beds (fortnight mean), rising to 72 by 2028/29. Against a core of 58, CVH must therefore be able to open 11 to 14 surge beds for several weeks each winter.",
+   "file": "demand_forecast.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    66,
+    66
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    20,
+    21
+   ],
+   "before": "**Requirement (Monthly Reporting) [@REQ-REPORTING]:** The Programme Board receives a monthly dashboard showing, for each site: core and surge occupancy, beds open against plan, nursing WTE in post against trajectory, shifts below ratio, non-clinical transfers, elective cancellations for want of a critical care bed, capital spend against profile and forecast variance.\n",
+   "file": "governance.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    20,
+    19
+   ]
+  },
+  {
+   "after": "**Claim (Transfer Reduction Estimate) [@CLM-TRANSFER-EST]:** With 58 core beds, 14 surge beds and the hub-and-spoke arrangements below, the bed-state simulation predicts 8 to 11 non-clinical out-of-region transfers a year in a typical winter and up to 18 in a 1-in-10 winter. This also rests on [-> surge_protocol.md#@RISK-RECOVERY (depends_on)], through Surge Bed Locations.",
+   "base_lines": [
+    13,
+    13
+   ],
+   "before": "**Claim (Transfer Reduction Estimate) [@CLM-TRANSFER-EST]:** With 58 core beds, 14 surge beds and the hub-and-spoke arrangements below, the bed-state simulation predicts 8 to 11 non-clinical out-of-region transfers a year in a typical winter and up to 18 in a 1-in-10 winter.",
+   "file": "transfer_network.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    13,
+    13
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:winter-peak-demand",
+   "@decision:four-surge-levels",
+   "@decision:trigger-thresholds",
+   "@mitigation:pre-agreed-release"
+  ],
+  "dangling_edges": [
+   {
+    "file": "demand_forecast.md",
+    "line": 38,
+    "relation": "depends_on",
+    "source": "@mitigation:quarterly-reforecast",
+    "target": "governance.md#@REQ-REPORTING"
+   },
+   {
+    "file": "evaluation.md",
+    "line": 64,
+    "relation": "depends_on",
+    "source": "@decision:interim-evaluation-points",
+    "target": "governance.md#@REQ-REPORTING"
+   },
+   {
+    "file": "governance.md",
+    "line": 38,
+    "relation": "satisfies",
+    "source": "@decision:programme-board",
+    "target": "@REQ-REPORTING"
+   },
+   {
+    "file": "programme_brief.md",
+    "line": 70,
+    "relation": "depends_on",
+    "source": "@requirement:goal-ownership",
+    "target": "governance.md#@REQ-REPORTING"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> surge_protocol.md#@RISK-RECOVERY (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> surge_protocol.md#@RISK-RECOVERY (depends_on)], through Surge Bed Locations.",
+    "shortcut_of": [
+     [
+      "@claim:transfer-reduction-estimate",
+      "@decision:surge-bed-locations",
+      "depends_on"
+     ],
+     [
+      "@decision:surge-bed-locations",
+      "@risk:recovery-conversion-impact",
+      "threatened_by"
+     ]
+    ],
+    "through": "@decision:surge-bed-locations"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Transfer Reduction Estimate) [@CLM-TRANSFER-EST]:** With 58 core beds, 14 surge beds and the hub-and-spoke arrangements below, the bed-state simulation predicts 8 to 11 non-clinical out-of-region transfers a year in a typical winter and up to 18 in a 1-in-10 winter. This also rests on [-> surge_protocol.md#@RISK-RECOVERY (depends_on)], through Surge Bed Locations.",
+     "base_lines": [
+      13,
+      13
+     ],
+     "before": "**Claim (Transfer Reduction Estimate) [@CLM-TRANSFER-EST]:** With 58 core beds, 14 surge beds and the hub-and-spoke arrangements below, the bed-state simulation predicts 8 to 11 non-clinical out-of-region transfers a year in a typical winter and up to 18 in a 1-in-10 winter.",
+     "file": "transfer_network.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      13,
+      13
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:transfer-reduction-estimate",
+    "@risk:recovery-conversion-impact"
+   ],
+   "sites": [
+    {
+     "base_line": 13,
+     "contains": [
+      "[-> surge_protocol.md#@RISK-RECOVERY (depends_on)]"
+     ],
+     "file": "transfer_network.md",
+     "line": 13,
+     "role": "edited_line",
+     "text": "**Claim (Transfer Reduction Estimate) [@CLM-TRANSFER-EST]:** With 58 core beds, 14 surge beds and the hub-and-spoke arrangements below, the bed-state simulation predicts 8 to 11 non-clinical out-of-region transfers a year in a typical winter and up to 18 in a 1-in-10 winter. This also rests on [-> surge_protocol.md#@RISK-RECOVERY (depends_on)], through Surge Bed Locations."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@claim:winter-peak-demand",
+  "@mitigation:pre-agreed-release",
+  "@decision:trigger-thresholds",
+  "@decision:four-surge-levels",
+  "@requirement:monthly-reporting",
+  "@mitigation:quarterly-reforecast",
+  "@decision:interim-evaluation-points",
+  "@decision:programme-board",
+  "@requirement:goal-ownership",
+  "@claim:transfer-reduction-estimate",
+  "@risk:recovery-conversion-impact"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 66,
+   "contains": [
+    "[-> staffing.md#@mitigation:pre-agreed-release (depends_on)]"
+   ],
+   "file": "demand_forecast.md",
+   "line": 66,
+   "role": "edited_line",
+   "text": "**Claim (Winter Peak Demand) [@CLM-WINTER-PEAK]:** The 90th-percentile winter peak in 2027/28 will be about 69 occupied beds (fortnight mean), rising to 72 by 2028/29. Against a core of 58, CVH must therefore be able to open 11 to 14 surge beds for several weeks each winter. This should be read with Pre-Agreed Release in mind. [-> staffing.md#@mitigation:pre-agreed-release (depends_on)]"
+  },
+  {
+   "base_line": 20,
+   "contains": [],
+   "file": "governance.md",
+   "line": 20,
+   "role": "removed_declaration",
+   "text": "**Requirement (Surge Declaration Log) [@REQ-SURGE-LOG]:** Every surge declaration and de-escalation is logged within 2 hours with the trigger values, the person declaring it and the actions taken, so that thresholds can be tested afterwards."
+  },
+  {
+   "base_line": 38,
+   "contains": [
+    "governance.md#@REQ-REPORTING"
+   ],
+   "file": "demand_forecast.md",
+   "line": 38,
+   "role": "dangling_citation",
+   "text": "  - **Mitigation (Quarterly Reforecast):** The Clinical Intelligence Unit reruns the forecast every quarter and reports variance against this baseline through the programme dashboard, so that Gate B can adjust Phase 2 bed numbers. [-> governance.md#@REQ-REPORTING (depends_on)]"
+  },
+  {
+   "base_line": 64,
+   "contains": [
+    "governance.md#@REQ-REPORTING"
+   ],
+   "file": "evaluation.md",
+   "line": 64,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> governance.md#@REQ-REPORTING"
+  },
+  {
+   "base_line": 40,
+   "contains": [
+    "@REQ-REPORTING"
+   ],
+   "file": "governance.md",
+   "line": 38,
+   "role": "dangling_citation",
+   "text": "> [edge: satisfies] -> @REQ-REPORTING"
+  },
+  {
+   "base_line": 70,
+   "contains": [
+    "governance.md#@REQ-REPORTING"
+   ],
+   "file": "programme_brief.md",
+   "line": 70,
+   "role": "dangling_citation",
+   "text": "**Requirement (Goal Ownership):** Each goal has a named executive owner (capacity: Chief Operating Officer; surge: Group Medical Director; transfers: Clinical Director for Critical Care; staffing: Chief Nurse; electives: Director of Surgery) who reports progress against it to the Programme Board every month. [-> governance.md#@REQ-REPORTING (depends_on)]"
+  },
+  {
+   "base_line": 13,
+   "contains": [
+    "[-> surge_protocol.md#@RISK-RECOVERY (depends_on)]"
+   ],
+   "file": "transfer_network.md",
+   "line": 13,
+   "role": "edited_line",
+   "text": "**Claim (Transfer Reduction Estimate) [@CLM-TRANSFER-EST]:** With 58 core beds, 14 surge beds and the hub-and-spoke arrangements below, the bed-state simulation predicts 8 to 11 non-clinical out-of-region transfers a year in a typical winter and up to 18 in a 1-in-10 winter. This also rests on [-> surge_protocol.md#@RISK-RECOVERY (depends_on)], through Surge Bed Locations."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "b732a724df909dad586ad1e2cc1b16e17e954c91c75e19218ba715e50a1d7a3f",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "20f7333ac4c7a59f4713f2407ef7713be8f2dc44707ebbeb44ea02325eb0106e",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "3a2d3ff14cbc2a0b7dce9ab0d7d8b97bb9447538dfb51fde5ba19cf9f68befee"
+ },
+ "variant_id": "icu-capacity/cycle+dangling-citation-1",
+ "witness": null
+}

@@ -1,0 +1,26 @@
+{
+ "backend": "claude_cli",
+ "budget_usd_per_session": 1.0,
+ "guide": {
+  "file": "old_guide.md",
+  "sha256": "357aef4121d64624549186a2ff6c890dd553283c2943f53f9961aaf67a447f62"
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_sha256": {
+  "files_only": "6c5ff6e20f307ccd679a8ebf5b5f50814cf7225ebb0ede7a32ddda5b80894867"
+ },
+ "run": "haiku-old-guide",
+ "run_budget_usd": 0.45,
+ "timeout_s": 900.0,
+ "tools": [
+  "files_only"
+ ],
+ "trials": 10,
+ "variants": [
+  "adr/clean-1",
+  "adr-agent-transduction/clean-1",
+  "argument/clean-1",
+  "policy-memo/clean-1",
+  "recipe/clean-1"
+ ]
+}

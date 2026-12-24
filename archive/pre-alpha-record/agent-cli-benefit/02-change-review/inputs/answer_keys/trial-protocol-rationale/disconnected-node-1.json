@@ -1,0 +1,77 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@decision:double-blind-placebo-control",
+   "@mitigation:firewalled-statistician"
+  ]
+ },
+ "edits": [
+  {
+   "after": "  - **Mitigation (Firewalled Statistician):** Unblinded reports are produced by an independent statistical centre, Halloway Biometrics, and passed only to DMC members. The sponsor receives only the DMC's recommendation.",
+   "base_lines": [
+    184,
+    184
+   ],
+   "before": "  - **Mitigation (Firewalled Statistician):** Unblinded reports are produced by an independent statistical centre, Halloway Biometrics, and passed only to DMC members. The sponsor receives only the DMC's recommendation. [-> @INV-BLIND (satisfies)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    184,
+    184
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    188,
+    189
+   ],
+   "before": "> [edge: implements] -> @DEC-BLIND\n",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    188,
+    187
+   ]
+  }
+ ],
+ "eligible_sites": 9,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@invariant:sponsor-stays-blinded"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@invariant:sponsor-stays-blinded"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 186,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 186,
+   "role": "isolated_declaration",
+   "text": "**Invariant (Sponsor Stays Blinded) [@INV-BLIND]:** No member of the sponsor study team has access to treatment-level results before database lock, except through the DMC's recommendations and individual emergency unblinding of a participant for medical care."
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "4edc521a74e9c5811564f7071224743cd313cdd3557c5b33cf6964aa29cdc661"
+ },
+ "variant_id": "trial-protocol-rationale/disconnected-node-1",
+ "witness": {
+  "node": "@invariant:sponsor-stays-blinded"
+ }
+}

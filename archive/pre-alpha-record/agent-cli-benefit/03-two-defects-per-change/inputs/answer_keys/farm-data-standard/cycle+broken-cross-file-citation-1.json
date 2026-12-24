@@ -1,0 +1,365 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> extensibility.md#@risk:major-version-split (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It assumes Major Version Split holds."
+   },
+   "edits": [
+    {
+     "after": "**Evidence (Stakeholder Survey) [@EV-SURVEY]:** Of 41 interviewees, 34 named \"data lost or garbled on import\" as their main pain point, 29 described working with machines that are offline for most of a working day, and all three regulators said that as-applied records for crop protection products are the records they most often fail to obtain in usable form. It assumes Major Version Split holds. [-> extensibility.md#@risk:major-version-split (depends_on)]",
+     "base_lines": [
+      20,
+      20
+     ],
+     "before": "**Evidence (Stakeholder Survey) [@EV-SURVEY]:** Of 41 interviewees, 34 named \"data lost or garbled on import\" as their main pain point, 29 described working with machines that are offline for most of a working day, and all three regulators said that as-applied records for crop protection products are the records they most often fail to obtain in usable form.",
+     "file": "requirements.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      20,
+      20
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@decision:semantic-versioning",
+     "@decision:time-ordered-uuids",
+     "@evidence:stakeholder-survey",
+     "@invariant:identifier-stability",
+     "@invariant:meaning-never-changes",
+     "@requirement:offline-operation",
+     "@risk:major-version-split"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@evidence:stakeholder-survey",
+    "@risk:major-version-split",
+    "@decision:semantic-versioning",
+    "@invariant:meaning-never-changes",
+    "@invariant:identifier-stability",
+    "@decision:time-ordered-uuids",
+    "@requirement:offline-operation"
+   ],
+   "sites": [
+    {
+     "base_line": 20,
+     "contains": [
+      "[-> extensibility.md#@risk:major-version-split (depends_on)]"
+     ],
+     "file": "requirements.md",
+     "line": 20,
+     "role": "edited_line",
+     "text": "**Evidence (Stakeholder Survey) [@EV-SURVEY]:** Of 41 interviewees, 34 named \"data lost or garbled on import\" as their main pain point, 29 described working with machines that are offline for most of a working day, and all three regulators said that as-applied records for crop protection products are the records they most often fail to obtain in usable form. It assumes Major Version Split holds. [-> extensibility.md#@risk:major-version-split (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@evidence:stakeholder-survey",
+      "@risk:major-version-split",
+      "depends_on"
+     ],
+     [
+      "@risk:major-version-split",
+      "@decision:semantic-versioning",
+      "threatens"
+     ],
+     [
+      "@decision:semantic-versioning",
+      "@invariant:meaning-never-changes",
+      "contains"
+     ],
+     [
+      "@invariant:meaning-never-changes",
+      "@invariant:identifier-stability",
+      "depends_on"
+     ],
+     [
+      "@invariant:identifier-stability",
+      "@decision:time-ordered-uuids",
+      "depends_on"
+     ],
+     [
+      "@decision:time-ordered-uuids",
+      "@requirement:offline-operation",
+      "satisfies"
+     ],
+     [
+      "@requirement:offline-operation",
+      "@evidence:stakeholder-survey",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "data_model.md#@risk:mislabelled-quantity"
+   },
+   "edits": [
+    {
+     "after": "  > [edge: depends_on] -> data_model.md#@risk:qislabelled-quantity",
+     "base_lines": [
+      50,
+      50
+     ],
+     "before": "  > [edge: depends_on] -> data_model.md#@risk:mislabelled-quantity",
+     "file": "conformance.md",
+     "kind": "break_target",
+     "variant_lines": [
+      50,
+      50
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "conformance.md",
+      "line": 50,
+      "relation": "depends_on",
+      "source": "@risk:semantic-errors-undetected",
+      "target": "data_model.md#@risk:qislabelled-quantity"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:semantic-errors-undetected",
+    "@risk:mislabelled-quantity"
+   ],
+   "sites": [
+    {
+     "base_line": 50,
+     "contains": [
+      "data_model.md#@risk:qislabelled-quantity"
+     ],
+     "file": "conformance.md",
+     "line": 50,
+     "role": "broken_citation",
+     "text": "  > [edge: depends_on] -> data_model.md#@risk:qislabelled-quantity"
+    }
+   ],
+   "witness": {
+    "broken_token": "data_model.md#@risk:qislabelled-quantity",
+    "file": "conformance.md",
+    "intended_id": "@risk:mislabelled-quantity",
+    "line": 50
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "  > [edge: depends_on] -> data_model.md#@risk:qislabelled-quantity",
+   "base_lines": [
+    50,
+    50
+   ],
+   "before": "  > [edge: depends_on] -> data_model.md#@risk:mislabelled-quantity",
+   "file": "conformance.md",
+   "kind": "break_target",
+   "variant_lines": [
+    50,
+    50
+   ]
+  },
+  {
+   "after": "**Evidence (Stakeholder Survey) [@EV-SURVEY]:** Of 41 interviewees, 34 named \"data lost or garbled on import\" as their main pain point, 29 described working with machines that are offline for most of a working day, and all three regulators said that as-applied records for crop protection products are the records they most often fail to obtain in usable form. It assumes Major Version Split holds. [-> extensibility.md#@risk:major-version-split (depends_on)]",
+   "base_lines": [
+    20,
+    20
+   ],
+   "before": "**Evidence (Stakeholder Survey) [@EV-SURVEY]:** Of 41 interviewees, 34 named \"data lost or garbled on import\" as their main pain point, 29 described working with machines that are offline for most of a working day, and all three regulators said that as-applied records for crop protection products are the records they most often fail to obtain in usable form.",
+   "file": "requirements.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    20,
+    20
+   ]
+  },
+  {
+   "after": "- **Risk (Grant Friction):** If growers have to approve grants for every contractor, advisor and software tool by hand, they will approve everything without reading, and consent becomes a formality. [-> @DEC-CONSENT (threatens)] It also bears on [-> data_model.md#@DEC-OPERATION (threatens)], through Consent Grants.",
+   "base_lines": [
+    59,
+    59
+   ],
+   "before": "- **Risk (Grant Friction):** If growers have to approve grants for every contractor, advisor and software tool by hand, they will approve everything without reading, and consent becomes a formality. [-> @DEC-CONSENT (threatens)]",
+   "file": "security.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    59,
+    59
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:semantic-versioning",
+   "@decision:time-ordered-uuids",
+   "@evidence:stakeholder-survey",
+   "@invariant:identifier-stability",
+   "@invariant:meaning-never-changes",
+   "@requirement:offline-operation",
+   "@risk:major-version-split"
+  ],
+  "dangling_edges": [
+   {
+    "file": "conformance.md",
+    "line": 50,
+    "relation": "depends_on",
+    "source": "@risk:semantic-errors-undetected",
+    "target": "data_model.md#@risk:qislabelled-quantity"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> data_model.md#@DEC-OPERATION (threatens)]",
+    "relation": "threatens",
+    "sentence": "It also bears on [-> data_model.md#@DEC-OPERATION (threatens)], through Consent Grants.",
+    "shortcut_of": [
+     [
+      "@risk:grant-friction",
+      "@decision:consent-grants",
+      "threatens"
+     ],
+     [
+      "@decision:consent-grants",
+      "@decision:operation-as-root",
+      "depends_on"
+     ]
+    ],
+    "through": "@decision:consent-grants"
+   },
+   "edits": [
+    {
+     "after": "- **Risk (Grant Friction):** If growers have to approve grants for every contractor, advisor and software tool by hand, they will approve everything without reading, and consent becomes a formality. [-> @DEC-CONSENT (threatens)] It also bears on [-> data_model.md#@DEC-OPERATION (threatens)], through Consent Grants.",
+     "base_lines": [
+      59,
+      59
+     ],
+     "before": "- **Risk (Grant Friction):** If growers have to approve grants for every contractor, advisor and software tool by hand, they will approve everything without reading, and consent becomes a formality. [-> @DEC-CONSENT (threatens)]",
+     "file": "security.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      59,
+      59
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:grant-friction",
+    "@decision:operation-as-root"
+   ],
+   "sites": [
+    {
+     "base_line": 59,
+     "contains": [
+      "[-> data_model.md#@DEC-OPERATION (threatens)]"
+     ],
+     "file": "security.md",
+     "line": 59,
+     "role": "edited_line",
+     "text": "- **Risk (Grant Friction):** If growers have to approve grants for every contractor, advisor and software tool by hand, they will approve everything without reading, and consent becomes a formality. [-> @DEC-CONSENT (threatens)] It also bears on [-> data_model.md#@DEC-OPERATION (threatens)], through Consent Grants."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+broken-cross-file-citation",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:stakeholder-survey",
+  "@risk:major-version-split",
+  "@decision:semantic-versioning",
+  "@invariant:meaning-never-changes",
+  "@invariant:identifier-stability",
+  "@decision:time-ordered-uuids",
+  "@requirement:offline-operation",
+  "@risk:semantic-errors-undetected",
+  "@risk:mislabelled-quantity",
+  "@risk:grant-friction",
+  "@decision:operation-as-root"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 20,
+   "contains": [
+    "[-> extensibility.md#@risk:major-version-split (depends_on)]"
+   ],
+   "file": "requirements.md",
+   "line": 20,
+   "role": "edited_line",
+   "text": "**Evidence (Stakeholder Survey) [@EV-SURVEY]:** Of 41 interviewees, 34 named \"data lost or garbled on import\" as their main pain point, 29 described working with machines that are offline for most of a working day, and all three regulators said that as-applied records for crop protection products are the records they most often fail to obtain in usable form. It assumes Major Version Split holds. [-> extensibility.md#@risk:major-version-split (depends_on)]"
+  },
+  {
+   "base_line": 50,
+   "contains": [
+    "data_model.md#@risk:qislabelled-quantity"
+   ],
+   "file": "conformance.md",
+   "line": 50,
+   "role": "broken_citation",
+   "text": "  > [edge: depends_on] -> data_model.md#@risk:qislabelled-quantity"
+  },
+  {
+   "base_line": 59,
+   "contains": [
+    "[-> data_model.md#@DEC-OPERATION (threatens)]"
+   ],
+   "file": "security.md",
+   "line": 59,
+   "role": "edited_line",
+   "text": "- **Risk (Grant Friction):** If growers have to approve grants for every contractor, advisor and software tool by hand, they will approve everything without reading, and consent becomes a formality. [-> @DEC-CONSENT (threatens)] It also bears on [-> data_model.md#@DEC-OPERATION (threatens)], through Consent Grants."
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "e332894dcbf45201a331b9569d9b8a991f5370567dd3249810e472522393b308",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "94fe05d19e17b0ffbed1f8bf186b2d635bd85ed2eec2dcc63487c9591a3eca8b",
+  "security.md": "27c281fc6b3e7ae65635bfc52d156bda2279eb3422cae8091eff55fb1a9b3c8e",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/cycle+broken-cross-file-citation-1",
+ "witness": null
+}

@@ -1,0 +1,994 @@
+{
+ "containment_edges": [
+  [
+   "@claim:events-are-personal-data",
+   "@argument:pseudonymous-still-identifiable"
+  ],
+  [
+   "@claim:pipeline-is-a-transfer",
+   "@argument:storage-and-access-both"
+  ],
+  [
+   "@claim:safeguards-alone-insufficient",
+   "@argument:no-effective-measure"
+  ],
+  [
+   "@constraint:customer-dpa-commitments",
+   "@requirement:eu-only-processing-tier"
+  ],
+  [
+   "@constraint:customer-dpa-commitments",
+   "@requirement:sub-processor-notice"
+  ],
+  [
+   "@constraint:data-subject-rights",
+   "@requirement:erasure-propagation"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@closure:option-a-rejected"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@closure:option-b-not-preferred"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@closure:option-d-rejected"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@invariant:no-row-level-export"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@requirement:customer-notice-issued"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@requirement:eu-ingestion-before-april"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@requirement:pilot-assessment-completed"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@requirement:re-identification-test-passed"
+  ],
+  [
+   "@decision:client-side-encryption",
+   "@risk:pipeline-cannot-operate"
+  ],
+  [
+   "@decision:full-eu-stack",
+   "@evidence:full-stack-cost"
+  ],
+  [
+   "@decision:full-eu-stack",
+   "@risk:benchmark-model-degradation"
+  ],
+  [
+   "@decision:full-eu-stack",
+   "@risk:feature-divergence"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@constraint:aggregate-export-rules"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@evidence:hybrid-cost"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@risk:re-identification-via-aggregates"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@risk:us-support-access"
+  ],
+  [
+   "@decision:status-quo-transfers",
+   "@risk:breach-of-eu-only-contracts"
+  ],
+  [
+   "@decision:status-quo-transfers",
+   "@risk:regulator-challenge"
+  ],
+  [
+   "@goal:lawful-eu-launch",
+   "@sub-question:pipeline-transfer-status"
+  ],
+  [
+   "@goal:lawful-eu-launch",
+   "@sub-question:safeguards-sufficiency"
+  ],
+  [
+   "@goal:lawful-eu-launch",
+   "@sub-question:viable-architecture"
+  ],
+  [
+   "@risk:re-identification-via-aggregates",
+   "@mitigation:cohort-floor-and-noise"
+  ],
+  [
+   "@risk:regulatory-position-shifts",
+   "@mitigation:annual-export-review"
+  ],
+  [
+   "@risk:us-support-access",
+   "@mitigation:brokered-remote-access"
+  ],
+  [
+   "@risk:us-support-access",
+   "@mitigation:eu-support-rota"
+  ]
+ ],
+ "document": "data-residency-memo",
+ "edges": [
+  [
+   "@argument:aggregate-output-defence",
+   "@claim:events-are-personal-data"
+  ],
+  [
+   "@argument:commercial-test-is-stricter",
+   "@argument:low-practical-risk"
+  ],
+  [
+   "@argument:commercial-test-is-stricter",
+   "@constraint:customer-dpa-commitments"
+  ],
+  [
+   "@argument:inputs-not-outputs",
+   "@argument:aggregate-output-defence"
+  ],
+  [
+   "@argument:low-practical-risk",
+   "@claim:safeguards-alone-insufficient"
+  ],
+  [
+   "@argument:no-effective-measure",
+   "@evidence:enrichment-needs-plaintext"
+  ],
+  [
+   "@argument:processor-duties-persist",
+   "@argument:processor-shifts-burden"
+  ],
+  [
+   "@argument:processor-shifts-burden",
+   "@claim:pipeline-is-a-transfer"
+  ],
+  [
+   "@argument:storage-and-access-both",
+   "@evidence:support-access-logs"
+  ],
+  [
+   "@claim:contracts-require-regionality",
+   "@decision:status-quo-transfers"
+  ],
+  [
+   "@claim:contracts-require-regionality",
+   "@requirement:eu-only-processing-tier"
+  ],
+  [
+   "@claim:events-are-personal-data",
+   "@argument:pseudonymous-still-identifiable"
+  ],
+  [
+   "@claim:events-are-personal-data",
+   "@evidence:event-payload-audit"
+  ],
+  [
+   "@claim:pipeline-is-a-transfer",
+   "@argument:storage-and-access-both"
+  ],
+  [
+   "@claim:pipeline-is-a-transfer",
+   "@claim:events-are-personal-data"
+  ],
+  [
+   "@claim:pipeline-is-a-transfer",
+   "@constraint:transfer-restriction"
+  ],
+  [
+   "@claim:pipeline-is-a-transfer",
+   "@sub-question:pipeline-transfer-status"
+  ],
+  [
+   "@claim:safeguards-alone-insufficient",
+   "@argument:no-effective-measure"
+  ],
+  [
+   "@claim:safeguards-alone-insufficient",
+   "@claim:pipeline-is-a-transfer"
+  ],
+  [
+   "@claim:safeguards-alone-insufficient",
+   "@decision:status-quo-transfers"
+  ],
+  [
+   "@claim:safeguards-alone-insufficient",
+   "@requirement:supplementary-measures"
+  ],
+  [
+   "@claim:safeguards-alone-insufficient",
+   "@sub-question:safeguards-sufficiency"
+  ],
+  [
+   "@closure:option-a-rejected",
+   "@risk:breach-of-eu-only-contracts"
+  ],
+  [
+   "@closure:option-b-not-preferred",
+   "@evidence:full-stack-cost"
+  ],
+  [
+   "@closure:option-d-rejected",
+   "@risk:pipeline-cannot-operate"
+  ],
+  [
+   "@constraint:customer-dpa-commitments",
+   "@evidence:pilot-contract-review"
+  ],
+  [
+   "@constraint:customer-dpa-commitments",
+   "@requirement:eu-only-processing-tier"
+  ],
+  [
+   "@constraint:customer-dpa-commitments",
+   "@requirement:sub-processor-notice"
+  ],
+  [
+   "@constraint:data-subject-rights",
+   "@requirement:erasure-propagation"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@claim:contracts-require-regionality"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@claim:safeguards-alone-insufficient"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@closure:option-a-rejected"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@closure:option-b-not-preferred"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@closure:option-d-rejected"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@decision:regional-hybrid-pipeline"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@goal:lawful-eu-launch"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@invariant:no-row-level-export"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@requirement:customer-notice-issued"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@requirement:eu-ingestion-before-april"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@requirement:pilot-assessment-completed"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@requirement:re-identification-test-passed"
+  ],
+  [
+   "@decision:adopt-regional-hybrid",
+   "@sub-question:viable-architecture"
+  ],
+  [
+   "@decision:client-side-encryption",
+   "@risk:pipeline-cannot-operate"
+  ],
+  [
+   "@decision:full-eu-stack",
+   "@evidence:full-stack-cost"
+  ],
+  [
+   "@decision:full-eu-stack",
+   "@requirement:eu-only-processing-tier"
+  ],
+  [
+   "@decision:full-eu-stack",
+   "@risk:benchmark-model-degradation"
+  ],
+  [
+   "@decision:full-eu-stack",
+   "@risk:feature-divergence"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@constraint:aggregate-export-rules"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@evidence:hybrid-cost"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@requirement:erasure-propagation"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@requirement:eu-only-processing-tier"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@risk:re-identification-via-aggregates"
+  ],
+  [
+   "@decision:regional-hybrid-pipeline",
+   "@risk:us-support-access"
+  ],
+  [
+   "@decision:status-quo-transfers",
+   "@constraint:adequacy-coverage-limits"
+  ],
+  [
+   "@decision:status-quo-transfers",
+   "@risk:breach-of-eu-only-contracts"
+  ],
+  [
+   "@decision:status-quo-transfers",
+   "@risk:regulator-challenge"
+  ],
+  [
+   "@goal:lawful-eu-launch",
+   "@sub-question:pipeline-transfer-status"
+  ],
+  [
+   "@goal:lawful-eu-launch",
+   "@sub-question:safeguards-sufficiency"
+  ],
+  [
+   "@goal:lawful-eu-launch",
+   "@sub-question:viable-architecture"
+  ],
+  [
+   "@invariant:no-row-level-export",
+   "@constraint:aggregate-export-rules"
+  ],
+  [
+   "@mitigation:annual-export-review",
+   "@constraint:aggregate-export-rules"
+  ],
+  [
+   "@mitigation:brokered-remote-access",
+   "@requirement:transfer-impact-assessment"
+  ],
+  [
+   "@mitigation:brokered-remote-access",
+   "@sub-question:out-of-hours-ticket-volume"
+  ],
+  [
+   "@mitigation:cohort-floor-and-noise",
+   "@constraint:aggregate-export-rules"
+  ],
+  [
+   "@requirement:customer-notice-issued",
+   "@requirement:sub-processor-notice"
+  ],
+  [
+   "@requirement:eu-ingestion-before-april",
+   "@risk:breach-of-eu-only-contracts"
+  ],
+  [
+   "@requirement:pilot-assessment-completed",
+   "@mitigation:brokered-remote-access"
+  ],
+  [
+   "@requirement:re-identification-test-passed",
+   "@risk:re-identification-via-aggregates"
+  ],
+  [
+   "@requirement:re-identification-test-passed",
+   "@sub-question:safe-cohort-threshold"
+  ],
+  [
+   "@requirement:supplementary-measures",
+   "@requirement:transfer-impact-assessment"
+  ],
+  [
+   "@requirement:transfer-impact-assessment",
+   "@constraint:transfer-restriction"
+  ],
+  [
+   "@risk:pipeline-cannot-operate",
+   "@argument:no-effective-measure"
+  ],
+  [
+   "@risk:re-identification-via-aggregates",
+   "@mitigation:cohort-floor-and-noise"
+  ],
+  [
+   "@risk:regulatory-position-shifts",
+   "@decision:adopt-regional-hybrid"
+  ],
+  [
+   "@risk:regulatory-position-shifts",
+   "@mitigation:annual-export-review"
+  ],
+  [
+   "@risk:us-support-access",
+   "@evidence:support-access-logs"
+  ],
+  [
+   "@risk:us-support-access",
+   "@mitigation:brokered-remote-access"
+  ],
+  [
+   "@risk:us-support-access",
+   "@mitigation:eu-support-rota"
+  ],
+  [
+   "@scope:eu-member-states-only",
+   "@goal:lawful-eu-launch"
+  ],
+  [
+   "@scope:event-data-only",
+   "@goal:lawful-eu-launch"
+  ],
+  [
+   "@scope:facts-as-supplied",
+   "@evidence:event-payload-audit"
+  ],
+  [
+   "@scope:facts-as-supplied",
+   "@evidence:support-access-logs"
+  ],
+  [
+   "@scope:no-sector-specific-regimes",
+   "@goal:lawful-eu-launch"
+  ]
+ ],
+ "nodes": {
+  "@argument:aggregate-output-defence": {
+   "aliases": [
+    "@ARG-AGG-DEF"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 57,
+   "topic": "Aggregate Output Defence",
+   "type": "Argument"
+  },
+  "@argument:commercial-test-is-stricter": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 99,
+   "topic": "Commercial Test Is Stricter",
+   "type": "Argument"
+  },
+  "@argument:inputs-not-outputs": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 58,
+   "topic": "Inputs Not Outputs",
+   "type": "Argument"
+  },
+  "@argument:low-practical-risk": {
+   "aliases": [
+    "@ARG-LOWRISK"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 98,
+   "topic": "Low Practical Risk",
+   "type": "Argument"
+  },
+  "@argument:no-effective-measure": {
+   "aliases": [
+    "@ARG-NOMEASURE"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 97,
+   "topic": "No Effective Measure",
+   "type": "Argument"
+  },
+  "@argument:processor-duties-persist": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 89,
+   "topic": "Processor Duties Persist",
+   "type": "Argument"
+  },
+  "@argument:processor-shifts-burden": {
+   "aliases": [
+    "@ARG-PROC"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 88,
+   "topic": "Processor Shifts Burden",
+   "type": "Argument"
+  },
+  "@argument:pseudonymous-still-identifiable": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 56,
+   "topic": "Pseudonymous Still Identifiable",
+   "type": "Argument"
+  },
+  "@argument:storage-and-access-both": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 87,
+   "topic": "Storage and Access Both",
+   "type": "Argument"
+  },
+  "@claim:contracts-require-regionality": {
+   "aliases": [
+    "@CLM-CUSTOMER"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 107,
+   "topic": "Contracts Require Regionality",
+   "type": "Claim"
+  },
+  "@claim:events-are-personal-data": {
+   "aliases": [
+    "@CLM-PERSONAL"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 54,
+   "topic": "Events Are Personal Data",
+   "type": "Claim"
+  },
+  "@claim:pipeline-is-a-transfer": {
+   "aliases": [
+    "@CLM-TRANSFER"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 85,
+   "topic": "Pipeline Is a Transfer",
+   "type": "Claim"
+  },
+  "@claim:safeguards-alone-insufficient": {
+   "aliases": [
+    "@CLM-SCC"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 95,
+   "topic": "Safeguards Alone Insufficient",
+   "type": "Claim"
+  },
+  "@closure:option-a-rejected": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 169,
+   "topic": "Option A Rejected",
+   "type": "Closure"
+  },
+  "@closure:option-b-not-preferred": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 170,
+   "topic": "Option B Not Preferred",
+   "type": "Closure"
+  },
+  "@closure:option-d-rejected": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 171,
+   "topic": "Option D Rejected",
+   "type": "Closure"
+  },
+  "@constraint:adequacy-coverage-limits": {
+   "aliases": [
+    "@CON-ADEQUACY"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 66,
+   "topic": "Adequacy Coverage Limits",
+   "type": "Constraint"
+  },
+  "@constraint:aggregate-export-rules": {
+   "aliases": [
+    "@CON-EXPORT"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 139,
+   "topic": "Aggregate Export Rules",
+   "type": "Constraint"
+  },
+  "@constraint:customer-dpa-commitments": {
+   "aliases": [
+    "@CON-DPA"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 76,
+   "topic": "Customer DPA Commitments",
+   "type": "Constraint"
+  },
+  "@constraint:data-subject-rights": {
+   "aliases": [
+    "@CON-RIGHTS"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 72,
+   "topic": "Data Subject Rights",
+   "type": "Constraint"
+  },
+  "@constraint:transfer-restriction": {
+   "aliases": [
+    "@CON-TRANSFER"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 64,
+   "topic": "Transfer Restriction",
+   "type": "Constraint"
+  },
+  "@decision:adopt-regional-hybrid": {
+   "aliases": [
+    "@DEC-REC"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 166,
+   "topic": "Adopt Regional Hybrid",
+   "type": "Decision"
+  },
+  "@decision:client-side-encryption": {
+   "aliases": [
+    "@OPT-D"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 148,
+   "topic": "Client-Side Encryption",
+   "type": "Decision"
+  },
+  "@decision:full-eu-stack": {
+   "aliases": [
+    "@OPT-B"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 128,
+   "topic": "Full EU Stack",
+   "type": "Decision"
+  },
+  "@decision:regional-hybrid-pipeline": {
+   "aliases": [
+    "@OPT-C"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 136,
+   "topic": "Regional Hybrid Pipeline",
+   "type": "Decision"
+  },
+  "@decision:status-quo-transfers": {
+   "aliases": [
+    "@OPT-A"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 119,
+   "topic": "Status Quo Transfers",
+   "type": "Decision"
+  },
+  "@evidence:enrichment-needs-plaintext": {
+   "aliases": [
+    "@EV-PLAINTEXT"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 48,
+   "topic": "Enrichment Needs Plaintext",
+   "type": "Evidence"
+  },
+  "@evidence:event-payload-audit": {
+   "aliases": [
+    "@EV-AUDIT"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 44,
+   "topic": "Event Payload Audit",
+   "type": "Evidence"
+  },
+  "@evidence:full-stack-cost": {
+   "aliases": [
+    "@EV-COST-B"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 130,
+   "topic": "Full Stack Cost",
+   "type": "Evidence"
+  },
+  "@evidence:hybrid-cost": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 138,
+   "topic": "Hybrid Cost",
+   "type": "Evidence"
+  },
+  "@evidence:pilot-contract-review": {
+   "aliases": [
+    "@EV-CONTRACTS"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 50,
+   "topic": "Pilot Contract Review",
+   "type": "Evidence"
+  },
+  "@evidence:support-access-logs": {
+   "aliases": [
+    "@EV-SUPPORT"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 46,
+   "topic": "Support Access Logs",
+   "type": "Evidence"
+  },
+  "@goal:lawful-eu-launch": {
+   "aliases": [
+    "@GOAL"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 16,
+   "topic": "Lawful EU Launch",
+   "type": "Goal"
+  },
+  "@invariant:no-row-level-export": {
+   "aliases": [
+    "@INV-NOROW"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 168,
+   "topic": "No Row-Level Export",
+   "type": "Invariant"
+  },
+  "@mitigation:annual-export-review": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 182,
+   "topic": "Annual Export Review",
+   "type": "Mitigation"
+  },
+  "@mitigation:brokered-remote-access": {
+   "aliases": [
+    "@MIT-BROKER"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 144,
+   "topic": "Brokered Remote Access",
+   "type": "Mitigation"
+  },
+  "@mitigation:cohort-floor-and-noise": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 141,
+   "topic": "Cohort Floor and Noise",
+   "type": "Mitigation"
+  },
+  "@mitigation:eu-support-rota": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 143,
+   "topic": "EU Support Rota",
+   "type": "Mitigation"
+  },
+  "@requirement:customer-notice-issued": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 178,
+   "topic": "Customer Notice Issued",
+   "type": "Requirement"
+  },
+  "@requirement:erasure-propagation": {
+   "aliases": [
+    "@REQ-ERASURE"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 74,
+   "topic": "Erasure Propagation",
+   "type": "Requirement"
+  },
+  "@requirement:eu-ingestion-before-april": {
+   "aliases": [
+    "@REQ-CUTOVER"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 175,
+   "topic": "EU Ingestion Before April",
+   "type": "Requirement"
+  },
+  "@requirement:eu-only-processing-tier": {
+   "aliases": [
+    "@REQ-EUONLY"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 78,
+   "topic": "EU-Only Processing Tier",
+   "type": "Requirement"
+  },
+  "@requirement:pilot-assessment-completed": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 176,
+   "topic": "Pilot Assessment Completed",
+   "type": "Requirement"
+  },
+  "@requirement:re-identification-test-passed": {
+   "aliases": [
+    "@REQ-REID-TEST"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 177,
+   "topic": "Re-identification Test Passed",
+   "type": "Requirement"
+  },
+  "@requirement:sub-processor-notice": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 79,
+   "topic": "Sub-processor Notice",
+   "type": "Requirement"
+  },
+  "@requirement:supplementary-measures": {
+   "aliases": [
+    "@REQ-SUPP"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 70,
+   "topic": "Supplementary Measures",
+   "type": "Requirement"
+  },
+  "@requirement:transfer-impact-assessment": {
+   "aliases": [
+    "@REQ-TIA"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 68,
+   "topic": "Transfer Impact Assessment",
+   "type": "Requirement"
+  },
+  "@risk:benchmark-model-degradation": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 132,
+   "topic": "Benchmark Model Degradation",
+   "type": "Risk"
+  },
+  "@risk:breach-of-eu-only-contracts": {
+   "aliases": [
+    "@RISK-BREACH"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 122,
+   "topic": "Breach of EU-Only Contracts",
+   "type": "Risk"
+  },
+  "@risk:feature-divergence": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 131,
+   "topic": "Feature Divergence",
+   "type": "Risk"
+  },
+  "@risk:pipeline-cannot-operate": {
+   "aliases": [
+    "@RISK-INOPERABLE"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 150,
+   "topic": "Pipeline Cannot Operate",
+   "type": "Risk"
+  },
+  "@risk:re-identification-via-aggregates": {
+   "aliases": [
+    "@RISK-REID"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 140,
+   "topic": "Re-identification via Aggregates",
+   "type": "Risk"
+  },
+  "@risk:regulator-challenge": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 121,
+   "topic": "Regulator Challenge",
+   "type": "Risk"
+  },
+  "@risk:regulatory-position-shifts": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 180,
+   "topic": "Regulatory Position Shifts",
+   "type": "Risk"
+  },
+  "@risk:us-support-access": {
+   "aliases": [
+    "@RISK-SUPPORT"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 142,
+   "topic": "US Support Access",
+   "type": "Risk"
+  },
+  "@scope:eu-member-states-only": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 32,
+   "topic": "EU Member States Only",
+   "type": "Scope"
+  },
+  "@scope:event-data-only": {
+   "aliases": [
+    "@SCOPE-EVENTS"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 30,
+   "topic": "Event Data Only",
+   "type": "Scope"
+  },
+  "@scope:facts-as-supplied": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 196,
+   "topic": "Facts as Supplied",
+   "type": "Scope"
+  },
+  "@scope:no-sector-specific-regimes": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 34,
+   "topic": "No Sector-Specific Regimes",
+   "type": "Scope"
+  },
+  "@sub-question:out-of-hours-ticket-volume": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 190,
+   "topic": "Out-of-Hours Ticket Volume",
+   "type": "Sub-question"
+  },
+  "@sub-question:pipeline-transfer-status": {
+   "aliases": [
+    "@SQ-TRANSFER"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 18,
+   "topic": "Pipeline Transfer Status",
+   "type": "Sub-question"
+  },
+  "@sub-question:safe-cohort-threshold": {
+   "aliases": [],
+   "file": "data_residency_memo.md",
+   "line": 188,
+   "topic": "Safe Cohort Threshold",
+   "type": "Sub-question"
+  },
+  "@sub-question:safeguards-sufficiency": {
+   "aliases": [
+    "@SQ-SAFEGUARDS"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 19,
+   "topic": "Safeguards Sufficiency",
+   "type": "Sub-question"
+  },
+  "@sub-question:viable-architecture": {
+   "aliases": [
+    "@SQ-ARCH"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 20,
+   "topic": "Viable Architecture",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

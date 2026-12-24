@@ -1,0 +1,292 @@
+{
+ "base_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)] This also rests on [-> @EV-SUPPORT (supported_by)], through Storage and Access Both.",
+   "base_lines": [
+    85,
+    85
+   ],
+   "before": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)]",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    85,
+    85
+   ]
+  },
+  {
+   "after": "- **Argument (Low Practical Risk) [@ARG-LOWRISK]:** Product analytics is unlikely to interest foreign intelligence services, and a risk-based assessment might conclude that the residual risk is acceptable. [-> @CLM-SCC (refutes)] This also rests on [-> @OPT-A (depends_on)], through Safeguards Alone Insufficient.",
+   "base_lines": [
+    98,
+    98
+   ],
+   "before": "- **Argument (Low Practical Risk) [@ARG-LOWRISK]:** Product analytics is unlikely to interest foreign intelligence services, and a risk-based assessment might conclude that the residual risk is acceptable. [-> @CLM-SCC (refutes)]",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    98,
+    98
+   ]
+  },
+  {
+   "after": "**Decision (Adopt Regional Hybrid) [@DEC-REC]:** We recommend Option C, the regional hybrid pipeline, with EU ingestion live before the pilot's transitional clause lapses on 31 March 2027. [-> @OPT-C (depends_on); @CLM-SCC (depends_on); @CLM-CUSTOMER (depends_on); @GOAL (implements); @SQ-ARCH (resolves)] It also bears on [-> @CON-EXPORT (constrained_by)], through Regional Hybrid Pipeline.",
+   "base_lines": [
+    166,
+    166
+   ],
+   "before": "**Decision (Adopt Regional Hybrid) [@DEC-REC]:** We recommend Option C, the regional hybrid pipeline, with EU ingestion live before the pilot's transitional clause lapses on 31 March 2027. [-> @OPT-C (depends_on); @CLM-SCC (depends_on); @CLM-CUSTOMER (depends_on); @GOAL (implements); @SQ-ARCH (resolves)]",
+   "file": "data_residency_memo.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    166,
+    166
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CON-EXPORT (constrained_by)]",
+    "relation": "constrained_by",
+    "sentence": "It also bears on [-> @CON-EXPORT (constrained_by)], through Regional Hybrid Pipeline.",
+    "shortcut_of": [
+     [
+      "@decision:adopt-regional-hybrid",
+      "@decision:regional-hybrid-pipeline",
+      "depends_on"
+     ],
+     [
+      "@decision:regional-hybrid-pipeline",
+      "@constraint:aggregate-export-rules",
+      "constrained_by"
+     ]
+    ],
+    "through": "@decision:regional-hybrid-pipeline"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Adopt Regional Hybrid) [@DEC-REC]:** We recommend Option C, the regional hybrid pipeline, with EU ingestion live before the pilot's transitional clause lapses on 31 March 2027. [-> @OPT-C (depends_on); @CLM-SCC (depends_on); @CLM-CUSTOMER (depends_on); @GOAL (implements); @SQ-ARCH (resolves)] It also bears on [-> @CON-EXPORT (constrained_by)], through Regional Hybrid Pipeline.",
+     "base_lines": [
+      166,
+      166
+     ],
+     "before": "**Decision (Adopt Regional Hybrid) [@DEC-REC]:** We recommend Option C, the regional hybrid pipeline, with EU ingestion live before the pilot's transitional clause lapses on 31 March 2027. [-> @OPT-C (depends_on); @CLM-SCC (depends_on); @CLM-CUSTOMER (depends_on); @GOAL (implements); @SQ-ARCH (resolves)]",
+     "file": "data_residency_memo.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      166,
+      166
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:adopt-regional-hybrid",
+    "@constraint:aggregate-export-rules"
+   ],
+   "sites": [
+    {
+     "base_line": 166,
+     "contains": [
+      "[-> @CON-EXPORT (constrained_by)]"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 166,
+     "role": "edited_line",
+     "text": "**Decision (Adopt Regional Hybrid) [@DEC-REC]:** We recommend Option C, the regional hybrid pipeline, with EU ingestion live before the pilot's transitional clause lapses on 31 March 2027. [-> @OPT-C (depends_on); @CLM-SCC (depends_on); @CLM-CUSTOMER (depends_on); @GOAL (implements); @SQ-ARCH (resolves)] It also bears on [-> @CON-EXPORT (constrained_by)], through Regional Hybrid Pipeline."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @OPT-A (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @OPT-A (depends_on)], through Safeguards Alone Insufficient.",
+    "shortcut_of": [
+     [
+      "@argument:low-practical-risk",
+      "@claim:safeguards-alone-insufficient",
+      "refutes"
+     ],
+     [
+      "@claim:safeguards-alone-insufficient",
+      "@decision:status-quo-transfers",
+      "refutes"
+     ]
+    ],
+    "through": "@claim:safeguards-alone-insufficient"
+   },
+   "edits": [
+    {
+     "after": "- **Argument (Low Practical Risk) [@ARG-LOWRISK]:** Product analytics is unlikely to interest foreign intelligence services, and a risk-based assessment might conclude that the residual risk is acceptable. [-> @CLM-SCC (refutes)] This also rests on [-> @OPT-A (depends_on)], through Safeguards Alone Insufficient.",
+     "base_lines": [
+      98,
+      98
+     ],
+     "before": "- **Argument (Low Practical Risk) [@ARG-LOWRISK]:** Product analytics is unlikely to interest foreign intelligence services, and a risk-based assessment might conclude that the residual risk is acceptable. [-> @CLM-SCC (refutes)]",
+     "file": "data_residency_memo.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      98,
+      98
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@argument:low-practical-risk",
+    "@decision:status-quo-transfers"
+   ],
+   "sites": [
+    {
+     "base_line": 98,
+     "contains": [
+      "[-> @OPT-A (depends_on)]"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 98,
+     "role": "edited_line",
+     "text": "- **Argument (Low Practical Risk) [@ARG-LOWRISK]:** Product analytics is unlikely to interest foreign intelligence services, and a risk-based assessment might conclude that the residual risk is acceptable. [-> @CLM-SCC (refutes)] This also rests on [-> @OPT-A (depends_on)], through Safeguards Alone Insufficient."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @EV-SUPPORT (supported_by)]",
+    "relation": "supported_by",
+    "sentence": "This also rests on [-> @EV-SUPPORT (supported_by)], through Storage and Access Both.",
+    "shortcut_of": [
+     [
+      "@claim:pipeline-is-a-transfer",
+      "@argument:storage-and-access-both",
+      "supported_by"
+     ],
+     [
+      "@argument:storage-and-access-both",
+      "@evidence:support-access-logs",
+      "depends_on"
+     ]
+    ],
+    "through": "@argument:storage-and-access-both"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)] This also rests on [-> @EV-SUPPORT (supported_by)], through Storage and Access Both.",
+     "base_lines": [
+      85,
+      85
+     ],
+     "before": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)]",
+     "file": "data_residency_memo.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      85,
+      85
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:pipeline-is-a-transfer",
+    "@evidence:support-access-logs"
+   ],
+   "sites": [
+    {
+     "base_line": 85,
+     "contains": [
+      "[-> @EV-SUPPORT (supported_by)]"
+     ],
+     "file": "data_residency_memo.md",
+     "line": 85,
+     "role": "edited_line",
+     "text": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)] This also rests on [-> @EV-SUPPORT (supported_by)], through Storage and Access Both."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "data-residency-memo",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:adopt-regional-hybrid",
+  "@constraint:aggregate-export-rules",
+  "@argument:low-practical-risk",
+  "@decision:status-quo-transfers",
+  "@claim:pipeline-is-a-transfer",
+  "@evidence:support-access-logs"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 166,
+   "contains": [
+    "[-> @CON-EXPORT (constrained_by)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 166,
+   "role": "edited_line",
+   "text": "**Decision (Adopt Regional Hybrid) [@DEC-REC]:** We recommend Option C, the regional hybrid pipeline, with EU ingestion live before the pilot's transitional clause lapses on 31 March 2027. [-> @OPT-C (depends_on); @CLM-SCC (depends_on); @CLM-CUSTOMER (depends_on); @GOAL (implements); @SQ-ARCH (resolves)] It also bears on [-> @CON-EXPORT (constrained_by)], through Regional Hybrid Pipeline."
+  },
+  {
+   "base_line": 98,
+   "contains": [
+    "[-> @OPT-A (depends_on)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 98,
+   "role": "edited_line",
+   "text": "- **Argument (Low Practical Risk) [@ARG-LOWRISK]:** Product analytics is unlikely to interest foreign intelligence services, and a risk-based assessment might conclude that the residual risk is acceptable. [-> @CLM-SCC (refutes)] This also rests on [-> @OPT-A (depends_on)], through Safeguards Alone Insufficient."
+  },
+  {
+   "base_line": 85,
+   "contains": [
+    "[-> @EV-SUPPORT (supported_by)]"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 85,
+   "role": "edited_line",
+   "text": "**Claim (Pipeline Is a Transfer) [@CLM-TRANSFER]:** Sending EU pilot events to `us-central-2`, and querying them from the US, is a restricted transfer for which Larkspur needs a valid transfer mechanism today. [-> @CLM-PERSONAL (depends_on); @CON-TRANSFER (depends_on); @SQ-TRANSFER (resolves)] This also rests on [-> @EV-SUPPORT (supported_by)], through Storage and Access Both."
+  }
+ ],
+ "variant_files": {
+  "data_residency_memo.md": "cf68c3b7784cb117dd53d3182f0252c51ddced105fcc749d9e2bfd5516554d8e"
+ },
+ "variant_id": "data-residency-memo/harmless-edit-1",
+ "witness": null
+}

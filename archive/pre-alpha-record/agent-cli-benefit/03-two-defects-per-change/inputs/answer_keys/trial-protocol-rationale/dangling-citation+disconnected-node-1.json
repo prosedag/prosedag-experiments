@@ -1,0 +1,303 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      165,
+      165
+     ],
+     "before": "- **Requirement [Non-Functional] (Lab Turnaround) [@REQ-TAT]:** Central laboratory safety results must reach the investigator, where an alert threshold is crossed, within 24 hours of sample receipt.",
+     "file": "trial_protocol_rationale.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      165,
+      164
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "trial_protocol_rationale.md",
+      "line": 106,
+      "relation": "depends_on",
+      "source": "@mitigation:masked-central-results",
+      "target": "@REQ-TAT"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:lab-turnaround",
+    "@mitigation:masked-central-results"
+   ],
+   "sites": [
+    {
+     "base_line": 165,
+     "contains": [],
+     "file": "trial_protocol_rationale.md",
+     "line": 165,
+     "role": "removed_declaration",
+     "text": ""
+    },
+    {
+     "base_line": 106,
+     "contains": [
+      "@REQ-TAT"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 106,
+     "role": "dangling_citation",
+     "text": "    > [edge: depends_on] -> @REQ-TAT"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:lab-turnaround",
+    "targets_as_cited": [
+     "@REQ-TAT"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:double-blind-placebo-control"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:double-blind-placebo-control"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      217,
+      218
+     ],
+     "before": "> [edge: depends_on] -> @DEC-BLIND\n",
+     "file": "trial_protocol_rationale.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      216,
+      215
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@sub-question:placebo-on-standard-care"
+    ]
+   },
+   "nodes": [
+    "@sub-question:placebo-on-standard-care"
+   ],
+   "sites": [
+    {
+     "base_line": 215,
+     "contains": [],
+     "file": "trial_protocol_rationale.md",
+     "line": 214,
+     "role": "isolated_declaration",
+     "text": "**Sub-question [Design] (Placebo On Standard Care):** Is a 24-week placebo arm acceptable, given that all participants continue full standard of care and that, without it, the dose–response could not be estimated?"
+    }
+   ],
+   "witness": {
+    "node": "@sub-question:placebo-on-standard-care"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above). This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata.",
+   "base_lines": [
+    84,
+    84
+   ],
+   "before": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above).",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    84,
+    84
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    165,
+    165
+   ],
+   "before": "- **Requirement [Non-Functional] (Lab Turnaround) [@REQ-TAT]:** Central laboratory safety results must reach the investigator, where an alert threshold is crossed, within 24 hours of sample receipt.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    165,
+    164
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    217,
+    218
+   ],
+   "before": "> [edge: depends_on] -> @DEC-BLIND\n",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    216,
+    215
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "trial_protocol_rationale.md",
+    "line": 106,
+    "relation": "depends_on",
+    "source": "@mitigation:masked-central-results",
+    "target": "@REQ-TAT"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@sub-question:placebo-on-standard-care"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLM-PK (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata.",
+    "shortcut_of": [
+     [
+      "@decision:stratified-randomisation",
+      "@argument:prognostic-strata",
+      "contains"
+     ],
+     [
+      "@argument:prognostic-strata",
+      "@claim:exposure-rises-with-ckd",
+      "depends_on"
+     ]
+    ],
+    "through": "@argument:prognostic-strata"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above). This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata.",
+     "base_lines": [
+      84,
+      84
+     ],
+     "before": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above).",
+     "file": "trial_protocol_rationale.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      84,
+      84
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:stratified-randomisation",
+    "@claim:exposure-rises-with-ckd"
+   ],
+   "sites": [
+    {
+     "base_line": 84,
+     "contains": [
+      "[-> @CLM-PK (depends_on)]"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 84,
+     "role": "edited_line",
+     "text": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above). This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:lab-turnaround",
+  "@mitigation:masked-central-results",
+  "@sub-question:placebo-on-standard-care",
+  "@decision:stratified-randomisation",
+  "@claim:exposure-rises-with-ckd"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 165,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 165,
+   "role": "removed_declaration",
+   "text": ""
+  },
+  {
+   "base_line": 106,
+   "contains": [
+    "@REQ-TAT"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 106,
+   "role": "dangling_citation",
+   "text": "    > [edge: depends_on] -> @REQ-TAT"
+  },
+  {
+   "base_line": 215,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 214,
+   "role": "isolated_declaration",
+   "text": "**Sub-question [Design] (Placebo On Standard Care):** Is a 24-week placebo arm acceptable, given that all participants continue full standard of care and that, without it, the dose–response could not be estimated?"
+  },
+  {
+   "base_line": 84,
+   "contains": [
+    "[-> @CLM-PK (depends_on)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 84,
+   "role": "edited_line",
+   "text": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above). This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata."
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "495836a6018ec769651b218b157cb36e903c590f6ac351953d4a759616310d54"
+ },
+ "variant_id": "trial-protocol-rationale/dangling-citation+disconnected-node-1",
+ "witness": null
+}

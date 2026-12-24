@@ -1,0 +1,328 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "security_review.md#@mitigation:recipient-phone-otp"
+   },
+   "edits": [
+    {
+     "after": "  > [edge: depends_on] -> security_review.md#@mitigation:recipient-phjne-otp",
+     "base_lines": [
+      35,
+      35
+     ],
+     "before": "  > [edge: depends_on] -> security_review.md#@mitigation:recipient-phone-otp",
+     "file": "support_readiness.md",
+     "kind": "break_target",
+     "variant_lines": [
+      35,
+      35
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "support_readiness.md",
+      "line": 35,
+      "relation": "depends_on",
+      "source": "@mitigation:recipient-help-flow",
+      "target": "security_review.md#@mitigation:recipient-phjne-otp"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:recipient-help-flow",
+    "@mitigation:recipient-phone-otp"
+   ],
+   "sites": [
+    {
+     "base_line": 35,
+     "contains": [
+      "security_review.md#@mitigation:recipient-phjne-otp"
+     ],
+     "file": "support_readiness.md",
+     "line": 35,
+     "role": "broken_citation",
+     "text": "  > [edge: depends_on] -> security_review.md#@mitigation:recipient-phjne-otp"
+    }
+   ],
+   "witness": {
+    "broken_token": "security_review.md#@mitigation:recipient-phjne-otp",
+    "file": "support_readiness.md",
+    "intended_id": "@mitigation:recipient-phone-otp",
+    "line": 35
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@claim:regulatory-conclusion",
+    "@mitigation:unclaimed-data-purge"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@claim:regulatory-conclusion",
+     "@mitigation:unclaimed-data-purge"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      12,
+      12
+     ],
+     "before": "> [edge: depends_on] -> @REQ-PRIVACY",
+     "file": "regulatory_review.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      12,
+      11
+     ]
+    },
+    {
+     "after": "",
+     "base_lines": [
+      64,
+      64
+     ],
+     "before": "  > [edge: satisfies] -> regulatory_review.md#@requirement:recipient-privacy-notice",
+     "file": "security_review.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      64,
+      63
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@requirement:recipient-privacy-notice"
+    ]
+   },
+   "nodes": [
+    "@requirement:recipient-privacy-notice"
+   ],
+   "sites": [
+    {
+     "base_line": 26,
+     "contains": [],
+     "file": "regulatory_review.md",
+     "line": 25,
+     "role": "isolated_declaration",
+     "text": "**Requirement [Functional] (Recipient Privacy Notice) [@REQ-PRIVACY]:** We process the phone number, name and card token of people who are not our customers. The claim page must show a short privacy notice before the recipient enters any data, and data about unclaimed transfers must be deleted within 30 days of expiry."
+    }
+   ],
+   "witness": {
+    "node": "@requirement:recipient-privacy-notice"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)] It also bears on [-> fraud_controls.md#@MIT-FEED (supports)], through Fraud Conclusion.",
+   "base_lines": [
+    34,
+    34
+   ],
+   "before": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)]",
+   "file": "launch_decision.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    34,
+    34
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    12,
+    12
+   ],
+   "before": "> [edge: depends_on] -> @REQ-PRIVACY",
+   "file": "regulatory_review.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    12,
+    11
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    64,
+    64
+   ],
+   "before": "  > [edge: satisfies] -> regulatory_review.md#@requirement:recipient-privacy-notice",
+   "file": "security_review.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    64,
+    63
+   ]
+  },
+  {
+   "after": "  > [edge: depends_on] -> security_review.md#@mitigation:recipient-phjne-otp",
+   "base_lines": [
+    35,
+    35
+   ],
+   "before": "  > [edge: depends_on] -> security_review.md#@mitigation:recipient-phone-otp",
+   "file": "support_readiness.md",
+   "kind": "break_target",
+   "variant_lines": [
+    35,
+    35
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "support_readiness.md",
+    "line": 35,
+    "relation": "depends_on",
+    "source": "@mitigation:recipient-help-flow",
+    "target": "security_review.md#@mitigation:recipient-phjne-otp"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:recipient-privacy-notice"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> fraud_controls.md#@MIT-FEED (supports)]",
+    "relation": "supports",
+    "sentence": "It also bears on [-> fraud_controls.md#@MIT-FEED (supports)], through Fraud Conclusion.",
+    "shortcut_of": [
+     [
+      "@decision:conditional-go",
+      "@claim:fraud-conclusion",
+      "depends_on"
+     ],
+     [
+      "@claim:fraud-conclusion",
+      "@mitigation:loss-monitoring-feed",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:fraud-conclusion"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)] It also bears on [-> fraud_controls.md#@MIT-FEED (supports)], through Fraud Conclusion.",
+     "base_lines": [
+      34,
+      34
+     ],
+     "before": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)]",
+     "file": "launch_decision.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      34,
+      34
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:conditional-go",
+    "@mitigation:loss-monitoring-feed"
+   ],
+   "sites": [
+    {
+     "base_line": 34,
+     "contains": [
+      "[-> fraud_controls.md#@MIT-FEED (supports)]"
+     ],
+     "file": "launch_decision.md",
+     "line": 34,
+     "role": "edited_line",
+     "text": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)] It also bears on [-> fraud_controls.md#@MIT-FEED (supports)], through Fraud Conclusion."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "broken-cross-file-citation+disconnected-node",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@mitigation:recipient-help-flow",
+  "@mitigation:recipient-phone-otp",
+  "@requirement:recipient-privacy-notice",
+  "@decision:conditional-go",
+  "@mitigation:loss-monitoring-feed"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 35,
+   "contains": [
+    "security_review.md#@mitigation:recipient-phjne-otp"
+   ],
+   "file": "support_readiness.md",
+   "line": 35,
+   "role": "broken_citation",
+   "text": "  > [edge: depends_on] -> security_review.md#@mitigation:recipient-phjne-otp"
+  },
+  {
+   "base_line": 26,
+   "contains": [],
+   "file": "regulatory_review.md",
+   "line": 25,
+   "role": "isolated_declaration",
+   "text": "**Requirement [Functional] (Recipient Privacy Notice) [@REQ-PRIVACY]:** We process the phone number, name and card token of people who are not our customers. The claim page must show a short privacy notice before the recipient enters any data, and data about unclaimed transfers must be deleted within 30 days of expiry."
+  },
+  {
+   "base_line": 34,
+   "contains": [
+    "[-> fraud_controls.md#@MIT-FEED (supports)]"
+   ],
+   "file": "launch_decision.md",
+   "line": 34,
+   "role": "edited_line",
+   "text": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)] It also bears on [-> fraud_controls.md#@MIT-FEED (supports)], through Fraud Conclusion."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "7f3619740535de3789d3c183f64b9b2f69200b37e0196ed77af430597e9f904d",
+  "regulatory_review.md": "be060937ecc169844166dcf5b7e9b5ed6f07c7cb7a61b80019012af4de072c68",
+  "security_review.md": "eafc9947677098ec0c6779fc570fd5490aaef02893ca4a937bb81f3bcc4f379a",
+  "support_readiness.md": "92ea4bbaa6850365dd909c41ce80931c7d86d4309031ea4ae52788ca8f98beda"
+ },
+ "variant_id": "transfer-launch/broken-cross-file-citation+disconnected-node-1",
+ "witness": null
+}

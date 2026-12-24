@@ -1,0 +1,78 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @WP1 (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It holds only as long as WP1 Reference Dataset does.",
+  "shortcut_of": [
+   [
+    "@mitigation:named-candidate",
+    "@risk:postdoc-recruitment",
+    "mitigates"
+   ],
+   [
+    "@risk:postdoc-recruitment",
+    "@decision:wp2-calibration-models",
+    "threatens"
+   ],
+   [
+    "@decision:wp2-calibration-models",
+    "@decision:wp1-reference-dataset",
+    "depends_on"
+   ]
+  ]
+ },
+ "edits": [
+  {
+   "after": "- **Mitigation (Named Candidate):** A candidate who completed the pilot analysis is available and has agreed in principle; the post will still be advertised openly. [-> @risk:postdoc-recruitment (mitigates)] It holds only as long as WP1 Reference Dataset does. [-> @WP1 (depends_on)]",
+   "base_lines": [
+    187,
+    187
+   ],
+   "before": "- **Mitigation (Named Candidate):** A candidate who completed the pilot analysis is available and has agreed in principle; the post will still be advertised openly. [-> @risk:postdoc-recruitment (mitigates)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    187,
+    187
+   ]
+  }
+ ],
+ "eligible_sites": 237,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "harmless-edit",
+  "document": "soil-carbon-grant",
+  "seed": 1
+ },
+ "nodes": [
+  "@mitigation:named-candidate",
+  "@decision:wp1-reference-dataset"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 187,
+   "contains": [
+    "[-> @WP1 (depends_on)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 187,
+   "role": "edited_line",
+   "text": "- **Mitigation (Named Candidate):** A candidate who completed the pilot analysis is available and has agreed in principle; the post will still be advertised openly. [-> @risk:postdoc-recruitment (mitigates)] It holds only as long as WP1 Reference Dataset does. [-> @WP1 (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "42463daa591960d2fe4073b99291ce0ae2b6f8779a36367bf39f68071a61a4d8"
+ },
+ "variant_id": "soil-carbon-grant/harmless-edit-1",
+ "witness": null
+}

@@ -1,0 +1,359 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @evidence:dual-publish-completion (supported_by)]",
+    "relation": "supported_by",
+    "sentence": "This should be read with Dual Publish Completion in mind."
+   },
+   "edits": [
+    {
+     "after": "**Decision (Strangler Fig Migration) [@DEC-STRANGLER]:** We will place an order facade service in front of all booking channels and migrate capabilities out of Ledgerline one bounded context at a time, routing each call to Ledgerline or to the new service by capability and by customer cohort. This should be read with Dual Publish Completion in mind. [-> @evidence:dual-publish-completion (supported_by)]",
+     "base_lines": [
+      110,
+      110
+     ],
+     "before": "**Decision (Strangler Fig Migration) [@DEC-STRANGLER]:** We will place an order facade service in front of all booking channels and migrate capabilities out of Ledgerline one bounded context at a time, routing each call to Ledgerline or to the new service by capability and by customer cohort.",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      110,
+      110
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@decision:event-carried-state",
+     "@decision:json-schema-contracts",
+     "@decision:managed-kafka-backbone",
+     "@decision:order-id-partitioning",
+     "@decision:protobuf-contracts",
+     "@decision:strangler-fig-migration",
+     "@evidence:dual-publish-completion",
+     "@evidence:field-rename-incident"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:strangler-fig-migration",
+    "@evidence:dual-publish-completion",
+    "@decision:protobuf-contracts",
+    "@decision:event-carried-state",
+    "@decision:json-schema-contracts",
+    "@decision:managed-kafka-backbone"
+   ],
+   "sites": [
+    {
+     "base_line": 110,
+     "contains": [
+      "[-> @evidence:dual-publish-completion (supported_by)]"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 110,
+     "role": "edited_line",
+     "text": "**Decision (Strangler Fig Migration) [@DEC-STRANGLER]:** We will place an order facade service in front of all booking channels and migrate capabilities out of Ledgerline one bounded context at a time, routing each call to Ledgerline or to the new service by capability and by customer cohort. This should be read with Dual Publish Completion in mind. [-> @evidence:dual-publish-completion (supported_by)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@decision:strangler-fig-migration",
+      "@evidence:dual-publish-completion",
+      "supported_by"
+     ],
+     [
+      "@evidence:dual-publish-completion",
+      "@decision:protobuf-contracts",
+      "supports"
+     ],
+     [
+      "@decision:protobuf-contracts",
+      "@decision:event-carried-state",
+      "depends_on"
+     ],
+     [
+      "@decision:event-carried-state",
+      "@decision:json-schema-contracts",
+      "depends_on"
+     ],
+     [
+      "@decision:json-schema-contracts",
+      "@decision:managed-kafka-backbone",
+      "depends_on"
+     ],
+     [
+      "@decision:managed-kafka-backbone",
+      "@decision:strangler-fig-migration",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:transactional-outbox",
+    "@mitigation:archive-completeness-check"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:transactional-outbox",
+     "@mitigation:archive-completeness-check"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      170,
+      170
+     ],
+     "before": "> [edge: satisfies] -> @INV-NO-LOSS",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      170,
+      169
+     ]
+    },
+    {
+     "after": "  - **Mitigation (Archive Completeness Check):** A daily job compares per-partition offsets written to the archive with broker offsets and pages SRE if the archive trails by more than 48 hours.",
+     "base_lines": [
+      368,
+      368
+     ],
+     "before": "  - **Mitigation (Archive Completeness Check):** A daily job compares per-partition offsets written to the archive with broker offsets and pages SRE if the archive trails by more than 48 hours. [-> @INV-NO-LOSS (satisfies)]",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      367,
+      367
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@invariant:no-lost-orders"
+    ]
+   },
+   "nodes": [
+    "@invariant:no-lost-orders"
+   ],
+   "sites": [
+    {
+     "base_line": 46,
+     "contains": [],
+     "file": "event_driven_migration_adrs.md",
+     "line": 46,
+     "role": "isolated_declaration",
+     "text": "**Invariant (No Lost Orders) [@INV-NO-LOSS]:** Every order accepted by any booking channel is durably recorded and eventually visible to every downstream consumer. A status change may be delayed; it may never be silently dropped."
+    }
+   ],
+   "witness": {
+    "node": "@invariant:no-lost-orders"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Strangler Fig Migration) [@DEC-STRANGLER]:** We will place an order facade service in front of all booking channels and migrate capabilities out of Ledgerline one bounded context at a time, routing each call to Ledgerline or to the new service by capability and by customer cohort. This should be read with Dual Publish Completion in mind. [-> @evidence:dual-publish-completion (supported_by)]",
+   "base_lines": [
+    110,
+    110
+   ],
+   "before": "**Decision (Strangler Fig Migration) [@DEC-STRANGLER]:** We will place an order facade service in front of all booking channels and migrate capabilities out of Ledgerline one bounded context at a time, routing each call to Ledgerline or to the new service by capability and by customer cohort.",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    110,
+    110
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    170,
+    170
+   ],
+   "before": "> [edge: satisfies] -> @INV-NO-LOSS",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    170,
+    169
+   ]
+  },
+  {
+   "after": "  - **Mitigation (Archive Completeness Check):** A daily job compares per-partition offsets written to the archive with broker offsets and pages SRE if the archive trails by more than 48 hours.",
+   "base_lines": [
+    368,
+    368
+   ],
+   "before": "  - **Mitigation (Archive Completeness Check):** A daily job compares per-partition offsets written to the archive with broker offsets and pages SRE if the archive trails by more than 48 hours. [-> @INV-NO-LOSS (satisfies)]",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    367,
+    367
+   ]
+  },
+  {
+   "after": "**Evidence (Saga Instance Pressure) [@EV-SAGA-PRESSURE]:** In October 2026 the orchestrator held a median of 61,000 open saga instances, 83% of them waiting on carrier booking replies. Orchestrator database storage grew from 40 GB to 310 GB in five months. This also rests on [-> @mitigation:saga-step-timeout (depends_on)], through Carrier API Latency.",
+   "base_lines": [
+    447,
+    447
+   ],
+   "before": "**Evidence (Saga Instance Pressure) [@EV-SAGA-PRESSURE]:** In October 2026 the orchestrator held a median of 61,000 open saga instances, 83% of them waiting on carrier booking replies. Orchestrator database storage grew from 40 GB to 310 GB in five months.",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    446,
+    446
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:event-carried-state",
+   "@decision:json-schema-contracts",
+   "@decision:managed-kafka-backbone",
+   "@decision:order-id-partitioning",
+   "@decision:protobuf-contracts",
+   "@decision:strangler-fig-migration",
+   "@evidence:dual-publish-completion",
+   "@evidence:field-rename-incident"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@invariant:no-lost-orders"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @mitigation:saga-step-timeout (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @mitigation:saga-step-timeout (depends_on)], through Carrier API Latency.",
+    "shortcut_of": [
+     [
+      "@evidence:saga-instance-pressure",
+      "@risk:carrier-api-latency",
+      "supports"
+     ],
+     [
+      "@risk:carrier-api-latency",
+      "@mitigation:saga-step-timeout",
+      "mitigated_by"
+     ]
+    ],
+    "through": "@risk:carrier-api-latency"
+   },
+   "edits": [
+    {
+     "after": "**Evidence (Saga Instance Pressure) [@EV-SAGA-PRESSURE]:** In October 2026 the orchestrator held a median of 61,000 open saga instances, 83% of them waiting on carrier booking replies. Orchestrator database storage grew from 40 GB to 310 GB in five months. This also rests on [-> @mitigation:saga-step-timeout (depends_on)], through Carrier API Latency.",
+     "base_lines": [
+      447,
+      447
+     ],
+     "before": "**Evidence (Saga Instance Pressure) [@EV-SAGA-PRESSURE]:** In October 2026 the orchestrator held a median of 61,000 open saga instances, 83% of them waiting on carrier booking replies. Orchestrator database storage grew from 40 GB to 310 GB in five months.",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      446,
+      446
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@evidence:saga-instance-pressure",
+    "@mitigation:saga-step-timeout"
+   ],
+   "sites": [
+    {
+     "base_line": 447,
+     "contains": [
+      "[-> @mitigation:saga-step-timeout (depends_on)]"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 446,
+     "role": "edited_line",
+     "text": "**Evidence (Saga Instance Pressure) [@EV-SAGA-PRESSURE]:** In October 2026 the orchestrator held a median of 61,000 open saga instances, 83% of them waiting on carrier booking replies. Orchestrator database storage grew from 40 GB to 310 GB in five months. This also rests on [-> @mitigation:saga-step-timeout (depends_on)], through Carrier API Latency."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:strangler-fig-migration",
+  "@evidence:dual-publish-completion",
+  "@decision:protobuf-contracts",
+  "@decision:event-carried-state",
+  "@decision:json-schema-contracts",
+  "@decision:managed-kafka-backbone",
+  "@invariant:no-lost-orders",
+  "@evidence:saga-instance-pressure",
+  "@mitigation:saga-step-timeout"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 110,
+   "contains": [
+    "[-> @evidence:dual-publish-completion (supported_by)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 110,
+   "role": "edited_line",
+   "text": "**Decision (Strangler Fig Migration) [@DEC-STRANGLER]:** We will place an order facade service in front of all booking channels and migrate capabilities out of Ledgerline one bounded context at a time, routing each call to Ledgerline or to the new service by capability and by customer cohort. This should be read with Dual Publish Completion in mind. [-> @evidence:dual-publish-completion (supported_by)]"
+  },
+  {
+   "base_line": 46,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 46,
+   "role": "isolated_declaration",
+   "text": "**Invariant (No Lost Orders) [@INV-NO-LOSS]:** Every order accepted by any booking channel is durably recorded and eventually visible to every downstream consumer. A status change may be delayed; it may never be silently dropped."
+  },
+  {
+   "base_line": 447,
+   "contains": [
+    "[-> @mitigation:saga-step-timeout (depends_on)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 446,
+   "role": "edited_line",
+   "text": "**Evidence (Saga Instance Pressure) [@EV-SAGA-PRESSURE]:** In October 2026 the orchestrator held a median of 61,000 open saga instances, 83% of them waiting on carrier booking replies. Orchestrator database storage grew from 40 GB to 310 GB in five months. This also rests on [-> @mitigation:saga-step-timeout (depends_on)], through Carrier API Latency."
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "46e61bb0b314f0c78c6accb4b17d26deb9e1dd624edf49e672b0982bd80dcce8"
+ },
+ "variant_id": "event-driven-migration/cycle+disconnected-node-1",
+ "witness": null
+}

@@ -1,0 +1,532 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      11,
+      12
+     ],
+     "before": "**Requirement (Phase Gateway Review) [@REQ-GATEWAY]:** The programme passes two formal gateways, each with written pass criteria assessed by the Programme Board and reported to the Executive Committee:\n",
+     "file": "governance.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      11,
+      10
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "evaluation.md",
+      "line": 63,
+      "relation": "satisfies",
+      "source": "@decision:interim-evaluation-points",
+      "target": "governance.md#@REQ-GATEWAY"
+     },
+     {
+      "file": "finance.md",
+      "line": 91,
+      "relation": "depends_on",
+      "source": "@mitigation:staged-revenue-release",
+      "target": "governance.md#@REQ-GATEWAY"
+     },
+     {
+      "file": "finance.md",
+      "line": 99,
+      "relation": "depends_on",
+      "source": "@decision:phase-2-capital-gate",
+      "target": "governance.md#@REQ-GATEWAY"
+     },
+     {
+      "file": "governance.md",
+      "line": 37,
+      "relation": "satisfies",
+      "source": "@decision:programme-board",
+      "target": "@REQ-GATEWAY"
+     },
+     {
+      "file": "governance.md",
+      "line": 48,
+      "relation": "satisfies",
+      "source": "@decision:independent-assurance",
+      "target": "@REQ-GATEWAY"
+     },
+     {
+      "file": "programme_brief.md",
+      "line": 79,
+      "relation": "depends_on",
+      "source": "@mitigation:gateway-controls",
+      "target": "governance.md#@REQ-GATEWAY"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:phase-gateway-review",
+    "@decision:interim-evaluation-points",
+    "@mitigation:staged-revenue-release",
+    "@decision:phase-2-capital-gate",
+    "@decision:programme-board",
+    "@decision:independent-assurance",
+    "@mitigation:gateway-controls"
+   ],
+   "sites": [
+    {
+     "base_line": 11,
+     "contains": [],
+     "file": "governance.md",
+     "line": 11,
+     "role": "removed_declaration",
+     "text": "- **Gate A (September 2027, Phase 1 readiness):** at least 90% of cohort 1 nurses in post and on track for competence; Ward 7 tranche 1 practically complete; ventilator tranche 1 commissioned; transfer team rota filled."
+    },
+    {
+     "base_line": 63,
+     "contains": [
+      "governance.md#@REQ-GATEWAY"
+     ],
+     "file": "evaluation.md",
+     "line": 63,
+     "role": "dangling_citation",
+     "text": "> [edge: satisfies] -> governance.md#@REQ-GATEWAY"
+    },
+    {
+     "base_line": 92,
+     "contains": [
+      "governance.md#@REQ-GATEWAY"
+     ],
+     "file": "finance.md",
+     "line": 91,
+     "role": "dangling_citation",
+     "text": "- **Mitigation (Staged Revenue Release):** Cohort 3 recruitment (28 WTE) and the HMG opening are made conditional on written confirmation of the 2028/29 uplift at Gate B. [-> governance.md#@REQ-GATEWAY (depends_on)]"
+    },
+    {
+     "base_line": 100,
+     "contains": [
+      "governance.md#@REQ-GATEWAY"
+     ],
+     "file": "finance.md",
+     "line": 99,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> governance.md#@REQ-GATEWAY"
+    },
+    {
+     "base_line": 39,
+     "contains": [
+      "@REQ-GATEWAY"
+     ],
+     "file": "governance.md",
+     "line": 37,
+     "role": "dangling_citation",
+     "text": "> [edge: satisfies] -> @REQ-GATEWAY"
+    },
+    {
+     "base_line": 50,
+     "contains": [
+      "@REQ-GATEWAY"
+     ],
+     "file": "governance.md",
+     "line": 48,
+     "role": "dangling_citation",
+     "text": "> [edge: satisfies] -> @REQ-GATEWAY"
+    },
+    {
+     "base_line": 79,
+     "contains": [
+      "governance.md#@REQ-GATEWAY"
+     ],
+     "file": "programme_brief.md",
+     "line": 79,
+     "role": "dangling_citation",
+     "text": "  - **Mitigation (Gateway Controls):** Gate A in September 2027 tests Phase 1 readiness and, if failed, defers the Ward 7 opening to after the winter peak and keeps the existing 26-bed footprint intact. [-> governance.md#@REQ-GATEWAY (depends_on)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:phase-gateway-review",
+    "targets_as_cited": [
+     "@REQ-GATEWAY",
+     "governance.md#@REQ-GATEWAY"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@claim:avoided-costs",
+    "@claim:nursing-requirement"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@claim:avoided-costs",
+     "@claim:nursing-requirement"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      79,
+      79
+     ],
+     "before": "> [edge: depends_on] -> staffing.md#@EV-ESTABLISHMENT",
+     "file": "finance.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      79,
+      78
+     ]
+    },
+    {
+     "after": "",
+     "base_lines": [
+      23,
+      23
+     ],
+     "before": "> [edge: depends_on] -> @EV-ESTABLISHMENT",
+     "file": "staffing.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      23,
+      22
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@evidence:nursing-establishment"
+    ]
+   },
+   "nodes": [
+    "@evidence:nursing-establishment"
+   ],
+   "sites": [
+    {
+     "base_line": 7,
+     "contains": [],
+     "file": "staffing.md",
+     "line": 7,
+     "role": "isolated_declaration",
+     "text": "**Evidence (Nursing Establishment) [@EV-ESTABLISHMENT]:** CVH critical care has 251 funded whole-time equivalent (WTE) registered nurses across the three units. On 30 September 2026, 215.4 WTE were in post, a vacancy rate of 14.2%. Agency and bank spend on critical care nursing in 2025/26 was £3.1m, of which £1.9m was agency."
+    }
+   ],
+   "witness": {
+    "node": "@evidence:nursing-establishment"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "- **Risk (Novel Respiratory Wave):** The winter peak is estimated from four ordinary winters; a novel respiratory pathogen could exceed the 90th percentile by a wide margin, as in 2020/21. [-> @CLM-WINTER-PEAK (threatens)] It also bears on [-> transfer_network.md#@DEC-MUTUAL-AID (threatens)], through Regional Escalation Handoff.",
+   "base_lines": [
+    71,
+    71
+   ],
+   "before": "- **Risk (Novel Respiratory Wave):** The winter peak is estimated from four ordinary winters; a novel respiratory pathogen could exceed the 90th percentile by a wide margin, as in 2020/21. [-> @CLM-WINTER-PEAK (threatens)]",
+   "file": "demand_forecast.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    71,
+    71
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    79,
+    79
+   ],
+   "before": "> [edge: depends_on] -> staffing.md#@EV-ESTABLISHMENT",
+   "file": "finance.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    79,
+    78
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    11,
+    12
+   ],
+   "before": "**Requirement (Phase Gateway Review) [@REQ-GATEWAY]:** The programme passes two formal gateways, each with written pass criteria assessed by the Programme Board and reported to the Executive Committee:\n",
+   "file": "governance.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    11,
+    10
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    23,
+    23
+   ],
+   "before": "> [edge: depends_on] -> @EV-ESTABLISHMENT",
+   "file": "staffing.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    23,
+    22
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "evaluation.md",
+    "line": 63,
+    "relation": "satisfies",
+    "source": "@decision:interim-evaluation-points",
+    "target": "governance.md#@REQ-GATEWAY"
+   },
+   {
+    "file": "finance.md",
+    "line": 91,
+    "relation": "depends_on",
+    "source": "@mitigation:staged-revenue-release",
+    "target": "governance.md#@REQ-GATEWAY"
+   },
+   {
+    "file": "finance.md",
+    "line": 99,
+    "relation": "depends_on",
+    "source": "@decision:phase-2-capital-gate",
+    "target": "governance.md#@REQ-GATEWAY"
+   },
+   {
+    "file": "governance.md",
+    "line": 37,
+    "relation": "satisfies",
+    "source": "@decision:programme-board",
+    "target": "@REQ-GATEWAY"
+   },
+   {
+    "file": "governance.md",
+    "line": 48,
+    "relation": "satisfies",
+    "source": "@decision:independent-assurance",
+    "target": "@REQ-GATEWAY"
+   },
+   {
+    "file": "programme_brief.md",
+    "line": 79,
+    "relation": "depends_on",
+    "source": "@mitigation:gateway-controls",
+    "target": "governance.md#@REQ-GATEWAY"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@evidence:nursing-establishment"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> transfer_network.md#@DEC-MUTUAL-AID (threatens)]",
+    "relation": "threatens",
+    "sentence": "It also bears on [-> transfer_network.md#@DEC-MUTUAL-AID (threatens)], through Regional Escalation Handoff.",
+    "shortcut_of": [
+     [
+      "@risk:novel-respiratory-wave",
+      "@mitigation:regional-escalation-handoff",
+      "mitigated_by"
+     ],
+     [
+      "@mitigation:regional-escalation-handoff",
+      "@decision:mutual-aid-agreement",
+      "depends_on"
+     ]
+    ],
+    "through": "@mitigation:regional-escalation-handoff"
+   },
+   "edits": [
+    {
+     "after": "- **Risk (Novel Respiratory Wave):** The winter peak is estimated from four ordinary winters; a novel respiratory pathogen could exceed the 90th percentile by a wide margin, as in 2020/21. [-> @CLM-WINTER-PEAK (threatens)] It also bears on [-> transfer_network.md#@DEC-MUTUAL-AID (threatens)], through Regional Escalation Handoff.",
+     "base_lines": [
+      71,
+      71
+     ],
+     "before": "- **Risk (Novel Respiratory Wave):** The winter peak is estimated from four ordinary winters; a novel respiratory pathogen could exceed the 90th percentile by a wide margin, as in 2020/21. [-> @CLM-WINTER-PEAK (threatens)]",
+     "file": "demand_forecast.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      71,
+      71
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:novel-respiratory-wave",
+    "@decision:mutual-aid-agreement"
+   ],
+   "sites": [
+    {
+     "base_line": 71,
+     "contains": [
+      "[-> transfer_network.md#@DEC-MUTUAL-AID (threatens)]"
+     ],
+     "file": "demand_forecast.md",
+     "line": 71,
+     "role": "edited_line",
+     "text": "- **Risk (Novel Respiratory Wave):** The winter peak is estimated from four ordinary winters; a novel respiratory pathogen could exceed the 90th percentile by a wide margin, as in 2020/21. [-> @CLM-WINTER-PEAK (threatens)] It also bears on [-> transfer_network.md#@DEC-MUTUAL-AID (threatens)], through Regional Escalation Handoff."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:phase-gateway-review",
+  "@decision:interim-evaluation-points",
+  "@mitigation:staged-revenue-release",
+  "@decision:phase-2-capital-gate",
+  "@decision:programme-board",
+  "@decision:independent-assurance",
+  "@mitigation:gateway-controls",
+  "@evidence:nursing-establishment",
+  "@risk:novel-respiratory-wave",
+  "@decision:mutual-aid-agreement"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 11,
+   "contains": [],
+   "file": "governance.md",
+   "line": 11,
+   "role": "removed_declaration",
+   "text": "- **Gate A (September 2027, Phase 1 readiness):** at least 90% of cohort 1 nurses in post and on track for competence; Ward 7 tranche 1 practically complete; ventilator tranche 1 commissioned; transfer team rota filled."
+  },
+  {
+   "base_line": 63,
+   "contains": [
+    "governance.md#@REQ-GATEWAY"
+   ],
+   "file": "evaluation.md",
+   "line": 63,
+   "role": "dangling_citation",
+   "text": "> [edge: satisfies] -> governance.md#@REQ-GATEWAY"
+  },
+  {
+   "base_line": 92,
+   "contains": [
+    "governance.md#@REQ-GATEWAY"
+   ],
+   "file": "finance.md",
+   "line": 91,
+   "role": "dangling_citation",
+   "text": "- **Mitigation (Staged Revenue Release):** Cohort 3 recruitment (28 WTE) and the HMG opening are made conditional on written confirmation of the 2028/29 uplift at Gate B. [-> governance.md#@REQ-GATEWAY (depends_on)]"
+  },
+  {
+   "base_line": 100,
+   "contains": [
+    "governance.md#@REQ-GATEWAY"
+   ],
+   "file": "finance.md",
+   "line": 99,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> governance.md#@REQ-GATEWAY"
+  },
+  {
+   "base_line": 39,
+   "contains": [
+    "@REQ-GATEWAY"
+   ],
+   "file": "governance.md",
+   "line": 37,
+   "role": "dangling_citation",
+   "text": "> [edge: satisfies] -> @REQ-GATEWAY"
+  },
+  {
+   "base_line": 50,
+   "contains": [
+    "@REQ-GATEWAY"
+   ],
+   "file": "governance.md",
+   "line": 48,
+   "role": "dangling_citation",
+   "text": "> [edge: satisfies] -> @REQ-GATEWAY"
+  },
+  {
+   "base_line": 79,
+   "contains": [
+    "governance.md#@REQ-GATEWAY"
+   ],
+   "file": "programme_brief.md",
+   "line": 79,
+   "role": "dangling_citation",
+   "text": "  - **Mitigation (Gateway Controls):** Gate A in September 2027 tests Phase 1 readiness and, if failed, defers the Ward 7 opening to after the winter peak and keeps the existing 26-bed footprint intact. [-> governance.md#@REQ-GATEWAY (depends_on)]"
+  },
+  {
+   "base_line": 7,
+   "contains": [],
+   "file": "staffing.md",
+   "line": 7,
+   "role": "isolated_declaration",
+   "text": "**Evidence (Nursing Establishment) [@EV-ESTABLISHMENT]:** CVH critical care has 251 funded whole-time equivalent (WTE) registered nurses across the three units. On 30 September 2026, 215.4 WTE were in post, a vacancy rate of 14.2%. Agency and bank spend on critical care nursing in 2025/26 was £3.1m, of which £1.9m was agency."
+  },
+  {
+   "base_line": 71,
+   "contains": [
+    "[-> transfer_network.md#@DEC-MUTUAL-AID (threatens)]"
+   ],
+   "file": "demand_forecast.md",
+   "line": 71,
+   "role": "edited_line",
+   "text": "- **Risk (Novel Respiratory Wave):** The winter peak is estimated from four ordinary winters; a novel respiratory pathogen could exceed the 90th percentile by a wide margin, as in 2020/21. [-> @CLM-WINTER-PEAK (threatens)] It also bears on [-> transfer_network.md#@DEC-MUTUAL-AID (threatens)], through Regional Escalation Handoff."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "56b8633864c451b7cf606235056031f047eed0078bcaa13366e17c1725187e3c",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6a13525ed29f31268d0a8c74d92fdd33aa6abcd65e4b6034cb9d0b7b80c23be4",
+  "governance.md": "79b2298feb9e024ce3ef5227a69b7afbfab2ef385e94d42d731ff113c088a158",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "15fb9241a00f610e0f5de21888332618f751bbca9973e04bf234406e0fb8897e",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "variant_id": "icu-capacity/dangling-citation+disconnected-node-1",
+ "witness": null
+}

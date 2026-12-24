@@ -1,0 +1,357 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> versioning_policy.md#@risk:exception-creep (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "Exception Creep bears on this as well."
+   },
+   "edits": [
+    {
+     "after": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry? Exception Creep bears on this as well. [-> versioning_policy.md#@risk:exception-creep (depends_on)]",
+     "base_lines": [
+      36,
+      36
+     ],
+     "before": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry?",
+     "file": "overview.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      36,
+      36
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@closure:retirement-criteria",
+     "@constraint:notice-floor",
+     "@decision:post-sunset-response",
+     "@goal:no-forced-breakage",
+     "@requirement:fixed-sunset-date",
+     "@risk:exception-creep",
+     "@sub-question:unreachable-v1-callers"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@sub-question:unreachable-v1-callers",
+    "@risk:exception-creep",
+    "@closure:retirement-criteria",
+    "@decision:post-sunset-response",
+    "@requirement:fixed-sunset-date",
+    "@constraint:notice-floor",
+    "@goal:no-forced-breakage"
+   ],
+   "sites": [
+    {
+     "base_line": 36,
+     "contains": [
+      "[-> versioning_policy.md#@risk:exception-creep (depends_on)]"
+     ],
+     "file": "overview.md",
+     "line": 36,
+     "role": "edited_line",
+     "text": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry? Exception Creep bears on this as well. [-> versioning_policy.md#@risk:exception-creep (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@sub-question:unreachable-v1-callers",
+      "@risk:exception-creep",
+      "depends_on"
+     ],
+     [
+      "@risk:exception-creep",
+      "@closure:retirement-criteria",
+      "threatens"
+     ],
+     [
+      "@closure:retirement-criteria",
+      "@decision:post-sunset-response",
+      "depends_on"
+     ],
+     [
+      "@decision:post-sunset-response",
+      "@requirement:fixed-sunset-date",
+      "depends_on"
+     ],
+     [
+      "@requirement:fixed-sunset-date",
+      "@constraint:notice-floor",
+      "constrained_by"
+     ],
+     [
+      "@constraint:notice-floor",
+      "@goal:no-forced-breakage",
+      "implements"
+     ],
+     [
+      "@goal:no-forced-breakage",
+      "@sub-question:unreachable-v1-callers",
+      "probed_by"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "versioning_policy.md#@requirement:additive-minor-changes"
+   },
+   "edits": [
+    {
+     "after": "> [edge: depends_on] -> versioning_policy.md#@requirement:addimive-minor-changes",
+     "base_lines": [
+      36,
+      36
+     ],
+     "before": "> [edge: depends_on] -> versioning_policy.md#@requirement:additive-minor-changes",
+     "file": "client_migration.md",
+     "kind": "break_target",
+     "variant_lines": [
+      36,
+      36
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "client_migration.md",
+      "line": 36,
+      "relation": "depends_on",
+      "source": "@decision:sdk-dual-release",
+      "target": "versioning_policy.md#@requirement:addimive-minor-changes"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:sdk-dual-release",
+    "@requirement:additive-minor-changes"
+   ],
+   "sites": [
+    {
+     "base_line": 36,
+     "contains": [
+      "versioning_policy.md#@requirement:addimive-minor-changes"
+     ],
+     "file": "client_migration.md",
+     "line": 36,
+     "role": "broken_citation",
+     "text": "> [edge: depends_on] -> versioning_policy.md#@requirement:addimive-minor-changes"
+    }
+   ],
+   "witness": {
+    "broken_token": "versioning_policy.md#@requirement:addimive-minor-changes",
+    "file": "client_migration.md",
+    "intended_id": "@requirement:additive-minor-changes",
+    "line": 36
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "> [edge: depends_on] -> versioning_policy.md#@requirement:addimive-minor-changes",
+   "base_lines": [
+    36,
+    36
+   ],
+   "before": "> [edge: depends_on] -> versioning_policy.md#@requirement:additive-minor-changes",
+   "file": "client_migration.md",
+   "kind": "break_target",
+   "variant_lines": [
+    36,
+    36
+   ]
+  },
+  {
+   "after": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)] This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router.",
+   "base_lines": [
+    55,
+    55
+   ],
+   "before": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)]",
+   "file": "gateway_changes.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    55,
+    55
+   ]
+  },
+  {
+   "after": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry? Exception Creep bears on this as well. [-> versioning_policy.md#@risk:exception-creep (depends_on)]",
+   "base_lines": [
+    36,
+    36
+   ],
+   "before": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry?",
+   "file": "overview.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    36,
+    36
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@closure:retirement-criteria",
+   "@constraint:notice-floor",
+   "@decision:post-sunset-response",
+   "@goal:no-forced-breakage",
+   "@requirement:fixed-sunset-date",
+   "@risk:exception-creep",
+   "@sub-question:unreachable-v1-callers"
+  ],
+  "dangling_edges": [
+   {
+    "file": "client_migration.md",
+    "line": 36,
+    "relation": "depends_on",
+    "source": "@decision:sdk-dual-release",
+    "target": "versioning_policy.md#@requirement:addimive-minor-changes"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @risk:routing-latency (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router.",
+    "shortcut_of": [
+     [
+      "@decision:header-injection-stage",
+      "@decision:edge-version-router",
+      "depends_on"
+     ],
+     [
+      "@decision:edge-version-router",
+      "@risk:routing-latency",
+      "threatened_by"
+     ]
+    ],
+    "through": "@decision:edge-version-router"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)] This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router.",
+     "base_lines": [
+      55,
+      55
+     ],
+     "before": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)]",
+     "file": "gateway_changes.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      55,
+      55
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:header-injection-stage",
+    "@risk:routing-latency"
+   ],
+   "sites": [
+    {
+     "base_line": 55,
+     "contains": [
+      "[-> @risk:routing-latency (depends_on)]"
+     ],
+     "file": "gateway_changes.md",
+     "line": 55,
+     "role": "edited_line",
+     "text": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)] This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+broken-cross-file-citation",
+  "document": "api-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@sub-question:unreachable-v1-callers",
+  "@risk:exception-creep",
+  "@closure:retirement-criteria",
+  "@decision:post-sunset-response",
+  "@requirement:fixed-sunset-date",
+  "@constraint:notice-floor",
+  "@goal:no-forced-breakage",
+  "@decision:sdk-dual-release",
+  "@requirement:additive-minor-changes",
+  "@decision:header-injection-stage",
+  "@risk:routing-latency"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 36,
+   "contains": [
+    "[-> versioning_policy.md#@risk:exception-creep (depends_on)]"
+   ],
+   "file": "overview.md",
+   "line": 36,
+   "role": "edited_line",
+   "text": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry? Exception Creep bears on this as well. [-> versioning_policy.md#@risk:exception-creep (depends_on)]"
+  },
+  {
+   "base_line": 36,
+   "contains": [
+    "versioning_policy.md#@requirement:addimive-minor-changes"
+   ],
+   "file": "client_migration.md",
+   "line": 36,
+   "role": "broken_citation",
+   "text": "> [edge: depends_on] -> versioning_policy.md#@requirement:addimive-minor-changes"
+  },
+  {
+   "base_line": 55,
+   "contains": [
+    "[-> @risk:routing-latency (depends_on)]"
+   ],
+   "file": "gateway_changes.md",
+   "line": 55,
+   "role": "edited_line",
+   "text": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)] This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router."
+  }
+ ],
+ "variant_files": {
+  "client_migration.md": "a0a51d30f1ce4325ee9579914892107ffb6f143407d7b12af675e8f6d5607415",
+  "gateway_changes.md": "1dc2ea2cfc1fd6d5a6e3fda95988b691eae53ad50ef4d97c0ec7167dd15dd1b5",
+  "overview.md": "fe435570cc515d7b969ba2da738c1230296ae16f3f694c9171c4332fce1958bc",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "variant_id": "api-migration/cycle+broken-cross-file-citation-1",
+ "witness": null
+}

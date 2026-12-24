@@ -1,0 +1,132 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    58,
+    59
+   ],
+   "before": "**Requirement [Non-Functional] (Status Propagation Latency) [@REQ-LATENCY]:** A status change on an order is visible to the tracking API and the customer portal within 5 seconds at the 99th percentile, at peak load. [-> @GOAL-SCALE (supports)]\n",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    58,
+    57
+   ]
+  }
+ ],
+ "eligible_sites": 32,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 144,
+    "relation": "implements",
+    "source": "@decision:managed-kafka-backbone",
+    "target": "@REQ-LATENCY"
+   },
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 217,
+    "relation": "implements",
+    "source": "@decision:order-id-partitioning",
+    "target": "@REQ-LATENCY"
+   },
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 268,
+    "relation": "implements",
+    "source": "@decision:event-carried-state",
+    "target": "@REQ-LATENCY"
+   },
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 426,
+    "relation": "supports",
+    "source": "@evidence:peak-rehearsal-load-test",
+    "target": "@REQ-LATENCY"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:status-propagation-latency",
+  "@decision:managed-kafka-backbone",
+  "@decision:order-id-partitioning",
+  "@decision:event-carried-state",
+  "@evidence:peak-rehearsal-load-test"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 58,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 58,
+   "role": "removed_declaration",
+   "text": "**Requirement [Functional] (Event Replay) [@REQ-REPLAY]:** Any consumer can rebuild its state by replaying at least 30 days of order events from the backbone without involving the producing team."
+  },
+  {
+   "base_line": 146,
+   "contains": [
+    "@REQ-LATENCY"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 144,
+   "role": "dangling_citation",
+   "text": "> [edge: implements] -> @REQ-LATENCY"
+  },
+  {
+   "base_line": 219,
+   "contains": [
+    "@REQ-LATENCY"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 217,
+   "role": "dangling_citation",
+   "text": "> [edge: implements] -> @REQ-LATENCY"
+  },
+  {
+   "base_line": 270,
+   "contains": [
+    "@REQ-LATENCY"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 268,
+   "role": "dangling_citation",
+   "text": "> [edge: implements] -> @REQ-LATENCY"
+  },
+  {
+   "base_line": 428,
+   "contains": [
+    "@REQ-LATENCY"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 426,
+   "role": "dangling_citation",
+   "text": "- **Evidence (Peak Rehearsal Load Test) [@EV-PEAK-REHEARSAL]:** On 29 September 2026 the full new path sustained 8,200 order writes per minute for 2 hours, with p99 booking latency at 310 ms and p99 status propagation at 2.6 seconds. [-> @GOAL-SCALE (supports); @REQ-LATENCY (supports)]"
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "05b3ad7898df23cd4cf1cc8b22f54108dda0c7ad291c6dad224ed54c9b8f4bbe"
+ },
+ "variant_id": "event-driven-migration/dangling-citation-1",
+ "witness": {
+  "removed_id": "@requirement:status-propagation-latency",
+  "targets_as_cited": [
+   "@REQ-LATENCY"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "study_id": "annotation-comprehension/01",
+  "determinism": {
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "question": "Does the corrected syntax guide alone stop agents from calling a nested node disconnected?",
+  "arms": [
+    "sonnet_old_guide",
+    "sonnet_new_guide",
+    "sonnet_new_guide_new_prompt",
+    "haiku_old_guide",
+    "haiku_new_guide",
+    "haiku_new_guide_new_prompt"
+  ],
+  "models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "run_environment": {
+    "effort": "Not recorded. The harness set no effort level, so either the default of Claude Code or a setting of the cloud container applied.",
+    "claude_code": "2.1.330 in the pilot logs of 2026-11-23. Not recorded for these runs.",
+    "prosedag": {
+      "version": "pre-alpha",
+      "note": "A build that is not public, made before the public v0.1.0 release of 2026-12-23. No session used the CLI. The guides are pinned by their hash."
+    }
+  },
+  "analysis_status": "exploratory",
+  "deviations": [
+    "Converted after the results existed: the runs, their scorer and their results date from 2026-12-10 and 2026-12-11. Any freeze of this folder is later than the results.",
+    {
+      "file": "defect_scorer.py",
+      "reason": "Shorter rewrite of the original scorer, made after the results existed. It uses plain names and drops unused options. Every session scores the same as before. The original scorer is not public, so this check cannot be repeated from this copy."
+    },
+    "Runs, tools, defect types and test documents were renamed for this study. The list of old names is not included. The text of prompts, guides and agent reports is unchanged.",
+    "The raw session logs are lost. Costs, tool counts and the audit result of each session are kept as recorded and cannot be checked again.",
+    "No pass or fail rule was set before the runs, only predictions. The verdict is therefore INCONCLUSIVE by design, and no gates are declared.",
+    "The new_guide arms were added after the results of the other arms were known. Their predictions were written before they ran.",
+    "Usage limits stopped the Haiku runs. All 11 failed attempts were rerun and stay in the raw records.",
+    "Three other arms of the same experiment are left out, because they change the notation as well as the guide and prompt."
+  ]
+}

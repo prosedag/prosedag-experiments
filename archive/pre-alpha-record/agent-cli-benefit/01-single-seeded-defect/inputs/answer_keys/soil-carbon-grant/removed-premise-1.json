@@ -1,0 +1,111 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (WP3 Stock Change Design) [@WP3]:** WP3 uses the validated error structure from WP2 and the measured spatial variance from WP1 to simulate stock-change detection and derive sampling rules per field type (D3.1, month 33). [-> @AIM-2 (implements)]",
+   "base_lines": [
+    155,
+    157
+   ],
+   "before": "**Decision (WP2 Calibration Models) [@WP2]:** WP2 builds and validates the calibration models for both instruments, reporting accuracy against the threshold per region and land use (deliverable D2.2, month 30). [-> @WP1 (depends_on); @DEC-EPO (depends_on); @DEC-VALID (depends_on); @DEC-THRESH (depends_on); @DEC-INSTR (depends_on); @AIM-1 (implements)]\n\n**Decision (WP3 Stock Change Design) [@WP3]:** WP3 uses the validated error structure from WP2 and the measured spatial variance from WP1 to simulate stock-change detection and derive sampling rules per field type (D3.1, month 33). [-> @WP2 (depends_on); @AIM-2 (implements)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_block+remove_citation",
+   "variant_lines": [
+    155,
+    155
+   ]
+  },
+  {
+   "after": "**Decision (WP4 Library and Uptake) [@WP4]:** WP4 publishes the calibration library and the adviser protocol, and trains advisers through the cooperative and the national agronomists' association (D4.1 to D4.3, month 36). [-> @WP3 (depends_on); @DEC-OPEN (depends_on); @AIM-3 (implements)]",
+   "base_lines": [
+    159,
+    159
+   ],
+   "before": "**Decision (WP4 Library and Uptake) [@WP4]:** WP4 publishes the calibration library and the adviser protocol, and trains advisers through the cooperative and the national agronomists' association (D4.1 to D4.3, month 36). [-> @WP2 (depends_on); @WP3 (depends_on); @DEC-OPEN (depends_on); @AIM-3 (implements)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    157,
+    157
+   ]
+  },
+  {
+   "after": "**Risk (Postdoc Recruitment):** Failure to recruit the chemometrics postdoctoral researcher by month 4 would delay WP2. Likelihood 1, impact 3.",
+   "base_lines": [
+    185,
+    185
+   ],
+   "before": "**Risk (Postdoc Recruitment):** Failure to recruit the chemometrics postdoctoral researcher by month 4 would delay WP2. Likelihood 1, impact 3. [-> @WP2 (threatens)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    183,
+    183
+   ]
+  }
+ ],
+ "eligible_sites": 11,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "soil-carbon-grant",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:wp2-calibration-models",
+  "@decision:wp3-stock-change-design",
+  "@decision:wp4-library-and-uptake",
+  "@risk:postdoc-recruitment"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 155,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 155,
+   "role": "removed_declaration",
+   "text": "**Decision (WP3 Stock Change Design) [@WP3]:** WP3 uses the validated error structure from WP2 and the measured spatial variance from WP1 to simulate stock-change detection and derive sampling rules per field type (D3.1, month 33). [-> @AIM-2 (implements)]"
+  },
+  {
+   "base_line": 157,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 155,
+   "role": "lost_citation",
+   "text": "**Decision (WP3 Stock Change Design) [@WP3]:** WP3 uses the validated error structure from WP2 and the measured spatial variance from WP1 to simulate stock-change detection and derive sampling rules per field type (D3.1, month 33). [-> @AIM-2 (implements)]"
+  },
+  {
+   "base_line": 159,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 157,
+   "role": "lost_citation",
+   "text": "**Decision (WP4 Library and Uptake) [@WP4]:** WP4 publishes the calibration library and the adviser protocol, and trains advisers through the cooperative and the national agronomists' association (D4.1 to D4.3, month 36). [-> @WP3 (depends_on); @DEC-OPEN (depends_on); @AIM-3 (implements)]"
+  },
+  {
+   "base_line": 185,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 183,
+   "role": "lost_citation",
+   "text": "**Risk (Postdoc Recruitment):** Failure to recruit the chemometrics postdoctoral researcher by month 4 would delay WP2. Likelihood 1, impact 3."
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "a45bd2f6a32082e7ff2d2c20584fc89f5c63934e2aeb5ee67303e9639a89bb0f"
+ },
+ "variant_id": "soil-carbon-grant/removed-premise-1",
+ "witness": {
+  "removed_node": "@decision:wp2-calibration-models"
+ }
+}

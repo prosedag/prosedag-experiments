@@ -1,0 +1,364 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @DEC-CARRIER-CHOREO (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This should be read with Carrier Booking Choreography in mind."
+   },
+   "edits": [
+    {
+     "after": "- **Constraint (Compensation Ownership):** Every compensating command must be implemented and owned by the service that owns the forward step; the orchestrator only issues it. This should be read with Carrier Booking Choreography in mind. [-> @DEC-CARRIER-CHOREO (depends_on)]",
+     "base_lines": [
+      309,
+      309
+     ],
+     "before": "- **Constraint (Compensation Ownership):** Every compensating command must be implemented and owned by the service that owns the forward step; the orchestrator only issues it.",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      307,
+      307
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@constraint:compensation-ownership",
+     "@decision:carrier-booking-choreography",
+     "@decision:fulfilment-saga-orchestrator"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:compensation-ownership",
+    "@decision:carrier-booking-choreography",
+    "@decision:fulfilment-saga-orchestrator"
+   ],
+   "sites": [
+    {
+     "base_line": 309,
+     "contains": [
+      "[-> @DEC-CARRIER-CHOREO (depends_on)]"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 307,
+     "role": "edited_line",
+     "text": "- **Constraint (Compensation Ownership):** Every compensating command must be implemented and owned by the service that owns the forward step; the orchestrator only issues it. This should be read with Carrier Booking Choreography in mind. [-> @DEC-CARRIER-CHOREO (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@constraint:compensation-ownership",
+      "@decision:carrier-booking-choreography",
+      "depends_on"
+     ],
+     [
+      "@decision:carrier-booking-choreography",
+      "@decision:fulfilment-saga-orchestrator",
+      "qualifies"
+     ],
+     [
+      "@decision:fulfilment-saga-orchestrator",
+      "@constraint:compensation-ownership",
+      "constrained_by"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      64,
+      65
+     ],
+     "before": "**Requirement [Functional] (Customs Audit Trail) [@REQ-AUDIT]:** Every state change on a cross-border order is retained, unaltered and retrievable for seven years, as required by our customs-broker licence conditions.\n",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      64,
+      63
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "event_driven_migration_adrs.md",
+      "line": 169,
+      "relation": "implements",
+      "source": "@decision:transactional-outbox",
+      "target": "@REQ-AUDIT"
+     },
+     {
+      "file": "event_driven_migration_adrs.md",
+      "line": 358,
+      "relation": "implements",
+      "source": "@decision:tiered-retention-archive",
+      "target": "@REQ-AUDIT"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:customs-audit-trail",
+    "@decision:transactional-outbox",
+    "@decision:tiered-retention-archive"
+   ],
+   "sites": [
+    {
+     "base_line": 64,
+     "contains": [],
+     "file": "event_driven_migration_adrs.md",
+     "line": 64,
+     "role": "removed_declaration",
+     "text": "**Requirement [Functional] (Contract Compatibility) [@REQ-COMPAT]:** A producer can evolve an event contract without coordinating a simultaneous release with its consumers. [-> @GOAL-RELEASE (supports)]"
+    },
+    {
+     "base_line": 171,
+     "contains": [
+      "@REQ-AUDIT"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 169,
+     "role": "dangling_citation",
+     "text": "> [edge: implements] -> @REQ-AUDIT"
+    },
+    {
+     "base_line": 360,
+     "contains": [
+      "@REQ-AUDIT"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 358,
+     "role": "dangling_citation",
+     "text": "> [edge: implements] -> @REQ-AUDIT"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:customs-audit-trail",
+    "targets_as_cited": [
+     "@REQ-AUDIT"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    64,
+    65
+   ],
+   "before": "**Requirement [Functional] (Customs Audit Trail) [@REQ-AUDIT]:** Every state change on a cross-border order is retained, unaltered and retrievable for seven years, as required by our customs-broker licence conditions.\n",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    64,
+    63
+   ]
+  },
+  {
+   "after": "- **Constraint (Compensation Ownership):** Every compensating command must be implemented and owned by the service that owns the forward step; the orchestrator only issues it. This should be read with Carrier Booking Choreography in mind. [-> @DEC-CARRIER-CHOREO (depends_on)]",
+   "base_lines": [
+    309,
+    309
+   ],
+   "before": "- **Constraint (Compensation Ownership):** Every compensating command must be implemented and owned by the service that owns the forward step; the orchestrator only issues it.",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    307,
+    307
+   ]
+  },
+  {
+   "after": "- **Risk (Finance Reports Break):** Month-end finance reports query Ledgerline's order tables directly and would show no orders after cutover. This also rests on [-> @DEC-FAT-EVENTS (depends_on)], through Back-Fill Reporting Schema.",
+   "base_lines": [
+    432,
+    432
+   ],
+   "before": "- **Risk (Finance Reports Break):** Month-end finance reports query Ledgerline's order tables directly and would show no orders after cutover.",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    430,
+    430
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@constraint:compensation-ownership",
+   "@decision:carrier-booking-choreography",
+   "@decision:fulfilment-saga-orchestrator"
+  ],
+  "dangling_edges": [
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 169,
+    "relation": "implements",
+    "source": "@decision:transactional-outbox",
+    "target": "@REQ-AUDIT"
+   },
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 358,
+    "relation": "implements",
+    "source": "@decision:tiered-retention-archive",
+    "target": "@REQ-AUDIT"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @DEC-FAT-EVENTS (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @DEC-FAT-EVENTS (depends_on)], through Back-Fill Reporting Schema.",
+    "shortcut_of": [
+     [
+      "@risk:finance-reports-break",
+      "@mitigation:back-fill-reporting-schema",
+      "mitigated_by"
+     ],
+     [
+      "@mitigation:back-fill-reporting-schema",
+      "@decision:event-carried-state",
+      "depends_on"
+     ]
+    ],
+    "through": "@mitigation:back-fill-reporting-schema"
+   },
+   "edits": [
+    {
+     "after": "- **Risk (Finance Reports Break):** Month-end finance reports query Ledgerline's order tables directly and would show no orders after cutover. This also rests on [-> @DEC-FAT-EVENTS (depends_on)], through Back-Fill Reporting Schema.",
+     "base_lines": [
+      432,
+      432
+     ],
+     "before": "- **Risk (Finance Reports Break):** Month-end finance reports query Ledgerline's order tables directly and would show no orders after cutover.",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      430,
+      430
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:finance-reports-break",
+    "@decision:event-carried-state"
+   ],
+   "sites": [
+    {
+     "base_line": 432,
+     "contains": [
+      "[-> @DEC-FAT-EVENTS (depends_on)]"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 430,
+     "role": "edited_line",
+     "text": "- **Risk (Finance Reports Break):** Month-end finance reports query Ledgerline's order tables directly and would show no orders after cutover. This also rests on [-> @DEC-FAT-EVENTS (depends_on)], through Back-Fill Reporting Schema."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@constraint:compensation-ownership",
+  "@decision:carrier-booking-choreography",
+  "@decision:fulfilment-saga-orchestrator",
+  "@requirement:customs-audit-trail",
+  "@decision:transactional-outbox",
+  "@decision:tiered-retention-archive",
+  "@risk:finance-reports-break",
+  "@decision:event-carried-state"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 309,
+   "contains": [
+    "[-> @DEC-CARRIER-CHOREO (depends_on)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 307,
+   "role": "edited_line",
+   "text": "- **Constraint (Compensation Ownership):** Every compensating command must be implemented and owned by the service that owns the forward step; the orchestrator only issues it. This should be read with Carrier Booking Choreography in mind. [-> @DEC-CARRIER-CHOREO (depends_on)]"
+  },
+  {
+   "base_line": 64,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 64,
+   "role": "removed_declaration",
+   "text": "**Requirement [Functional] (Contract Compatibility) [@REQ-COMPAT]:** A producer can evolve an event contract without coordinating a simultaneous release with its consumers. [-> @GOAL-RELEASE (supports)]"
+  },
+  {
+   "base_line": 171,
+   "contains": [
+    "@REQ-AUDIT"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 169,
+   "role": "dangling_citation",
+   "text": "> [edge: implements] -> @REQ-AUDIT"
+  },
+  {
+   "base_line": 360,
+   "contains": [
+    "@REQ-AUDIT"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 358,
+   "role": "dangling_citation",
+   "text": "> [edge: implements] -> @REQ-AUDIT"
+  },
+  {
+   "base_line": 432,
+   "contains": [
+    "[-> @DEC-FAT-EVENTS (depends_on)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 430,
+   "role": "edited_line",
+   "text": "- **Risk (Finance Reports Break):** Month-end finance reports query Ledgerline's order tables directly and would show no orders after cutover. This also rests on [-> @DEC-FAT-EVENTS (depends_on)], through Back-Fill Reporting Schema."
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "71fc4c5a599154c4ef6d0f3f2d0665f36f42b8392ad5f611345c1959bb4089d6"
+ },
+ "variant_id": "event-driven-migration/cycle+dangling-citation-1",
+ "witness": null
+}

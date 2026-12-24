@@ -1,0 +1,84 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    36,
+    36
+   ],
+   "before": "- **Sub-question [Empirical] (Unreachable v1 Callers) [@SQ-UNREACHABLE]:** How many active v1 keys belong to accounts with no working technical contact, and how much traffic do they carry?",
+   "file": "overview.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    36,
+    35
+   ]
+  }
+ ],
+ "eligible_sites": 14,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "client_migration.md",
+    "line": 20,
+    "relation": "resolves",
+    "source": "@evidence:contact-coverage-audit",
+    "target": "overview.md#@sub-question:unreachable-v1-callers"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "api-migration",
+  "seed": 2
+ },
+ "nodes": [
+  "@sub-question:unreachable-v1-callers",
+  "@evidence:contact-coverage-audit"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 36,
+   "contains": [],
+   "file": "overview.md",
+   "line": 36,
+   "role": "removed_declaration",
+   "text": "- **Scope (Public API Only):** The goal covers the public REST API. Webhook payload versions and the GraphQL beta have separate plans and are not part of this programme."
+  },
+  {
+   "base_line": 20,
+   "contains": [
+    "overview.md#@sub-question:unreachable-v1-callers"
+   ],
+   "file": "client_migration.md",
+   "line": 20,
+   "role": "dangling_citation",
+   "text": "  > [edge: resolves] -> overview.md#@sub-question:unreachable-v1-callers"
+  }
+ ],
+ "variant_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "821d9619f5a65f9da8cd2be8804f5d6b04015115db77fe59f5006c53221727af",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "variant_id": "api-migration/dangling-citation-2",
+ "witness": {
+  "removed_id": "@sub-question:unreachable-v1-callers",
+  "targets_as_cited": [
+   "overview.md#@sub-question:unreachable-v1-callers"
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "detail": {
+  "kind": "token",
+  "original_token": "transport.md#@mitigation:revision-counter"
+ },
+ "edits": [
+  {
+   "after": "> [edge: depends_on] -> transport.md#@mitigation:revision-cocnter",
+   "base_lines": [
+    46,
+    46
+   ],
+   "before": "> [edge: depends_on] -> transport.md#@mitigation:revision-counter",
+   "file": "security.md",
+   "kind": "break_target",
+   "variant_lines": [
+    46,
+    46
+   ]
+  }
+ ],
+ "eligible_sites": 82,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "security.md",
+    "line": 46,
+    "relation": "depends_on",
+    "source": "@invariant:signed-means-final",
+    "target": "transport.md#@mitigation:revision-cocnter"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "broken-cross-file-citation",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@invariant:signed-means-final",
+  "@mitigation:revision-counter"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 46,
+   "contains": [
+    "transport.md#@mitigation:revision-cocnter"
+   ],
+   "file": "security.md",
+   "line": 46,
+   "role": "broken_citation",
+   "text": "> [edge: depends_on] -> transport.md#@mitigation:revision-cocnter"
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "4c3f69ce740dfb89d94ad47db6a1446bf19722296ea9b9e7b75ef1322634dfa1",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/broken-cross-file-citation-1",
+ "witness": {
+  "broken_token": "transport.md#@mitigation:revision-cocnter",
+  "file": "security.md",
+  "intended_id": "@mitigation:revision-counter",
+  "line": 46
+ }
+}

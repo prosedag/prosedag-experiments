@@ -1,0 +1,119 @@
+{
+ "base_files": {
+  "auth_service.md": "bd300e0b7386dac039ffb8bae71e2eb94b3c1b9a1cf641787e2e49df1ecc7fda",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    11,
+    12
+   ],
+   "before": "- **Invariant (jwt-schema):** Issues RS256 JWT tokens with tenant_id, user_id, and exp claims.\n",
+   "file": "auth_service.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    11,
+    10
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "auth_service.md",
+    "line": 13,
+    "relation": "constrains",
+    "source": "@scope:token-lifetime",
+    "target": "@invariant:jwt-schema"
+   },
+   {
+    "file": "billing_service.md",
+    "line": 12,
+    "relation": "relies_on",
+    "source": "@requirement:tenant-isolation",
+    "target": "auth_service.md#@invariant:jwt-schema"
+   }
+  ],
+  "dangling_refs": [
+   {
+    "file": "auth_service.md",
+    "line": 11,
+    "source": "@requirement:key-rotation",
+    "target": "@invariant:jwt-schema"
+   }
+  ],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "workspace",
+  "seed": 2
+ },
+ "nodes": [
+  "@invariant:jwt-schema",
+  "@requirement:key-rotation",
+  "@scope:token-lifetime",
+  "@requirement:tenant-isolation"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 11,
+   "contains": [],
+   "file": "auth_service.md",
+   "line": 11,
+   "role": "removed_declaration",
+   "text": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema]"
+  },
+  {
+   "base_line": 13,
+   "contains": [
+    "@invariant:jwt-schema"
+   ],
+   "file": "auth_service.md",
+   "line": 11,
+   "role": "dangling_citation",
+   "text": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema]"
+  },
+  {
+   "base_line": 15,
+   "contains": [
+    "@invariant:jwt-schema"
+   ],
+   "file": "auth_service.md",
+   "line": 13,
+   "role": "dangling_citation",
+   "text": "- **Scope (token-lifetime):** Access tokens are strictly valid for 15 minutes; refresh tokens handle session renewal. [→ @invariant:jwt-schema (constrains)]"
+  },
+  {
+   "base_line": 12,
+   "contains": [
+    "auth_service.md#@invariant:jwt-schema"
+   ],
+   "file": "billing_service.md",
+   "line": 12,
+   "role": "dangling_citation",
+   "text": "  > [edge: relies_on] -> auth_service.md#@invariant:jwt-schema"
+  }
+ ],
+ "variant_files": {
+  "auth_service.md": "25005535cd14220abc7e55aaf2db281e067918440c74f30b3927aa05c98148ba",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "variant_id": "workspace/dangling-citation-2",
+ "witness": {
+  "removed_id": "@invariant:jwt-schema",
+  "targets_as_cited": [
+   "@invariant:jwt-schema",
+   "auth_service.md#@invariant:jwt-schema"
+  ]
+ }
+}

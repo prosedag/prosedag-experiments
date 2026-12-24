@@ -1,0 +1,110 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @GOAL-PREVENT (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It assumes Prevent Recurrence holds."
+ },
+ "edits": [
+  {
+   "after": "- **Evidence (Proxy Version Pin):** In March 2025 the `ledger` namespace pinned its sidecar proxy to v1.19 while a connection-draining defect was being investigated. Trust-bundle hot reload arrived in v1.21. The pin was never removed, and no other namespace runs below v1.23. It assumes Prevent Recurrence holds. [-> @GOAL-PREVENT (depends_on)]",
+   "base_lines": [
+    84,
+    84
+   ],
+   "before": "- **Evidence (Proxy Version Pin):** In March 2025 the `ledger` namespace pinned its sidecar proxy to v1.19 while a connection-draining defect was being investigated. Trust-bundle hot reload arrived in v1.21. The pin was never removed, and no other namespace runs below v1.23.",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    84,
+    84
+   ]
+  }
+ ],
+ "eligible_sites": 192,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:bundle-propagation-gap",
+   "@claim:detection-gap",
+   "@claim:failover-worsened-outage",
+   "@claim:retry-amplification",
+   "@claim:trust-bundle-mismatch",
+   "@evidence:proxy-version-pin",
+   "@goal:prevent-recurrence",
+   "@requirement:bounded-retry-budget",
+   "@requirement:failure-mode-detection",
+   "@requirement:independent-failover-domain",
+   "@risk:shared-trust-domain"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "payment-outage-review",
+  "seed": 2
+ },
+ "nodes": [
+  "@evidence:proxy-version-pin",
+  "@goal:prevent-recurrence",
+  "@requirement:bounded-retry-budget",
+  "@claim:retry-amplification",
+  "@claim:trust-bundle-mismatch",
+  "@claim:bundle-propagation-gap"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 84,
+   "contains": [
+    "[-> @GOAL-PREVENT (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 84,
+   "role": "edited_line",
+   "text": "- **Evidence (Proxy Version Pin):** In March 2025 the `ledger` namespace pinned its sidecar proxy to v1.19 while a connection-draining defect was being investigated. Trust-bundle hot reload arrived in v1.21. The pin was never removed, and no other namespace runs below v1.23. It assumes Prevent Recurrence holds. [-> @GOAL-PREVENT (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "47c04a4aa5ad587fe4e987c5db460f696b1ad6abf7cb1532f67d6c081506bf64"
+ },
+ "variant_id": "payment-outage-review/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@evidence:proxy-version-pin",
+    "@goal:prevent-recurrence",
+    "depends_on"
+   ],
+   [
+    "@goal:prevent-recurrence",
+    "@requirement:bounded-retry-budget",
+    "depends_on"
+   ],
+   [
+    "@requirement:bounded-retry-budget",
+    "@claim:retry-amplification",
+    "depends_on"
+   ],
+   [
+    "@claim:retry-amplification",
+    "@claim:trust-bundle-mismatch",
+    "depends_on"
+   ],
+   [
+    "@claim:trust-bundle-mismatch",
+    "@claim:bundle-propagation-gap",
+    "depends_on"
+   ],
+   [
+    "@claim:bundle-propagation-gap",
+    "@evidence:proxy-version-pin",
+    "supported_by"
+   ]
+  ]
+ }
+}

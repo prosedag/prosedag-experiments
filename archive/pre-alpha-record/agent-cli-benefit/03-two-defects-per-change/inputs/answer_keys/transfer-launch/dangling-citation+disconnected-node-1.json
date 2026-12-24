@@ -1,0 +1,348 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      24,
+      25
+     ],
+     "before": "**Constraint (Fraud Risk Appetite) [@CON-APPETITE]:** The board's appetite for any new payment product is 12 basis points of product volume over a rolling quarter, with no single month above 20 basis points.\n",
+     "file": "fraud_controls.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      24,
+      23
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "fraud_controls.md",
+      "line": 14,
+      "relation": "depends_on",
+      "source": "@claim:fraud-conclusion",
+      "target": "@CON-APPETITE"
+     },
+     {
+      "file": "launch_decision.md",
+      "line": 41,
+      "relation": "depends_on",
+      "source": "@mitigation:loss-tripwire",
+      "target": "fraud_controls.md#@constraint:fraud-risk-appetite"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:fraud-risk-appetite",
+    "@claim:fraud-conclusion",
+    "@mitigation:loss-tripwire"
+   ],
+   "sites": [
+    {
+     "base_line": 24,
+     "contains": [],
+     "file": "fraud_controls.md",
+     "line": 24,
+     "role": "removed_declaration",
+     "text": "## 3. Threats"
+    },
+    {
+     "base_line": 14,
+     "contains": [
+      "@CON-APPETITE"
+     ],
+     "file": "fraud_controls.md",
+     "line": 14,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> @CON-APPETITE"
+    },
+    {
+     "base_line": 41,
+     "contains": [
+      "fraud_controls.md#@constraint:fraud-risk-appetite"
+     ],
+     "file": "launch_decision.md",
+     "line": 41,
+     "role": "dangling_citation",
+     "text": "    > [edge: depends_on] -> fraud_controls.md#@constraint:fraud-risk-appetite"
+    }
+   ],
+   "witness": {
+    "removed_id": "@constraint:fraud-risk-appetite",
+    "targets_as_cited": [
+     "@CON-APPETITE",
+     "fraud_controls.md#@constraint:fraud-risk-appetite"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@mitigation:vault-tokenisation"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@mitigation:vault-tokenisation"
+    ]
+   },
+   "edits": [
+    {
+     "after": "- **Mitigation (Vault Tokenisation) [@MIT-VAULT]:** The card form is now a hosted field served by the tokenisation vault. Our back end receives only a token, and the debug trace format has been changed to reject any 13–19 digit sequence.",
+     "base_lines": [
+      43,
+      43
+     ],
+     "before": "- **Mitigation (Vault Tokenisation) [@MIT-VAULT]:** The card form is now a hosted field served by the tokenisation vault. Our back end receives only a token, and the debug trace format has been changed to reject any 13–19 digit sequence. [-> @REQ-CARDISO (satisfies)]",
+     "file": "security_review.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      43,
+      43
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@requirement:card-data-isolation"
+    ]
+   },
+   "nodes": [
+    "@requirement:card-data-isolation"
+   ],
+   "sites": [
+    {
+     "base_line": 72,
+     "contains": [],
+     "file": "security_review.md",
+     "line": 72,
+     "role": "isolated_declaration",
+     "text": "**Requirement [Functional] (Card Data Isolation) [@REQ-CARDISO]:** No full card number may reach any Brightwater system outside the tokenisation vault, including logs, traces and analytics."
+    }
+   ],
+   "witness": {
+    "node": "@requirement:card-data-isolation"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    24,
+    25
+   ],
+   "before": "**Constraint (Fraud Risk Appetite) [@CON-APPETITE]:** The board's appetite for any new payment product is 12 basis points of product volume over a rolling quarter, with no single month above 20 basis points.\n",
+   "file": "fraud_controls.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    24,
+    23
+   ]
+  },
+  {
+   "after": "**Decision (Phased Rollout) [@DEC-PHASE]:** Pay-Anyone opens in three phases: 5% of eligible senders on 8 December, 25% no earlier than 15 December, and 100% no earlier than 1 February 2027. [-> @DEC-GO (implements)] This also rests on [-> @constraint:year-end-freeze (depends_on)], through Conditional Go.",
+   "base_lines": [
+    68,
+    68
+   ],
+   "before": "**Decision (Phased Rollout) [@DEC-PHASE]:** Pay-Anyone opens in three phases: 5% of eligible senders on 8 December, 25% no earlier than 15 December, and 100% no earlier than 1 February 2027. [-> @DEC-GO (implements)]",
+   "file": "launch_decision.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    68,
+    68
+   ]
+  },
+  {
+   "after": "- **Mitigation (Vault Tokenisation) [@MIT-VAULT]:** The card form is now a hosted field served by the tokenisation vault. Our back end receives only a token, and the debug trace format has been changed to reject any 13–19 digit sequence.",
+   "base_lines": [
+    43,
+    43
+   ],
+   "before": "- **Mitigation (Vault Tokenisation) [@MIT-VAULT]:** The card form is now a hosted field served by the tokenisation vault. Our back end receives only a token, and the debug trace format has been changed to reject any 13–19 digit sequence. [-> @REQ-CARDISO (satisfies)]",
+   "file": "security_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    43,
+    43
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "fraud_controls.md",
+    "line": 14,
+    "relation": "depends_on",
+    "source": "@claim:fraud-conclusion",
+    "target": "@CON-APPETITE"
+   },
+   {
+    "file": "launch_decision.md",
+    "line": 41,
+    "relation": "depends_on",
+    "source": "@mitigation:loss-tripwire",
+    "target": "fraud_controls.md#@constraint:fraud-risk-appetite"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:card-data-isolation"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @constraint:year-end-freeze (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @constraint:year-end-freeze (depends_on)], through Conditional Go.",
+    "shortcut_of": [
+     [
+      "@decision:phased-rollout",
+      "@decision:conditional-go",
+      "implements"
+     ],
+     [
+      "@decision:conditional-go",
+      "@constraint:year-end-freeze",
+      "constrained_by"
+     ]
+    ],
+    "through": "@decision:conditional-go"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Phased Rollout) [@DEC-PHASE]:** Pay-Anyone opens in three phases: 5% of eligible senders on 8 December, 25% no earlier than 15 December, and 100% no earlier than 1 February 2027. [-> @DEC-GO (implements)] This also rests on [-> @constraint:year-end-freeze (depends_on)], through Conditional Go.",
+     "base_lines": [
+      68,
+      68
+     ],
+     "before": "**Decision (Phased Rollout) [@DEC-PHASE]:** Pay-Anyone opens in three phases: 5% of eligible senders on 8 December, 25% no earlier than 15 December, and 100% no earlier than 1 February 2027. [-> @DEC-GO (implements)]",
+     "file": "launch_decision.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      68,
+      68
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:phased-rollout",
+    "@constraint:year-end-freeze"
+   ],
+   "sites": [
+    {
+     "base_line": 68,
+     "contains": [
+      "[-> @constraint:year-end-freeze (depends_on)]"
+     ],
+     "file": "launch_decision.md",
+     "line": 68,
+     "role": "edited_line",
+     "text": "**Decision (Phased Rollout) [@DEC-PHASE]:** Pay-Anyone opens in three phases: 5% of eligible senders on 8 December, 25% no earlier than 15 December, and 100% no earlier than 1 February 2027. [-> @DEC-GO (implements)] This also rests on [-> @constraint:year-end-freeze (depends_on)], through Conditional Go."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@constraint:fraud-risk-appetite",
+  "@claim:fraud-conclusion",
+  "@mitigation:loss-tripwire",
+  "@requirement:card-data-isolation",
+  "@decision:phased-rollout",
+  "@constraint:year-end-freeze"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 24,
+   "contains": [],
+   "file": "fraud_controls.md",
+   "line": 24,
+   "role": "removed_declaration",
+   "text": "## 3. Threats"
+  },
+  {
+   "base_line": 14,
+   "contains": [
+    "@CON-APPETITE"
+   ],
+   "file": "fraud_controls.md",
+   "line": 14,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @CON-APPETITE"
+  },
+  {
+   "base_line": 41,
+   "contains": [
+    "fraud_controls.md#@constraint:fraud-risk-appetite"
+   ],
+   "file": "launch_decision.md",
+   "line": 41,
+   "role": "dangling_citation",
+   "text": "    > [edge: depends_on] -> fraud_controls.md#@constraint:fraud-risk-appetite"
+  },
+  {
+   "base_line": 72,
+   "contains": [],
+   "file": "security_review.md",
+   "line": 72,
+   "role": "isolated_declaration",
+   "text": "**Requirement [Functional] (Card Data Isolation) [@REQ-CARDISO]:** No full card number may reach any Brightwater system outside the tokenisation vault, including logs, traces and analytics."
+  },
+  {
+   "base_line": 68,
+   "contains": [
+    "[-> @constraint:year-end-freeze (depends_on)]"
+   ],
+   "file": "launch_decision.md",
+   "line": 68,
+   "role": "edited_line",
+   "text": "**Decision (Phased Rollout) [@DEC-PHASE]:** Pay-Anyone opens in three phases: 5% of eligible senders on 8 December, 25% no earlier than 15 December, and 100% no earlier than 1 February 2027. [-> @DEC-GO (implements)] This also rests on [-> @constraint:year-end-freeze (depends_on)], through Conditional Go."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "8645d1d65add24392aee04ef42150fd9887eecc9f46ecdb652a7798c5b25474d",
+  "launch_decision.md": "659d771e4e8e64ad10e95ca5bc5e7b6cb0dd7debdc5f12ac64f717ecb8d61949",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "49e5b57c322787e04eb9b954b905dcf74fa7e72f8e425356170027b3d433a452",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/dangling-citation+disconnected-node-1",
+ "witness": null
+}

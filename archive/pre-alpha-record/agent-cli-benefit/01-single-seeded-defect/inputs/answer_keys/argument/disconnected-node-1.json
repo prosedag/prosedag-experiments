@@ -1,0 +1,64 @@
+{
+ "base_files": {
+  "argument.md": "f50a28885396d81ece5ed030e6c557556287d2599c1bb223650deff97ca218e1",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "neighbours": [
+   "@sub-question:boundary-measurability"
+  ]
+ },
+ "edits": [
+  {
+   "after": "  Claims do not extend outside it.",
+   "base_lines": [
+    22,
+    22
+   ],
+   "before": "  Claims do not extend outside it. [→ @OQ-S.1 (challenged-by)]",
+   "file": "argument.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    22,
+    22
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@scope:boundary-condition"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "argument",
+  "seed": 1
+ },
+ "nodes": [
+  "@scope:boundary-condition"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 21,
+   "contains": [],
+   "file": "argument.md",
+   "line": 21,
+   "role": "isolated_declaration",
+   "text": "- **Scope (boundary condition):** The two arguments apply within a defined operating range."
+  }
+ ],
+ "variant_files": {
+  "argument.md": "1af681d59ff70dc89f3e6390eda010e701b38c52f7cc2eb334ee69593c569db6",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "variant_id": "argument/disconnected-node-1",
+ "witness": {
+  "node": "@scope:boundary-condition"
+ }
+}

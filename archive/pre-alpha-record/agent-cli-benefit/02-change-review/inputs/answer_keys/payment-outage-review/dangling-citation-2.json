@@ -1,0 +1,114 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    144,
+    145
+   ],
+   "before": "**Requirement [Functional] (Overlapping Trust Bundles) [@REQ-OVERLAP]:** A rotation of any mesh CA must distribute the new certificate to every trust bundle, and must confirm that every sidecar has loaded it, before any leaf certificate is issued from the new CA. [-> @CLAIM-PIPELINE (depends_on)]\n",
+   "file": "payment_outage_review.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    144,
+    143
+   ]
+  }
+ ],
+ "eligible_sites": 11,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "payment_outage_review.md",
+    "line": 21,
+    "relation": "depends_on",
+    "source": "@goal:prevent-recurrence",
+    "target": "@REQ-OVERLAP"
+   },
+   {
+    "file": "payment_outage_review.md",
+    "line": 166,
+    "relation": "satisfies",
+    "source": "@mitigation:gated-rotation-pipeline",
+    "target": "@REQ-OVERLAP"
+   },
+   {
+    "file": "payment_outage_review.md",
+    "line": 170,
+    "relation": "implements",
+    "source": "@mitigation:proxy-version-floor",
+    "target": "@REQ-OVERLAP"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "payment-outage-review",
+  "seed": 2
+ },
+ "nodes": [
+  "@requirement:overlapping-trust-bundles",
+  "@goal:prevent-recurrence",
+  "@mitigation:gated-rotation-pipeline",
+  "@mitigation:proxy-version-floor"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 144,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 144,
+   "role": "removed_declaration",
+   "text": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate. [-> @CLAIM-RETRY (depends_on)]"
+  },
+  {
+   "base_line": 21,
+   "contains": [
+    "@REQ-OVERLAP"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 21,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @REQ-OVERLAP"
+  },
+  {
+   "base_line": 168,
+   "contains": [
+    "@REQ-OVERLAP"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 166,
+   "role": "dangling_citation",
+   "text": "**Mitigation (Gated Rotation Pipeline) [@MIT-GATED]:** Split CHG-8817 into three gated stages: publish the bundle, confirm that every sidecar reports the new bundle hash, then switch the issuer. The confirmation stage blocks indefinitely and never times out into the next stage. [-> @REQ-OVERLAP (satisfies)] [-> @CLAIM-PIPELINE (mitigates)]"
+  },
+  {
+   "base_line": 172,
+   "contains": [
+    "@REQ-OVERLAP"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 170,
+   "role": "dangling_citation",
+   "text": "**Mitigation (Proxy Version Floor):** Admission control refuses any workload whose sidecar version is older than the oldest version the current rotation design supports, so a long-lived pin cannot drop silently out of support. [-> @CLAIM-PROPAGATION (mitigates)] [-> @REQ-OVERLAP (implements)]"
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "40b87d86ba3505d28a7173c83609d37dbf7b7a330da13900371dc89e27763fe0"
+ },
+ "variant_id": "payment-outage-review/dangling-citation-2",
+ "witness": {
+  "removed_id": "@requirement:overlapping-trust-bundles",
+  "targets_as_cited": [
+   "@REQ-OVERLAP"
+  ]
+ }
+}

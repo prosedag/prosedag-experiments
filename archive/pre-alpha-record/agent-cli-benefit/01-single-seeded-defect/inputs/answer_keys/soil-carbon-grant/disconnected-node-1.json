@@ -1,0 +1,77 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@claim:threshold-rationale",
+   "@decision:wp2-calibration-models"
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation.",
+   "base_lines": [
+    115,
+    115
+   ],
+   "before": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation. [-> @CLM-THRESH (depends_on)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    115,
+    115
+   ]
+  },
+  {
+   "after": "**Decision (WP2 Calibration Models) [@WP2]:** WP2 builds and validates the calibration models for both instruments, reporting accuracy against the threshold per region and land use (deliverable D2.2, month 30). [-> @WP1 (depends_on); @DEC-EPO (depends_on); @DEC-VALID (depends_on); @DEC-INSTR (depends_on); @AIM-1 (implements)]",
+   "base_lines": [
+    155,
+    155
+   ],
+   "before": "**Decision (WP2 Calibration Models) [@WP2]:** WP2 builds and validates the calibration models for both instruments, reporting accuracy against the threshold per region and land use (deliverable D2.2, month 30). [-> @WP1 (depends_on); @DEC-EPO (depends_on); @DEC-VALID (depends_on); @DEC-THRESH (depends_on); @DEC-INSTR (depends_on); @AIM-1 (implements)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    155,
+    155
+   ]
+  }
+ ],
+ "eligible_sites": 11,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@decision:accuracy-threshold"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "soil-carbon-grant",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:accuracy-threshold"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 115,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 115,
+   "role": "isolated_declaration",
+   "text": "**Decision (Accuracy Threshold) [@DEC-THRESH]:** Aim 1 will be judged met for an instrument if its region-pooled field RMSE is at or below 0.25% SOC and its ratio of performance to interquartile range is at least 2.0 on independent validation."
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "27f6e106ba6de444fb19e31ca89a42a023561b8071cce4b8e88d79eac22ae3d6"
+ },
+ "variant_id": "soil-carbon-grant/disconnected-node-1",
+ "witness": {
+  "node": "@decision:accuracy-threshold"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "adr_agent_transduction.md": "5c8ffdf07c904ec47f9adb5ef6bab50efb228d487f2f113c17a38b0addaffca0",
+  "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[-> @goal:reliable-agent-transduction (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It holds only as long as Reliable Agent Transduction does."
+ },
+ "edits": [
+  {
+   "after": "    without syntax errors, cycles, or orphan edges. It holds only as long as Reliable Agent Transduction does. [-> @goal:reliable-agent-transduction (depends_on)]",
+   "base_lines": [
+    55,
+    55
+   ],
+   "before": "    without syntax errors, cycles, or orphan edges.",
+   "file": "adr_agent_transduction.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    55,
+    55
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:four-pass-xml-scaffolding",
+   "@evidence:pipeline-transduction-test",
+   "@goal:reliable-agent-transduction"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "adr-agent-transduction",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:pipeline-transduction-test",
+  "@goal:reliable-agent-transduction",
+  "@decision:four-pass-xml-scaffolding"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 55,
+   "contains": [
+    "[-> @goal:reliable-agent-transduction (depends_on)]"
+   ],
+   "file": "adr_agent_transduction.md",
+   "line": 55,
+   "role": "edited_line",
+   "text": "    without syntax errors, cycles, or orphan edges. It holds only as long as Reliable Agent Transduction does. [-> @goal:reliable-agent-transduction (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "adr_agent_transduction.md": "67efee62dc92d4d16537a53de6086034d2c69341e45f2ab1aaf78d4b891abfef",
+  "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+ },
+ "variant_id": "adr-agent-transduction/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@evidence:pipeline-transduction-test",
+    "@goal:reliable-agent-transduction",
+    "depends_on"
+   ],
+   [
+    "@goal:reliable-agent-transduction",
+    "@decision:four-pass-xml-scaffolding",
+    "implements"
+   ],
+   [
+    "@decision:four-pass-xml-scaffolding",
+    "@evidence:pipeline-transduction-test",
+    "supports"
+   ]
+  ]
+ }
+}

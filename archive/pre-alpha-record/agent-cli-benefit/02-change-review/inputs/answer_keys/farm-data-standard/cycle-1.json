@@ -1,0 +1,133 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> transport.md#@risk:fat32-file-limit (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It holds only as long as FAT32 File Limit does."
+ },
+ "edits": [
+  {
+   "after": "- **Invariant (Monotonic Timestamps) [@INV-MONOTONIC]:** Within a stream, timestamps are strictly increasing UTC instants with millisecond resolution. A producer that sees its clock step backwards closes the stream and opens a new one. It holds only as long as FAT32 File Limit does. [-> transport.md#@risk:fat32-file-limit (depends_on)]",
+   "base_lines": [
+    50,
+    50
+   ],
+   "before": "- **Invariant (Monotonic Timestamps) [@INV-MONOTONIC]:** Within a stream, timestamps are strictly increasing UTC instants with millisecond resolution. A producer that sees its clock step backwards closes the stream and opens a new one.",
+   "file": "data_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    50,
+    50
+   ]
+  }
+ ],
+ "eligible_sites": 1408,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:channelled-streams",
+   "@decision:chunked-cbor-package",
+   "@decision:chunked-https-upload",
+   "@decision:idempotent-receipt",
+   "@decision:independent-chunks",
+   "@decision:usb-package-directory",
+   "@invariant:monotonic-timestamps",
+   "@risk:fat32-file-limit"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@invariant:monotonic-timestamps",
+  "@risk:fat32-file-limit",
+  "@decision:usb-package-directory",
+  "@decision:idempotent-receipt",
+  "@decision:chunked-https-upload",
+  "@decision:independent-chunks",
+  "@decision:chunked-cbor-package",
+  "@decision:channelled-streams"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 50,
+   "contains": [
+    "[-> transport.md#@risk:fat32-file-limit (depends_on)]"
+   ],
+   "file": "data_model.md",
+   "line": 50,
+   "role": "edited_line",
+   "text": "- **Invariant (Monotonic Timestamps) [@INV-MONOTONIC]:** Within a stream, timestamps are strictly increasing UTC instants with millisecond resolution. A producer that sees its clock step backwards closes the stream and opens a new one. It holds only as long as FAT32 File Limit does. [-> transport.md#@risk:fat32-file-limit (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "e335839358a8cb77638132f0c3b0fbce31d7f3c1ae64f1d665aad39660248030",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@invariant:monotonic-timestamps",
+    "@risk:fat32-file-limit",
+    "depends_on"
+   ],
+   [
+    "@risk:fat32-file-limit",
+    "@decision:usb-package-directory",
+    "threatens"
+   ],
+   [
+    "@decision:usb-package-directory",
+    "@decision:idempotent-receipt",
+    "depends_on"
+   ],
+   [
+    "@decision:idempotent-receipt",
+    "@decision:chunked-https-upload",
+    "depends_on"
+   ],
+   [
+    "@decision:chunked-https-upload",
+    "@decision:independent-chunks",
+    "depends_on"
+   ],
+   [
+    "@decision:independent-chunks",
+    "@decision:chunked-cbor-package",
+    "depends_on"
+   ],
+   [
+    "@decision:chunked-cbor-package",
+    "@decision:channelled-streams",
+    "depends_on"
+   ],
+   [
+    "@decision:channelled-streams",
+    "@invariant:monotonic-timestamps",
+    "contains"
+   ]
+  ]
+ }
+}

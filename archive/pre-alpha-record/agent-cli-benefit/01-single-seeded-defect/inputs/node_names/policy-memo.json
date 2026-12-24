@@ -1,0 +1,125 @@
+{
+ "containment_edges": [
+  [
+   "@claim:operating-cost-parity",
+   "@argument:fuel-cost-savings"
+  ],
+  [
+   "@claim:operating-cost-parity",
+   "@argument:maintenance-reduction"
+  ],
+  [
+   "@scope:urban-depot-restriction",
+   "@requirement:battery-supply-contract"
+  ],
+  [
+   "@scope:urban-depot-restriction",
+   "@scope:capital-cap"
+  ]
+ ],
+ "document": "policy-memo",
+ "edges": [
+  [
+   "@claim:operating-cost-parity",
+   "@argument:fuel-cost-savings"
+  ],
+  [
+   "@claim:operating-cost-parity",
+   "@argument:maintenance-reduction"
+  ],
+  [
+   "@claim:operating-cost-parity",
+   "@scope:urban-depot-restriction"
+  ],
+  [
+   "@closure:investment-justification",
+   "@claim:operating-cost-parity"
+  ],
+  [
+   "@scope:urban-depot-restriction",
+   "@requirement:battery-supply-contract"
+  ],
+  [
+   "@scope:urban-depot-restriction",
+   "@scope:capital-cap"
+  ],
+  [
+   "@sub-question:grid-interconnection-delays",
+   "@claim:operating-cost-parity"
+  ],
+  [
+   "@sub-question:resale-value-volatility",
+   "@claim:operating-cost-parity"
+  ]
+ ],
+ "nodes": {
+  "@argument:fuel-cost-savings": {
+   "aliases": [],
+   "file": "policy_memo.md",
+   "line": 21,
+   "topic": "Fuel Cost Savings",
+   "type": "Argument"
+  },
+  "@argument:maintenance-reduction": {
+   "aliases": [],
+   "file": "policy_memo.md",
+   "line": 24,
+   "topic": "Maintenance Reduction",
+   "type": "Argument"
+  },
+  "@claim:operating-cost-parity": {
+   "aliases": [],
+   "file": "policy_memo.md",
+   "line": 16,
+   "topic": "Operating Cost Parity",
+   "type": "Claim"
+  },
+  "@closure:investment-justification": {
+   "aliases": [],
+   "file": "policy_memo.md",
+   "line": 40,
+   "topic": "Investment Justification",
+   "type": "Closure"
+  },
+  "@requirement:battery-supply-contract": {
+   "aliases": [],
+   "file": "policy_memo.md",
+   "line": 35,
+   "topic": "Battery Supply Contract",
+   "type": "Requirement"
+  },
+  "@scope:capital-cap": {
+   "aliases": [],
+   "file": "policy_memo.md",
+   "line": 32,
+   "topic": "Capital Cap",
+   "type": "Scope"
+  },
+  "@scope:urban-depot-restriction": {
+   "aliases": [],
+   "file": "policy_memo.md",
+   "line": 29,
+   "topic": "Urban Depot Restriction",
+   "type": "Scope"
+  },
+  "@sub-question:grid-interconnection-delays": {
+   "aliases": [
+    "@OQ-CAP.1"
+   ],
+   "file": "policy_memo.md",
+   "line": 46,
+   "topic": "Grid Interconnection Delays",
+   "type": "Sub-question"
+  },
+  "@sub-question:resale-value-volatility": {
+   "aliases": [
+    "@OQ-CAP.2"
+   ],
+   "file": "policy_memo.md",
+   "line": 50,
+   "topic": "Resale Value Volatility",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

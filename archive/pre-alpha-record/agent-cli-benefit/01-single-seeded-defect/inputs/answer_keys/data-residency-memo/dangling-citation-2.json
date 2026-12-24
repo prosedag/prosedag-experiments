@@ -1,0 +1,78 @@
+{
+ "base_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    20,
+    20
+   ],
+   "before": "- **Sub-question [Design] (Viable Architecture) [@SQ-ARCH]:** If they cannot, which architecture lets us launch on schedule while meeting the transfer rules and our contractual commitments?",
+   "file": "data_residency_memo.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    20,
+    19
+   ]
+  }
+ ],
+ "eligible_sites": 18,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "data_residency_memo.md",
+    "line": 165,
+    "relation": "resolves",
+    "source": "@decision:adopt-regional-hybrid",
+    "target": "@SQ-ARCH"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "data-residency-memo",
+  "seed": 2
+ },
+ "nodes": [
+  "@sub-question:viable-architecture",
+  "@decision:adopt-regional-hybrid"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 20,
+   "contains": [],
+   "file": "data_residency_memo.md",
+   "line": 20,
+   "role": "removed_declaration",
+   "text": ""
+  },
+  {
+   "base_line": 166,
+   "contains": [
+    "@SQ-ARCH"
+   ],
+   "file": "data_residency_memo.md",
+   "line": 165,
+   "role": "dangling_citation",
+   "text": "**Decision (Adopt Regional Hybrid) [@DEC-REC]:** We recommend Option C, the regional hybrid pipeline, with EU ingestion live before the pilot's transitional clause lapses on 31 March 2027. [-> @OPT-C (depends_on); @CLM-SCC (depends_on); @CLM-CUSTOMER (depends_on); @GOAL (implements); @SQ-ARCH (resolves)]"
+  }
+ ],
+ "variant_files": {
+  "data_residency_memo.md": "18766e7ba4f2332e35024f9552fa56e916ec4bd0bfee901bfc5e873c206dc66e"
+ },
+ "variant_id": "data-residency-memo/dangling-citation-2",
+ "witness": {
+  "removed_id": "@sub-question:viable-architecture",
+  "targets_as_cited": [
+   "@SQ-ARCH"
+  ]
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Requirement [Non-Functional] (Failure Mode Detection) [@REQ-DETECT]:** A complete failure of service-to-service authentication on a payment path must page within 3 minutes and name the failure mode in the alert. [-> @CLAIM-DETECT (depends_on)] This also rests on [-> @CLAIM-ROOT (depends_on)], through Detection Gap.",
+   "base_lines": [
+    150,
+    150
+   ],
+   "before": "**Requirement [Non-Functional] (Failure Mode Detection) [@REQ-DETECT]:** A complete failure of service-to-service authentication on a payment path must page within 3 minutes and name the failure mode in the alert. [-> @CLAIM-DETECT (depends_on)]",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    150,
+    150
+   ]
+  },
+  {
+   "after": "- **Closure (Duplicates Reversed):** All 37 duplicates were reversed before the held settlement file was released, so none reached a merchant or a cardholder statement. The question is closed for this incident. The underlying risk stays open until the idempotency keys ship. [-> @DEC-SETTLE (depends_on)] This also rests on [-> @risk:merchant-funding-delay (depends_on)], through Hold Settlement File.",
+   "base_lines": [
+    193,
+    193
+   ],
+   "before": "- **Closure (Duplicates Reversed):** All 37 duplicates were reversed before the held settlement file was released, so none reached a merchant or a cardholder statement. The question is closed for this incident. The underlying risk stays open until the idempotency keys ship. [-> @DEC-SETTLE (depends_on)]",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    193,
+    193
+   ]
+  },
+  {
+   "after": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)] It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap.",
+   "base_lines": [
+    199,
+    199
+   ],
+   "before": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)]",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    199,
+    199
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLAIM-PIPELINE (qualifies)]",
+    "relation": "qualifies",
+    "sentence": "It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap.",
+    "shortcut_of": [
+     [
+      "@sub-question:staging-coverage-gap",
+      "@claim:bundle-propagation-gap",
+      "qualifies"
+     ],
+     [
+      "@claim:bundle-propagation-gap",
+      "@claim:single-step-rotation",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:bundle-propagation-gap"
+   },
+   "edits": [
+    {
+     "after": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)] It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap.",
+     "base_lines": [
+      199,
+      199
+     ],
+     "before": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)]",
+     "file": "payment_outage_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      199,
+      199
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@sub-question:staging-coverage-gap",
+    "@claim:single-step-rotation"
+   ],
+   "sites": [
+    {
+     "base_line": 199,
+     "contains": [
+      "[-> @CLAIM-PIPELINE (qualifies)]"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 199,
+     "role": "edited_line",
+     "text": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)] It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @risk:merchant-funding-delay (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @risk:merchant-funding-delay (depends_on)], through Hold Settlement File.",
+    "shortcut_of": [
+     [
+      "@closure:duplicates-reversed",
+      "@decision:hold-settlement-file",
+      "depends_on"
+     ],
+     [
+      "@decision:hold-settlement-file",
+      "@risk:merchant-funding-delay",
+      "threatened_by"
+     ]
+    ],
+    "through": "@decision:hold-settlement-file"
+   },
+   "edits": [
+    {
+     "after": "- **Closure (Duplicates Reversed):** All 37 duplicates were reversed before the held settlement file was released, so none reached a merchant or a cardholder statement. The question is closed for this incident. The underlying risk stays open until the idempotency keys ship. [-> @DEC-SETTLE (depends_on)] This also rests on [-> @risk:merchant-funding-delay (depends_on)], through Hold Settlement File.",
+     "base_lines": [
+      193,
+      193
+     ],
+     "before": "- **Closure (Duplicates Reversed):** All 37 duplicates were reversed before the held settlement file was released, so none reached a merchant or a cardholder statement. The question is closed for this incident. The underlying risk stays open until the idempotency keys ship. [-> @DEC-SETTLE (depends_on)]",
+     "file": "payment_outage_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      193,
+      193
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@closure:duplicates-reversed",
+    "@risk:merchant-funding-delay"
+   ],
+   "sites": [
+    {
+     "base_line": 193,
+     "contains": [
+      "[-> @risk:merchant-funding-delay (depends_on)]"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 193,
+     "role": "edited_line",
+     "text": "- **Closure (Duplicates Reversed):** All 37 duplicates were reversed before the held settlement file was released, so none reached a merchant or a cardholder statement. The question is closed for this incident. The underlying risk stays open until the idempotency keys ship. [-> @DEC-SETTLE (depends_on)] This also rests on [-> @risk:merchant-funding-delay (depends_on)], through Hold Settlement File."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLAIM-ROOT (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @CLAIM-ROOT (depends_on)], through Detection Gap.",
+    "shortcut_of": [
+     [
+      "@requirement:failure-mode-detection",
+      "@claim:detection-gap",
+      "depends_on"
+     ],
+     [
+      "@claim:detection-gap",
+      "@claim:trust-bundle-mismatch",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:detection-gap"
+   },
+   "edits": [
+    {
+     "after": "**Requirement [Non-Functional] (Failure Mode Detection) [@REQ-DETECT]:** A complete failure of service-to-service authentication on a payment path must page within 3 minutes and name the failure mode in the alert. [-> @CLAIM-DETECT (depends_on)] This also rests on [-> @CLAIM-ROOT (depends_on)], through Detection Gap.",
+     "base_lines": [
+      150,
+      150
+     ],
+     "before": "**Requirement [Non-Functional] (Failure Mode Detection) [@REQ-DETECT]:** A complete failure of service-to-service authentication on a payment path must page within 3 minutes and name the failure mode in the alert. [-> @CLAIM-DETECT (depends_on)]",
+     "file": "payment_outage_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      150,
+      150
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:failure-mode-detection",
+    "@claim:trust-bundle-mismatch"
+   ],
+   "sites": [
+    {
+     "base_line": 150,
+     "contains": [
+      "[-> @CLAIM-ROOT (depends_on)]"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 150,
+     "role": "edited_line",
+     "text": "**Requirement [Non-Functional] (Failure Mode Detection) [@REQ-DETECT]:** A complete failure of service-to-service authentication on a payment path must page within 3 minutes and name the failure mode in the alert. [-> @CLAIM-DETECT (depends_on)] This also rests on [-> @CLAIM-ROOT (depends_on)], through Detection Gap."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@sub-question:staging-coverage-gap",
+  "@claim:single-step-rotation",
+  "@closure:duplicates-reversed",
+  "@risk:merchant-funding-delay",
+  "@requirement:failure-mode-detection",
+  "@claim:trust-bundle-mismatch"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 199,
+   "contains": [
+    "[-> @CLAIM-PIPELINE (qualifies)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 199,
+   "role": "edited_line",
+   "text": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)] It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap."
+  },
+  {
+   "base_line": 193,
+   "contains": [
+    "[-> @risk:merchant-funding-delay (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 193,
+   "role": "edited_line",
+   "text": "- **Closure (Duplicates Reversed):** All 37 duplicates were reversed before the held settlement file was released, so none reached a merchant or a cardholder statement. The question is closed for this incident. The underlying risk stays open until the idempotency keys ship. [-> @DEC-SETTLE (depends_on)] This also rests on [-> @risk:merchant-funding-delay (depends_on)], through Hold Settlement File."
+  },
+  {
+   "base_line": 150,
+   "contains": [
+    "[-> @CLAIM-ROOT (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 150,
+   "role": "edited_line",
+   "text": "**Requirement [Non-Functional] (Failure Mode Detection) [@REQ-DETECT]:** A complete failure of service-to-service authentication on a payment path must page within 3 minutes and name the failure mode in the alert. [-> @CLAIM-DETECT (depends_on)] This also rests on [-> @CLAIM-ROOT (depends_on)], through Detection Gap."
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "098de7a03a50e3b186057170e2c73cc4340d68984a2d42fa829bc8043b5d19f2"
+ },
+ "variant_id": "payment-outage-review/harmless-edit-1",
+ "witness": null
+}

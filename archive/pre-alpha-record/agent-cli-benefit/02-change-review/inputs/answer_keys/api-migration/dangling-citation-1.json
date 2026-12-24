@@ -1,0 +1,102 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    48,
+    49
+   ],
+   "before": "**Risk (Long-Tail Integrators) [@RISK-LONGTAIL]:** Hundreds of low-volume keys, many belonging to small agencies and abandoned scripts, will not migrate in time and will break on the sunset date, generating support load and churn out of proportion to their traffic. [-> @GOAL-CONTINUITY (threatens)]\n",
+   "file": "overview.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    48,
+    47
+   ]
+  }
+ ],
+ "eligible_sites": 14,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "client_migration.md",
+    "line": 26,
+    "relation": "mitigates",
+    "source": "@mitigation:in-band-notices",
+    "target": "overview.md#@risk:long-tail-integrators"
+   },
+   {
+    "file": "client_migration.md",
+    "line": 64,
+    "relation": "mitigates",
+    "source": "@mitigation:migration-credits",
+    "target": "overview.md#@risk:long-tail-integrators"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "api-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@risk:long-tail-integrators",
+  "@mitigation:in-band-notices",
+  "@mitigation:migration-credits"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 48,
+   "contains": [],
+   "file": "overview.md",
+   "line": 48,
+   "role": "removed_declaration",
+   "text": "**Risk (Gateway Saturation):** Serving v1 through a translation layer adds CPU work at the edge, and a capacity shortfall during the busiest brownout month could degrade v2 traffic too."
+  },
+  {
+   "base_line": 26,
+   "contains": [
+    "overview.md#@risk:long-tail-integrators"
+   ],
+   "file": "client_migration.md",
+   "line": 26,
+   "role": "dangling_citation",
+   "text": "  > [edge: mitigates] -> overview.md#@risk:long-tail-integrators"
+  },
+  {
+   "base_line": 64,
+   "contains": [
+    "overview.md#@risk:long-tail-integrators"
+   ],
+   "file": "client_migration.md",
+   "line": 64,
+   "role": "dangling_citation",
+   "text": "> [edge: mitigates] -> overview.md#@risk:long-tail-integrators"
+  }
+ ],
+ "variant_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "c373065a48036920a2c23b350346e7897774f7a711c9a1c085cda282998e3f0e",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "variant_id": "api-migration/dangling-citation-1",
+ "witness": {
+  "removed_id": "@risk:long-tail-integrators",
+  "targets_as_cited": [
+   "overview.md#@risk:long-tail-integrators"
+  ]
+ }
+}

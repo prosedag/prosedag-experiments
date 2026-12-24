@@ -1,0 +1,1000 @@
+{
+ "containment_edges": [
+  [
+   "@claim:back-port-drag",
+   "@evidence:2026-request-triage"
+  ],
+  [
+   "@claim:most-changes-mechanical",
+   "@evidence:endpoint-mapping-review"
+  ],
+  [
+   "@claim:shim-capacity-headroom",
+   "@evidence:capacity-model"
+  ],
+  [
+   "@claim:short-notice-fails",
+   "@evidence:search-beta-retrospective"
+  ],
+  [
+   "@claim:traffic-concentration",
+   "@evidence:october-traffic-census"
+  ],
+  [
+   "@claim:v1-maintenance-cost",
+   "@evidence:platform-cost-review"
+  ],
+  [
+   "@constraint:notice-floor",
+   "@claim:short-notice-fails"
+  ],
+  [
+   "@decision:brownout-schedule",
+   "@constraint:sla-maintenance-terms"
+  ],
+  [
+   "@decision:brownout-schedule",
+   "@risk:brownout-read-as-outage"
+  ],
+  [
+   "@decision:brownout-switch",
+   "@risk:allowlist-drift"
+  ],
+  [
+   "@decision:compatibility-checker",
+   "@claim:most-changes-mechanical"
+  ],
+  [
+   "@decision:edge-version-router",
+   "@risk:routing-latency"
+  ],
+  [
+   "@decision:extension-exceptions",
+   "@risk:exception-creep"
+  ],
+  [
+   "@decision:per-key-v1-telemetry",
+   "@requirement:telemetry-freshness"
+  ],
+  [
+   "@decision:sdk-dual-release",
+   "@risk:sdk-version-pinning"
+  ],
+  [
+   "@decision:tiered-outreach",
+   "@evidence:contact-coverage-audit"
+  ],
+  [
+   "@decision:tiered-outreach",
+   "@mitigation:in-band-notices"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@constraint:offset-pagination"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@risk:no-rollback-path"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@risk:translation-fidelity"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@sub-question:endpoint-cut-over-order"
+  ],
+  [
+   "@goal:no-forced-breakage",
+   "@claim:traffic-concentration"
+  ],
+  [
+   "@goal:no-forced-breakage",
+   "@scope:public-api-only"
+  ],
+  [
+   "@goal:no-forced-breakage",
+   "@sub-question:unreachable-v1-callers"
+  ],
+  [
+   "@goal:retire-api-v1",
+   "@claim:v1-maintenance-cost"
+  ],
+  [
+   "@goal:retire-api-v1",
+   "@closure:retirement-criteria"
+  ],
+  [
+   "@goal:retire-api-v1",
+   "@decision:twelve-month-window"
+  ],
+  [
+   "@goal:single-contract-surface",
+   "@claim:back-port-drag"
+  ],
+  [
+   "@mitigation:prefix-trie-lookup",
+   "@evidence:router-benchmark"
+  ],
+  [
+   "@mitigation:shadow-diffing",
+   "@evidence:shadow-diff-pilot"
+  ],
+  [
+   "@risk:allowlist-drift",
+   "@mitigation:allowlist-expiry"
+  ],
+  [
+   "@risk:brownout-read-as-outage",
+   "@mitigation:status-page-notice"
+  ],
+  [
+   "@risk:exception-creep",
+   "@mitigation:exception-cap"
+  ],
+  [
+   "@risk:no-rollback-path",
+   "@mitigation:restorable-v1-fleet"
+  ],
+  [
+   "@risk:pagination-rework",
+   "@mitigation:bulk-export-endpoint"
+  ],
+  [
+   "@risk:pagination-rework",
+   "@mitigation:cursor-iterator-helper"
+  ],
+  [
+   "@risk:routing-latency",
+   "@mitigation:prefix-trie-lookup"
+  ],
+  [
+   "@risk:sdk-version-pinning",
+   "@mitigation:upgrade-warnings"
+  ],
+  [
+   "@risk:translation-fidelity",
+   "@mitigation:shadow-diffing"
+  ]
+ ],
+ "document": "api-migration",
+ "edges": [
+  [
+   "@claim:back-port-drag",
+   "@evidence:2026-request-triage"
+  ],
+  [
+   "@claim:most-changes-mechanical",
+   "@evidence:endpoint-mapping-review"
+  ],
+  [
+   "@claim:shim-capacity-headroom",
+   "@evidence:capacity-model"
+  ],
+  [
+   "@claim:shim-capacity-headroom",
+   "@risk:gateway-saturation"
+  ],
+  [
+   "@claim:short-notice-fails",
+   "@evidence:search-beta-retrospective"
+  ],
+  [
+   "@claim:traffic-concentration",
+   "@evidence:october-traffic-census"
+  ],
+  [
+   "@claim:v1-maintenance-cost",
+   "@evidence:platform-cost-review"
+  ],
+  [
+   "@closure:migration-exit",
+   "@closure:retirement-criteria"
+  ],
+  [
+   "@closure:migration-exit",
+   "@decision:extension-exceptions"
+  ],
+  [
+   "@closure:migration-exit",
+   "@decision:tiered-outreach"
+  ],
+  [
+   "@closure:retirement-criteria",
+   "@decision:post-sunset-response"
+  ],
+  [
+   "@constraint:notice-floor",
+   "@claim:short-notice-fails"
+  ],
+  [
+   "@constraint:notice-floor",
+   "@goal:no-forced-breakage"
+  ],
+  [
+   "@decision:brownout-schedule",
+   "@constraint:sla-maintenance-terms"
+  ],
+  [
+   "@decision:brownout-schedule",
+   "@requirement:fixed-sunset-date"
+  ],
+  [
+   "@decision:brownout-schedule",
+   "@risk:brownout-read-as-outage"
+  ],
+  [
+   "@decision:brownout-switch",
+   "@decision:brownout-schedule"
+  ],
+  [
+   "@decision:brownout-switch",
+   "@decision:edge-version-router"
+  ],
+  [
+   "@decision:brownout-switch",
+   "@risk:allowlist-drift"
+  ],
+  [
+   "@decision:compatibility-checker",
+   "@claim:most-changes-mechanical"
+  ],
+  [
+   "@decision:edge-version-router",
+   "@requirement:version-in-path"
+  ],
+  [
+   "@decision:edge-version-router",
+   "@risk:routing-latency"
+  ],
+  [
+   "@decision:extension-exceptions",
+   "@requirement:fixed-sunset-date"
+  ],
+  [
+   "@decision:extension-exceptions",
+   "@risk:exception-creep"
+  ],
+  [
+   "@decision:header-injection-stage",
+   "@decision:edge-version-router"
+  ],
+  [
+   "@decision:header-injection-stage",
+   "@requirement:deprecation-headers"
+  ],
+  [
+   "@decision:migration-dashboard",
+   "@requirement:telemetry-freshness"
+  ],
+  [
+   "@decision:per-endpoint-guide",
+   "@requirement:deprecation-headers"
+  ],
+  [
+   "@decision:per-key-v1-telemetry",
+   "@decision:edge-version-router"
+  ],
+  [
+   "@decision:per-key-v1-telemetry",
+   "@requirement:telemetry-freshness"
+  ],
+  [
+   "@decision:post-sunset-response",
+   "@requirement:fixed-sunset-date"
+  ],
+  [
+   "@decision:sdk-dual-release",
+   "@requirement:additive-minor-changes"
+  ],
+  [
+   "@decision:sdk-dual-release",
+   "@risk:sdk-version-pinning"
+  ],
+  [
+   "@decision:tiered-outreach",
+   "@claim:traffic-concentration"
+  ],
+  [
+   "@decision:tiered-outreach",
+   "@decision:per-key-v1-telemetry"
+  ],
+  [
+   "@decision:tiered-outreach",
+   "@evidence:contact-coverage-audit"
+  ],
+  [
+   "@decision:tiered-outreach",
+   "@mitigation:in-band-notices"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@constraint:offset-pagination"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@goal:retire-api-v1"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@invariant:v1-behaviour-frozen"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@risk:no-rollback-path"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@risk:translation-fidelity"
+  ],
+  [
+   "@decision:v1-translation-shim",
+   "@sub-question:endpoint-cut-over-order"
+  ],
+  [
+   "@evidence:contact-coverage-audit",
+   "@sub-question:unreachable-v1-callers"
+  ],
+  [
+   "@goal:no-forced-breakage",
+   "@claim:traffic-concentration"
+  ],
+  [
+   "@goal:no-forced-breakage",
+   "@scope:public-api-only"
+  ],
+  [
+   "@goal:no-forced-breakage",
+   "@sub-question:unreachable-v1-callers"
+  ],
+  [
+   "@goal:retire-api-v1",
+   "@claim:v1-maintenance-cost"
+  ],
+  [
+   "@goal:retire-api-v1",
+   "@closure:retirement-criteria"
+  ],
+  [
+   "@goal:retire-api-v1",
+   "@decision:twelve-month-window"
+  ],
+  [
+   "@goal:single-contract-surface",
+   "@claim:back-port-drag"
+  ],
+  [
+   "@mitigation:cursor-iterator-helper",
+   "@decision:sdk-dual-release"
+  ],
+  [
+   "@mitigation:in-band-notices",
+   "@decision:brownout-schedule"
+  ],
+  [
+   "@mitigation:in-band-notices",
+   "@decision:per-endpoint-guide"
+  ],
+  [
+   "@mitigation:in-band-notices",
+   "@risk:long-tail-integrators"
+  ],
+  [
+   "@mitigation:migration-credits",
+   "@risk:long-tail-integrators"
+  ],
+  [
+   "@mitigation:prefix-trie-lookup",
+   "@evidence:router-benchmark"
+  ],
+  [
+   "@mitigation:shadow-diffing",
+   "@evidence:shadow-diff-pilot"
+  ],
+  [
+   "@requirement:fixed-sunset-date",
+   "@constraint:notice-floor"
+  ],
+  [
+   "@requirement:fixed-sunset-date",
+   "@decision:twelve-month-window"
+  ],
+  [
+   "@requirement:v2-support-horizon",
+   "@goal:single-contract-surface"
+  ],
+  [
+   "@requirement:version-in-path",
+   "@requirement:additive-minor-changes"
+  ],
+  [
+   "@risk:allowlist-drift",
+   "@mitigation:allowlist-expiry"
+  ],
+  [
+   "@risk:brownout-read-as-outage",
+   "@mitigation:status-page-notice"
+  ],
+  [
+   "@risk:exception-creep",
+   "@closure:retirement-criteria"
+  ],
+  [
+   "@risk:exception-creep",
+   "@mitigation:exception-cap"
+  ],
+  [
+   "@risk:gateway-saturation",
+   "@decision:v1-translation-shim"
+  ],
+  [
+   "@risk:long-tail-integrators",
+   "@goal:no-forced-breakage"
+  ],
+  [
+   "@risk:no-rollback-path",
+   "@mitigation:restorable-v1-fleet"
+  ],
+  [
+   "@risk:pagination-rework",
+   "@constraint:offset-pagination"
+  ],
+  [
+   "@risk:pagination-rework",
+   "@mitigation:bulk-export-endpoint"
+  ],
+  [
+   "@risk:pagination-rework",
+   "@mitigation:cursor-iterator-helper"
+  ],
+  [
+   "@risk:routing-latency",
+   "@mitigation:prefix-trie-lookup"
+  ],
+  [
+   "@risk:sdk-version-pinning",
+   "@mitigation:upgrade-warnings"
+  ],
+  [
+   "@risk:translation-fidelity",
+   "@invariant:v1-behaviour-frozen"
+  ],
+  [
+   "@risk:translation-fidelity",
+   "@mitigation:shadow-diffing"
+  ]
+ ],
+ "nodes": {
+  "@claim:back-port-drag": {
+   "aliases": [],
+   "file": "overview.md",
+   "line": 41,
+   "topic": "Back-port Drag",
+   "type": "Claim"
+  },
+  "@claim:most-changes-mechanical": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 47,
+   "topic": "Most Changes Mechanical",
+   "type": "Claim"
+  },
+  "@claim:shim-capacity-headroom": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 47,
+   "topic": "Shim Capacity Headroom",
+   "type": "Claim"
+  },
+  "@claim:short-notice-fails": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 25,
+   "topic": "Short Notice Fails",
+   "type": "Claim"
+  },
+  "@claim:traffic-concentration": {
+   "aliases": [
+    "@CLM-CONCENTRATION"
+   ],
+   "file": "overview.md",
+   "line": 34,
+   "topic": "Traffic Concentration",
+   "type": "Claim"
+  },
+  "@claim:v1-maintenance-cost": {
+   "aliases": [],
+   "file": "overview.md",
+   "line": 25,
+   "topic": "v1 Maintenance Cost",
+   "type": "Claim"
+  },
+  "@closure:migration-exit": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 68,
+   "topic": "Migration Exit",
+   "type": "Closure"
+  },
+  "@closure:retirement-criteria": {
+   "aliases": [],
+   "file": "overview.md",
+   "line": 28,
+   "topic": "Retirement Criteria",
+   "type": "Closure"
+  },
+  "@constraint:notice-floor": {
+   "aliases": [
+    "@CON-NOTICE"
+   ],
+   "file": "versioning_policy.md",
+   "line": 23,
+   "topic": "Notice Floor",
+   "type": "Constraint"
+  },
+  "@constraint:offset-pagination": {
+   "aliases": [
+    "@CON-OFFSET"
+   ],
+   "file": "gateway_changes.md",
+   "line": 32,
+   "topic": "Offset Pagination",
+   "type": "Constraint"
+  },
+  "@constraint:sla-maintenance-terms": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 43,
+   "topic": "SLA Maintenance Terms",
+   "type": "Constraint"
+  },
+  "@decision:brownout-schedule": {
+   "aliases": [
+    "@DEC-BROWNOUT"
+   ],
+   "file": "versioning_policy.md",
+   "line": 41,
+   "topic": "Brownout Schedule",
+   "type": "Decision"
+  },
+  "@decision:brownout-switch": {
+   "aliases": [
+    "@DEC-SWITCH"
+   ],
+   "file": "gateway_changes.md",
+   "line": 59,
+   "topic": "Brownout Switch",
+   "type": "Decision"
+  },
+  "@decision:compatibility-checker": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 45,
+   "topic": "Compatibility Checker",
+   "type": "Decision"
+  },
+  "@decision:edge-version-router": {
+   "aliases": [
+    "@DEC-ROUTER"
+   ],
+   "file": "gateway_changes.md",
+   "line": 15,
+   "topic": "Edge Version Router",
+   "type": "Decision"
+  },
+  "@decision:extension-exceptions": {
+   "aliases": [
+    "@DEC-EXCEPTIONS"
+   ],
+   "file": "versioning_policy.md",
+   "line": 55,
+   "topic": "Extension Exceptions",
+   "type": "Decision"
+  },
+  "@decision:header-injection-stage": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 55,
+   "topic": "Header Injection Stage",
+   "type": "Decision"
+  },
+  "@decision:migration-dashboard": {
+   "aliases": [
+    "@DEC-DASHBOARD"
+   ],
+   "file": "client_migration.md",
+   "line": 41,
+   "topic": "Migration Dashboard",
+   "type": "Decision"
+  },
+  "@decision:per-endpoint-guide": {
+   "aliases": [
+    "@DEC-GUIDE"
+   ],
+   "file": "client_migration.md",
+   "line": 30,
+   "topic": "Per-Endpoint Guide",
+   "type": "Decision"
+  },
+  "@decision:per-key-v1-telemetry": {
+   "aliases": [
+    "@DEC-TELEMETRY"
+   ],
+   "file": "gateway_changes.md",
+   "line": 68,
+   "topic": "Per-Key v1 Telemetry",
+   "type": "Decision"
+  },
+  "@decision:post-sunset-response": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 49,
+   "topic": "Post-Sunset Response",
+   "type": "Decision"
+  },
+  "@decision:sdk-dual-release": {
+   "aliases": [
+    "@DEC-SDK"
+   ],
+   "file": "client_migration.md",
+   "line": 34,
+   "topic": "SDK Dual Release",
+   "type": "Decision"
+  },
+  "@decision:tiered-outreach": {
+   "aliases": [
+    "@DEC-OUTREACH"
+   ],
+   "file": "client_migration.md",
+   "line": 13,
+   "topic": "Tiered Outreach",
+   "type": "Decision"
+  },
+  "@decision:twelve-month-window": {
+   "aliases": [
+    "@DEC-WINDOW"
+   ],
+   "file": "overview.md",
+   "line": 27,
+   "topic": "Twelve Month Window",
+   "type": "Decision"
+  },
+  "@decision:v1-translation-shim": {
+   "aliases": [
+    "@DEC-SHIM"
+   ],
+   "file": "gateway_changes.md",
+   "line": 27,
+   "topic": "v1 Translation Shim",
+   "type": "Decision"
+  },
+  "@evidence:2026-request-triage": {
+   "aliases": [],
+   "file": "overview.md",
+   "line": 42,
+   "topic": "2026 Request Triage",
+   "type": "Evidence"
+  },
+  "@evidence:capacity-model": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 49,
+   "topic": "Capacity Model",
+   "type": "Evidence"
+  },
+  "@evidence:contact-coverage-audit": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 18,
+   "topic": "Contact Coverage Audit",
+   "type": "Evidence"
+  },
+  "@evidence:endpoint-mapping-review": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 48,
+   "topic": "Endpoint Mapping Review",
+   "type": "Evidence"
+  },
+  "@evidence:october-traffic-census": {
+   "aliases": [],
+   "file": "overview.md",
+   "line": 35,
+   "topic": "October Traffic Census",
+   "type": "Evidence"
+  },
+  "@evidence:platform-cost-review": {
+   "aliases": [],
+   "file": "overview.md",
+   "line": 26,
+   "topic": "Platform Cost Review",
+   "type": "Evidence"
+  },
+  "@evidence:router-benchmark": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 21,
+   "topic": "Router Benchmark",
+   "type": "Evidence"
+  },
+  "@evidence:search-beta-retrospective": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 26,
+   "topic": "Search Beta Retrospective",
+   "type": "Evidence"
+  },
+  "@evidence:shadow-diff-pilot": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 38,
+   "topic": "Shadow Diff Pilot",
+   "type": "Evidence"
+  },
+  "@goal:no-forced-breakage": {
+   "aliases": [
+    "@GOAL-CONTINUITY"
+   ],
+   "file": "overview.md",
+   "line": 32,
+   "topic": "No Forced Breakage",
+   "type": "Goal"
+  },
+  "@goal:retire-api-v1": {
+   "aliases": [
+    "@GOAL-RETIRE"
+   ],
+   "file": "overview.md",
+   "line": 21,
+   "topic": "Retire API v1",
+   "type": "Goal"
+  },
+  "@goal:single-contract-surface": {
+   "aliases": [
+    "@GOAL-SURFACE"
+   ],
+   "file": "overview.md",
+   "line": 39,
+   "topic": "Single Contract Surface",
+   "type": "Goal"
+  },
+  "@invariant:v1-behaviour-frozen": {
+   "aliases": [
+    "@INV-FROZEN"
+   ],
+   "file": "versioning_policy.md",
+   "line": 19,
+   "topic": "v1 Behaviour Frozen",
+   "type": "Invariant"
+  },
+  "@mitigation:allowlist-expiry": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 64,
+   "topic": "Allowlist Expiry",
+   "type": "Mitigation"
+  },
+  "@mitigation:bulk-export-endpoint": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 60,
+   "topic": "Bulk Export Endpoint",
+   "type": "Mitigation"
+  },
+  "@mitigation:cursor-iterator-helper": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 56,
+   "topic": "Cursor Iterator Helper",
+   "type": "Mitigation"
+  },
+  "@mitigation:exception-cap": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 61,
+   "topic": "Exception Cap",
+   "type": "Mitigation"
+  },
+  "@mitigation:in-band-notices": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 22,
+   "topic": "In-Band Notices",
+   "type": "Mitigation"
+  },
+  "@mitigation:migration-credits": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 62,
+   "topic": "Migration Credits",
+   "type": "Mitigation"
+  },
+  "@mitigation:prefix-trie-lookup": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 20,
+   "topic": "Prefix Trie Lookup",
+   "type": "Mitigation"
+  },
+  "@mitigation:restorable-v1-fleet": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 40,
+   "topic": "Restorable v1 Fleet",
+   "type": "Mitigation"
+  },
+  "@mitigation:shadow-diffing": {
+   "aliases": [
+    "@MIT-SHADOW"
+   ],
+   "file": "gateway_changes.md",
+   "line": 37,
+   "topic": "Shadow Diffing",
+   "type": "Mitigation"
+  },
+  "@mitigation:status-page-notice": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 45,
+   "topic": "Status Page Notice",
+   "type": "Mitigation"
+  },
+  "@mitigation:upgrade-warnings": {
+   "aliases": [],
+   "file": "client_migration.md",
+   "line": 39,
+   "topic": "Upgrade Warnings",
+   "type": "Mitigation"
+  },
+  "@requirement:additive-minor-changes": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 17,
+   "topic": "Additive Minor Changes",
+   "type": "Requirement"
+  },
+  "@requirement:deprecation-headers": {
+   "aliases": [
+    "@REQ-HEADERS"
+   ],
+   "file": "versioning_policy.md",
+   "line": 30,
+   "topic": "Deprecation Headers",
+   "type": "Requirement"
+  },
+  "@requirement:fixed-sunset-date": {
+   "aliases": [
+    "@REQ-SUNSET"
+   ],
+   "file": "versioning_policy.md",
+   "line": 32,
+   "topic": "Fixed Sunset Date",
+   "type": "Requirement"
+  },
+  "@requirement:telemetry-freshness": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 70,
+   "topic": "Telemetry Freshness",
+   "type": "Requirement"
+  },
+  "@requirement:v2-support-horizon": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 65,
+   "topic": "v2 Support Horizon",
+   "type": "Requirement"
+  },
+  "@requirement:version-in-path": {
+   "aliases": [
+    "@REQ-PATH"
+   ],
+   "file": "versioning_policy.md",
+   "line": 13,
+   "topic": "Version In Path",
+   "type": "Requirement"
+  },
+  "@risk:allowlist-drift": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 63,
+   "topic": "Allowlist Drift",
+   "type": "Risk"
+  },
+  "@risk:brownout-read-as-outage": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 44,
+   "topic": "Brownout Read As Outage",
+   "type": "Risk"
+  },
+  "@risk:exception-creep": {
+   "aliases": [],
+   "file": "versioning_policy.md",
+   "line": 57,
+   "topic": "Exception Creep",
+   "type": "Risk"
+  },
+  "@risk:gateway-saturation": {
+   "aliases": [],
+   "file": "overview.md",
+   "line": 50,
+   "topic": "Gateway Saturation",
+   "type": "Risk"
+  },
+  "@risk:long-tail-integrators": {
+   "aliases": [
+    "@RISK-LONGTAIL"
+   ],
+   "file": "overview.md",
+   "line": 48,
+   "topic": "Long-Tail Integrators",
+   "type": "Risk"
+  },
+  "@risk:no-rollback-path": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 39,
+   "topic": "No Rollback Path",
+   "type": "Risk"
+  },
+  "@risk:pagination-rework": {
+   "aliases": [
+    "@RISK-PAGINATION"
+   ],
+   "file": "client_migration.md",
+   "line": 52,
+   "topic": "Pagination Rework",
+   "type": "Risk"
+  },
+  "@risk:routing-latency": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 19,
+   "topic": "Routing Latency",
+   "type": "Risk"
+  },
+  "@risk:sdk-version-pinning": {
+   "aliases": [
+    "@RISK-PINNING"
+   ],
+   "file": "client_migration.md",
+   "line": 38,
+   "topic": "SDK Version Pinning",
+   "type": "Risk"
+  },
+  "@risk:translation-fidelity": {
+   "aliases": [
+    "@RISK-FIDELITY"
+   ],
+   "file": "gateway_changes.md",
+   "line": 33,
+   "topic": "Translation Fidelity",
+   "type": "Risk"
+  },
+  "@scope:public-api-only": {
+   "aliases": [],
+   "file": "overview.md",
+   "line": 37,
+   "topic": "Public API Only",
+   "type": "Scope"
+  },
+  "@sub-question:endpoint-cut-over-order": {
+   "aliases": [],
+   "file": "gateway_changes.md",
+   "line": 41,
+   "topic": "Endpoint Cut-over Order",
+   "type": "Sub-question"
+  },
+  "@sub-question:unreachable-v1-callers": {
+   "aliases": [
+    "@SQ-UNREACHABLE"
+   ],
+   "file": "overview.md",
+   "line": 36,
+   "topic": "Unreachable v1 Callers",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

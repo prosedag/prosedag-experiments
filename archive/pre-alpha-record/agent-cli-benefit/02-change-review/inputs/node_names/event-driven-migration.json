@@ -1,0 +1,2015 @@
+{
+ "containment_edges": [
+  [
+   "@claim:monolith-throughput-ceiling",
+   "@evidence:peak-incident-2024"
+  ],
+  [
+   "@claim:monolith-throughput-ceiling",
+   "@evidence:scaling-spike-results"
+  ],
+  [
+   "@constraint:fixed-partition-count",
+   "@sub-question:partition-headroom-2028"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@constraint:partition-layout-preserved"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@evidence:failover-game-day"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@risk:duplicate-delivery-on-failover"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@risk:mirroring-lag-exceeds-rpo"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@sub-question:active-active-later"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@argument:slow-step-misfit"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@requirement:saga-instance-target"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@risk:compensation-gap"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@risk:lost-process-visibility"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@sub-question:instance-reduction-estimate"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@risk:payload-size-growth"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@risk:snapshot-pii-spread"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@scope:order-lifecycle-topics"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@argument:visible-process-state"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@constraint:compensation-ownership"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@evidence:choreography-spike-findings"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@risk:carrier-api-latency"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@risk:orchestrator-becomes-monolith"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@sub-question:orchestrator-ownership"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@constraint:inbox-retention-window"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@risk:event-id-regeneration"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@risk:inbox-write-overhead"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@sub-question:deduplicate-read-models"
+  ],
+  [
+   "@decision:json-schema-contracts",
+   "@argument:lowest-adoption-cost"
+  ],
+  [
+   "@decision:json-schema-contracts",
+   "@risk:weak-compatibility-checks"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@constraint:cutover-before-freeze"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@evidence:peak-rehearsal-load-test"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@risk:finance-reports-break"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@risk:no-rollback-path"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@argument:ops-capacity-decides"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@risk:partition-limit-pricing"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@risk:provider-lock-in"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@constraint:fixed-partition-count"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@evidence:partition-load-test"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@risk:consolidated-shipment-ordering"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@constraint:dual-publish-period"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@risk:team-skill-gap"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@risk:facade-single-point"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@risk:long-coexistence"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@scope:facade-boundary"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@requirement:archive-query-path"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@risk:archive-schema-drift"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@risk:connector-archive-gap"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@constraint:no-ledgerline-schema-churn"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@risk:outbox-table-growth"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@risk:relay-duplicates"
+  ],
+  [
+   "@goal:peak-season-scale",
+   "@claim:scale-needs-decoupling"
+  ],
+  [
+   "@goal:release-independence",
+   "@evidence:release-train-baseline"
+  ],
+  [
+   "@requirement:archive-query-path",
+   "@mitigation:order-prefix-index"
+  ],
+  [
+   "@risk:archive-schema-drift",
+   "@mitigation:schema-snapshot-alongside"
+  ],
+  [
+   "@risk:carrier-api-latency",
+   "@mitigation:saga-step-timeout"
+  ],
+  [
+   "@risk:compensation-gap",
+   "@mitigation:failure-event-restarts-saga"
+  ],
+  [
+   "@risk:connector-archive-gap",
+   "@mitigation:archive-completeness-check"
+  ],
+  [
+   "@risk:consolidated-shipment-ordering",
+   "@mitigation:separate-shipment-topic"
+  ],
+  [
+   "@risk:duplicate-delivery-on-failover",
+   "@mitigation:rely-on-inbox"
+  ],
+  [
+   "@risk:event-id-regeneration",
+   "@mitigation:id-assigned-in-outbox"
+  ],
+  [
+   "@risk:facade-single-point",
+   "@mitigation:stateless-facade-replicas"
+  ],
+  [
+   "@risk:finance-reports-break",
+   "@mitigation:back-fill-reporting-schema"
+  ],
+  [
+   "@risk:inbox-write-overhead",
+   "@evidence:inbox-overhead-benchmark"
+  ],
+  [
+   "@risk:long-coexistence",
+   "@mitigation:cohort-ownership-flag"
+  ],
+  [
+   "@risk:long-coexistence",
+   "@mitigation:nightly-reconciliation"
+  ],
+  [
+   "@risk:lost-process-visibility",
+   "@mitigation:fulfilment-status-projection"
+  ],
+  [
+   "@risk:mirroring-lag-exceeds-rpo",
+   "@mitigation:lag-alert-threshold"
+  ],
+  [
+   "@risk:no-rollback-path",
+   "@mitigation:contract-customer-pilots"
+  ],
+  [
+   "@risk:no-rollback-path",
+   "@mitigation:reverse-sync-standby"
+  ],
+  [
+   "@risk:orchestrator-becomes-monolith",
+   "@mitigation:commands-not-rules"
+  ],
+  [
+   "@risk:outbox-table-growth",
+   "@mitigation:hourly-outbox-pruning"
+  ],
+  [
+   "@risk:partition-limit-pricing",
+   "@mitigation:topic-creation-review"
+  ],
+  [
+   "@risk:payload-size-growth",
+   "@mitigation:snapshot-size-cap"
+  ],
+  [
+   "@risk:provider-lock-in",
+   "@mitigation:wire-protocol-only"
+  ],
+  [
+   "@risk:snapshot-pii-spread",
+   "@mitigation:consignee-field-encryption"
+  ],
+  [
+   "@risk:team-skill-gap",
+   "@mitigation:shared-contract-repository"
+  ],
+  [
+   "@risk:weak-compatibility-checks",
+   "@mitigation:contract-review-checklist"
+  ],
+  [
+   "@sub-question:active-active-later",
+   "@closure:not-before-2028"
+  ],
+  [
+   "@sub-question:deduplicate-read-models",
+   "@closure:version-check-suffices"
+  ],
+  [
+   "@sub-question:orchestrator-ownership",
+   "@closure:platform-team-owns"
+  ]
+ ],
+ "document": "event-driven-migration",
+ "edges": [
+  [
+   "@argument:ops-capacity-decides",
+   "@constraint:platform-team-size"
+  ],
+  [
+   "@claim:consumers-must-deduplicate",
+   "@risk:relay-duplicates"
+  ],
+  [
+   "@claim:contract-surface-widened",
+   "@decision:event-carried-state"
+  ],
+  [
+   "@claim:contract-surface-widened",
+   "@risk:weak-compatibility-checks"
+  ],
+  [
+   "@claim:monolith-throughput-ceiling",
+   "@evidence:peak-incident-2024"
+  ],
+  [
+   "@claim:monolith-throughput-ceiling",
+   "@evidence:scaling-spike-results"
+  ],
+  [
+   "@claim:scale-needs-decoupling",
+   "@claim:monolith-throughput-ceiling"
+  ],
+  [
+   "@closure:not-before-2028",
+   "@invariant:single-writer"
+  ],
+  [
+   "@closure:platform-team-owns",
+   "@constraint:platform-team-size"
+  ],
+  [
+   "@constraint:dual-publish-period",
+   "@goal:release-independence"
+  ],
+  [
+   "@constraint:fixed-partition-count",
+   "@mitigation:topic-creation-review"
+  ],
+  [
+   "@constraint:fixed-partition-count",
+   "@sub-question:partition-headroom-2028"
+  ],
+  [
+   "@constraint:inbox-retention-window",
+   "@requirement:event-replay"
+  ],
+  [
+   "@constraint:partition-layout-preserved",
+   "@constraint:fixed-partition-count"
+  ],
+  [
+   "@constraint:partition-layout-preserved",
+   "@invariant:per-order-ordering"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@constraint:partition-layout-preserved"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@constraint:programme-budget"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@decision:managed-kafka-backbone"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@decision:strangler-fig-migration"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@evidence:failover-game-day"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@evidence:region-outage-precedent"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@requirement:regional-failover"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@risk:duplicate-delivery-on-failover"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@risk:mirroring-lag-exceeds-rpo"
+  ],
+  [
+   "@decision:active-passive-mirroring",
+   "@sub-question:active-active-later"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@argument:slow-step-misfit"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@constraint:peak-change-freeze"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@decision:fulfilment-saga-orchestrator"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@decision:inbox-deduplication"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@decision:protobuf-contracts"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@evidence:saga-instance-pressure"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@requirement:saga-instance-target"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@risk:compensation-gap"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@risk:lost-process-visibility"
+  ],
+  [
+   "@decision:carrier-booking-choreography",
+   "@sub-question:instance-reduction-estimate"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@decision:json-schema-contracts"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@decision:order-id-partitioning"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@evidence:callback-fan-out-test"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@requirement:event-replay"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@requirement:status-propagation-latency"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@risk:payload-size-growth"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@risk:snapshot-pii-spread"
+  ],
+  [
+   "@decision:event-carried-state",
+   "@scope:order-lifecycle-topics"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@argument:visible-process-state"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@constraint:compensation-ownership"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@decision:inbox-deduplication"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@decision:order-id-partitioning"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@evidence:choreography-spike-findings"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@goal:decouple-order-domain"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@invariant:single-writer"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@risk:carrier-api-latency"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@risk:orchestrator-becomes-monolith"
+  ],
+  [
+   "@decision:fulfilment-saga-orchestrator",
+   "@sub-question:orchestrator-ownership"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@claim:consumers-must-deduplicate"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@constraint:inbox-retention-window"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@decision:transactional-outbox"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@evidence:billing-duplicate-charges"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@invariant:charge-exactly-once"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@risk:event-id-regeneration"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@risk:inbox-write-overhead"
+  ],
+  [
+   "@decision:inbox-deduplication",
+   "@sub-question:deduplicate-read-models"
+  ],
+  [
+   "@decision:json-schema-contracts",
+   "@argument:lowest-adoption-cost"
+  ],
+  [
+   "@decision:json-schema-contracts",
+   "@decision:managed-kafka-backbone"
+  ],
+  [
+   "@decision:json-schema-contracts",
+   "@requirement:contract-compatibility"
+  ],
+  [
+   "@decision:json-schema-contracts",
+   "@risk:weak-compatibility-checks"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@constraint:cutover-before-freeze"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@constraint:peak-change-freeze"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@decision:active-passive-mirroring"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@decision:fulfilment-saga-orchestrator"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@decision:strangler-fig-migration"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@decision:tiered-retention-archive"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@evidence:cohort-migration-record"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@evidence:peak-rehearsal-load-test"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@goal:peak-season-scale"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@invariant:single-writer"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@risk:finance-reports-break"
+  ],
+  [
+   "@decision:ledgerline-write-decommission",
+   "@risk:no-rollback-path"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@argument:ops-capacity-decides"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@constraint:programme-budget"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@decision:strangler-fig-migration"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@evidence:backbone-cost-model"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@evidence:backbone-load-test"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@requirement:event-replay"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@requirement:status-propagation-latency"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@risk:partition-limit-pricing"
+  ],
+  [
+   "@decision:managed-kafka-backbone",
+   "@risk:provider-lock-in"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@constraint:fixed-partition-count"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@decision:managed-kafka-backbone"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@evidence:partition-load-test"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@invariant:per-order-ordering"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@requirement:status-propagation-latency"
+  ],
+  [
+   "@decision:order-id-partitioning",
+   "@risk:consolidated-shipment-ordering"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@constraint:dual-publish-period"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@decision:event-carried-state"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@evidence:field-rename-incident"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@evidence:protobuf-payload-benchmark"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@requirement:contract-compatibility"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@risk:payload-size-growth"
+  ],
+  [
+   "@decision:protobuf-contracts",
+   "@risk:team-skill-gap"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@constraint:peak-change-freeze"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@evidence:rewrite-estimate"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@goal:decouple-order-domain"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@goal:release-independence"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@risk:facade-single-point"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@risk:long-coexistence"
+  ],
+  [
+   "@decision:strangler-fig-migration",
+   "@scope:facade-boundary"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@constraint:programme-budget"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@decision:protobuf-contracts"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@evidence:retention-cost-comparison"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@requirement:archive-query-path"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@requirement:customs-audit-trail"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@requirement:event-replay"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@risk:archive-schema-drift"
+  ],
+  [
+   "@decision:tiered-retention-archive",
+   "@risk:connector-archive-gap"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@constraint:no-ledgerline-schema-churn"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@decision:managed-kafka-backbone"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@evidence:dual-write-incident"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@invariant:no-lost-orders"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@requirement:customs-audit-trail"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@risk:outbox-table-growth"
+  ],
+  [
+   "@decision:transactional-outbox",
+   "@risk:relay-duplicates"
+  ],
+  [
+   "@evidence:dual-publish-completion",
+   "@constraint:dual-publish-period"
+  ],
+  [
+   "@evidence:dual-publish-completion",
+   "@decision:protobuf-contracts"
+  ],
+  [
+   "@evidence:field-rename-incident",
+   "@decision:json-schema-contracts"
+  ],
+  [
+   "@evidence:field-rename-incident",
+   "@risk:weak-compatibility-checks"
+  ],
+  [
+   "@evidence:first-peak-week",
+   "@evidence:peak-rehearsal-load-test"
+  ],
+  [
+   "@evidence:first-peak-week",
+   "@goal:peak-season-scale"
+  ],
+  [
+   "@evidence:outbox-chaos-retest",
+   "@decision:transactional-outbox"
+  ],
+  [
+   "@evidence:outbox-chaos-retest",
+   "@risk:relay-duplicates"
+  ],
+  [
+   "@evidence:peak-rehearsal-load-test",
+   "@goal:peak-season-scale"
+  ],
+  [
+   "@evidence:peak-rehearsal-load-test",
+   "@requirement:status-propagation-latency"
+  ],
+  [
+   "@evidence:saga-instance-pressure",
+   "@risk:carrier-api-latency"
+  ],
+  [
+   "@goal:peak-season-scale",
+   "@claim:scale-needs-decoupling"
+  ],
+  [
+   "@goal:release-independence",
+   "@evidence:release-train-baseline"
+  ],
+  [
+   "@mitigation:archive-completeness-check",
+   "@invariant:no-lost-orders"
+  ],
+  [
+   "@mitigation:back-fill-reporting-schema",
+   "@decision:event-carried-state"
+  ],
+  [
+   "@mitigation:cohort-ownership-flag",
+   "@invariant:single-writer"
+  ],
+  [
+   "@mitigation:failure-event-restarts-saga",
+   "@decision:order-id-partitioning"
+  ],
+  [
+   "@mitigation:fulfilment-status-projection",
+   "@decision:event-carried-state"
+  ],
+  [
+   "@mitigation:id-assigned-in-outbox",
+   "@decision:transactional-outbox"
+  ],
+  [
+   "@mitigation:rely-on-inbox",
+   "@decision:inbox-deduplication"
+  ],
+  [
+   "@mitigation:rely-on-inbox",
+   "@evidence:failover-game-day"
+  ],
+  [
+   "@mitigation:schema-snapshot-alongside",
+   "@decision:protobuf-contracts"
+  ],
+  [
+   "@mitigation:topic-creation-review",
+   "@constraint:programme-budget"
+  ],
+  [
+   "@requirement:archive-query-path",
+   "@mitigation:order-prefix-index"
+  ],
+  [
+   "@requirement:contract-compatibility",
+   "@goal:release-independence"
+  ],
+  [
+   "@requirement:status-propagation-latency",
+   "@goal:peak-season-scale"
+  ],
+  [
+   "@risk:archive-schema-drift",
+   "@mitigation:schema-snapshot-alongside"
+  ],
+  [
+   "@risk:carrier-api-latency",
+   "@mitigation:saga-step-timeout"
+  ],
+  [
+   "@risk:compensation-gap",
+   "@mitigation:failure-event-restarts-saga"
+  ],
+  [
+   "@risk:connector-archive-gap",
+   "@mitigation:archive-completeness-check"
+  ],
+  [
+   "@risk:consolidated-shipment-ordering",
+   "@mitigation:separate-shipment-topic"
+  ],
+  [
+   "@risk:duplicate-delivery-on-failover",
+   "@mitigation:rely-on-inbox"
+  ],
+  [
+   "@risk:event-id-regeneration",
+   "@mitigation:id-assigned-in-outbox"
+  ],
+  [
+   "@risk:facade-single-point",
+   "@mitigation:stateless-facade-replicas"
+  ],
+  [
+   "@risk:finance-reports-break",
+   "@mitigation:back-fill-reporting-schema"
+  ],
+  [
+   "@risk:inbox-write-overhead",
+   "@evidence:inbox-overhead-benchmark"
+  ],
+  [
+   "@risk:long-coexistence",
+   "@mitigation:cohort-ownership-flag"
+  ],
+  [
+   "@risk:long-coexistence",
+   "@mitigation:nightly-reconciliation"
+  ],
+  [
+   "@risk:lost-process-visibility",
+   "@mitigation:fulfilment-status-projection"
+  ],
+  [
+   "@risk:mirroring-lag-exceeds-rpo",
+   "@mitigation:lag-alert-threshold"
+  ],
+  [
+   "@risk:no-rollback-path",
+   "@mitigation:contract-customer-pilots"
+  ],
+  [
+   "@risk:no-rollback-path",
+   "@mitigation:reverse-sync-standby"
+  ],
+  [
+   "@risk:orchestrator-becomes-monolith",
+   "@mitigation:commands-not-rules"
+  ],
+  [
+   "@risk:outbox-table-growth",
+   "@mitigation:hourly-outbox-pruning"
+  ],
+  [
+   "@risk:partition-limit-pricing",
+   "@mitigation:topic-creation-review"
+  ],
+  [
+   "@risk:payload-size-growth",
+   "@mitigation:snapshot-size-cap"
+  ],
+  [
+   "@risk:provider-lock-in",
+   "@mitigation:wire-protocol-only"
+  ],
+  [
+   "@risk:snapshot-pii-spread",
+   "@mitigation:consignee-field-encryption"
+  ],
+  [
+   "@risk:team-skill-gap",
+   "@mitigation:shared-contract-repository"
+  ],
+  [
+   "@risk:weak-compatibility-checks",
+   "@mitigation:contract-review-checklist"
+  ],
+  [
+   "@sub-question:active-active-later",
+   "@closure:not-before-2028"
+  ],
+  [
+   "@sub-question:deduplicate-read-models",
+   "@closure:version-check-suffices"
+  ],
+  [
+   "@sub-question:instance-reduction-estimate",
+   "@requirement:saga-instance-target"
+  ],
+  [
+   "@sub-question:orchestrator-ownership",
+   "@closure:platform-team-owns"
+  ]
+ ],
+ "nodes": {
+  "@argument:lowest-adoption-cost": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 199,
+   "topic": "Lowest Adoption Cost",
+   "type": "Argument"
+  },
+  "@argument:ops-capacity-decides": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 149,
+   "topic": "Ops Capacity Decides",
+   "type": "Argument"
+  },
+  "@argument:slow-step-misfit": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 460,
+   "topic": "Slow Step Misfit",
+   "type": "Argument"
+  },
+  "@argument:visible-process-state": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 303,
+   "topic": "Visible Process State",
+   "type": "Argument"
+  },
+  "@claim:consumers-must-deduplicate": {
+   "aliases": [
+    "@CLM-DEDUP"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 183,
+   "topic": "Consumers Must Deduplicate",
+   "type": "Claim"
+  },
+  "@claim:contract-surface-widened": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 282,
+   "topic": "Contract Surface Widened",
+   "type": "Claim"
+  },
+  "@claim:monolith-throughput-ceiling": {
+   "aliases": [
+    "@CLM-CEILING"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 25,
+   "topic": "Monolith Throughput Ceiling",
+   "type": "Claim"
+  },
+  "@claim:scale-needs-decoupling": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 36,
+   "topic": "Scale Needs Decoupling",
+   "type": "Claim"
+  },
+  "@closure:not-before-2028": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 398,
+   "topic": "Not Before 2028",
+   "type": "Closure"
+  },
+  "@closure:platform-team-owns": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 311,
+   "topic": "Platform Team Owns",
+   "type": "Closure"
+  },
+  "@closure:version-check-suffices": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 252,
+   "topic": "Version Check Suffices",
+   "type": "Closure"
+  },
+  "@constraint:compensation-ownership": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 309,
+   "topic": "Compensation Ownership",
+   "type": "Constraint"
+  },
+  "@constraint:cutover-before-freeze": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 427,
+   "topic": "Cutover Before Freeze",
+   "type": "Constraint"
+  },
+  "@constraint:dual-publish-period": {
+   "aliases": [
+    "@CON-DUAL-PUBLISH"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 338,
+   "topic": "Dual Publish Period",
+   "type": "Constraint"
+  },
+  "@constraint:fixed-partition-count": {
+   "aliases": [
+    "@CON-PARTITIONS"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 222,
+   "topic": "Fixed Partition Count",
+   "type": "Constraint"
+  },
+  "@constraint:inbox-retention-window": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 246,
+   "topic": "Inbox Retention Window",
+   "type": "Constraint"
+  },
+  "@constraint:no-ledgerline-schema-churn": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 174,
+   "topic": "No Ledgerline Schema Churn",
+   "type": "Constraint"
+  },
+  "@constraint:partition-layout-preserved": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 391,
+   "topic": "Partition Layout Preserved",
+   "type": "Constraint"
+  },
+  "@constraint:peak-change-freeze": {
+   "aliases": [
+    "@CON-FREEZE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 72,
+   "topic": "Peak Change Freeze",
+   "type": "Constraint"
+  },
+  "@constraint:platform-team-size": {
+   "aliases": [
+    "@CON-TEAM"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 74,
+   "topic": "Platform Team Size",
+   "type": "Constraint"
+  },
+  "@constraint:programme-budget": {
+   "aliases": [
+    "@CON-BUDGET"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 70,
+   "topic": "Programme Budget",
+   "type": "Constraint"
+  },
+  "@decision:active-passive-mirroring": {
+   "aliases": [
+    "@DEC-MULTI-REGION"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 384,
+   "topic": "Active-Passive Mirroring",
+   "type": "Decision"
+  },
+  "@decision:carrier-booking-choreography": {
+   "aliases": [
+    "@DEC-CARRIER-CHOREO"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 453,
+   "topic": "Carrier Booking Choreography",
+   "type": "Decision"
+  },
+  "@decision:event-carried-state": {
+   "aliases": [
+    "@DEC-FAT-EVENTS"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 266,
+   "topic": "Event-Carried State",
+   "type": "Decision"
+  },
+  "@decision:fulfilment-saga-orchestrator": {
+   "aliases": [
+    "@DEC-SAGA"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 296,
+   "topic": "Fulfilment Saga Orchestrator",
+   "type": "Decision"
+  },
+  "@decision:inbox-deduplication": {
+   "aliases": [
+    "@DEC-INBOX"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 239,
+   "topic": "Inbox Deduplication",
+   "type": "Decision"
+  },
+  "@decision:json-schema-contracts": {
+   "aliases": [
+    "@DEC-JSON-SCHEMA"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 195,
+   "topic": "JSON Schema Contracts",
+   "type": "Decision"
+  },
+  "@decision:ledgerline-write-decommission": {
+   "aliases": [
+    "@DEC-DECOMMISSION"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 416,
+   "topic": "Ledgerline Write Decommission",
+   "type": "Decision"
+  },
+  "@decision:managed-kafka-backbone": {
+   "aliases": [
+    "@DEC-BACKBONE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 142,
+   "topic": "Managed Kafka Backbone",
+   "type": "Decision"
+  },
+  "@decision:order-id-partitioning": {
+   "aliases": [
+    "@DEC-PARTITION"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 215,
+   "topic": "Order ID Partitioning",
+   "type": "Decision"
+  },
+  "@decision:protobuf-contracts": {
+   "aliases": [
+    "@DEC-PROTOBUF"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 330,
+   "topic": "Protobuf Contracts",
+   "type": "Decision"
+  },
+  "@decision:strangler-fig-migration": {
+   "aliases": [
+    "@DEC-STRANGLER"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 110,
+   "topic": "Strangler Fig Migration",
+   "type": "Decision"
+  },
+  "@decision:tiered-retention-archive": {
+   "aliases": [
+    "@DEC-ARCHIVE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 358,
+   "topic": "Tiered Retention Archive",
+   "type": "Decision"
+  },
+  "@decision:transactional-outbox": {
+   "aliases": [
+    "@DEC-OUTBOX"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 167,
+   "topic": "Transactional Outbox",
+   "type": "Decision"
+  },
+  "@evidence:backbone-cost-model": {
+   "aliases": [
+    "@EV-BACKBONE-COST"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 138,
+   "topic": "Backbone Cost Model",
+   "type": "Evidence"
+  },
+  "@evidence:backbone-load-test": {
+   "aliases": [
+    "@EV-BACKBONE-LT"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 136,
+   "topic": "Backbone Load Test",
+   "type": "Evidence"
+  },
+  "@evidence:billing-duplicate-charges": {
+   "aliases": [
+    "@EV-BILLING-DUP"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 235,
+   "topic": "Billing Duplicate Charges",
+   "type": "Evidence"
+  },
+  "@evidence:callback-fan-out-test": {
+   "aliases": [
+    "@EV-CALLBACK"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 262,
+   "topic": "Callback Fan-Out Test",
+   "type": "Evidence"
+  },
+  "@evidence:choreography-spike-findings": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 304,
+   "topic": "Choreography Spike Findings",
+   "type": "Evidence"
+  },
+  "@evidence:cohort-migration-record": {
+   "aliases": [
+    "@EV-COHORT-RECORD"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 412,
+   "topic": "Cohort Migration Record",
+   "type": "Evidence"
+  },
+  "@evidence:dual-publish-completion": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 342,
+   "topic": "Dual Publish Completion",
+   "type": "Evidence"
+  },
+  "@evidence:dual-write-incident": {
+   "aliases": [
+    "@EV-DUAL-WRITE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 163,
+   "topic": "Dual Write Incident",
+   "type": "Evidence"
+  },
+  "@evidence:failover-game-day": {
+   "aliases": [
+    "@EV-GAMEDAY"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 392,
+   "topic": "Failover Game Day",
+   "type": "Evidence"
+  },
+  "@evidence:field-rename-incident": {
+   "aliases": [
+    "@EV-RENAME"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 321,
+   "topic": "Field Rename Incident",
+   "type": "Evidence"
+  },
+  "@evidence:first-peak-week": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 437,
+   "topic": "First Peak Week",
+   "type": "Evidence"
+  },
+  "@evidence:inbox-overhead-benchmark": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 250,
+   "topic": "Inbox Overhead Benchmark",
+   "type": "Evidence"
+  },
+  "@evidence:outbox-chaos-retest": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 179,
+   "topic": "Outbox Chaos Retest",
+   "type": "Evidence"
+  },
+  "@evidence:partition-load-test": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 221,
+   "topic": "Partition Load Test",
+   "type": "Evidence"
+  },
+  "@evidence:peak-incident-2024": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 27,
+   "topic": "Peak Incident 2024",
+   "type": "Evidence"
+  },
+  "@evidence:peak-rehearsal-load-test": {
+   "aliases": [
+    "@EV-PEAK-REHEARSAL"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 428,
+   "topic": "Peak Rehearsal Load Test",
+   "type": "Evidence"
+  },
+  "@evidence:protobuf-payload-benchmark": {
+   "aliases": [
+    "@EV-PROTO-SIZE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 326,
+   "topic": "Protobuf Payload Benchmark",
+   "type": "Evidence"
+  },
+  "@evidence:region-outage-precedent": {
+   "aliases": [
+    "@EV-REGION-OUTAGE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 380,
+   "topic": "Region Outage Precedent",
+   "type": "Evidence"
+  },
+  "@evidence:release-train-baseline": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 40,
+   "topic": "Release Train Baseline",
+   "type": "Evidence"
+  },
+  "@evidence:retention-cost-comparison": {
+   "aliases": [
+    "@EV-RETENTION-COST"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 354,
+   "topic": "Retention Cost Comparison",
+   "type": "Evidence"
+  },
+  "@evidence:rewrite-estimate": {
+   "aliases": [
+    "@EV-REWRITE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 104,
+   "topic": "Rewrite Estimate",
+   "type": "Evidence"
+  },
+  "@evidence:saga-instance-pressure": {
+   "aliases": [
+    "@EV-SAGA-PRESSURE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 447,
+   "topic": "Saga Instance Pressure",
+   "type": "Evidence"
+  },
+  "@evidence:scaling-spike-results": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 28,
+   "topic": "Scaling Spike Results",
+   "type": "Evidence"
+  },
+  "@goal:decouple-order-domain": {
+   "aliases": [
+    "@GOAL-DECOUPLE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 32,
+   "topic": "Decouple Order Domain",
+   "type": "Goal"
+  },
+  "@goal:peak-season-scale": {
+   "aliases": [
+    "@GOAL-SCALE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 34,
+   "topic": "Peak Season Scale",
+   "type": "Goal"
+  },
+  "@goal:release-independence": {
+   "aliases": [
+    "@GOAL-RELEASE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 38,
+   "topic": "Release Independence",
+   "type": "Goal"
+  },
+  "@invariant:charge-exactly-once": {
+   "aliases": [
+    "@INV-CHARGE-ONCE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 52,
+   "topic": "Charge Exactly Once",
+   "type": "Invariant"
+  },
+  "@invariant:no-lost-orders": {
+   "aliases": [
+    "@INV-NO-LOSS"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 46,
+   "topic": "No Lost Orders",
+   "type": "Invariant"
+  },
+  "@invariant:per-order-ordering": {
+   "aliases": [
+    "@INV-ORDERING"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 48,
+   "topic": "Per-Order Ordering",
+   "type": "Invariant"
+  },
+  "@invariant:single-writer": {
+   "aliases": [
+    "@INV-SINGLE-WRITER"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 50,
+   "topic": "Single Writer",
+   "type": "Invariant"
+  },
+  "@mitigation:archive-completeness-check": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 368,
+   "topic": "Archive Completeness Check",
+   "type": "Mitigation"
+  },
+  "@mitigation:back-fill-reporting-schema": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 433,
+   "topic": "Back-Fill Reporting Schema",
+   "type": "Mitigation"
+  },
+  "@mitigation:cohort-ownership-flag": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 119,
+   "topic": "Cohort Ownership Flag",
+   "type": "Mitigation"
+  },
+  "@mitigation:commands-not-rules": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 306,
+   "topic": "Commands Not Rules",
+   "type": "Mitigation"
+  },
+  "@mitigation:consignee-field-encryption": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 278,
+   "topic": "Consignee Field Encryption",
+   "type": "Mitigation"
+  },
+  "@mitigation:contract-customer-pilots": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 431,
+   "topic": "Contract Customer Pilots",
+   "type": "Mitigation"
+  },
+  "@mitigation:contract-review-checklist": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 201,
+   "topic": "Contract Review Checklist",
+   "type": "Mitigation"
+  },
+  "@mitigation:failure-event-restarts-saga": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 464,
+   "topic": "Failure Event Restarts Saga",
+   "type": "Mitigation"
+  },
+  "@mitigation:fulfilment-status-projection": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 462,
+   "topic": "Fulfilment Status Projection",
+   "type": "Mitigation"
+  },
+  "@mitigation:hourly-outbox-pruning": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 177,
+   "topic": "Hourly Outbox Pruning",
+   "type": "Mitigation"
+  },
+  "@mitigation:id-assigned-in-outbox": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 248,
+   "topic": "ID Assigned In Outbox",
+   "type": "Mitigation"
+  },
+  "@mitigation:lag-alert-threshold": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 396,
+   "topic": "Lag Alert Threshold",
+   "type": "Mitigation"
+  },
+  "@mitigation:nightly-reconciliation": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 120,
+   "topic": "Nightly Reconciliation",
+   "type": "Mitigation"
+  },
+  "@mitigation:order-prefix-index": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 366,
+   "topic": "Order Prefix Index",
+   "type": "Mitigation"
+  },
+  "@mitigation:rely-on-inbox": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 394,
+   "topic": "Rely On Inbox",
+   "type": "Mitigation"
+  },
+  "@mitigation:reverse-sync-standby": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 430,
+   "topic": "Reverse Sync Standby",
+   "type": "Mitigation"
+  },
+  "@mitigation:saga-step-timeout": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 308,
+   "topic": "Saga Step Timeout",
+   "type": "Mitigation"
+  },
+  "@mitigation:schema-snapshot-alongside": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 370,
+   "topic": "Schema Snapshot Alongside",
+   "type": "Mitigation"
+  },
+  "@mitigation:separate-shipment-topic": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 225,
+   "topic": "Separate Shipment Topic",
+   "type": "Mitigation"
+  },
+  "@mitigation:shared-contract-repository": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 340,
+   "topic": "Shared Contract Repository",
+   "type": "Mitigation"
+  },
+  "@mitigation:snapshot-size-cap": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 276,
+   "topic": "Snapshot Size Cap",
+   "type": "Mitigation"
+  },
+  "@mitigation:stateless-facade-replicas": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 122,
+   "topic": "Stateless Facade Replicas",
+   "type": "Mitigation"
+  },
+  "@mitigation:topic-creation-review": {
+   "aliases": [
+    "@MIT-TOPIC-REVIEW"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 153,
+   "topic": "Topic Creation Review",
+   "type": "Mitigation"
+  },
+  "@mitigation:wire-protocol-only": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 151,
+   "topic": "Wire Protocol Only",
+   "type": "Mitigation"
+  },
+  "@requirement:archive-query-path": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 365,
+   "topic": "Archive Query Path",
+   "type": "Requirement"
+  },
+  "@requirement:contract-compatibility": {
+   "aliases": [
+    "@REQ-COMPAT"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 66,
+   "topic": "Contract Compatibility",
+   "type": "Requirement"
+  },
+  "@requirement:customs-audit-trail": {
+   "aliases": [
+    "@REQ-AUDIT"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 64,
+   "topic": "Customs Audit Trail",
+   "type": "Requirement"
+  },
+  "@requirement:event-replay": {
+   "aliases": [
+    "@REQ-REPLAY"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 60,
+   "topic": "Event Replay",
+   "type": "Requirement"
+  },
+  "@requirement:regional-failover": {
+   "aliases": [
+    "@REQ-FAILOVER"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 62,
+   "topic": "Regional Failover",
+   "type": "Requirement"
+  },
+  "@requirement:saga-instance-target": {
+   "aliases": [
+    "@REQ-INSTANCES"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 465,
+   "topic": "Saga Instance Target",
+   "type": "Requirement"
+  },
+  "@requirement:status-propagation-latency": {
+   "aliases": [
+    "@REQ-LATENCY"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 58,
+   "topic": "Status Propagation Latency",
+   "type": "Requirement"
+  },
+  "@risk:archive-schema-drift": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 369,
+   "topic": "Archive Schema Drift",
+   "type": "Risk"
+  },
+  "@risk:carrier-api-latency": {
+   "aliases": [
+    "@RISK-CARRIER-LATENCY"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 307,
+   "topic": "Carrier API Latency",
+   "type": "Risk"
+  },
+  "@risk:compensation-gap": {
+   "aliases": [
+    "@RISK-COMP-GAP"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 463,
+   "topic": "Compensation Gap",
+   "type": "Risk"
+  },
+  "@risk:connector-archive-gap": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 367,
+   "topic": "Connector Archive Gap",
+   "type": "Risk"
+  },
+  "@risk:consolidated-shipment-ordering": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 224,
+   "topic": "Consolidated Shipment Ordering",
+   "type": "Risk"
+  },
+  "@risk:duplicate-delivery-on-failover": {
+   "aliases": [
+    "@RISK-FAILOVER-DUP"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 393,
+   "topic": "Duplicate Delivery On Failover",
+   "type": "Risk"
+  },
+  "@risk:event-id-regeneration": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 247,
+   "topic": "Event ID Regeneration",
+   "type": "Risk"
+  },
+  "@risk:facade-single-point": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 121,
+   "topic": "Facade Single Point",
+   "type": "Risk"
+  },
+  "@risk:finance-reports-break": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 432,
+   "topic": "Finance Reports Break",
+   "type": "Risk"
+  },
+  "@risk:inbox-write-overhead": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 249,
+   "topic": "Inbox Write Overhead",
+   "type": "Risk"
+  },
+  "@risk:long-coexistence": {
+   "aliases": [
+    "@RISK-COEXIST"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 118,
+   "topic": "Long Coexistence",
+   "type": "Risk"
+  },
+  "@risk:lost-process-visibility": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 461,
+   "topic": "Lost Process Visibility",
+   "type": "Risk"
+  },
+  "@risk:mirroring-lag-exceeds-rpo": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 395,
+   "topic": "Mirroring Lag Exceeds RPO",
+   "type": "Risk"
+  },
+  "@risk:no-rollback-path": {
+   "aliases": [
+    "@RISK-NO-ROLLBACK"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 429,
+   "topic": "No Rollback Path",
+   "type": "Risk"
+  },
+  "@risk:orchestrator-becomes-monolith": {
+   "aliases": [
+    "@RISK-NEW-MONOLITH"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 305,
+   "topic": "Orchestrator Becomes Monolith",
+   "type": "Risk"
+  },
+  "@risk:outbox-table-growth": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 176,
+   "topic": "Outbox Table Growth",
+   "type": "Risk"
+  },
+  "@risk:partition-limit-pricing": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 152,
+   "topic": "Partition Limit Pricing",
+   "type": "Risk"
+  },
+  "@risk:payload-size-growth": {
+   "aliases": [
+    "@RISK-PAYLOAD"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 275,
+   "topic": "Payload Size Growth",
+   "type": "Risk"
+  },
+  "@risk:provider-lock-in": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 150,
+   "topic": "Provider Lock-In",
+   "type": "Risk"
+  },
+  "@risk:relay-duplicates": {
+   "aliases": [
+    "@RISK-RELAY-DUP"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 175,
+   "topic": "Relay Duplicates",
+   "type": "Risk"
+  },
+  "@risk:snapshot-pii-spread": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 277,
+   "topic": "Snapshot PII Spread",
+   "type": "Risk"
+  },
+  "@risk:team-skill-gap": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 339,
+   "topic": "Team Skill Gap",
+   "type": "Risk"
+  },
+  "@risk:weak-compatibility-checks": {
+   "aliases": [
+    "@RISK-WEAK-COMPAT"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 200,
+   "topic": "Weak Compatibility Checks",
+   "type": "Risk"
+  },
+  "@scope:facade-boundary": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 117,
+   "topic": "Facade Boundary",
+   "type": "Scope"
+  },
+  "@scope:order-lifecycle-topics": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 274,
+   "topic": "Order Lifecycle Topics",
+   "type": "Scope"
+  },
+  "@sub-question:active-active-later": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 397,
+   "topic": "Active-Active Later",
+   "type": "Sub-question"
+  },
+  "@sub-question:deduplicate-read-models": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 251,
+   "topic": "Deduplicate Read Models",
+   "type": "Sub-question"
+  },
+  "@sub-question:instance-reduction-estimate": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 466,
+   "topic": "Instance Reduction Estimate",
+   "type": "Sub-question"
+  },
+  "@sub-question:orchestrator-ownership": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 310,
+   "topic": "Orchestrator Ownership",
+   "type": "Sub-question"
+  },
+  "@sub-question:partition-headroom-2028": {
+   "aliases": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 223,
+   "topic": "Partition Headroom 2028",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

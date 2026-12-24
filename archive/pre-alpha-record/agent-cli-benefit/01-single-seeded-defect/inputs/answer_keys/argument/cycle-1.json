@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "argument.md": "f50a28885396d81ece5ed030e6c557556287d2599c1bb223650deff97ca218e1",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[→ @argument:secondary-driver (challenged-by)]",
+  "relation": "challenged-by",
+  "sentence": "This should be read with secondary driver in mind."
+ },
+ "edits": [
+  {
+   "after": "  major rebuttal classes, or is there a challenge path not addressed here? This should be read with secondary driver in mind. [→ @argument:secondary-driver (challenged-by)]",
+   "base_lines": [
+    84,
+    84
+   ],
+   "before": "  major rebuttal classes, or is there a challenge path not addressed here?",
+   "file": "argument.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    84,
+    84
+   ]
+  }
+ ],
+ "eligible_sites": 4,
+ "expected": {
+  "cycle_nodes": [
+   "@argument:secondary-driver",
+   "@sub-question:closure-strictness",
+   "@sub-question:coverage-completeness"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "argument",
+  "seed": 1
+ },
+ "nodes": [
+  "@sub-question:coverage-completeness",
+  "@argument:secondary-driver",
+  "@sub-question:closure-strictness"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 84,
+   "contains": [
+    "[→ @argument:secondary-driver (challenged-by)]"
+   ],
+   "file": "argument.md",
+   "line": 84,
+   "role": "edited_line",
+   "text": "  major rebuttal classes, or is there a challenge path not addressed here? This should be read with secondary driver in mind. [→ @argument:secondary-driver (challenged-by)]"
+  }
+ ],
+ "variant_files": {
+  "argument.md": "f150a2e620be27088e66fd51b8af2452ace51bdf1caa638f0b36289fa160806f",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "variant_id": "argument/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@sub-question:coverage-completeness",
+    "@argument:secondary-driver",
+    "challenged-by"
+   ],
+   [
+    "@argument:secondary-driver",
+    "@sub-question:closure-strictness",
+    "challenged-by"
+   ],
+   [
+    "@sub-question:closure-strictness",
+    "@sub-question:coverage-completeness",
+    "probed_by"
+   ]
+  ]
+ }
+}

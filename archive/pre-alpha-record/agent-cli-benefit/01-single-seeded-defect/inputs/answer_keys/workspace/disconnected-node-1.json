@@ -1,0 +1,66 @@
+{
+ "base_files": {
+  "auth_service.md": "bd300e0b7386dac039ffb8bae71e2eb94b3c1b9a1cf641787e2e49df1ecc7fda",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "neighbours": [
+   "@decision:local-jwks-cache"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    16,
+    16
+   ],
+   "before": "  > [edge: relies_on] -> auth_service.md#@requirement:key-rotation",
+   "file": "billing_service.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    16,
+    15
+   ]
+  }
+ ],
+ "eligible_sites": 4,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:key-rotation"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "workspace",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:key-rotation"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 13,
+   "contains": [],
+   "file": "auth_service.md",
+   "line": 13,
+   "role": "isolated_declaration",
+   "text": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema]"
+  }
+ ],
+ "variant_files": {
+  "auth_service.md": "bd300e0b7386dac039ffb8bae71e2eb94b3c1b9a1cf641787e2e49df1ecc7fda",
+  "billing_service.md": "619b88605efbae092f7143be5752925271a4e45f9f4428291dcb722388186c3f",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "variant_id": "workspace/disconnected-node-1",
+ "witness": {
+  "node": "@requirement:key-rotation"
+ }
+}

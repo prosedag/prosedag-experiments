@@ -1,0 +1,395 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @argument:design-answers-the-goal (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on Design Answers The Goal."
+   },
+   "edits": [
+    {
+     "after": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)] This also rests on Design Answers The Goal. [-> @argument:design-answers-the-goal (depends_on)]",
+     "base_lines": [
+      162,
+      162
+     ],
+     "before": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)]",
+     "file": "trial_protocol_rationale.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      161,
+      161
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@argument:design-answers-the-goal",
+     "@closure:no-efficacy-stopping",
+     "@decision:arm-level-stopping-rule",
+     "@decision:double-blind-placebo-control",
+     "@decision:independent-dmc",
+     "@decision:mcp-mod-analysis",
+     "@decision:three-active-doses",
+     "@invariant:sponsor-stays-blinded",
+     "@mitigation:firewalled-statistician",
+     "@mitigation:liver-test-schedule",
+     "@requirement:emergency-unblinding",
+     "@requirement:hepatic-stopping-rule",
+     "@requirement:participant-safety",
+     "@risk:information-leak-from-dmc",
+     "@risk:top-dose-liver-injury"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:hepatic-stopping-rule",
+    "@argument:design-answers-the-goal",
+    "@decision:independent-dmc",
+    "@decision:arm-level-stopping-rule"
+   ],
+   "sites": [
+    {
+     "base_line": 162,
+     "contains": [
+      "[-> @argument:design-answers-the-goal (depends_on)]"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 161,
+     "role": "edited_line",
+     "text": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)] This also rests on Design Answers The Goal. [-> @argument:design-answers-the-goal (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@requirement:hepatic-stopping-rule",
+      "@argument:design-answers-the-goal",
+      "depends_on"
+     ],
+     [
+      "@argument:design-answers-the-goal",
+      "@decision:independent-dmc",
+      "depends_on"
+     ],
+     [
+      "@decision:independent-dmc",
+      "@decision:arm-level-stopping-rule",
+      "contains"
+     ],
+     [
+      "@decision:arm-level-stopping-rule",
+      "@requirement:hepatic-stopping-rule",
+      "satisfies"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      19,
+      19
+     ],
+     "before": "- **Scope (Moderate CKD Only) [@SCOPE-POP]:** The study is limited to adults aged 18 to 80 with CKD stage 3a or 3b (eGFR 30 to 59 mL/min/1.73 m²). People on dialysis, kidney transplant recipients and people with stage 4 disease are outside this study and will be addressed, if at all, after phase III dose selection.",
+     "file": "trial_protocol_rationale.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      19,
+      18
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "trial_protocol_rationale.md",
+      "line": 197,
+      "relation": "qualifies",
+      "source": "@requirement:eligibility",
+      "target": "@SCOPE-POP"
+     },
+     {
+      "file": "trial_protocol_rationale.md",
+      "line": 224,
+      "relation": "depends_on",
+      "source": "@sub-question:upper-age-limit",
+      "target": "@SCOPE-POP"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@scope:moderate-ckd-only",
+    "@requirement:eligibility",
+    "@sub-question:upper-age-limit"
+   ],
+   "sites": [
+    {
+     "base_line": 19,
+     "contains": [],
+     "file": "trial_protocol_rationale.md",
+     "line": 19,
+     "role": "removed_declaration",
+     "text": "- **Claim (UACR As Surrogate) [@CLM-UACR]:** A sustained reduction of about 30% in urine albumin-to-creatinine ratio (UACR) over six months is reasonably likely to predict a slower decline in kidney function, which makes UACR a suitable phase II endpoint for dose selection, though not for registration."
+    },
+    {
+     "base_line": 198,
+     "contains": [
+      "@SCOPE-POP"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 197,
+     "role": "dangling_citation",
+     "text": "> [edge: qualifies] -> @SCOPE-POP"
+    },
+    {
+     "base_line": 225,
+     "contains": [
+      "@SCOPE-POP"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 224,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> @SCOPE-POP"
+    }
+   ],
+   "witness": {
+    "removed_id": "@scope:moderate-ckd-only",
+    "targets_as_cited": [
+     "@SCOPE-POP"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    19,
+    19
+   ],
+   "before": "- **Scope (Moderate CKD Only) [@SCOPE-POP]:** The study is limited to adults aged 18 to 80 with CKD stage 3a or 3b (eGFR 30 to 59 mL/min/1.73 m²). People on dialysis, kidney transplant recipients and people with stage 4 disease are outside this study and will be addressed, if at all, after phase III dose selection.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    19,
+    18
+   ]
+  },
+  {
+   "after": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above). This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata.",
+   "base_lines": [
+    84,
+    84
+   ],
+   "before": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above).",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    83,
+    83
+   ]
+  },
+  {
+   "after": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)] This also rests on Design Answers The Goal. [-> @argument:design-answers-the-goal (depends_on)]",
+   "base_lines": [
+    162,
+    162
+   ],
+   "before": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    161,
+    161
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@argument:design-answers-the-goal",
+   "@closure:no-efficacy-stopping",
+   "@decision:arm-level-stopping-rule",
+   "@decision:double-blind-placebo-control",
+   "@decision:independent-dmc",
+   "@decision:mcp-mod-analysis",
+   "@decision:three-active-doses",
+   "@invariant:sponsor-stays-blinded",
+   "@mitigation:firewalled-statistician",
+   "@mitigation:liver-test-schedule",
+   "@requirement:emergency-unblinding",
+   "@requirement:hepatic-stopping-rule",
+   "@requirement:participant-safety",
+   "@risk:information-leak-from-dmc",
+   "@risk:top-dose-liver-injury"
+  ],
+  "dangling_edges": [
+   {
+    "file": "trial_protocol_rationale.md",
+    "line": 197,
+    "relation": "qualifies",
+    "source": "@requirement:eligibility",
+    "target": "@SCOPE-POP"
+   },
+   {
+    "file": "trial_protocol_rationale.md",
+    "line": 224,
+    "relation": "depends_on",
+    "source": "@sub-question:upper-age-limit",
+    "target": "@SCOPE-POP"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLM-PK (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata.",
+    "shortcut_of": [
+     [
+      "@decision:stratified-randomisation",
+      "@argument:prognostic-strata",
+      "contains"
+     ],
+     [
+      "@argument:prognostic-strata",
+      "@claim:exposure-rises-with-ckd",
+      "depends_on"
+     ]
+    ],
+    "through": "@argument:prognostic-strata"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above). This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata.",
+     "base_lines": [
+      84,
+      84
+     ],
+     "before": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above).",
+     "file": "trial_protocol_rationale.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      83,
+      83
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:stratified-randomisation",
+    "@claim:exposure-rises-with-ckd"
+   ],
+   "sites": [
+    {
+     "base_line": 84,
+     "contains": [
+      "[-> @CLM-PK (depends_on)]"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 83,
+     "role": "edited_line",
+     "text": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above). This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:hepatic-stopping-rule",
+  "@argument:design-answers-the-goal",
+  "@decision:independent-dmc",
+  "@decision:arm-level-stopping-rule",
+  "@scope:moderate-ckd-only",
+  "@requirement:eligibility",
+  "@sub-question:upper-age-limit",
+  "@decision:stratified-randomisation",
+  "@claim:exposure-rises-with-ckd"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 162,
+   "contains": [
+    "[-> @argument:design-answers-the-goal (depends_on)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 161,
+   "role": "edited_line",
+   "text": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)] This also rests on Design Answers The Goal. [-> @argument:design-answers-the-goal (depends_on)]"
+  },
+  {
+   "base_line": 19,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 19,
+   "role": "removed_declaration",
+   "text": "- **Claim (UACR As Surrogate) [@CLM-UACR]:** A sustained reduction of about 30% in urine albumin-to-creatinine ratio (UACR) over six months is reasonably likely to predict a slower decline in kidney function, which makes UACR a suitable phase II endpoint for dose selection, though not for registration."
+  },
+  {
+   "base_line": 198,
+   "contains": [
+    "@SCOPE-POP"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 197,
+   "role": "dangling_citation",
+   "text": "> [edge: qualifies] -> @SCOPE-POP"
+  },
+  {
+   "base_line": 225,
+   "contains": [
+    "@SCOPE-POP"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 224,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @SCOPE-POP"
+  },
+  {
+   "base_line": 84,
+   "contains": [
+    "[-> @CLM-PK (depends_on)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 83,
+   "role": "edited_line",
+   "text": "**Decision (Stratified Randomisation) [@DEC-RAND]:** Participants will be randomised 1:1:1:1 through a central interactive web response system (IWRS), using permuted blocks stratified by eGFR band (30–44 versus 45–59) and screening UACR (below 1,000 mg/g versus 1,000 mg/g or above). This also rests on [-> @CLM-PK (depends_on)], through Prognostic Strata."
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "9072d8dc6531d9505f8d04fbf43cc5bf8971a67182981ef159fd4d510baa8af4"
+ },
+ "variant_id": "trial-protocol-rationale/cycle+dangling-citation-1",
+ "witness": null
+}

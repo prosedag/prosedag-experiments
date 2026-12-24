@@ -1,0 +1,64 @@
+{
+ "base_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "3910262550889672b660b6c47407d507e5309d50e8f56827f377c26abb84e405"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "neighbours": [
+   "@decision:dual-write-proxy"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    13,
+    14
+   ],
+   "before": "> [edge: constrains] -> @decision:dual-write-proxy\n",
+   "file": "db_migration.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    13,
+    12
+   ]
+  }
+ ],
+ "eligible_sites": 4,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:zero-downtime"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "db-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:zero-downtime"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 11,
+   "contains": [],
+   "file": "db_migration.md",
+   "line": 11,
+   "role": "isolated_declaration",
+   "text": "**Requirement (Zero-Downtime):** Migration must not interrupt active read/write traffic or drop sessions."
+  }
+ ],
+ "variant_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "99ee6e031689a8c912b52f13707156a1d47dafa29fc52e9f5fa9574b03961d68"
+ },
+ "variant_id": "db-migration/disconnected-node-1",
+ "witness": {
+  "node": "@requirement:zero-downtime"
+ }
+}

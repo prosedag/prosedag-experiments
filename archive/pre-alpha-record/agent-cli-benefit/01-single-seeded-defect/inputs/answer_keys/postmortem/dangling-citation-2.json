@@ -1,0 +1,80 @@
+{
+ "base_files": {
+  "config.json": "86f6c8b60ef23fa32a33ec0eb24a656e693a1e98ad826977d866938443e66d45",
+  "postmortem.md": "9f4e5b9f61eb12d17bc0b9bc22e688b0caacc202e764879ba14dd8cdabbc3cdc"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    11,
+    12
+   ],
+   "before": "- **Claim (Checkout Outage):** Checkout API returned HTTP 503 to 42% of traffic between 14:10 and 14:45 UTC.\n",
+   "file": "postmortem.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    11,
+    10
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "postmortem.md",
+    "line": 14,
+    "relation": "causes",
+    "source": "@argument:pool-exhaustion",
+    "target": "@claim:checkout-outage"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "postmortem",
+  "seed": 2
+ },
+ "nodes": [
+  "@claim:checkout-outage",
+  "@argument:pool-exhaustion"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 11,
+   "contains": [],
+   "file": "postmortem.md",
+   "line": 11,
+   "role": "removed_declaration",
+   "text": "## 2. Contributing Causes & Timeline"
+  },
+  {
+   "base_line": 16,
+   "contains": [
+    "@claim:checkout-outage"
+   ],
+   "file": "postmortem.md",
+   "line": 14,
+   "role": "dangling_citation",
+   "text": "  [→ @claim:checkout-outage (causes)]"
+  }
+ ],
+ "variant_files": {
+  "config.json": "86f6c8b60ef23fa32a33ec0eb24a656e693a1e98ad826977d866938443e66d45",
+  "postmortem.md": "98e0f41523e32ae9f684eec39ed82e6bb2535e03acf03e55a5d3c3ef76fb9be1"
+ },
+ "variant_id": "postmortem/dangling-citation-2",
+ "witness": {
+  "removed_id": "@claim:checkout-outage",
+  "targets_as_cited": [
+   "@claim:checkout-outage"
+  ]
+ }
+}

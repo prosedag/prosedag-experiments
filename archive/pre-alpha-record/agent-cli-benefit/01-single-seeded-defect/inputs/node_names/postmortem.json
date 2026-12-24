@@ -1,0 +1,86 @@
+{
+ "containment_edges": [],
+ "document": "postmortem",
+ "edges": [
+  [
+   "@argument:pool-exhaustion",
+   "@claim:checkout-outage"
+  ],
+  [
+   "@argument:retry-amplification",
+   "@argument:pool-exhaustion"
+  ],
+  [
+   "@argument:slow-third-party",
+   "@argument:pool-exhaustion"
+  ],
+  [
+   "@closure:resilience-guarantee",
+   "@requirement:circuit-breaker"
+  ],
+  [
+   "@closure:resilience-guarantee",
+   "@requirement:jittered-backoff"
+  ],
+  [
+   "@requirement:circuit-breaker",
+   "@argument:slow-third-party"
+  ],
+  [
+   "@requirement:jittered-backoff",
+   "@argument:retry-amplification"
+  ]
+ ],
+ "nodes": {
+  "@argument:pool-exhaustion": {
+   "aliases": [],
+   "file": "postmortem.md",
+   "line": 15,
+   "topic": "Pool Exhaustion",
+   "type": "Argument"
+  },
+  "@argument:retry-amplification": {
+   "aliases": [],
+   "file": "postmortem.md",
+   "line": 21,
+   "topic": "Retry Amplification",
+   "type": "Argument"
+  },
+  "@argument:slow-third-party": {
+   "aliases": [],
+   "file": "postmortem.md",
+   "line": 18,
+   "topic": "Slow Third-Party",
+   "type": "Argument"
+  },
+  "@claim:checkout-outage": {
+   "aliases": [],
+   "file": "postmortem.md",
+   "line": 11,
+   "topic": "Checkout Outage",
+   "type": "Claim"
+  },
+  "@closure:resilience-guarantee": {
+   "aliases": [],
+   "file": "postmortem.md",
+   "line": 32,
+   "topic": "Resilience Guarantee",
+   "type": "Closure"
+  },
+  "@requirement:circuit-breaker": {
+   "aliases": [],
+   "file": "postmortem.md",
+   "line": 26,
+   "topic": "Circuit-Breaker",
+   "type": "Requirement"
+  },
+  "@requirement:jittered-backoff": {
+   "aliases": [],
+   "file": "postmortem.md",
+   "line": 29,
+   "topic": "Jittered Backoff",
+   "type": "Requirement"
+  }
+ },
+ "schema_version": 3
+}

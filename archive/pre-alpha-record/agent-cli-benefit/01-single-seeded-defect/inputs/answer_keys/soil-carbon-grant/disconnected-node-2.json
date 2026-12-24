@@ -1,0 +1,77 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@decision:budget-allocation",
+   "@decision:dual-instrument-comparison"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    97,
+    98
+   ],
+   "before": "> [edge: constrained_by] -> @CON-BUDGET\n",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    97,
+    96
+   ]
+  },
+  {
+   "after": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @DEC-INSTR (depends_on); @DEC-REF (depends_on)]",
+   "base_lines": [
+    191,
+    191
+   ],
+   "before": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    189,
+    189
+   ]
+  }
+ ],
+ "eligible_sites": 11,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@constraint:budget-ceiling"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "soil-carbon-grant",
+  "seed": 2
+ },
+ "nodes": [
+  "@constraint:budget-ceiling"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 80,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 80,
+   "role": "isolated_declaration",
+   "text": "**Constraint (Budget Ceiling) [@CON-BUDGET]:** The CNRF contribution may not exceed ₡1,500,000, and no more than 25% of it may be spent on equipment."
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "ff626e75256cfebd3f54006754eaeea68f4be0a7688a7f6e62b76c91ddb6204d"
+ },
+ "variant_id": "soil-carbon-grant/disconnected-node-2",
+ "witness": {
+  "node": "@constraint:budget-ceiling"
+ }
+}

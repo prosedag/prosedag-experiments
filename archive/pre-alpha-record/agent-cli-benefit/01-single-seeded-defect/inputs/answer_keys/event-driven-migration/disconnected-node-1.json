@@ -1,0 +1,77 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@constraint:partition-layout-preserved",
+   "@decision:order-id-partitioning"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    218,
+    218
+   ],
+   "before": "> [edge: satisfies] -> @INV-ORDERING",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    218,
+    217
+   ]
+  },
+  {
+   "after": "- **Constraint (Partition Layout Preserved):** Mirroring must keep the 48-partition layout and keys identical in both regions, or per-order ordering breaks across failover. [-> @CON-PARTITIONS (depends_on)]",
+   "base_lines": [
+    391,
+    391
+   ],
+   "before": "- **Constraint (Partition Layout Preserved):** Mirroring must keep the 48-partition layout and keys identical in both regions, or per-order ordering breaks across failover. [-> @CON-PARTITIONS (depends_on); @INV-ORDERING (satisfies)]",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    390,
+    390
+   ]
+  }
+ ],
+ "eligible_sites": 30,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@invariant:per-order-ordering"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@invariant:per-order-ordering"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 48,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 48,
+   "role": "isolated_declaration",
+   "text": "**Invariant (Per-Order Ordering) [@INV-ORDERING]:** Consumers observe the events of a single order in the order they were produced. No ordering is promised across different orders."
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "15545783590135e7ec74f690af3b75ce2c475c03586d1187de36c1a33d38d4e3"
+ },
+ "variant_id": "event-driven-migration/disconnected-node-1",
+ "witness": {
+  "node": "@invariant:per-order-ordering"
+ }
+}

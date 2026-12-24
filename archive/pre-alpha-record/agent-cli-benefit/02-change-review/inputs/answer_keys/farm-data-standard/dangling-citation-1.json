@@ -1,0 +1,110 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    56,
+    60
+   ],
+   "before": "**Decision (Plugfests) [@DEC-PLUGFEST]:** The group holds at least two plugfests a year, at which every producer present delivers packages to every consumer present over the Part 4 transport and by removable media. Results are published per pair, naming implementations but not individual testers.\n\n> [edge: depends_on] -> transport.md#@DEC-MEDIA\n> [edge: supports] -> charter.md#@G-INTEROP\n",
+   "file": "conformance.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    56,
+    55
+   ]
+  }
+ ],
+ "eligible_sites": 41,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "conformance.md",
+    "line": 41,
+    "relation": "depends_on",
+    "source": "@mitigation:plugfest-contributions",
+    "target": "@DEC-PLUGFEST"
+   },
+   {
+    "file": "conformance.md",
+    "line": 58,
+    "relation": "depends_on",
+    "source": "@decision:mark-after-testing",
+    "target": "@DEC-PLUGFEST"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:plugfests",
+  "@mitigation:plugfest-contributions",
+  "@decision:mark-after-testing"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 56,
+   "contains": [],
+   "file": "conformance.md",
+   "line": 56,
+   "role": "removed_declaration",
+   "text": "## 4. Use of the Mark"
+  },
+  {
+   "base_line": 41,
+   "contains": [
+    "@DEC-PLUGFEST"
+   ],
+   "file": "conformance.md",
+   "line": 41,
+   "role": "dangling_citation",
+   "text": "  - **Mitigation (Plugfest Contributions):** Every package that causes a disagreement between two implementations at a plugfest is added to the corpus, with the agreed decoding, within 60 days. [-> @DEC-PLUGFEST (depends_on)]"
+  },
+  {
+   "base_line": 63,
+   "contains": [
+    "@DEC-PLUGFEST"
+   ],
+   "file": "conformance.md",
+   "line": 58,
+   "role": "dangling_citation",
+   "text": "**Decision (Mark After Testing):** The OFDI conformance mark may be used only for a named product version that holds a current claim for at least one class, backed by a validator pass and attendance at a plugfest within the previous 18 months. Self-declared conformance without these may not use the name OFDI in product literature. [-> @DEC-VALIDATOR (depends_on); @DEC-PLUGFEST (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "3620df3665771a4a994b1161de539dbc04b352efdb01c4fb1525f8a8a00dbaf6",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/dangling-citation-1",
+ "witness": {
+  "removed_id": "@decision:plugfests",
+  "targets_as_cited": [
+   "@DEC-PLUGFEST"
+  ]
+ }
+}

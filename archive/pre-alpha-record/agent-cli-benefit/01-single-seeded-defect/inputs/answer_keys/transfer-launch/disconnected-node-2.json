@@ -1,0 +1,70 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@mitigation:long-random-tokens"
+  ]
+ },
+ "edits": [
+  {
+   "after": "- **Mitigation (Long Random Tokens) [@MIT-TOKENS]:** Claim tokens are now 128-bit values from a cryptographic random source, single use, bound to the transfer and invalid after expiry.",
+   "base_lines": [
+    34,
+    34
+   ],
+   "before": "- **Mitigation (Long Random Tokens) [@MIT-TOKENS]:** Claim tokens are now 128-bit values from a cryptographic random source, single use, bound to the transfer and invalid after expiry. [-> @REQ-ENTROPY (satisfies)]",
+   "file": "security_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    34,
+    34
+   ]
+  }
+ ],
+ "eligible_sites": 16,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:token-entropy"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "transfer-launch",
+  "seed": 2
+ },
+ "nodes": [
+  "@requirement:token-entropy"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 70,
+   "contains": [],
+   "file": "security_review.md",
+   "line": 70,
+   "role": "isolated_declaration",
+   "text": "**Requirement [Non-Functional] (Token Entropy) [@REQ-ENTROPY]:** Claim tokens must carry at least 128 bits of randomness, be single use and stop working when the claim window closes."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "7e90c1859186c43049a2231afbcba67c8ccd8792be461819e5ba78448044f878",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/disconnected-node-2",
+ "witness": {
+  "node": "@requirement:token-entropy"
+ }
+}

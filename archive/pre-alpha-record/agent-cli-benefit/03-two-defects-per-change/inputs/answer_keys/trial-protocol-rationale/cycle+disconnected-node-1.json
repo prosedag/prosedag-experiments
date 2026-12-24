@@ -1,0 +1,298 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @DEC-BLIND (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This should be read with Double-Blind Placebo Control in mind."
+   },
+   "edits": [
+    {
+     "after": "- **Claim (UACR As Surrogate) [@CLM-UACR]:** A sustained reduction of about 30% in urine albumin-to-creatinine ratio (UACR) over six months is reasonably likely to predict a slower decline in kidney function, which makes UACR a suitable phase II endpoint for dose selection, though not for registration. This should be read with Double-Blind Placebo Control in mind. [-> @DEC-BLIND (depends_on)]",
+     "base_lines": [
+      20,
+      20
+     ],
+     "before": "- **Claim (UACR As Surrogate) [@CLM-UACR]:** A sustained reduction of about 30% in urine albumin-to-creatinine ratio (UACR) over six months is reasonably likely to predict a slower decline in kidney function, which makes UACR a suitable phase II endpoint for dose selection, though not for registration.",
+     "file": "trial_protocol_rationale.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      20,
+      20
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:uacr-as-surrogate",
+     "@decision:double-blind-placebo-control",
+     "@goal:phase-iii-dose-selection"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:uacr-as-surrogate",
+    "@decision:double-blind-placebo-control",
+    "@goal:phase-iii-dose-selection"
+   ],
+   "sites": [
+    {
+     "base_line": 20,
+     "contains": [
+      "[-> @DEC-BLIND (depends_on)]"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 20,
+     "role": "edited_line",
+     "text": "- **Claim (UACR As Surrogate) [@CLM-UACR]:** A sustained reduction of about 30% in urine albumin-to-creatinine ratio (UACR) over six months is reasonably likely to predict a slower decline in kidney function, which makes UACR a suitable phase II endpoint for dose selection, though not for registration. This should be read with Double-Blind Placebo Control in mind. [-> @DEC-BLIND (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@claim:uacr-as-surrogate",
+      "@decision:double-blind-placebo-control",
+      "depends_on"
+     ],
+     [
+      "@decision:double-blind-placebo-control",
+      "@goal:phase-iii-dose-selection",
+      "implements"
+     ],
+     [
+      "@goal:phase-iii-dose-selection",
+      "@claim:uacr-as-surrogate",
+      "supported_by"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@risk:haemodynamic-confounding"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@risk:haemodynamic-confounding"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      221,
+      222
+     ],
+     "before": "> [edge: depends_on] -> @RISK-HAEMO\n",
+     "file": "trial_protocol_rationale.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      221,
+      220
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@sub-question:four-week-washout-sufficient"
+    ]
+   },
+   "nodes": [
+    "@sub-question:four-week-washout-sufficient"
+   ],
+   "sites": [
+    {
+     "base_line": 219,
+     "contains": [],
+     "file": "trial_protocol_rationale.md",
+     "line": 219,
+     "role": "isolated_declaration",
+     "text": "**Sub-question [Empirical] (Four-Week Washout Sufficient):** Is four weeks long enough for a purely haemodynamic effect on UACR to reverse? With a half-life of up to 19 hours, drug is eliminated within a week, but the haemodynamic adaptation may take longer."
+    }
+   ],
+   "witness": {
+    "node": "@sub-question:four-week-washout-sufficient"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "- **Claim (UACR As Surrogate) [@CLM-UACR]:** A sustained reduction of about 30% in urine albumin-to-creatinine ratio (UACR) over six months is reasonably likely to predict a slower decline in kidney function, which makes UACR a suitable phase II endpoint for dose selection, though not for registration. This should be read with Double-Blind Placebo Control in mind. [-> @DEC-BLIND (depends_on)]",
+   "base_lines": [
+    20,
+    20
+   ],
+   "before": "- **Claim (UACR As Surrogate) [@CLM-UACR]:** A sustained reduction of about 30% in urine albumin-to-creatinine ratio (UACR) over six months is reasonably likely to predict a slower decline in kidney function, which makes UACR a suitable phase II endpoint for dose selection, though not for registration.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    20,
+    20
+   ]
+  },
+  {
+   "after": "- **Constraint (Hepatic Safety Margin) [@CON-MARGIN]:** The highest dose must keep predicted exposure in the most impaired participants below the hepatic threshold with a margin of at least 1.5-fold. At eGFR 30–44, 100 mg is predicted to give a mean AUC of 13,200 ng·h/mL, a margin of 1.6-fold below 21,000 ng·h/mL. A 150 mg arm would have given a margin of about 1.06-fold and was rejected for that reason. [-> @CLM-HEPATIC (depends_on); @CLM-PK (depends_on)] This also rests on [-> @evidence:cyp3a4-interaction-study (depends_on)], through Exposure Rises With CKD.",
+   "base_lines": [
+    72,
+    72
+   ],
+   "before": "- **Constraint (Hepatic Safety Margin) [@CON-MARGIN]:** The highest dose must keep predicted exposure in the most impaired participants below the hepatic threshold with a margin of at least 1.5-fold. At eGFR 30–44, 100 mg is predicted to give a mean AUC of 13,200 ng·h/mL, a margin of 1.6-fold below 21,000 ng·h/mL. A 150 mg arm would have given a margin of about 1.06-fold and was rejected for that reason. [-> @CLM-HEPATIC (depends_on); @CLM-PK (depends_on)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    72,
+    72
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    221,
+    222
+   ],
+   "before": "> [edge: depends_on] -> @RISK-HAEMO\n",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    221,
+    220
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:uacr-as-surrogate",
+   "@decision:double-blind-placebo-control",
+   "@goal:phase-iii-dose-selection"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@sub-question:four-week-washout-sufficient"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @evidence:cyp3a4-interaction-study (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @evidence:cyp3a4-interaction-study (depends_on)], through Exposure Rises With CKD.",
+    "shortcut_of": [
+     [
+      "@constraint:hepatic-safety-margin",
+      "@claim:exposure-rises-with-ckd",
+      "depends_on"
+     ],
+     [
+      "@claim:exposure-rises-with-ckd",
+      "@evidence:cyp3a4-interaction-study",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:exposure-rises-with-ckd"
+   },
+   "edits": [
+    {
+     "after": "- **Constraint (Hepatic Safety Margin) [@CON-MARGIN]:** The highest dose must keep predicted exposure in the most impaired participants below the hepatic threshold with a margin of at least 1.5-fold. At eGFR 30–44, 100 mg is predicted to give a mean AUC of 13,200 ng·h/mL, a margin of 1.6-fold below 21,000 ng·h/mL. A 150 mg arm would have given a margin of about 1.06-fold and was rejected for that reason. [-> @CLM-HEPATIC (depends_on); @CLM-PK (depends_on)] This also rests on [-> @evidence:cyp3a4-interaction-study (depends_on)], through Exposure Rises With CKD.",
+     "base_lines": [
+      72,
+      72
+     ],
+     "before": "- **Constraint (Hepatic Safety Margin) [@CON-MARGIN]:** The highest dose must keep predicted exposure in the most impaired participants below the hepatic threshold with a margin of at least 1.5-fold. At eGFR 30–44, 100 mg is predicted to give a mean AUC of 13,200 ng·h/mL, a margin of 1.6-fold below 21,000 ng·h/mL. A 150 mg arm would have given a margin of about 1.06-fold and was rejected for that reason. [-> @CLM-HEPATIC (depends_on); @CLM-PK (depends_on)]",
+     "file": "trial_protocol_rationale.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      72,
+      72
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:hepatic-safety-margin",
+    "@evidence:cyp3a4-interaction-study"
+   ],
+   "sites": [
+    {
+     "base_line": 72,
+     "contains": [
+      "[-> @evidence:cyp3a4-interaction-study (depends_on)]"
+     ],
+     "file": "trial_protocol_rationale.md",
+     "line": 72,
+     "role": "edited_line",
+     "text": "- **Constraint (Hepatic Safety Margin) [@CON-MARGIN]:** The highest dose must keep predicted exposure in the most impaired participants below the hepatic threshold with a margin of at least 1.5-fold. At eGFR 30–44, 100 mg is predicted to give a mean AUC of 13,200 ng·h/mL, a margin of 1.6-fold below 21,000 ng·h/mL. A 150 mg arm would have given a margin of about 1.06-fold and was rejected for that reason. [-> @CLM-HEPATIC (depends_on); @CLM-PK (depends_on)] This also rests on [-> @evidence:cyp3a4-interaction-study (depends_on)], through Exposure Rises With CKD."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@claim:uacr-as-surrogate",
+  "@decision:double-blind-placebo-control",
+  "@goal:phase-iii-dose-selection",
+  "@sub-question:four-week-washout-sufficient",
+  "@constraint:hepatic-safety-margin",
+  "@evidence:cyp3a4-interaction-study"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 20,
+   "contains": [
+    "[-> @DEC-BLIND (depends_on)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 20,
+   "role": "edited_line",
+   "text": "- **Claim (UACR As Surrogate) [@CLM-UACR]:** A sustained reduction of about 30% in urine albumin-to-creatinine ratio (UACR) over six months is reasonably likely to predict a slower decline in kidney function, which makes UACR a suitable phase II endpoint for dose selection, though not for registration. This should be read with Double-Blind Placebo Control in mind. [-> @DEC-BLIND (depends_on)]"
+  },
+  {
+   "base_line": 219,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 219,
+   "role": "isolated_declaration",
+   "text": "**Sub-question [Empirical] (Four-Week Washout Sufficient):** Is four weeks long enough for a purely haemodynamic effect on UACR to reverse? With a half-life of up to 19 hours, drug is eliminated within a week, but the haemodynamic adaptation may take longer."
+  },
+  {
+   "base_line": 72,
+   "contains": [
+    "[-> @evidence:cyp3a4-interaction-study (depends_on)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 72,
+   "role": "edited_line",
+   "text": "- **Constraint (Hepatic Safety Margin) [@CON-MARGIN]:** The highest dose must keep predicted exposure in the most impaired participants below the hepatic threshold with a margin of at least 1.5-fold. At eGFR 30–44, 100 mg is predicted to give a mean AUC of 13,200 ng·h/mL, a margin of 1.6-fold below 21,000 ng·h/mL. A 150 mg arm would have given a margin of about 1.06-fold and was rejected for that reason. [-> @CLM-HEPATIC (depends_on); @CLM-PK (depends_on)] This also rests on [-> @evidence:cyp3a4-interaction-study (depends_on)], through Exposure Rises With CKD."
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "92a8048ba13d6823a865ed8314971ff6527548c9896cdad372c97519d7665c49"
+ },
+ "variant_id": "trial-protocol-rationale/cycle+disconnected-node-1",
+ "witness": null
+}

@@ -1,0 +1,375 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      146,
+      147
+     ],
+     "before": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate. [-> @CLAIM-RETRY (depends_on)]\n",
+     "file": "payment_outage_review.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      146,
+      145
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "payment_outage_review.md",
+      "line": 22,
+      "relation": "depends_on",
+      "source": "@goal:prevent-recurrence",
+      "target": "@REQ-RETRY"
+     },
+     {
+      "file": "payment_outage_review.md",
+      "line": 172,
+      "relation": "satisfies",
+      "source": "@mitigation:shared-retry-budget",
+      "target": "@REQ-RETRY"
+     },
+     {
+      "file": "payment_outage_review.md",
+      "line": 176,
+      "relation": "implements",
+      "source": "@mitigation:ledger-circuit-breaker",
+      "target": "@REQ-RETRY"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:bounded-retry-budget",
+    "@goal:prevent-recurrence",
+    "@mitigation:shared-retry-budget",
+    "@mitigation:ledger-circuit-breaker"
+   ],
+   "sites": [
+    {
+     "base_line": 146,
+     "contains": [],
+     "file": "payment_outage_review.md",
+     "line": 146,
+     "role": "removed_declaration",
+     "text": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path. [-> @RISK-SHARED (mitigates)]"
+    },
+    {
+     "base_line": 22,
+     "contains": [
+      "@REQ-RETRY"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 22,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> @REQ-RETRY"
+    },
+    {
+     "base_line": 174,
+     "contains": [
+      "@REQ-RETRY"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 172,
+     "role": "dangling_citation",
+     "text": "**Mitigation (Shared Retry Budget) [@MIT-BUDGET]:** Remove retries from the gateway layer, cut the `authz` client to one retry and make sidecar retries draw on a token bucket shared with the client, capped at 20% of the request rate. [-> @REQ-RETRY (satisfies)]"
+    },
+    {
+     "base_line": 178,
+     "contains": [
+      "@REQ-RETRY"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 176,
+     "role": "dangling_citation",
+     "text": "**Mitigation (Ledger Circuit Breaker):** `authz` opens a circuit to the ledger after 50% failures over 10 seconds and sends traffic to the stand-in path at once. This keeps answers within the scheme deadline instead of letting them pile up. [-> @REQ-RETRY (implements)] [-> @CON-DEADLINE (satisfies)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:bounded-retry-budget",
+    "targets_as_cited": [
+     "@REQ-RETRY"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@requirement:failure-mode-detection"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@requirement:failure-mode-detection"
+    ]
+   },
+   "edits": [
+    {
+     "after": "**Mitigation (Handshake Alerting):** A new alert pages when `handshake_failure_total` exceeds 5% of connections for any service pair on a payment path over 2 minutes. The page includes the top TLS error string.",
+     "base_lines": [
+      184,
+      184
+     ],
+     "before": "**Mitigation (Handshake Alerting):** A new alert pages when `handshake_failure_total` exceeds 5% of connections for any service pair on a payment path over 2 minutes. The page includes the top TLS error string. [-> @REQ-DETECT (satisfies)]",
+     "file": "payment_outage_review.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      182,
+      182
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@mitigation:handshake-alerting"
+    ]
+   },
+   "nodes": [
+    "@mitigation:handshake-alerting"
+   ],
+   "sites": [
+    {
+     "base_line": 184,
+     "contains": [],
+     "file": "payment_outage_review.md",
+     "line": 182,
+     "role": "isolated_declaration",
+     "text": "**Mitigation (Handshake Alerting):** A new alert pages when `handshake_failure_total` exceeds 5% of connections for any service pair on a payment path over 2 minutes. The page includes the top TLS error string."
+    }
+   ],
+   "witness": {
+    "node": "@mitigation:handshake-alerting"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Claim (Detection Gap) [@CLAIM-DETECT]:** Fourteen minutes passed before anyone was paged, and nobody looked at the actual failure mode for another 74 minutes, because no alert watches mTLS handshake failures. [-> @CLAIM-ROOT (depends_on)] This also rests on [-> @argument:onset-correlation (depends_on)], through Trust Bundle Mismatch.",
+   "base_lines": [
+    99,
+    99
+   ],
+   "before": "**Claim (Detection Gap) [@CLAIM-DETECT]:** Fourteen minutes passed before anyone was paged, and nobody looked at the actual failure mode for another 74 minutes, because no alert watches mTLS handshake failures. [-> @CLAIM-ROOT (depends_on)]",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    99,
+    99
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    146,
+    147
+   ],
+   "before": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate. [-> @CLAIM-RETRY (depends_on)]\n",
+   "file": "payment_outage_review.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    146,
+    145
+   ]
+  },
+  {
+   "after": "**Mitigation (Handshake Alerting):** A new alert pages when `handshake_failure_total` exceeds 5% of connections for any service pair on a payment path over 2 minutes. The page includes the top TLS error string.",
+   "base_lines": [
+    184,
+    184
+   ],
+   "before": "**Mitigation (Handshake Alerting):** A new alert pages when `handshake_failure_total` exceeds 5% of connections for any service pair on a payment path over 2 minutes. The page includes the top TLS error string. [-> @REQ-DETECT (satisfies)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    182,
+    182
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "payment_outage_review.md",
+    "line": 22,
+    "relation": "depends_on",
+    "source": "@goal:prevent-recurrence",
+    "target": "@REQ-RETRY"
+   },
+   {
+    "file": "payment_outage_review.md",
+    "line": 172,
+    "relation": "satisfies",
+    "source": "@mitigation:shared-retry-budget",
+    "target": "@REQ-RETRY"
+   },
+   {
+    "file": "payment_outage_review.md",
+    "line": 176,
+    "relation": "implements",
+    "source": "@mitigation:ledger-circuit-breaker",
+    "target": "@REQ-RETRY"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@mitigation:handshake-alerting"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @argument:onset-correlation (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @argument:onset-correlation (depends_on)], through Trust Bundle Mismatch.",
+    "shortcut_of": [
+     [
+      "@claim:detection-gap",
+      "@claim:trust-bundle-mismatch",
+      "depends_on"
+     ],
+     [
+      "@claim:trust-bundle-mismatch",
+      "@argument:onset-correlation",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:trust-bundle-mismatch"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Detection Gap) [@CLAIM-DETECT]:** Fourteen minutes passed before anyone was paged, and nobody looked at the actual failure mode for another 74 minutes, because no alert watches mTLS handshake failures. [-> @CLAIM-ROOT (depends_on)] This also rests on [-> @argument:onset-correlation (depends_on)], through Trust Bundle Mismatch.",
+     "base_lines": [
+      99,
+      99
+     ],
+     "before": "**Claim (Detection Gap) [@CLAIM-DETECT]:** Fourteen minutes passed before anyone was paged, and nobody looked at the actual failure mode for another 74 minutes, because no alert watches mTLS handshake failures. [-> @CLAIM-ROOT (depends_on)]",
+     "file": "payment_outage_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      99,
+      99
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:detection-gap",
+    "@argument:onset-correlation"
+   ],
+   "sites": [
+    {
+     "base_line": 99,
+     "contains": [
+      "[-> @argument:onset-correlation (depends_on)]"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 99,
+     "role": "edited_line",
+     "text": "**Claim (Detection Gap) [@CLAIM-DETECT]:** Fourteen minutes passed before anyone was paged, and nobody looked at the actual failure mode for another 74 minutes, because no alert watches mTLS handshake failures. [-> @CLAIM-ROOT (depends_on)] This also rests on [-> @argument:onset-correlation (depends_on)], through Trust Bundle Mismatch."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:bounded-retry-budget",
+  "@goal:prevent-recurrence",
+  "@mitigation:shared-retry-budget",
+  "@mitigation:ledger-circuit-breaker",
+  "@mitigation:handshake-alerting",
+  "@claim:detection-gap",
+  "@argument:onset-correlation"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 146,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 146,
+   "role": "removed_declaration",
+   "text": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path. [-> @RISK-SHARED (mitigates)]"
+  },
+  {
+   "base_line": 22,
+   "contains": [
+    "@REQ-RETRY"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 22,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @REQ-RETRY"
+  },
+  {
+   "base_line": 174,
+   "contains": [
+    "@REQ-RETRY"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 172,
+   "role": "dangling_citation",
+   "text": "**Mitigation (Shared Retry Budget) [@MIT-BUDGET]:** Remove retries from the gateway layer, cut the `authz` client to one retry and make sidecar retries draw on a token bucket shared with the client, capped at 20% of the request rate. [-> @REQ-RETRY (satisfies)]"
+  },
+  {
+   "base_line": 178,
+   "contains": [
+    "@REQ-RETRY"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 176,
+   "role": "dangling_citation",
+   "text": "**Mitigation (Ledger Circuit Breaker):** `authz` opens a circuit to the ledger after 50% failures over 10 seconds and sends traffic to the stand-in path at once. This keeps answers within the scheme deadline instead of letting them pile up. [-> @REQ-RETRY (implements)] [-> @CON-DEADLINE (satisfies)]"
+  },
+  {
+   "base_line": 184,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 182,
+   "role": "isolated_declaration",
+   "text": "**Mitigation (Handshake Alerting):** A new alert pages when `handshake_failure_total` exceeds 5% of connections for any service pair on a payment path over 2 minutes. The page includes the top TLS error string."
+  },
+  {
+   "base_line": 99,
+   "contains": [
+    "[-> @argument:onset-correlation (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 99,
+   "role": "edited_line",
+   "text": "**Claim (Detection Gap) [@CLAIM-DETECT]:** Fourteen minutes passed before anyone was paged, and nobody looked at the actual failure mode for another 74 minutes, because no alert watches mTLS handshake failures. [-> @CLAIM-ROOT (depends_on)] This also rests on [-> @argument:onset-correlation (depends_on)], through Trust Bundle Mismatch."
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "1d7a67716fb5676829fb3f21939ffdddae744a9e19e0465e15ce8a6a45d449e9"
+ },
+ "variant_id": "payment-outage-review/dangling-citation+disconnected-node-1",
+ "witness": null
+}

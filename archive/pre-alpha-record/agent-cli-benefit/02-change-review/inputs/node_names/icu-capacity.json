@@ -1,0 +1,2586 @@
+{
+ "containment_edges": [
+  [
+   "@argument:85-percent-target",
+   "@evidence:queueing-analysis"
+  ],
+  [
+   "@claim:baseline-demand-growth",
+   "@claim:stable-length-of-stay"
+  ],
+  [
+   "@claim:baseline-demand-growth",
+   "@claim:unmet-demand-allowance"
+  ],
+  [
+   "@claim:delayed-discharge-burden",
+   "@evidence:discharge-delay-audit"
+  ],
+  [
+   "@claim:respiratory-lead-signal",
+   "@evidence:lead-lag-analysis"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:capacity-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:elective-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:financial-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:staffing-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:surge-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:transfer-criterion"
+  ],
+  [
+   "@constraint:capital-envelope",
+   "@risk:charity-appeal-shortfall"
+  ],
+  [
+   "@constraint:hmg-oxygen-capacity",
+   "@evidence:oxygen-flow-survey"
+  ],
+  [
+   "@decision:adh-step-down-unit",
+   "@claim:freed-bed-days"
+  ],
+  [
+   "@decision:adh-step-down-unit",
+   "@risk:step-down-acuity-mismatch"
+  ],
+  [
+   "@decision:capital-contingency",
+   "@risk:construction-inflation"
+  ],
+  [
+   "@decision:consultant-expansion",
+   "@risk:consultant-recruitment"
+  ],
+  [
+   "@decision:core-bed-allocation",
+   "@constraint:cri-estate-footprint"
+  ],
+  [
+   "@decision:core-bed-allocation",
+   "@evidence:site-case-mix"
+  ],
+  [
+   "@decision:core-bed-allocation",
+   "@risk:delayed-discharge-blocking"
+  ],
+  [
+   "@decision:dedicated-transfer-team",
+   "@constraint:team-staffing-demand"
+  ],
+  [
+   "@decision:dedicated-transfer-team",
+   "@risk:vehicle-availability"
+  ],
+  [
+   "@decision:hub-and-spoke-model",
+   "@requirement:transfer-time-standard"
+  ],
+  [
+   "@decision:hub-and-spoke-model",
+   "@risk:spoke-deskilling"
+  ],
+  [
+   "@decision:mutual-aid-agreement",
+   "@risk:simultaneous-surge"
+  ],
+  [
+   "@decision:programme-board",
+   "@risk:decision-latency"
+  ],
+  [
+   "@decision:programme-board",
+   "@risk:scope-creep"
+  ],
+  [
+   "@decision:staged-recruitment",
+   "@decision:international-cohort"
+  ],
+  [
+   "@decision:staged-recruitment",
+   "@risk:nursing-attrition"
+  ],
+  [
+   "@decision:surge-bed-locations",
+   "@risk:recovery-conversion-impact"
+  ],
+  [
+   "@decision:surge-equipment-cache",
+   "@requirement:cache-readiness"
+  ],
+  [
+   "@decision:surge-equipment-cache",
+   "@risk:cache-deterioration"
+  ],
+  [
+   "@decision:surge-staffing-model",
+   "@requirement:surge-ratio-floor"
+  ],
+  [
+   "@decision:surge-staffing-model",
+   "@risk:sustained-surge-fatigue"
+  ],
+  [
+   "@decision:surge-staffing-pool",
+   "@requirement:pool-currency"
+  ],
+  [
+   "@decision:surge-staffing-pool",
+   "@risk:pool-release-failure"
+  ],
+  [
+   "@decision:trigger-thresholds",
+   "@evidence:trigger-backtest"
+  ],
+  [
+   "@decision:trigger-thresholds",
+   "@risk:trigger-fatigue"
+  ],
+  [
+   "@decision:two-phase-delivery",
+   "@risk:programme-overrun"
+  ],
+  [
+   "@decision:ventilator-standardisation",
+   "@requirement:single-platform"
+  ],
+  [
+   "@decision:ventilator-standardisation",
+   "@risk:supplier-lead-time"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@constraint:live-unit-working"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@requirement:side-room-provision"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@risk:construction-delay"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@risk:decant-bed-loss"
+  ],
+  [
+   "@goal:adult-icu-capacity",
+   "@scope:adult-level-2-and-3"
+  ],
+  [
+   "@requirement:side-room-provision",
+   "@evidence:isolation-shortfall"
+  ],
+  [
+   "@risk:cache-deterioration",
+   "@mitigation:rotation-into-service"
+  ],
+  [
+   "@risk:charity-appeal-shortfall",
+   "@mitigation:charity-underwrite"
+  ],
+  [
+   "@risk:cohort-slippage",
+   "@mitigation:staffed-bed-opening-rule"
+  ],
+  [
+   "@risk:commissioner-funding-gap",
+   "@mitigation:staged-revenue-release"
+  ],
+  [
+   "@risk:construction-delay",
+   "@mitigation:early-plant-order"
+  ],
+  [
+   "@risk:construction-inflation",
+   "@evidence:regional-tender-returns"
+  ],
+  [
+   "@risk:construction-inflation",
+   "@mitigation:fixed-price-contract"
+  ],
+  [
+   "@risk:consultant-recruitment",
+   "@mitigation:joint-appointments"
+  ],
+  [
+   "@risk:decant-bed-loss",
+   "@mitigation:summer-decant-timing"
+  ],
+  [
+   "@risk:decision-latency",
+   "@mitigation:delegated-surge-authority"
+  ],
+  [
+   "@risk:delayed-discharge-blocking",
+   "@mitigation:step-down-pathway"
+  ],
+  [
+   "@risk:forecast-underestimate",
+   "@mitigation:quarterly-reforecast"
+  ],
+  [
+   "@risk:novel-respiratory-wave",
+   "@mitigation:regional-escalation-handoff"
+  ],
+  [
+   "@risk:nursing-attrition",
+   "@mitigation:retention-package"
+  ],
+  [
+   "@risk:pool-release-failure",
+   "@mitigation:pre-agreed-release"
+  ],
+  [
+   "@risk:programme-overrun",
+   "@mitigation:gateway-controls"
+  ],
+  [
+   "@risk:recovery-conversion-impact",
+   "@mitigation:ring-fenced-elective-beds"
+  ],
+  [
+   "@risk:scope-creep",
+   "@mitigation:scope-gate"
+  ],
+  [
+   "@risk:simultaneous-surge",
+   "@mitigation:tertiary-escalation-route"
+  ],
+  [
+   "@risk:spoke-deskilling",
+   "@mitigation:rotational-posts"
+  ],
+  [
+   "@risk:step-down-acuity-mismatch",
+   "@mitigation:acceptance-criteria"
+  ],
+  [
+   "@risk:supplier-lead-time",
+   "@mitigation:framework-call-off"
+  ],
+  [
+   "@risk:sustained-surge-fatigue",
+   "@mitigation:surge-duration-review"
+  ],
+  [
+   "@risk:transfer-coding-change",
+   "@mitigation:dual-coding-year"
+  ],
+  [
+   "@risk:trigger-fatigue",
+   "@mitigation:annual-threshold-review"
+  ],
+  [
+   "@risk:vehicle-availability",
+   "@mitigation:dedicated-vehicle-contract"
+  ],
+  [
+   "@risk:winter-severity-confounding",
+   "@mitigation:demand-adjusted-measures"
+  ]
+ ],
+ "document": "icu-capacity",
+ "edges": [
+  [
+   "@argument:85-percent-target",
+   "@evidence:queueing-analysis"
+  ],
+  [
+   "@claim:avoided-costs",
+   "@claim:transfer-reduction-estimate"
+  ],
+  [
+   "@claim:avoided-costs",
+   "@evidence:nursing-establishment"
+  ],
+  [
+   "@claim:baseline-demand-growth",
+   "@claim:stable-length-of-stay"
+  ],
+  [
+   "@claim:baseline-demand-growth",
+   "@claim:unmet-demand-allowance"
+  ],
+  [
+   "@claim:baseline-demand-growth",
+   "@evidence:bed-day-trend"
+  ],
+  [
+   "@claim:baseline-demand-growth",
+   "@evidence:population-projection"
+  ],
+  [
+   "@claim:capital-cost-estimate",
+   "@decision:hmg-expansion"
+  ],
+  [
+   "@claim:capital-cost-estimate",
+   "@decision:hmg-oxygen-upgrade"
+  ],
+  [
+   "@claim:capital-cost-estimate",
+   "@decision:surge-equipment-cache"
+  ],
+  [
+   "@claim:capital-cost-estimate",
+   "@decision:ventilator-standardisation"
+  ],
+  [
+   "@claim:capital-cost-estimate",
+   "@decision:ward-7-conversion"
+  ],
+  [
+   "@claim:capital-fit",
+   "@claim:capital-cost-estimate"
+  ],
+  [
+   "@claim:capital-fit",
+   "@constraint:capital-envelope"
+  ],
+  [
+   "@claim:capital-fit",
+   "@constraint:capital-year-split"
+  ],
+  [
+   "@claim:case-for-change",
+   "@claim:baseline-demand-growth"
+  ],
+  [
+   "@claim:case-for-change",
+   "@evidence:occupancy-2023-to-2026"
+  ],
+  [
+   "@claim:case-for-change",
+   "@evidence:transfer-audit-2025"
+  ],
+  [
+   "@claim:delayed-discharge-burden",
+   "@evidence:discharge-delay-audit"
+  ],
+  [
+   "@claim:freed-bed-days",
+   "@claim:delayed-discharge-burden"
+  ],
+  [
+   "@claim:nursing-requirement",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@claim:nursing-requirement",
+   "@evidence:nursing-establishment"
+  ],
+  [
+   "@claim:nursing-requirement",
+   "@requirement:nurse-ratios"
+  ],
+  [
+   "@claim:planned-share-answer",
+   "@sub-question:planned-admission-share"
+  ],
+  [
+   "@claim:required-core-beds",
+   "@argument:85-percent-target"
+  ],
+  [
+   "@claim:required-core-beds",
+   "@claim:baseline-demand-growth"
+  ],
+  [
+   "@claim:respiratory-lead-signal",
+   "@evidence:lead-lag-analysis"
+  ],
+  [
+   "@claim:revenue-affordability",
+   "@claim:avoided-costs"
+  ],
+  [
+   "@claim:revenue-affordability",
+   "@claim:revenue-cost-estimate"
+  ],
+  [
+   "@claim:revenue-affordability",
+   "@constraint:revenue-ceiling"
+  ],
+  [
+   "@claim:revenue-cost-estimate",
+   "@decision:consultant-expansion"
+  ],
+  [
+   "@claim:revenue-cost-estimate",
+   "@decision:dedicated-transfer-team"
+  ],
+  [
+   "@claim:revenue-cost-estimate",
+   "@decision:staged-recruitment"
+  ],
+  [
+   "@claim:revenue-cost-estimate",
+   "@decision:surge-staffing-pool"
+  ],
+  [
+   "@claim:transfer-reduction-estimate",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@claim:transfer-reduction-estimate",
+   "@decision:surge-bed-locations"
+  ],
+  [
+   "@claim:transfer-reduction-estimate",
+   "@evidence:transfer-audit-2025"
+  ],
+  [
+   "@claim:transfer-reduction-estimate",
+   "@evidence:transfer-pattern-detail"
+  ],
+  [
+   "@claim:unmet-demand-allowance",
+   "@evidence:transfer-audit-2025"
+  ],
+  [
+   "@claim:winter-peak-demand",
+   "@claim:baseline-demand-growth"
+  ],
+  [
+   "@claim:winter-peak-demand",
+   "@evidence:winter-excess-ratio"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@evidence:frozen-baseline"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:capacity-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:elective-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:financial-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:staffing-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:surge-criterion"
+  ],
+  [
+   "@closure:programme-closure-test",
+   "@requirement:transfer-criterion"
+  ],
+  [
+   "@constraint:capital-envelope",
+   "@risk:charity-appeal-shortfall"
+  ],
+  [
+   "@constraint:hmg-oxygen-capacity",
+   "@evidence:oxygen-flow-survey"
+  ],
+  [
+   "@decision:adh-step-down-unit",
+   "@claim:delayed-discharge-burden"
+  ],
+  [
+   "@decision:adh-step-down-unit",
+   "@claim:freed-bed-days"
+  ],
+  [
+   "@decision:adh-step-down-unit",
+   "@risk:step-down-acuity-mismatch"
+  ],
+  [
+   "@decision:advanced-practitioner-training",
+   "@constraint:training-lead-time"
+  ],
+  [
+   "@decision:capital-contingency",
+   "@claim:capital-cost-estimate"
+  ],
+  [
+   "@decision:capital-contingency",
+   "@requirement:change-control"
+  ],
+  [
+   "@decision:capital-contingency",
+   "@risk:construction-inflation"
+  ],
+  [
+   "@decision:consultant-expansion",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@decision:consultant-expansion",
+   "@risk:consultant-recruitment"
+  ],
+  [
+   "@decision:core-bed-allocation",
+   "@claim:required-core-beds"
+  ],
+  [
+   "@decision:core-bed-allocation",
+   "@constraint:capital-envelope"
+  ],
+  [
+   "@decision:core-bed-allocation",
+   "@constraint:cri-estate-footprint"
+  ],
+  [
+   "@decision:core-bed-allocation",
+   "@evidence:site-case-mix"
+  ],
+  [
+   "@decision:core-bed-allocation",
+   "@risk:delayed-discharge-blocking"
+  ],
+  [
+   "@decision:dedicated-transfer-team",
+   "@constraint:team-staffing-demand"
+  ],
+  [
+   "@decision:dedicated-transfer-team",
+   "@decision:advanced-practitioner-training"
+  ],
+  [
+   "@decision:dedicated-transfer-team",
+   "@requirement:transfer-time-standard"
+  ],
+  [
+   "@decision:dedicated-transfer-team",
+   "@risk:vehicle-availability"
+  ],
+  [
+   "@decision:elective-ring-fence",
+   "@claim:planned-share-answer"
+  ],
+  [
+   "@decision:four-surge-levels",
+   "@claim:winter-peak-demand"
+  ],
+  [
+   "@decision:hmg-expansion",
+   "@constraint:hmg-oxygen-capacity"
+  ],
+  [
+   "@decision:hmg-expansion",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@decision:hmg-expansion",
+   "@decision:hmg-oxygen-upgrade"
+  ],
+  [
+   "@decision:hmg-oxygen-upgrade",
+   "@constraint:capital-envelope"
+  ],
+  [
+   "@decision:hmg-oxygen-upgrade",
+   "@constraint:hmg-oxygen-capacity"
+  ],
+  [
+   "@decision:hub-and-spoke-model",
+   "@claim:transfer-reduction-estimate"
+  ],
+  [
+   "@decision:hub-and-spoke-model",
+   "@decision:dedicated-transfer-team"
+  ],
+  [
+   "@decision:hub-and-spoke-model",
+   "@evidence:free-bed-elsewhere"
+  ],
+  [
+   "@decision:hub-and-spoke-model",
+   "@requirement:transfer-time-standard"
+  ],
+  [
+   "@decision:hub-and-spoke-model",
+   "@risk:spoke-deskilling"
+  ],
+  [
+   "@decision:independent-assurance",
+   "@requirement:phase-gateway-review"
+  ],
+  [
+   "@decision:interim-evaluation-points",
+   "@requirement:monthly-reporting"
+  ],
+  [
+   "@decision:interim-evaluation-points",
+   "@requirement:phase-gateway-review"
+  ],
+  [
+   "@decision:international-cohort",
+   "@constraint:regional-labour-market"
+  ],
+  [
+   "@decision:level-3-readiness",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@decision:level-3-readiness",
+   "@decision:ventilator-standardisation"
+  ],
+  [
+   "@decision:mutual-aid-activation",
+   "@decision:four-surge-levels"
+  ],
+  [
+   "@decision:mutual-aid-activation",
+   "@decision:mutual-aid-agreement"
+  ],
+  [
+   "@decision:mutual-aid-agreement",
+   "@risk:simultaneous-surge"
+  ],
+  [
+   "@decision:phase-2-capital-gate",
+   "@constraint:capital-year-split"
+  ],
+  [
+   "@decision:phase-2-capital-gate",
+   "@decision:two-phase-delivery"
+  ],
+  [
+   "@decision:phase-2-capital-gate",
+   "@requirement:phase-gateway-review"
+  ],
+  [
+   "@decision:programme-board",
+   "@requirement:change-control"
+  ],
+  [
+   "@decision:programme-board",
+   "@requirement:monthly-reporting"
+  ],
+  [
+   "@decision:programme-board",
+   "@requirement:phase-gateway-review"
+  ],
+  [
+   "@decision:programme-board",
+   "@risk:decision-latency"
+  ],
+  [
+   "@decision:programme-board",
+   "@risk:scope-creep"
+  ],
+  [
+   "@decision:renal-machine-expansion",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@decision:renal-machine-expansion",
+   "@decision:hub-and-spoke-model"
+  ],
+  [
+   "@decision:staged-recruitment",
+   "@claim:nursing-requirement"
+  ],
+  [
+   "@decision:staged-recruitment",
+   "@constraint:regional-labour-market"
+  ],
+  [
+   "@decision:staged-recruitment",
+   "@constraint:training-lead-time"
+  ],
+  [
+   "@decision:staged-recruitment",
+   "@decision:international-cohort"
+  ],
+  [
+   "@decision:staged-recruitment",
+   "@requirement:nurse-ratios"
+  ],
+  [
+   "@decision:staged-recruitment",
+   "@risk:nursing-attrition"
+  ],
+  [
+   "@decision:surge-bed-locations",
+   "@constraint:cri-estate-footprint"
+  ],
+  [
+   "@decision:surge-bed-locations",
+   "@constraint:hmg-oxygen-capacity"
+  ],
+  [
+   "@decision:surge-bed-locations",
+   "@risk:recovery-conversion-impact"
+  ],
+  [
+   "@decision:surge-command-structure",
+   "@requirement:escalation-authority"
+  ],
+  [
+   "@decision:surge-command-structure",
+   "@requirement:surge-declaration-log"
+  ],
+  [
+   "@decision:surge-equipment-cache",
+   "@claim:winter-peak-demand"
+  ],
+  [
+   "@decision:surge-equipment-cache",
+   "@decision:surge-bed-locations"
+  ],
+  [
+   "@decision:surge-equipment-cache",
+   "@decision:ventilator-standardisation"
+  ],
+  [
+   "@decision:surge-equipment-cache",
+   "@requirement:cache-readiness"
+  ],
+  [
+   "@decision:surge-equipment-cache",
+   "@risk:cache-deterioration"
+  ],
+  [
+   "@decision:surge-staffing-model",
+   "@decision:surge-staffing-pool"
+  ],
+  [
+   "@decision:surge-staffing-model",
+   "@requirement:nurse-ratios"
+  ],
+  [
+   "@decision:surge-staffing-model",
+   "@requirement:surge-ratio-floor"
+  ],
+  [
+   "@decision:surge-staffing-model",
+   "@risk:sustained-surge-fatigue"
+  ],
+  [
+   "@decision:surge-staffing-pool",
+   "@claim:winter-peak-demand"
+  ],
+  [
+   "@decision:surge-staffing-pool",
+   "@constraint:training-lead-time"
+  ],
+  [
+   "@decision:surge-staffing-pool",
+   "@requirement:pool-currency"
+  ],
+  [
+   "@decision:surge-staffing-pool",
+   "@risk:pool-release-failure"
+  ],
+  [
+   "@decision:trigger-thresholds",
+   "@argument:85-percent-target"
+  ],
+  [
+   "@decision:trigger-thresholds",
+   "@claim:respiratory-lead-signal"
+  ],
+  [
+   "@decision:trigger-thresholds",
+   "@decision:four-surge-levels"
+  ],
+  [
+   "@decision:trigger-thresholds",
+   "@evidence:trigger-backtest"
+  ],
+  [
+   "@decision:trigger-thresholds",
+   "@risk:trigger-fatigue"
+  ],
+  [
+   "@decision:two-phase-delivery",
+   "@claim:winter-peak-demand"
+  ],
+  [
+   "@decision:two-phase-delivery",
+   "@constraint:capital-envelope"
+  ],
+  [
+   "@decision:two-phase-delivery",
+   "@constraint:capital-year-split"
+  ],
+  [
+   "@decision:two-phase-delivery",
+   "@constraint:training-lead-time"
+  ],
+  [
+   "@decision:two-phase-delivery",
+   "@risk:programme-overrun"
+  ],
+  [
+   "@decision:ventilator-standardisation",
+   "@claim:winter-peak-demand"
+  ],
+  [
+   "@decision:ventilator-standardisation",
+   "@constraint:capital-envelope"
+  ],
+  [
+   "@decision:ventilator-standardisation",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@decision:ventilator-standardisation",
+   "@evidence:ventilator-fleet-age"
+  ],
+  [
+   "@decision:ventilator-standardisation",
+   "@requirement:single-platform"
+  ],
+  [
+   "@decision:ventilator-standardisation",
+   "@risk:supplier-lead-time"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@constraint:cri-estate-footprint"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@constraint:live-unit-working"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@decision:staged-recruitment"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@requirement:side-room-provision"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@risk:construction-delay"
+  ],
+  [
+   "@decision:ward-7-conversion",
+   "@risk:decant-bed-loss"
+  ],
+  [
+   "@evidence:pool-interest-survey",
+   "@decision:surge-staffing-pool"
+  ],
+  [
+   "@goal:adult-icu-capacity",
+   "@claim:case-for-change"
+  ],
+  [
+   "@goal:adult-icu-capacity",
+   "@claim:required-core-beds"
+  ],
+  [
+   "@goal:adult-icu-capacity",
+   "@decision:core-bed-allocation"
+  ],
+  [
+   "@goal:adult-icu-capacity",
+   "@scope:adult-level-2-and-3"
+  ],
+  [
+   "@goal:elective-surgery-protection",
+   "@decision:elective-ring-fence"
+  ],
+  [
+   "@goal:safe-staffing-ratios",
+   "@decision:staged-recruitment"
+  ],
+  [
+   "@goal:transfer-reduction",
+   "@claim:case-for-change"
+  ],
+  [
+   "@goal:transfer-reduction",
+   "@decision:hub-and-spoke-model"
+  ],
+  [
+   "@goal:winter-surge-resilience",
+   "@claim:winter-peak-demand"
+  ],
+  [
+   "@goal:winter-surge-resilience",
+   "@decision:four-surge-levels"
+  ],
+  [
+   "@goal:winter-surge-resilience",
+   "@decision:surge-equipment-cache"
+  ],
+  [
+   "@goal:winter-surge-resilience",
+   "@decision:surge-staffing-pool"
+  ],
+  [
+   "@mitigation:acceptance-criteria",
+   "@decision:dedicated-transfer-team"
+  ],
+  [
+   "@mitigation:annual-threshold-review",
+   "@requirement:annual-protocol-review"
+  ],
+  [
+   "@mitigation:delegated-surge-authority",
+   "@decision:surge-command-structure"
+  ],
+  [
+   "@mitigation:demand-adjusted-measures",
+   "@claim:winter-peak-demand"
+  ],
+  [
+   "@mitigation:dual-coding-year",
+   "@requirement:transfer-data-capture"
+  ],
+  [
+   "@mitigation:gateway-controls",
+   "@requirement:phase-gateway-review"
+  ],
+  [
+   "@mitigation:pre-agreed-release",
+   "@decision:trigger-thresholds"
+  ],
+  [
+   "@mitigation:quarterly-reforecast",
+   "@requirement:monthly-reporting"
+  ],
+  [
+   "@mitigation:regional-escalation-handoff",
+   "@decision:mutual-aid-agreement"
+  ],
+  [
+   "@mitigation:ring-fenced-elective-beds",
+   "@decision:elective-ring-fence"
+  ],
+  [
+   "@mitigation:rotational-posts",
+   "@decision:staged-recruitment"
+  ],
+  [
+   "@mitigation:scope-gate",
+   "@requirement:change-control"
+  ],
+  [
+   "@mitigation:staffed-bed-opening-rule",
+   "@requirement:bed-opening-sign-off"
+  ],
+  [
+   "@mitigation:staged-revenue-release",
+   "@requirement:phase-gateway-review"
+  ],
+  [
+   "@mitigation:step-down-pathway",
+   "@decision:adh-step-down-unit"
+  ],
+  [
+   "@mitigation:summer-decant-timing",
+   "@evidence:occupancy-2023-to-2026"
+  ],
+  [
+   "@mitigation:surge-duration-review",
+   "@decision:surge-command-structure"
+  ],
+  [
+   "@requirement:annual-protocol-review",
+   "@requirement:surge-declaration-log"
+  ],
+  [
+   "@requirement:capacity-criterion",
+   "@goal:adult-icu-capacity"
+  ],
+  [
+   "@requirement:de-escalation-rule",
+   "@decision:trigger-thresholds"
+  ],
+  [
+   "@requirement:elective-criterion",
+   "@goal:elective-surgery-protection"
+  ],
+  [
+   "@requirement:financial-criterion",
+   "@constraint:capital-envelope"
+  ],
+  [
+   "@requirement:financial-criterion",
+   "@constraint:revenue-ceiling"
+  ],
+  [
+   "@requirement:goal-ownership",
+   "@requirement:monthly-reporting"
+  ],
+  [
+   "@requirement:opening-readiness-check",
+   "@requirement:bed-opening-sign-off"
+  ],
+  [
+   "@requirement:side-room-provision",
+   "@evidence:isolation-shortfall"
+  ],
+  [
+   "@requirement:single-platform",
+   "@decision:surge-staffing-pool"
+  ],
+  [
+   "@requirement:single-platform",
+   "@evidence:interface-incidents"
+  ],
+  [
+   "@requirement:staffing-criterion",
+   "@goal:safe-staffing-ratios"
+  ],
+  [
+   "@requirement:staffing-criterion",
+   "@requirement:nurse-ratios"
+  ],
+  [
+   "@requirement:surge-criterion",
+   "@goal:winter-surge-resilience"
+  ],
+  [
+   "@requirement:surge-criterion",
+   "@requirement:surge-ratio-floor"
+  ],
+  [
+   "@requirement:transfer-criterion",
+   "@goal:transfer-reduction"
+  ],
+  [
+   "@requirement:transfer-criterion",
+   "@requirement:transfer-data-capture"
+  ],
+  [
+   "@risk:cache-deterioration",
+   "@mitigation:rotation-into-service"
+  ],
+  [
+   "@risk:care-home-closure",
+   "@claim:delayed-discharge-burden"
+  ],
+  [
+   "@risk:charity-appeal-shortfall",
+   "@mitigation:charity-underwrite"
+  ],
+  [
+   "@risk:cohort-slippage",
+   "@decision:staged-recruitment"
+  ],
+  [
+   "@risk:cohort-slippage",
+   "@mitigation:staffed-bed-opening-rule"
+  ],
+  [
+   "@risk:commissioner-funding-gap",
+   "@decision:staged-recruitment"
+  ],
+  [
+   "@risk:commissioner-funding-gap",
+   "@mitigation:staged-revenue-release"
+  ],
+  [
+   "@risk:construction-delay",
+   "@mitigation:early-plant-order"
+  ],
+  [
+   "@risk:construction-inflation",
+   "@evidence:regional-tender-returns"
+  ],
+  [
+   "@risk:construction-inflation",
+   "@mitigation:fixed-price-contract"
+  ],
+  [
+   "@risk:consultant-recruitment",
+   "@mitigation:joint-appointments"
+  ],
+  [
+   "@risk:decant-bed-loss",
+   "@mitigation:summer-decant-timing"
+  ],
+  [
+   "@risk:decision-latency",
+   "@mitigation:delegated-surge-authority"
+  ],
+  [
+   "@risk:delayed-discharge-blocking",
+   "@claim:delayed-discharge-burden"
+  ],
+  [
+   "@risk:delayed-discharge-blocking",
+   "@mitigation:step-down-pathway"
+  ],
+  [
+   "@risk:forecast-underestimate",
+   "@claim:baseline-demand-growth"
+  ],
+  [
+   "@risk:forecast-underestimate",
+   "@mitigation:quarterly-reforecast"
+  ],
+  [
+   "@risk:novel-respiratory-wave",
+   "@claim:winter-peak-demand"
+  ],
+  [
+   "@risk:novel-respiratory-wave",
+   "@mitigation:regional-escalation-handoff"
+  ],
+  [
+   "@risk:nursing-attrition",
+   "@evidence:turnover-and-exit-data"
+  ],
+  [
+   "@risk:nursing-attrition",
+   "@mitigation:retention-package"
+  ],
+  [
+   "@risk:pool-release-failure",
+   "@mitigation:pre-agreed-release"
+  ],
+  [
+   "@risk:programme-overrun",
+   "@mitigation:gateway-controls"
+  ],
+  [
+   "@risk:recovery-conversion-impact",
+   "@mitigation:ring-fenced-elective-beds"
+  ],
+  [
+   "@risk:scope-creep",
+   "@mitigation:scope-gate"
+  ],
+  [
+   "@risk:simultaneous-surge",
+   "@mitigation:tertiary-escalation-route"
+  ],
+  [
+   "@risk:spoke-deskilling",
+   "@mitigation:rotational-posts"
+  ],
+  [
+   "@risk:step-down-acuity-mismatch",
+   "@mitigation:acceptance-criteria"
+  ],
+  [
+   "@risk:supplier-lead-time",
+   "@mitigation:framework-call-off"
+  ],
+  [
+   "@risk:sustained-surge-fatigue",
+   "@mitigation:surge-duration-review"
+  ],
+  [
+   "@risk:sustained-surge-fatigue",
+   "@risk:nursing-attrition"
+  ],
+  [
+   "@risk:transfer-coding-change",
+   "@mitigation:dual-coding-year"
+  ],
+  [
+   "@risk:transfer-coding-change",
+   "@requirement:transfer-criterion"
+  ],
+  [
+   "@risk:trigger-fatigue",
+   "@mitigation:annual-threshold-review"
+  ],
+  [
+   "@risk:vehicle-availability",
+   "@mitigation:dedicated-vehicle-contract"
+  ],
+  [
+   "@risk:winter-severity-confounding",
+   "@closure:programme-closure-test"
+  ],
+  [
+   "@risk:winter-severity-confounding",
+   "@mitigation:demand-adjusted-measures"
+  ],
+  [
+   "@sub-question:forecast-accuracy",
+   "@claim:baseline-demand-growth"
+  ],
+  [
+   "@sub-question:forecast-accuracy",
+   "@claim:stable-length-of-stay"
+  ],
+  [
+   "@sub-question:planned-admission-share",
+   "@claim:required-core-beds"
+  ],
+  [
+   "@sub-question:step-down-effect",
+   "@claim:delayed-discharge-burden"
+  ],
+  [
+   "@sub-question:step-down-effect",
+   "@decision:adh-step-down-unit"
+  ],
+  [
+   "@sub-question:trigger-performance",
+   "@decision:trigger-thresholds"
+  ],
+  [
+   "@sub-question:trigger-performance",
+   "@requirement:surge-declaration-log"
+  ]
+ ],
+ "nodes": {
+  "@argument:85-percent-target": {
+   "aliases": [
+    "@ARG-OCC-TARGET"
+   ],
+   "file": "demand_forecast.md",
+   "line": 47,
+   "topic": "85 Percent Target",
+   "type": "Argument"
+  },
+  "@claim:avoided-costs": {
+   "aliases": [
+    "@CLM-AVOIDED"
+   ],
+   "file": "finance.md",
+   "line": 77,
+   "topic": "Avoided Costs",
+   "type": "Claim"
+  },
+  "@claim:baseline-demand-growth": {
+   "aliases": [
+    "@CLM-GROWTH"
+   ],
+   "file": "demand_forecast.md",
+   "line": 33,
+   "topic": "Baseline Demand Growth",
+   "type": "Claim"
+  },
+  "@claim:capital-cost-estimate": {
+   "aliases": [
+    "@CLM-CAPEX"
+   ],
+   "file": "finance.md",
+   "line": 18,
+   "topic": "Capital Cost Estimate",
+   "type": "Claim"
+  },
+  "@claim:capital-fit": {
+   "aliases": [],
+   "file": "finance.md",
+   "line": 41,
+   "topic": "Capital Fit",
+   "type": "Claim"
+  },
+  "@claim:case-for-change": {
+   "aliases": [
+    "@CLM-CASE"
+   ],
+   "file": "programme_brief.md",
+   "line": 30,
+   "topic": "Case For Change",
+   "type": "Claim"
+  },
+  "@claim:delayed-discharge-burden": {
+   "aliases": [
+    "@CLM-DELAYED-DISCHARGE"
+   ],
+   "file": "demand_forecast.md",
+   "line": 84,
+   "topic": "Delayed Discharge Burden",
+   "type": "Claim"
+  },
+  "@claim:freed-bed-days": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 56,
+   "topic": "Freed Bed-Days",
+   "type": "Claim"
+  },
+  "@claim:nursing-requirement": {
+   "aliases": [
+    "@CLM-NURSE-WTE"
+   ],
+   "file": "staffing.md",
+   "line": 19,
+   "topic": "Nursing Requirement",
+   "type": "Claim"
+  },
+  "@claim:planned-share-answer": {
+   "aliases": [
+    "@CLM-PLANNED-SHARE"
+   ],
+   "file": "demand_forecast.md",
+   "line": 58,
+   "topic": "Planned Share Answer",
+   "type": "Claim"
+  },
+  "@claim:required-core-beds": {
+   "aliases": [
+    "@CLM-CORE-BEDS"
+   ],
+   "file": "demand_forecast.md",
+   "line": 51,
+   "topic": "Required Core Beds",
+   "type": "Claim"
+  },
+  "@claim:respiratory-lead-signal": {
+   "aliases": [
+    "@CLM-LEAD-SIGNAL"
+   ],
+   "file": "demand_forecast.md",
+   "line": 78,
+   "topic": "Respiratory Lead Signal",
+   "type": "Claim"
+  },
+  "@claim:revenue-affordability": {
+   "aliases": [],
+   "file": "finance.md",
+   "line": 82,
+   "topic": "Revenue Affordability",
+   "type": "Claim"
+  },
+  "@claim:revenue-cost-estimate": {
+   "aliases": [
+    "@CLM-OPEX"
+   ],
+   "file": "finance.md",
+   "line": 60,
+   "topic": "Revenue Cost Estimate",
+   "type": "Claim"
+  },
+  "@claim:stable-length-of-stay": {
+   "aliases": [
+    "@CLM-LOS"
+   ],
+   "file": "demand_forecast.md",
+   "line": 35,
+   "topic": "Stable Length Of Stay",
+   "type": "Claim"
+  },
+  "@claim:transfer-reduction-estimate": {
+   "aliases": [
+    "@CLM-TRANSFER-EST"
+   ],
+   "file": "transfer_network.md",
+   "line": 13,
+   "topic": "Transfer Reduction Estimate",
+   "type": "Claim"
+  },
+  "@claim:unmet-demand-allowance": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 36,
+   "topic": "Unmet Demand Allowance",
+   "type": "Claim"
+  },
+  "@claim:winter-peak-demand": {
+   "aliases": [
+    "@CLM-WINTER-PEAK"
+   ],
+   "file": "demand_forecast.md",
+   "line": 66,
+   "topic": "Winter Peak Demand",
+   "type": "Claim"
+  },
+  "@closure:programme-closure-test": {
+   "aliases": [
+    "@CLOSURE-TEST"
+   ],
+   "file": "evaluation.md",
+   "line": 13,
+   "topic": "Programme Closure Test",
+   "type": "Closure"
+  },
+  "@constraint:capital-envelope": {
+   "aliases": [
+    "@CON-CAPITAL"
+   ],
+   "file": "finance.md",
+   "line": 7,
+   "topic": "Capital Envelope",
+   "type": "Constraint"
+  },
+  "@constraint:capital-year-split": {
+   "aliases": [
+    "@CON-CAPITAL-SPLIT"
+   ],
+   "file": "finance.md",
+   "line": 12,
+   "topic": "Capital Year Split",
+   "type": "Constraint"
+  },
+  "@constraint:cri-estate-footprint": {
+   "aliases": [
+    "@CON-CRI-ESTATE"
+   ],
+   "file": "bed_model.md",
+   "line": 13,
+   "topic": "CRI Estate Footprint",
+   "type": "Constraint"
+  },
+  "@constraint:hmg-oxygen-capacity": {
+   "aliases": [
+    "@CON-O2-HMG"
+   ],
+   "file": "equipment.md",
+   "line": 35,
+   "topic": "HMG Oxygen Capacity",
+   "type": "Constraint"
+  },
+  "@constraint:live-unit-working": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 27,
+   "topic": "Live Unit Working",
+   "type": "Constraint"
+  },
+  "@constraint:regional-labour-market": {
+   "aliases": [
+    "@CON-MARKET"
+   ],
+   "file": "staffing.md",
+   "line": 29,
+   "topic": "Regional Labour Market",
+   "type": "Constraint"
+  },
+  "@constraint:revenue-ceiling": {
+   "aliases": [
+    "@CON-REVENUE"
+   ],
+   "file": "finance.md",
+   "line": 14,
+   "topic": "Revenue Ceiling",
+   "type": "Constraint"
+  },
+  "@constraint:team-staffing-demand": {
+   "aliases": [],
+   "file": "transfer_network.md",
+   "line": 38,
+   "topic": "Team Staffing Demand",
+   "type": "Constraint"
+  },
+  "@constraint:training-lead-time": {
+   "aliases": [
+    "@CON-TRAINING-LEAD"
+   ],
+   "file": "staffing.md",
+   "line": 27,
+   "topic": "Training Lead Time",
+   "type": "Constraint"
+  },
+  "@decision:adh-step-down-unit": {
+   "aliases": [
+    "@DEC-ADH-STEPDOWN"
+   ],
+   "file": "bed_model.md",
+   "line": 54,
+   "topic": "ADH Step-Down Unit",
+   "type": "Decision"
+  },
+  "@decision:advanced-practitioner-training": {
+   "aliases": [
+    "@DEC-ACCP"
+   ],
+   "file": "staffing.md",
+   "line": 74,
+   "topic": "Advanced Practitioner Training",
+   "type": "Decision"
+  },
+  "@decision:capital-contingency": {
+   "aliases": [
+    "@DEC-CONTINGENCY"
+   ],
+   "file": "finance.md",
+   "line": 49,
+   "topic": "Capital Contingency",
+   "type": "Decision"
+  },
+  "@decision:consultant-expansion": {
+   "aliases": [
+    "@DEC-CONSULTANTS"
+   ],
+   "file": "staffing.md",
+   "line": 67,
+   "topic": "Consultant Expansion",
+   "type": "Decision"
+  },
+  "@decision:core-bed-allocation": {
+   "aliases": [
+    "@DEC-BEDS"
+   ],
+   "file": "bed_model.md",
+   "line": 11,
+   "topic": "Core Bed Allocation",
+   "type": "Decision"
+  },
+  "@decision:dedicated-transfer-team": {
+   "aliases": [
+    "@DEC-TRANSFER-TEAM"
+   ],
+   "file": "transfer_network.md",
+   "line": 36,
+   "topic": "Dedicated Transfer Team",
+   "type": "Decision"
+  },
+  "@decision:elective-ring-fence": {
+   "aliases": [
+    "@DEC-ELECTIVE-RING"
+   ],
+   "file": "surge_protocol.md",
+   "line": 56,
+   "topic": "Elective Ring-Fence",
+   "type": "Decision"
+  },
+  "@decision:four-surge-levels": {
+   "aliases": [
+    "@DEC-SURGE-LEVELS"
+   ],
+   "file": "surge_protocol.md",
+   "line": 11,
+   "topic": "Four Surge Levels",
+   "type": "Decision"
+  },
+  "@decision:hmg-expansion": {
+   "aliases": [
+    "@DEC-HMG"
+   ],
+   "file": "bed_model.md",
+   "line": 44,
+   "topic": "HMG Expansion",
+   "type": "Decision"
+  },
+  "@decision:hmg-oxygen-upgrade": {
+   "aliases": [
+    "@DEC-O2-UPGRADE"
+   ],
+   "file": "equipment.md",
+   "line": 41,
+   "topic": "HMG Oxygen Upgrade",
+   "type": "Decision"
+  },
+  "@decision:hub-and-spoke-model": {
+   "aliases": [
+    "@DEC-HUB"
+   ],
+   "file": "transfer_network.md",
+   "line": 24,
+   "topic": "Hub-And-Spoke Model",
+   "type": "Decision"
+  },
+  "@decision:independent-assurance": {
+   "aliases": [],
+   "file": "governance.md",
+   "line": 48,
+   "topic": "Independent Assurance",
+   "type": "Decision"
+  },
+  "@decision:interim-evaluation-points": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 61,
+   "topic": "Interim Evaluation Points",
+   "type": "Decision"
+  },
+  "@decision:international-cohort": {
+   "aliases": [],
+   "file": "staffing.md",
+   "line": 35,
+   "topic": "International Cohort",
+   "type": "Decision"
+  },
+  "@decision:level-3-readiness": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 64,
+   "topic": "Level 3 Readiness",
+   "type": "Decision"
+  },
+  "@decision:mutual-aid-activation": {
+   "aliases": [],
+   "file": "surge_protocol.md",
+   "line": 77,
+   "topic": "Mutual Aid Activation",
+   "type": "Decision"
+  },
+  "@decision:mutual-aid-agreement": {
+   "aliases": [
+    "@DEC-MUTUAL-AID"
+   ],
+   "file": "transfer_network.md",
+   "line": 49,
+   "topic": "Mutual Aid Agreement",
+   "type": "Decision"
+  },
+  "@decision:phase-2-capital-gate": {
+   "aliases": [
+    "@DEC-P2-FUNDING"
+   ],
+   "file": "finance.md",
+   "line": 98,
+   "topic": "Phase 2 Capital Gate",
+   "type": "Decision"
+  },
+  "@decision:programme-board": {
+   "aliases": [
+    "@DEC-BOARD"
+   ],
+   "file": "governance.md",
+   "line": 32,
+   "topic": "Programme Board",
+   "type": "Decision"
+  },
+  "@decision:renal-machine-expansion": {
+   "aliases": [],
+   "file": "equipment.md",
+   "line": 28,
+   "topic": "Renal Machine Expansion",
+   "type": "Decision"
+  },
+  "@decision:staged-recruitment": {
+   "aliases": [
+    "@DEC-RECRUIT"
+   ],
+   "file": "staffing.md",
+   "line": 33,
+   "topic": "Staged Recruitment",
+   "type": "Decision"
+  },
+  "@decision:surge-bed-locations": {
+   "aliases": [
+    "@DEC-SURGE-BEDS"
+   ],
+   "file": "surge_protocol.md",
+   "line": 44,
+   "topic": "Surge Bed Locations",
+   "type": "Decision"
+  },
+  "@decision:surge-command-structure": {
+   "aliases": [
+    "@DEC-SURGE-COMMAND"
+   ],
+   "file": "governance.md",
+   "line": 43,
+   "topic": "Surge Command Structure",
+   "type": "Decision"
+  },
+  "@decision:surge-equipment-cache": {
+   "aliases": [
+    "@DEC-CACHE"
+   ],
+   "file": "equipment.md",
+   "line": 48,
+   "topic": "Surge Equipment Cache",
+   "type": "Decision"
+  },
+  "@decision:surge-staffing-model": {
+   "aliases": [
+    "@DEC-SURGE-STAFFING"
+   ],
+   "file": "surge_protocol.md",
+   "line": 62,
+   "topic": "Surge Staffing Model",
+   "type": "Decision"
+  },
+  "@decision:surge-staffing-pool": {
+   "aliases": [
+    "@DEC-SURGE-POOL"
+   ],
+   "file": "staffing.md",
+   "line": 50,
+   "topic": "Surge Staffing Pool",
+   "type": "Decision"
+  },
+  "@decision:trigger-thresholds": {
+   "aliases": [
+    "@DEC-TRIGGERS"
+   ],
+   "file": "surge_protocol.md",
+   "line": 25,
+   "topic": "Trigger Thresholds",
+   "type": "Decision"
+  },
+  "@decision:two-phase-delivery": {
+   "aliases": [
+    "@DEC-PHASING"
+   ],
+   "file": "programme_brief.md",
+   "line": 76,
+   "topic": "Two Phase Delivery",
+   "type": "Decision"
+  },
+  "@decision:ventilator-standardisation": {
+   "aliases": [
+    "@DEC-VENT"
+   ],
+   "file": "equipment.md",
+   "line": 15,
+   "topic": "Ventilator Standardisation",
+   "type": "Decision"
+  },
+  "@decision:ward-7-conversion": {
+   "aliases": [
+    "@DEC-WARD7"
+   ],
+   "file": "bed_model.md",
+   "line": 25,
+   "topic": "Ward 7 Conversion",
+   "type": "Decision"
+  },
+  "@evidence:bed-day-trend": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 25,
+   "topic": "Bed-Day Trend",
+   "type": "Evidence"
+  },
+  "@evidence:discharge-delay-audit": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 86,
+   "topic": "Discharge Delay Audit",
+   "type": "Evidence"
+  },
+  "@evidence:free-bed-elsewhere": {
+   "aliases": [],
+   "file": "transfer_network.md",
+   "line": 9,
+   "topic": "Free Bed Elsewhere",
+   "type": "Evidence"
+  },
+  "@evidence:frozen-baseline": {
+   "aliases": [
+    "@EV-BASELINE"
+   ],
+   "file": "evaluation.md",
+   "line": 9,
+   "topic": "Frozen Baseline",
+   "type": "Evidence"
+  },
+  "@evidence:interface-incidents": {
+   "aliases": [
+    "@EV-INTERFACE"
+   ],
+   "file": "equipment.md",
+   "line": 11,
+   "topic": "Interface Incidents",
+   "type": "Evidence"
+  },
+  "@evidence:isolation-shortfall": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 29,
+   "topic": "Isolation Shortfall",
+   "type": "Evidence"
+  },
+  "@evidence:lead-lag-analysis": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 80,
+   "topic": "Lead-Lag Analysis",
+   "type": "Evidence"
+  },
+  "@evidence:nursing-establishment": {
+   "aliases": [
+    "@EV-ESTABLISHMENT"
+   ],
+   "file": "staffing.md",
+   "line": 7,
+   "topic": "Nursing Establishment",
+   "type": "Evidence"
+  },
+  "@evidence:occupancy-2023-to-2026": {
+   "aliases": [
+    "@EV-OCCUPANCY"
+   ],
+   "file": "demand_forecast.md",
+   "line": 13,
+   "topic": "Occupancy 2023 To 2026",
+   "type": "Evidence"
+  },
+  "@evidence:oxygen-flow-survey": {
+   "aliases": [],
+   "file": "equipment.md",
+   "line": 37,
+   "topic": "Oxygen Flow Survey",
+   "type": "Evidence"
+  },
+  "@evidence:pool-interest-survey": {
+   "aliases": [],
+   "file": "staffing.md",
+   "line": 59,
+   "topic": "Pool Interest Survey",
+   "type": "Evidence"
+  },
+  "@evidence:population-projection": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 27,
+   "topic": "Population Projection",
+   "type": "Evidence"
+  },
+  "@evidence:queueing-analysis": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 49,
+   "topic": "Queueing Analysis",
+   "type": "Evidence"
+  },
+  "@evidence:regional-tender-returns": {
+   "aliases": [],
+   "file": "finance.md",
+   "line": 52,
+   "topic": "Regional Tender Returns",
+   "type": "Evidence"
+  },
+  "@evidence:site-case-mix": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 14,
+   "topic": "Site Case Mix",
+   "type": "Evidence"
+  },
+  "@evidence:transfer-audit-2025": {
+   "aliases": [
+    "@EV-TRANSFERS"
+   ],
+   "file": "demand_forecast.md",
+   "line": 19,
+   "topic": "Transfer Audit 2025",
+   "type": "Evidence"
+  },
+  "@evidence:transfer-pattern-detail": {
+   "aliases": [
+    "@EV-TRANSFER-DETAIL"
+   ],
+   "file": "transfer_network.md",
+   "line": 7,
+   "topic": "Transfer Pattern Detail",
+   "type": "Evidence"
+  },
+  "@evidence:trigger-backtest": {
+   "aliases": [],
+   "file": "surge_protocol.md",
+   "line": 32,
+   "topic": "Trigger Backtest",
+   "type": "Evidence"
+  },
+  "@evidence:turnover-and-exit-data": {
+   "aliases": [
+    "@EV-TURNOVER"
+   ],
+   "file": "staffing.md",
+   "line": 9,
+   "topic": "Turnover And Exit Data",
+   "type": "Evidence"
+  },
+  "@evidence:ventilator-fleet-age": {
+   "aliases": [
+    "@EV-FLEET-AGE"
+   ],
+   "file": "equipment.md",
+   "line": 7,
+   "topic": "Ventilator Fleet Age",
+   "type": "Evidence"
+  },
+  "@evidence:winter-excess-ratio": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 64,
+   "topic": "Winter Excess Ratio",
+   "type": "Evidence"
+  },
+  "@goal:adult-icu-capacity": {
+   "aliases": [
+    "@GOAL-CAPACITY"
+   ],
+   "file": "programme_brief.md",
+   "line": 42,
+   "topic": "Adult ICU Capacity",
+   "type": "Goal"
+  },
+  "@goal:elective-surgery-protection": {
+   "aliases": [
+    "@GOAL-ELECTIVE"
+   ],
+   "file": "programme_brief.md",
+   "line": 66,
+   "topic": "Elective Surgery Protection",
+   "type": "Goal"
+  },
+  "@goal:safe-staffing-ratios": {
+   "aliases": [
+    "@GOAL-STAFFING"
+   ],
+   "file": "programme_brief.md",
+   "line": 62,
+   "topic": "Safe Staffing Ratios",
+   "type": "Goal"
+  },
+  "@goal:transfer-reduction": {
+   "aliases": [
+    "@GOAL-TRANSFER"
+   ],
+   "file": "programme_brief.md",
+   "line": 57,
+   "topic": "Transfer Reduction",
+   "type": "Goal"
+  },
+  "@goal:winter-surge-resilience": {
+   "aliases": [
+    "@GOAL-SURGE"
+   ],
+   "file": "programme_brief.md",
+   "line": 50,
+   "topic": "Winter Surge Resilience",
+   "type": "Goal"
+  },
+  "@mitigation:acceptance-criteria": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 58,
+   "topic": "Acceptance Criteria",
+   "type": "Mitigation"
+  },
+  "@mitigation:annual-threshold-review": {
+   "aliases": [],
+   "file": "surge_protocol.md",
+   "line": 34,
+   "topic": "Annual Threshold Review",
+   "type": "Mitigation"
+  },
+  "@mitigation:charity-underwrite": {
+   "aliases": [],
+   "file": "finance.md",
+   "line": 10,
+   "topic": "Charity Underwrite",
+   "type": "Mitigation"
+  },
+  "@mitigation:dedicated-vehicle-contract": {
+   "aliases": [],
+   "file": "transfer_network.md",
+   "line": 40,
+   "topic": "Dedicated Vehicle Contract",
+   "type": "Mitigation"
+  },
+  "@mitigation:delegated-surge-authority": {
+   "aliases": [],
+   "file": "governance.md",
+   "line": 35,
+   "topic": "Delegated Surge Authority",
+   "type": "Mitigation"
+  },
+  "@mitigation:demand-adjusted-measures": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 49,
+   "topic": "Demand-Adjusted Measures",
+   "type": "Mitigation"
+  },
+  "@mitigation:dual-coding-year": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 55,
+   "topic": "Dual Coding Year",
+   "type": "Mitigation"
+  },
+  "@mitigation:early-plant-order": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 31,
+   "topic": "Early Plant Order",
+   "type": "Mitigation"
+  },
+  "@mitigation:fixed-price-contract": {
+   "aliases": [],
+   "file": "finance.md",
+   "line": 53,
+   "topic": "Fixed-Price Contract",
+   "type": "Mitigation"
+  },
+  "@mitigation:framework-call-off": {
+   "aliases": [],
+   "file": "equipment.md",
+   "line": 19,
+   "topic": "Framework Call-Off",
+   "type": "Mitigation"
+  },
+  "@mitigation:gateway-controls": {
+   "aliases": [],
+   "file": "programme_brief.md",
+   "line": 79,
+   "topic": "Gateway Controls",
+   "type": "Mitigation"
+  },
+  "@mitigation:joint-appointments": {
+   "aliases": [],
+   "file": "staffing.md",
+   "line": 70,
+   "topic": "Joint Appointments",
+   "type": "Mitigation"
+  },
+  "@mitigation:pre-agreed-release": {
+   "aliases": [],
+   "file": "staffing.md",
+   "line": 54,
+   "topic": "Pre-Agreed Release",
+   "type": "Mitigation"
+  },
+  "@mitigation:quarterly-reforecast": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 38,
+   "topic": "Quarterly Reforecast",
+   "type": "Mitigation"
+  },
+  "@mitigation:regional-escalation-handoff": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 72,
+   "topic": "Regional Escalation Handoff",
+   "type": "Mitigation"
+  },
+  "@mitigation:retention-package": {
+   "aliases": [],
+   "file": "staffing.md",
+   "line": 37,
+   "topic": "Retention Package",
+   "type": "Mitigation"
+  },
+  "@mitigation:ring-fenced-elective-beds": {
+   "aliases": [],
+   "file": "surge_protocol.md",
+   "line": 47,
+   "topic": "Ring-Fenced Elective Beds",
+   "type": "Mitigation"
+  },
+  "@mitigation:rotation-into-service": {
+   "aliases": [],
+   "file": "equipment.md",
+   "line": 52,
+   "topic": "Rotation Into Service",
+   "type": "Mitigation"
+  },
+  "@mitigation:rotational-posts": {
+   "aliases": [],
+   "file": "transfer_network.md",
+   "line": 28,
+   "topic": "Rotational Posts",
+   "type": "Mitigation"
+  },
+  "@mitigation:scope-gate": {
+   "aliases": [],
+   "file": "governance.md",
+   "line": 37,
+   "topic": "Scope Gate",
+   "type": "Mitigation"
+  },
+  "@mitigation:staffed-bed-opening-rule": {
+   "aliases": [],
+   "file": "staffing.md",
+   "line": 39,
+   "topic": "Staffed-Bed Opening Rule",
+   "type": "Mitigation"
+  },
+  "@mitigation:staged-revenue-release": {
+   "aliases": [],
+   "file": "finance.md",
+   "line": 92,
+   "topic": "Staged Revenue Release",
+   "type": "Mitigation"
+  },
+  "@mitigation:step-down-pathway": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 16,
+   "topic": "Step-Down Pathway",
+   "type": "Mitigation"
+  },
+  "@mitigation:summer-decant-timing": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 33,
+   "topic": "Summer Decant Timing",
+   "type": "Mitigation"
+  },
+  "@mitigation:surge-duration-review": {
+   "aliases": [],
+   "file": "surge_protocol.md",
+   "line": 66,
+   "topic": "Surge Duration Review",
+   "type": "Mitigation"
+  },
+  "@mitigation:tertiary-escalation-route": {
+   "aliases": [],
+   "file": "transfer_network.md",
+   "line": 52,
+   "topic": "Tertiary Escalation Route",
+   "type": "Mitigation"
+  },
+  "@requirement:annual-protocol-review": {
+   "aliases": [
+    "@REQ-PROTOCOL-REVIEW"
+   ],
+   "file": "governance.md",
+   "line": 26,
+   "topic": "Annual Protocol Review",
+   "type": "Requirement"
+  },
+  "@requirement:bed-opening-sign-off": {
+   "aliases": [
+    "@REQ-CLINICAL-SIGNOFF"
+   ],
+   "file": "governance.md",
+   "line": 18,
+   "topic": "Bed Opening Sign-Off",
+   "type": "Requirement"
+  },
+  "@requirement:cache-readiness": {
+   "aliases": [],
+   "file": "equipment.md",
+   "line": 50,
+   "topic": "Cache Readiness",
+   "type": "Requirement"
+  },
+  "@requirement:capacity-criterion": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 15,
+   "topic": "Capacity Criterion",
+   "type": "Requirement"
+  },
+  "@requirement:change-control": {
+   "aliases": [
+    "@REQ-CHANGE-CONTROL"
+   ],
+   "file": "governance.md",
+   "line": 24,
+   "topic": "Change Control",
+   "type": "Requirement"
+  },
+  "@requirement:de-escalation-rule": {
+   "aliases": [],
+   "file": "surge_protocol.md",
+   "line": 75,
+   "topic": "De-Escalation Rule",
+   "type": "Requirement"
+  },
+  "@requirement:elective-criterion": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 19,
+   "topic": "Elective Criterion",
+   "type": "Requirement"
+  },
+  "@requirement:escalation-authority": {
+   "aliases": [
+    "@REQ-ESCALATION-AUTH"
+   ],
+   "file": "surge_protocol.md",
+   "line": 73,
+   "topic": "Escalation Authority",
+   "type": "Requirement"
+  },
+  "@requirement:financial-criterion": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 20,
+   "topic": "Financial Criterion",
+   "type": "Requirement"
+  },
+  "@requirement:goal-ownership": {
+   "aliases": [],
+   "file": "programme_brief.md",
+   "line": 70,
+   "topic": "Goal Ownership",
+   "type": "Requirement"
+  },
+  "@requirement:monthly-reporting": {
+   "aliases": [
+    "@REQ-REPORTING"
+   ],
+   "file": "governance.md",
+   "line": 20,
+   "topic": "Monthly Reporting",
+   "type": "Requirement"
+  },
+  "@requirement:nurse-ratios": {
+   "aliases": [
+    "@REQ-RATIO"
+   ],
+   "file": "staffing.md",
+   "line": 13,
+   "topic": "Nurse Ratios",
+   "type": "Requirement"
+  },
+  "@requirement:opening-readiness-check": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 79,
+   "topic": "Opening Readiness Check",
+   "type": "Requirement"
+  },
+  "@requirement:phase-gateway-review": {
+   "aliases": [
+    "@REQ-GATEWAY"
+   ],
+   "file": "governance.md",
+   "line": 11,
+   "topic": "Phase Gateway Review",
+   "type": "Requirement"
+  },
+  "@requirement:pool-currency": {
+   "aliases": [],
+   "file": "staffing.md",
+   "line": 52,
+   "topic": "Pool Currency",
+   "type": "Requirement"
+  },
+  "@requirement:side-room-provision": {
+   "aliases": [
+    "@REQ-SIDE-ROOMS"
+   ],
+   "file": "bed_model.md",
+   "line": 28,
+   "topic": "Side Room Provision",
+   "type": "Requirement"
+  },
+  "@requirement:single-platform": {
+   "aliases": [],
+   "file": "equipment.md",
+   "line": 17,
+   "topic": "Single Platform",
+   "type": "Requirement"
+  },
+  "@requirement:staffing-criterion": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 18,
+   "topic": "Staffing Criterion",
+   "type": "Requirement"
+  },
+  "@requirement:surge-criterion": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 16,
+   "topic": "Surge Criterion",
+   "type": "Requirement"
+  },
+  "@requirement:surge-declaration-log": {
+   "aliases": [
+    "@REQ-SURGE-LOG"
+   ],
+   "file": "governance.md",
+   "line": 22,
+   "topic": "Surge Declaration Log",
+   "type": "Requirement"
+  },
+  "@requirement:surge-ratio-floor": {
+   "aliases": [
+    "@REQ-SURGE-FLOOR"
+   ],
+   "file": "surge_protocol.md",
+   "line": 64,
+   "topic": "Surge Ratio Floor",
+   "type": "Requirement"
+  },
+  "@requirement:transfer-criterion": {
+   "aliases": [
+    "@CRIT-TRANSFER"
+   ],
+   "file": "evaluation.md",
+   "line": 17,
+   "topic": "Transfer Criterion",
+   "type": "Requirement"
+  },
+  "@requirement:transfer-data-capture": {
+   "aliases": [
+    "@REQ-TRANSFER-DATA"
+   ],
+   "file": "transfer_network.md",
+   "line": 56,
+   "topic": "Transfer Data Capture",
+   "type": "Requirement"
+  },
+  "@requirement:transfer-time-standard": {
+   "aliases": [
+    "@REQ-TRANSFER-TIME"
+   ],
+   "file": "transfer_network.md",
+   "line": 26,
+   "topic": "Transfer Time Standard",
+   "type": "Requirement"
+  },
+  "@risk:cache-deterioration": {
+   "aliases": [],
+   "file": "equipment.md",
+   "line": 51,
+   "topic": "Cache Deterioration",
+   "type": "Risk"
+  },
+  "@risk:care-home-closure": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 94,
+   "topic": "Care Home Closure",
+   "type": "Risk"
+  },
+  "@risk:charity-appeal-shortfall": {
+   "aliases": [],
+   "file": "finance.md",
+   "line": 9,
+   "topic": "Charity Appeal Shortfall",
+   "type": "Risk"
+  },
+  "@risk:cohort-slippage": {
+   "aliases": [
+    "@RISK-COHORT-SLIP"
+   ],
+   "file": "staffing.md",
+   "line": 38,
+   "topic": "Cohort Slippage",
+   "type": "Risk"
+  },
+  "@risk:commissioner-funding-gap": {
+   "aliases": [
+    "@RISK-FUNDING"
+   ],
+   "file": "finance.md",
+   "line": 90,
+   "topic": "Commissioner Funding Gap",
+   "type": "Risk"
+  },
+  "@risk:construction-delay": {
+   "aliases": [
+    "@RISK-BUILD-DELAY"
+   ],
+   "file": "bed_model.md",
+   "line": 30,
+   "topic": "Construction Delay",
+   "type": "Risk"
+  },
+  "@risk:construction-inflation": {
+   "aliases": [
+    "@RISK-INFLATION"
+   ],
+   "file": "finance.md",
+   "line": 51,
+   "topic": "Construction Inflation",
+   "type": "Risk"
+  },
+  "@risk:consultant-recruitment": {
+   "aliases": [],
+   "file": "staffing.md",
+   "line": 69,
+   "topic": "Consultant Recruitment",
+   "type": "Risk"
+  },
+  "@risk:decant-bed-loss": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 32,
+   "topic": "Decant Bed Loss",
+   "type": "Risk"
+  },
+  "@risk:decision-latency": {
+   "aliases": [
+    "@RISK-LATENCY"
+   ],
+   "file": "governance.md",
+   "line": 34,
+   "topic": "Decision Latency",
+   "type": "Risk"
+  },
+  "@risk:delayed-discharge-blocking": {
+   "aliases": [
+    "@RISK-DD-BLOCK"
+   ],
+   "file": "bed_model.md",
+   "line": 15,
+   "topic": "Delayed Discharge Blocking",
+   "type": "Risk"
+  },
+  "@risk:forecast-underestimate": {
+   "aliases": [
+    "@RISK-FORECAST"
+   ],
+   "file": "demand_forecast.md",
+   "line": 37,
+   "topic": "Forecast Underestimate",
+   "type": "Risk"
+  },
+  "@risk:novel-respiratory-wave": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 71,
+   "topic": "Novel Respiratory Wave",
+   "type": "Risk"
+  },
+  "@risk:nursing-attrition": {
+   "aliases": [
+    "@RISK-ATTRITION"
+   ],
+   "file": "staffing.md",
+   "line": 36,
+   "topic": "Nursing Attrition",
+   "type": "Risk"
+  },
+  "@risk:pool-release-failure": {
+   "aliases": [
+    "@RISK-POOL-RELEASE"
+   ],
+   "file": "staffing.md",
+   "line": 53,
+   "topic": "Pool Release Failure",
+   "type": "Risk"
+  },
+  "@risk:programme-overrun": {
+   "aliases": [
+    "@RISK-OVERRUN"
+   ],
+   "file": "programme_brief.md",
+   "line": 78,
+   "topic": "Programme Overrun",
+   "type": "Risk"
+  },
+  "@risk:recovery-conversion-impact": {
+   "aliases": [
+    "@RISK-RECOVERY"
+   ],
+   "file": "surge_protocol.md",
+   "line": 46,
+   "topic": "Recovery Conversion Impact",
+   "type": "Risk"
+  },
+  "@risk:scope-creep": {
+   "aliases": [],
+   "file": "governance.md",
+   "line": 36,
+   "topic": "Scope Creep",
+   "type": "Risk"
+  },
+  "@risk:simultaneous-surge": {
+   "aliases": [],
+   "file": "transfer_network.md",
+   "line": 51,
+   "topic": "Simultaneous Surge",
+   "type": "Risk"
+  },
+  "@risk:spoke-deskilling": {
+   "aliases": [],
+   "file": "transfer_network.md",
+   "line": 27,
+   "topic": "Spoke Deskilling",
+   "type": "Risk"
+  },
+  "@risk:step-down-acuity-mismatch": {
+   "aliases": [],
+   "file": "bed_model.md",
+   "line": 57,
+   "topic": "Step-Down Acuity Mismatch",
+   "type": "Risk"
+  },
+  "@risk:supplier-lead-time": {
+   "aliases": [
+    "@RISK-SUPPLY"
+   ],
+   "file": "equipment.md",
+   "line": 18,
+   "topic": "Supplier Lead Time",
+   "type": "Risk"
+  },
+  "@risk:sustained-surge-fatigue": {
+   "aliases": [],
+   "file": "surge_protocol.md",
+   "line": 65,
+   "topic": "Sustained Surge Fatigue",
+   "type": "Risk"
+  },
+  "@risk:transfer-coding-change": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 53,
+   "topic": "Transfer Coding Change",
+   "type": "Risk"
+  },
+  "@risk:trigger-fatigue": {
+   "aliases": [],
+   "file": "surge_protocol.md",
+   "line": 33,
+   "topic": "Trigger Fatigue",
+   "type": "Risk"
+  },
+  "@risk:vehicle-availability": {
+   "aliases": [],
+   "file": "transfer_network.md",
+   "line": 39,
+   "topic": "Vehicle Availability",
+   "type": "Risk"
+  },
+  "@risk:winter-severity-confounding": {
+   "aliases": [
+    "@RISK-CONFOUND"
+   ],
+   "file": "evaluation.md",
+   "line": 47,
+   "topic": "Winter Severity Confounding",
+   "type": "Risk"
+  },
+  "@scope:adult-level-2-and-3": {
+   "aliases": [],
+   "file": "programme_brief.md",
+   "line": 44,
+   "topic": "Adult Level 2 And 3",
+   "type": "Scope"
+  },
+  "@sub-question:forecast-accuracy": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 30,
+   "topic": "Forecast Accuracy",
+   "type": "Sub-question"
+  },
+  "@sub-question:planned-admission-share": {
+   "aliases": [],
+   "file": "demand_forecast.md",
+   "line": 56,
+   "topic": "Planned Admission Share",
+   "type": "Sub-question"
+  },
+  "@sub-question:step-down-effect": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 40,
+   "topic": "Step-Down Effect",
+   "type": "Sub-question"
+  },
+  "@sub-question:trigger-performance": {
+   "aliases": [],
+   "file": "evaluation.md",
+   "line": 35,
+   "topic": "Trigger Performance",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

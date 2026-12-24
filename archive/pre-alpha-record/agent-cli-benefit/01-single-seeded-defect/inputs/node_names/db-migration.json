@@ -1,0 +1,89 @@
+{
+ "containment_edges": [],
+ "document": "db-migration",
+ "edges": [
+  [
+   "@decision:cdc-backfill",
+   "@invariant:checksum-parity"
+  ],
+  [
+   "@decision:dual-write-proxy",
+   "@decision:cdc-backfill"
+  ],
+  [
+   "@decision:read-cutover",
+   "@decision:retire-v14"
+  ],
+  [
+   "@invariant:checksum-parity",
+   "@decision:read-cutover"
+  ],
+  [
+   "@mitigation:throttled-batching",
+   "@risk:replication-lag"
+  ],
+  [
+   "@requirement:zero-downtime",
+   "@decision:dual-write-proxy"
+  ]
+ ],
+ "nodes": {
+  "@decision:cdc-backfill": {
+   "aliases": [],
+   "file": "db_migration.md",
+   "line": 22,
+   "topic": "CDC Backfill",
+   "type": "Decision"
+  },
+  "@decision:dual-write-proxy": {
+   "aliases": [],
+   "file": "db_migration.md",
+   "line": 15,
+   "topic": "Dual-Write Proxy",
+   "type": "Decision"
+  },
+  "@decision:read-cutover": {
+   "aliases": [],
+   "file": "db_migration.md",
+   "line": 34,
+   "topic": "Read Cutover",
+   "type": "Decision"
+  },
+  "@decision:retire-v14": {
+   "aliases": [],
+   "file": "db_migration.md",
+   "line": 39,
+   "topic": "Retire v14",
+   "type": "Decision"
+  },
+  "@invariant:checksum-parity": {
+   "aliases": [],
+   "file": "db_migration.md",
+   "line": 27,
+   "topic": "Checksum Parity",
+   "type": "Invariant"
+  },
+  "@mitigation:throttled-batching": {
+   "aliases": [],
+   "file": "db_migration.md",
+   "line": 46,
+   "topic": "Throttled Batching",
+   "type": "Mitigation"
+  },
+  "@requirement:zero-downtime": {
+   "aliases": [],
+   "file": "db_migration.md",
+   "line": 11,
+   "topic": "Zero-Downtime",
+   "type": "Requirement"
+  },
+  "@risk:replication-lag": {
+   "aliases": [],
+   "file": "db_migration.md",
+   "line": 44,
+   "topic": "Replication Lag",
+   "type": "Risk"
+  }
+ },
+ "schema_version": 3
+}

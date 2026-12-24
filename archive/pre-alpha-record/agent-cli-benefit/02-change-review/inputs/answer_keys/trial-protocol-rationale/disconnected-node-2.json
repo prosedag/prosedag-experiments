@@ -1,0 +1,62 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@risk:haemodynamic-confounding"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    221,
+    222
+   ],
+   "before": "> [edge: depends_on] -> @RISK-HAEMO\n",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    221,
+    220
+   ]
+  }
+ ],
+ "eligible_sites": 9,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@sub-question:four-week-washout-sufficient"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "trial-protocol-rationale",
+  "seed": 2
+ },
+ "nodes": [
+  "@sub-question:four-week-washout-sufficient"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 219,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 219,
+   "role": "isolated_declaration",
+   "text": "**Sub-question [Empirical] (Four-Week Washout Sufficient):** Is four weeks long enough for a purely haemodynamic effect on UACR to reverse? With a half-life of up to 19 hours, drug is eliminated within a week, but the haemodynamic adaptation may take longer."
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "339f5fa10501a4f6b5e6d3393f3cee6b03ec9ae9ddc4b93a581ab0b7bd011fb0"
+ },
+ "variant_id": "trial-protocol-rationale/disconnected-node-2",
+ "witness": {
+  "node": "@sub-question:four-week-washout-sufficient"
+ }
+}

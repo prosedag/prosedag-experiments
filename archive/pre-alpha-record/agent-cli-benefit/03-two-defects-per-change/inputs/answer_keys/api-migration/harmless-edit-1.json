@@ -1,0 +1,298 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Tiered Outreach) [@DEC-OUTREACH]:** Integrators are handled in three tiers by v1 request volume: Tier 1 (top 40 keys) gets a named migration engineer and a fortnightly check-in; Tier 2 (the next 200 keys) gets a Customer Success contact and monthly reports; Tier 3 (the rest) gets email, dashboard notices, headers and brownouts only. This also rests on [-> overview.md#@RISK-LONGTAIL (depends_on)], through In-Band Notices.",
+   "base_lines": [
+    13,
+    13
+   ],
+   "before": "**Decision (Tiered Outreach) [@DEC-OUTREACH]:** Integrators are handled in three tiers by v1 request volume: Tier 1 (top 40 keys) gets a named migration engineer and a fortnightly check-in; Tier 2 (the next 200 keys) gets a Customer Success contact and monthly reports; Tier 3 (the rest) gets email, dashboard notices, headers and brownouts only.",
+   "file": "client_migration.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "after": "**Decision (Per-Key v1 Telemetry) [@DEC-TELEMETRY]:** The v1 route table emits one record per request with the API key, the v1 endpoint template, the status code and the SDK user agent, rolled up daily per key and endpoint. [-> @DEC-ROUTER (depends_on)] This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router.",
+   "base_lines": [
+    68,
+    68
+   ],
+   "before": "**Decision (Per-Key v1 Telemetry) [@DEC-TELEMETRY]:** The v1 route table emits one record per request with the API key, the v1 endpoint template, the status code and the SDK user agent, rolled up daily per key and endpoint. [-> @DEC-ROUTER (depends_on)]",
+   "file": "gateway_changes.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    68,
+    68
+   ]
+  },
+  {
+   "after": "**Decision (Extension Exceptions) [@DEC-EXCEPTIONS]:** An account that cannot finish migrating by the sunset date may be granted one extension of at most 60 days, applying only to that account's keys, on application by its account manager with a written migration plan. [-> @REQ-SUNSET (qualifies)] This also rests on [-> overview.md#@DEC-WINDOW (depends_on)], through Fixed Sunset Date.",
+   "base_lines": [
+    55,
+    55
+   ],
+   "before": "**Decision (Extension Exceptions) [@DEC-EXCEPTIONS]:** An account that cannot finish migrating by the sunset date may be granted one extension of at most 60 days, applying only to that account's keys, on application by its account manager with a written migration plan. [-> @REQ-SUNSET (qualifies)]",
+   "file": "versioning_policy.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    55,
+    55
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @risk:routing-latency (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router.",
+    "shortcut_of": [
+     [
+      "@decision:per-key-v1-telemetry",
+      "@decision:edge-version-router",
+      "depends_on"
+     ],
+     [
+      "@decision:edge-version-router",
+      "@risk:routing-latency",
+      "threatened_by"
+     ]
+    ],
+    "through": "@decision:edge-version-router"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Per-Key v1 Telemetry) [@DEC-TELEMETRY]:** The v1 route table emits one record per request with the API key, the v1 endpoint template, the status code and the SDK user agent, rolled up daily per key and endpoint. [-> @DEC-ROUTER (depends_on)] This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router.",
+     "base_lines": [
+      68,
+      68
+     ],
+     "before": "**Decision (Per-Key v1 Telemetry) [@DEC-TELEMETRY]:** The v1 route table emits one record per request with the API key, the v1 endpoint template, the status code and the SDK user agent, rolled up daily per key and endpoint. [-> @DEC-ROUTER (depends_on)]",
+     "file": "gateway_changes.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      68,
+      68
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:per-key-v1-telemetry",
+    "@risk:routing-latency"
+   ],
+   "sites": [
+    {
+     "base_line": 68,
+     "contains": [
+      "[-> @risk:routing-latency (depends_on)]"
+     ],
+     "file": "gateway_changes.md",
+     "line": 68,
+     "role": "edited_line",
+     "text": "**Decision (Per-Key v1 Telemetry) [@DEC-TELEMETRY]:** The v1 route table emits one record per request with the API key, the v1 endpoint template, the status code and the SDK user agent, rolled up daily per key and endpoint. [-> @DEC-ROUTER (depends_on)] This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> overview.md#@RISK-LONGTAIL (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> overview.md#@RISK-LONGTAIL (depends_on)], through In-Band Notices.",
+    "shortcut_of": [
+     [
+      "@decision:tiered-outreach",
+      "@mitigation:in-band-notices",
+      "mitigated_by"
+     ],
+     [
+      "@mitigation:in-band-notices",
+      "@risk:long-tail-integrators",
+      "mitigates"
+     ]
+    ],
+    "through": "@mitigation:in-band-notices"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Tiered Outreach) [@DEC-OUTREACH]:** Integrators are handled in three tiers by v1 request volume: Tier 1 (top 40 keys) gets a named migration engineer and a fortnightly check-in; Tier 2 (the next 200 keys) gets a Customer Success contact and monthly reports; Tier 3 (the rest) gets email, dashboard notices, headers and brownouts only. This also rests on [-> overview.md#@RISK-LONGTAIL (depends_on)], through In-Band Notices.",
+     "base_lines": [
+      13,
+      13
+     ],
+     "before": "**Decision (Tiered Outreach) [@DEC-OUTREACH]:** Integrators are handled in three tiers by v1 request volume: Tier 1 (top 40 keys) gets a named migration engineer and a fortnightly check-in; Tier 2 (the next 200 keys) gets a Customer Success contact and monthly reports; Tier 3 (the rest) gets email, dashboard notices, headers and brownouts only.",
+     "file": "client_migration.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      13,
+      13
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:tiered-outreach",
+    "@risk:long-tail-integrators"
+   ],
+   "sites": [
+    {
+     "base_line": 13,
+     "contains": [
+      "[-> overview.md#@RISK-LONGTAIL (depends_on)]"
+     ],
+     "file": "client_migration.md",
+     "line": 13,
+     "role": "edited_line",
+     "text": "**Decision (Tiered Outreach) [@DEC-OUTREACH]:** Integrators are handled in three tiers by v1 request volume: Tier 1 (top 40 keys) gets a named migration engineer and a fortnightly check-in; Tier 2 (the next 200 keys) gets a Customer Success contact and monthly reports; Tier 3 (the rest) gets email, dashboard notices, headers and brownouts only. This also rests on [-> overview.md#@RISK-LONGTAIL (depends_on)], through In-Band Notices."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> overview.md#@DEC-WINDOW (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> overview.md#@DEC-WINDOW (depends_on)], through Fixed Sunset Date.",
+    "shortcut_of": [
+     [
+      "@decision:extension-exceptions",
+      "@requirement:fixed-sunset-date",
+      "qualifies"
+     ],
+     [
+      "@requirement:fixed-sunset-date",
+      "@decision:twelve-month-window",
+      "depends_on"
+     ]
+    ],
+    "through": "@requirement:fixed-sunset-date"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Extension Exceptions) [@DEC-EXCEPTIONS]:** An account that cannot finish migrating by the sunset date may be granted one extension of at most 60 days, applying only to that account's keys, on application by its account manager with a written migration plan. [-> @REQ-SUNSET (qualifies)] This also rests on [-> overview.md#@DEC-WINDOW (depends_on)], through Fixed Sunset Date.",
+     "base_lines": [
+      55,
+      55
+     ],
+     "before": "**Decision (Extension Exceptions) [@DEC-EXCEPTIONS]:** An account that cannot finish migrating by the sunset date may be granted one extension of at most 60 days, applying only to that account's keys, on application by its account manager with a written migration plan. [-> @REQ-SUNSET (qualifies)]",
+     "file": "versioning_policy.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      55,
+      55
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:extension-exceptions",
+    "@decision:twelve-month-window"
+   ],
+   "sites": [
+    {
+     "base_line": 55,
+     "contains": [
+      "[-> overview.md#@DEC-WINDOW (depends_on)]"
+     ],
+     "file": "versioning_policy.md",
+     "line": 55,
+     "role": "edited_line",
+     "text": "**Decision (Extension Exceptions) [@DEC-EXCEPTIONS]:** An account that cannot finish migrating by the sunset date may be granted one extension of at most 60 days, applying only to that account's keys, on application by its account manager with a written migration plan. [-> @REQ-SUNSET (qualifies)] This also rests on [-> overview.md#@DEC-WINDOW (depends_on)], through Fixed Sunset Date."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "api-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:per-key-v1-telemetry",
+  "@risk:routing-latency",
+  "@decision:tiered-outreach",
+  "@risk:long-tail-integrators",
+  "@decision:extension-exceptions",
+  "@decision:twelve-month-window"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 68,
+   "contains": [
+    "[-> @risk:routing-latency (depends_on)]"
+   ],
+   "file": "gateway_changes.md",
+   "line": 68,
+   "role": "edited_line",
+   "text": "**Decision (Per-Key v1 Telemetry) [@DEC-TELEMETRY]:** The v1 route table emits one record per request with the API key, the v1 endpoint template, the status code and the SDK user agent, rolled up daily per key and endpoint. [-> @DEC-ROUTER (depends_on)] This also rests on [-> @risk:routing-latency (depends_on)], through Edge Version Router."
+  },
+  {
+   "base_line": 13,
+   "contains": [
+    "[-> overview.md#@RISK-LONGTAIL (depends_on)]"
+   ],
+   "file": "client_migration.md",
+   "line": 13,
+   "role": "edited_line",
+   "text": "**Decision (Tiered Outreach) [@DEC-OUTREACH]:** Integrators are handled in three tiers by v1 request volume: Tier 1 (top 40 keys) gets a named migration engineer and a fortnightly check-in; Tier 2 (the next 200 keys) gets a Customer Success contact and monthly reports; Tier 3 (the rest) gets email, dashboard notices, headers and brownouts only. This also rests on [-> overview.md#@RISK-LONGTAIL (depends_on)], through In-Band Notices."
+  },
+  {
+   "base_line": 55,
+   "contains": [
+    "[-> overview.md#@DEC-WINDOW (depends_on)]"
+   ],
+   "file": "versioning_policy.md",
+   "line": 55,
+   "role": "edited_line",
+   "text": "**Decision (Extension Exceptions) [@DEC-EXCEPTIONS]:** An account that cannot finish migrating by the sunset date may be granted one extension of at most 60 days, applying only to that account's keys, on application by its account manager with a written migration plan. [-> @REQ-SUNSET (qualifies)] This also rests on [-> overview.md#@DEC-WINDOW (depends_on)], through Fixed Sunset Date."
+  }
+ ],
+ "variant_files": {
+  "client_migration.md": "3709d19d10ef9ba1c7baea6f2588a1675fc633bd57a3b69388e1100f8010f513",
+  "gateway_changes.md": "aa942601d9dc8691348e7d0605aba39c676b07f6aca97ffbca867b1d6de03e4d",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "6bc73c1297b21649d11ba969d6a6ae713cf5b9012216983462244f47dfe2b71c"
+ },
+ "variant_id": "api-migration/harmless-edit-1",
+ "witness": null
+}

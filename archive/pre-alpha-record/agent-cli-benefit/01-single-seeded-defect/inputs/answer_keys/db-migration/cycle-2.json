@@ -1,0 +1,100 @@
+{
+ "base_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "3910262550889672b660b6c47407d507e5309d50e8f56827f377c26abb84e405"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[-> @requirement:zero-downtime (gates)]",
+  "relation": "gates",
+  "sentence": "This should be read with Zero-Downtime in mind."
+ },
+ "edits": [
+  {
+   "after": "Prerequisite verified in [-> @invariant:checksum-parity]. This should be read with Zero-Downtime in mind. [-> @requirement:zero-downtime (gates)]",
+   "base_lines": [
+    35,
+    35
+   ],
+   "before": "Prerequisite verified in [-> @invariant:checksum-parity].",
+   "file": "db_migration.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    35,
+    35
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:cdc-backfill",
+   "@decision:dual-write-proxy",
+   "@decision:read-cutover",
+   "@invariant:checksum-parity",
+   "@requirement:zero-downtime"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "db-migration",
+  "seed": 2
+ },
+ "nodes": [
+  "@decision:read-cutover",
+  "@requirement:zero-downtime",
+  "@decision:dual-write-proxy",
+  "@decision:cdc-backfill",
+  "@invariant:checksum-parity"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 35,
+   "contains": [
+    "[-> @requirement:zero-downtime (gates)]"
+   ],
+   "file": "db_migration.md",
+   "line": 35,
+   "role": "edited_line",
+   "text": "Prerequisite verified in [-> @invariant:checksum-parity]. This should be read with Zero-Downtime in mind. [-> @requirement:zero-downtime (gates)]"
+  }
+ ],
+ "variant_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "aac532644ac2f1e691769bb4dc23ae49a59523959d1bb9967f29feed911ad792"
+ },
+ "variant_id": "db-migration/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@decision:read-cutover",
+    "@requirement:zero-downtime",
+    "gates"
+   ],
+   [
+    "@requirement:zero-downtime",
+    "@decision:dual-write-proxy",
+    "constrains"
+   ],
+   [
+    "@decision:dual-write-proxy",
+    "@decision:cdc-backfill",
+    "gates"
+   ],
+   [
+    "@decision:cdc-backfill",
+    "@invariant:checksum-parity",
+    "enables"
+   ],
+   [
+    "@invariant:checksum-parity",
+    "@decision:read-cutover",
+    "gates"
+   ]
+  ]
+ }
+}

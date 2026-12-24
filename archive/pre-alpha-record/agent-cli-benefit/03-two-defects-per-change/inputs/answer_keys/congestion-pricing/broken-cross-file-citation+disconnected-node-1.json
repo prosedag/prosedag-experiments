@@ -1,0 +1,358 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "revenue_use.md#@decision:eastern-corridor-fund"
+   },
+   "edits": [
+    {
+     "after": "> [edge: depends_on] -> revenue_use.md#@decision:eastern-comridor-fund",
+     "base_lines": [
+      43,
+      43
+     ],
+     "before": "> [edge: depends_on] -> revenue_use.md#@decision:eastern-corridor-fund",
+     "file": "implementation_plan.md",
+     "kind": "break_target",
+     "variant_lines": [
+      43,
+      43
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "implementation_plan.md",
+      "line": 43,
+      "relation": "depends_on",
+      "source": "@decision:early-bus-improvements",
+      "target": "revenue_use.md#@decision:eastern-comridor-fund"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:early-bus-improvements",
+    "@decision:eastern-corridor-fund"
+   ],
+   "sites": [
+    {
+     "base_line": 43,
+     "contains": [
+      "revenue_use.md#@decision:eastern-comridor-fund"
+     ],
+     "file": "implementation_plan.md",
+     "line": 43,
+     "role": "broken_citation",
+     "text": "> [edge: depends_on] -> revenue_use.md#@decision:eastern-comridor-fund"
+    }
+   ],
+   "witness": {
+    "broken_token": "revenue_use.md#@decision:eastern-comridor-fund",
+    "file": "implementation_plan.md",
+    "intended_id": "@decision:eastern-corridor-fund",
+    "line": 43
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@claim:net-revenue-forecast",
+    "@claim:traffic-reduction-forecast",
+    "@decision:exemption-package"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@claim:net-revenue-forecast",
+     "@claim:traffic-reduction-forecast",
+     "@decision:exemption-package"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      16,
+      16
+     ],
+     "before": "> [edge: depends_on] -> @CLM-GROSS-REV",
+     "file": "revenue_use.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      16,
+      15
+     ]
+    },
+    {
+     "after": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts.",
+     "base_lines": [
+      81,
+      81
+     ],
+     "before": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)]",
+     "file": "traffic_model.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      81,
+      81
+     ]
+    },
+    {
+     "after": "",
+     "base_lines": [
+      83,
+      84
+     ],
+     "before": "> [edge: depends_on] -> @DEC-EXEMPT\n",
+     "file": "traffic_model.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      83,
+      82
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@claim:gross-revenue-estimate"
+    ]
+   },
+   "nodes": [
+    "@claim:gross-revenue-estimate"
+   ],
+   "sites": [
+    {
+     "base_line": 81,
+     "contains": [],
+     "file": "traffic_model.md",
+     "line": 81,
+     "role": "isolated_declaration",
+     "text": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts."
+    }
+   ],
+   "witness": {
+    "node": "@claim:gross-revenue-estimate"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "> [edge: depends_on] -> revenue_use.md#@decision:eastern-comridor-fund",
+   "base_lines": [
+    43,
+    43
+   ],
+   "before": "> [edge: depends_on] -> revenue_use.md#@decision:eastern-corridor-fund",
+   "file": "implementation_plan.md",
+   "kind": "break_target",
+   "variant_lines": [
+    43,
+    43
+   ]
+  },
+  {
+   "after": "- **Decision (Charge Zone Boundary) [@DEC-ZONE]:** The charged zone is the area inside the Inner Ring Road, with the ring road itself left uncharged so that through traffic has a free route around the centre. This also rests on [-> @evidence:junction-capacity-survey (depends_on)], through Boundary Diversion.",
+   "base_lines": [
+    33,
+    33
+   ],
+   "before": "- **Decision (Charge Zone Boundary) [@DEC-ZONE]:** The charged zone is the area inside the Inner Ring Road, with the ring road itself left uncharged so that through traffic has a free route around the centre.",
+   "file": "policy_summary.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    33,
+    33
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    16,
+    16
+   ],
+   "before": "> [edge: depends_on] -> @CLM-GROSS-REV",
+   "file": "revenue_use.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    16,
+    15
+   ]
+  },
+  {
+   "after": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts.",
+   "base_lines": [
+    81,
+    81
+   ],
+   "before": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts. [-> @CLM-REDUCTION (depends_on)]",
+   "file": "traffic_model.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    81,
+    81
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    83,
+    84
+   ],
+   "before": "> [edge: depends_on] -> @DEC-EXEMPT\n",
+   "file": "traffic_model.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    83,
+    82
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "implementation_plan.md",
+    "line": 43,
+    "relation": "depends_on",
+    "source": "@decision:early-bus-improvements",
+    "target": "revenue_use.md#@decision:eastern-comridor-fund"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@claim:gross-revenue-estimate"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @evidence:junction-capacity-survey (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @evidence:junction-capacity-survey (depends_on)], through Boundary Diversion.",
+    "shortcut_of": [
+     [
+      "@decision:charge-zone-boundary",
+      "@claim:boundary-diversion",
+      "depends_on"
+     ],
+     [
+      "@claim:boundary-diversion",
+      "@evidence:junction-capacity-survey",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:boundary-diversion"
+   },
+   "edits": [
+    {
+     "after": "- **Decision (Charge Zone Boundary) [@DEC-ZONE]:** The charged zone is the area inside the Inner Ring Road, with the ring road itself left uncharged so that through traffic has a free route around the centre. This also rests on [-> @evidence:junction-capacity-survey (depends_on)], through Boundary Diversion.",
+     "base_lines": [
+      33,
+      33
+     ],
+     "before": "- **Decision (Charge Zone Boundary) [@DEC-ZONE]:** The charged zone is the area inside the Inner Ring Road, with the ring road itself left uncharged so that through traffic has a free route around the centre.",
+     "file": "policy_summary.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      33,
+      33
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:charge-zone-boundary",
+    "@evidence:junction-capacity-survey"
+   ],
+   "sites": [
+    {
+     "base_line": 33,
+     "contains": [
+      "[-> @evidence:junction-capacity-survey (depends_on)]"
+     ],
+     "file": "policy_summary.md",
+     "line": 33,
+     "role": "edited_line",
+     "text": "- **Decision (Charge Zone Boundary) [@DEC-ZONE]:** The charged zone is the area inside the Inner Ring Road, with the ring road itself left uncharged so that through traffic has a free route around the centre. This also rests on [-> @evidence:junction-capacity-survey (depends_on)], through Boundary Diversion."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "broken-cross-file-citation+disconnected-node",
+  "document": "congestion-pricing",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:early-bus-improvements",
+  "@decision:eastern-corridor-fund",
+  "@claim:gross-revenue-estimate",
+  "@decision:charge-zone-boundary",
+  "@evidence:junction-capacity-survey"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 43,
+   "contains": [
+    "revenue_use.md#@decision:eastern-comridor-fund"
+   ],
+   "file": "implementation_plan.md",
+   "line": 43,
+   "role": "broken_citation",
+   "text": "> [edge: depends_on] -> revenue_use.md#@decision:eastern-comridor-fund"
+  },
+  {
+   "base_line": 81,
+   "contains": [],
+   "file": "traffic_model.md",
+   "line": 81,
+   "role": "isolated_declaration",
+   "text": "**Claim (Gross Revenue Estimate) [@CLM-GROSS-REV]:** At $8 and with the exemption package as proposed, gross charge revenue in the first full year is forecast at $46.2 million, before operating costs and before the cost of discounts."
+  },
+  {
+   "base_line": 33,
+   "contains": [
+    "[-> @evidence:junction-capacity-survey (depends_on)]"
+   ],
+   "file": "policy_summary.md",
+   "line": 33,
+   "role": "edited_line",
+   "text": "- **Decision (Charge Zone Boundary) [@DEC-ZONE]:** The charged zone is the area inside the Inner Ring Road, with the ring road itself left uncharged so that through traffic has a free route around the centre. This also rests on [-> @evidence:junction-capacity-survey (depends_on)], through Boundary Diversion."
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "7d5ecce8b5d6dbaefa08b54c912cc2d4d28281d9e140e0ced724e32cec24082d",
+  "policy_summary.md": "7f727b13819c32824f8f9d7594126c7b30864019d1202b678e216c8bb259fcfd",
+  "revenue_use.md": "4942f93733a96aac118cff7aea709b728fb39118eb8d456d8be9542f9e7bb107",
+  "traffic_model.md": "7ca33112c820626d97d6dbc103235c847752a5e67ca7aad004548abef09d2230"
+ },
+ "variant_id": "congestion-pricing/broken-cross-file-citation+disconnected-node-1",
+ "witness": null
+}

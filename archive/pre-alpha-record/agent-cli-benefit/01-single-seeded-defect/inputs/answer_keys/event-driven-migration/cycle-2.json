@@ -1,0 +1,98 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @DEC-BACKBONE (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It assumes Managed Kafka Backbone holds."
+ },
+ "edits": [
+  {
+   "after": "**Claim (Monolith Throughput Ceiling) [@CLM-CEILING]:** Ledgerline cannot sustain more than about 2,400 order writes per minute before lock contention on the `order_header` table pushes write latency past the 2-second booking timeout used by our customer portal. It assumes Managed Kafka Backbone holds. [-> @DEC-BACKBONE (depends_on)]",
+   "base_lines": [
+    25,
+    25
+   ],
+   "before": "**Claim (Monolith Throughput Ceiling) [@CLM-CEILING]:** Ledgerline cannot sustain more than about 2,400 order writes per minute before lock contention on the `order_header` table pushes write latency past the 2-second booking timeout used by our customer portal.",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    25,
+    25
+   ]
+  }
+ ],
+ "eligible_sites": 1278,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:monolith-throughput-ceiling",
+   "@claim:scale-needs-decoupling",
+   "@decision:managed-kafka-backbone",
+   "@goal:peak-season-scale",
+   "@requirement:status-propagation-latency"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "event-driven-migration",
+  "seed": 2
+ },
+ "nodes": [
+  "@claim:monolith-throughput-ceiling",
+  "@decision:managed-kafka-backbone",
+  "@requirement:status-propagation-latency",
+  "@goal:peak-season-scale",
+  "@claim:scale-needs-decoupling"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 25,
+   "contains": [
+    "[-> @DEC-BACKBONE (depends_on)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 25,
+   "role": "edited_line",
+   "text": "**Claim (Monolith Throughput Ceiling) [@CLM-CEILING]:** Ledgerline cannot sustain more than about 2,400 order writes per minute before lock contention on the `order_header` table pushes write latency past the 2-second booking timeout used by our customer portal. It assumes Managed Kafka Backbone holds. [-> @DEC-BACKBONE (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "0b462157d6a99afaa36085b97f6034964f834dd960cfbe73ed2fdf6b036edb9a"
+ },
+ "variant_id": "event-driven-migration/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@claim:monolith-throughput-ceiling",
+    "@decision:managed-kafka-backbone",
+    "depends_on"
+   ],
+   [
+    "@decision:managed-kafka-backbone",
+    "@requirement:status-propagation-latency",
+    "implements"
+   ],
+   [
+    "@requirement:status-propagation-latency",
+    "@goal:peak-season-scale",
+    "supports"
+   ],
+   [
+    "@goal:peak-season-scale",
+    "@claim:scale-needs-decoupling",
+    "supported_by"
+   ],
+   [
+    "@claim:scale-needs-decoupling",
+    "@claim:monolith-throughput-ceiling",
+    "depends_on"
+   ]
+  ]
+ }
+}

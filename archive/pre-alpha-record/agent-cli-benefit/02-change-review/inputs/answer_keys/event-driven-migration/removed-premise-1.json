@@ -1,0 +1,79 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    380,
+    381
+   ],
+   "before": "**Evidence (Region Outage Precedent) [@EV-REGION-OUTAGE]:** On 14 March 2026 our primary region had a 52-minute networking event. The managed Kafka cluster stayed up but was unreachable from the booking channels; 17,300 bookings failed and were retried by customers.\n",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    380,
+    379
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    389,
+    389
+   ],
+   "before": "> [edge: supported_by] -> @EV-REGION-OUTAGE",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    387,
+    386
+   ]
+  }
+ ],
+ "eligible_sites": 32,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:region-outage-precedent",
+  "@decision:active-passive-mirroring"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 380,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 380,
+   "role": "removed_declaration",
+   "text": "### Decision"
+  },
+  {
+   "base_line": 389,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 387,
+   "role": "lost_citation",
+   "text": ""
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "5d590a36e5247b8ae87850d392f7e3ab0f0f1d2b6556629670bbaf90a729f806"
+ },
+ "variant_id": "event-driven-migration/removed-premise-1",
+ "witness": {
+  "removed_node": "@evidence:region-outage-precedent"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "base_files": {
+  "urban_heat_thesis_ch4.md": "3f8451b580c0fcfcd8d153ab8ae0fad431d6880cd83bd0251ad7b2f2427fe9e3"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@claim:cool-roof-limited",
+   "@claim:tree-scenario-effect"
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Claim (Combined Non Additive):** S3 reduces afternoon pedestrian air temperature by 1.4 K, only marginally more than S1, because the trees already shade most of the street surfaces the cooler roofs might have influenced.",
+   "base_lines": [
+    261,
+    261
+   ],
+   "before": "**Claim (Combined Non Additive):** S3 reduces afternoon pedestrian air temperature by 1.4 K, only marginally more than S1, because the trees already shade most of the street surfaces the cooler roofs might have influenced. [-> @CLM-TREES (depends_on); @CLM-ROOF (depends_on)]",
+   "file": "urban_heat_thesis_ch4.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    261,
+    261
+   ]
+  }
+ ],
+ "eligible_sites": 24,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@claim:combined-non-additive"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "urban-heat-thesis",
+  "seed": 2
+ },
+ "nodes": [
+  "@claim:combined-non-additive"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 261,
+   "contains": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 261,
+   "role": "isolated_declaration",
+   "text": "**Claim (Combined Non Additive):** S3 reduces afternoon pedestrian air temperature by 1.4 K, only marginally more than S1, because the trees already shade most of the street surfaces the cooler roofs might have influenced."
+  }
+ ],
+ "variant_files": {
+  "urban_heat_thesis_ch4.md": "9e05cbefc11f6ca42ef359f07636d346086fc755cafef631b52b6aeb35e9c1a8"
+ },
+ "variant_id": "urban-heat-thesis/disconnected-node-2",
+ "witness": {
+  "node": "@claim:combined-non-additive"
+ }
+}

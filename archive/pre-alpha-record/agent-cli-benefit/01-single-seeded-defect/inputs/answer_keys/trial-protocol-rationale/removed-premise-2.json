@@ -1,0 +1,79 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    106,
+    106
+   ],
+   "before": "    > [edge: depends_on] -> @REQ-TAT",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    106,
+    105
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    165,
+    165
+   ],
+   "before": "- **Requirement [Non-Functional] (Lab Turnaround) [@REQ-TAT]:** Central laboratory safety results must reach the investigator, where an alert threshold is crossed, within 24 hours of sample receipt.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    164,
+    163
+   ]
+  }
+ ],
+ "eligible_sites": 8,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "trial-protocol-rationale",
+  "seed": 2
+ },
+ "nodes": [
+  "@requirement:lab-turnaround",
+  "@mitigation:masked-central-results"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 165,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 164,
+   "role": "removed_declaration",
+   "text": ""
+  },
+  {
+   "base_line": 106,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 106,
+   "role": "lost_citation",
+   "text": "- **Requirement (Emergency Unblinding):** An investigator must be able to break the blind for a single participant at any time through the IWRS when knowing the treatment is necessary for that participant's care, without unblinding the sponsor study team. Each such event is reported to the sponsor medical monitor within 24 hours. [-> @REQ-SAFETY (satisfies)]"
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "fa3134bdd3c00d8a674609dde7b6628425de9168b5fe7f5c0925cefb16675101"
+ },
+ "variant_id": "trial-protocol-rationale/removed-premise-2",
+ "witness": {
+  "removed_node": "@requirement:lab-turnaround"
+ }
+}

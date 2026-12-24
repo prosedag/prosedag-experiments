@@ -1,0 +1,81 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {
+  "kind": "token",
+  "original_token": "regulatory_review.md#@requirement:recipient-sanctions-screening"
+ },
+ "edits": [
+  {
+   "after": "  > [edge: satisfies] -> regulatory_review.md#@requirement:relipient-sanctions-screening",
+   "base_lines": [
+    43,
+    43
+   ],
+   "before": "  > [edge: satisfies] -> regulatory_review.md#@requirement:recipient-sanctions-screening",
+   "file": "fraud_controls.md",
+   "kind": "break_target",
+   "variant_lines": [
+    43,
+    43
+   ]
+  }
+ ],
+ "eligible_sites": 18,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "fraud_controls.md",
+    "line": 43,
+    "relation": "satisfies",
+    "source": "@mitigation:claim-name-screening",
+    "target": "regulatory_review.md#@requirement:relipient-sanctions-screening"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "broken-cross-file-citation",
+  "document": "transfer-launch",
+  "seed": 2
+ },
+ "nodes": [
+  "@mitigation:claim-name-screening",
+  "@requirement:recipient-sanctions-screening"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 43,
+   "contains": [
+    "regulatory_review.md#@requirement:relipient-sanctions-screening"
+   ],
+   "file": "fraud_controls.md",
+   "line": 43,
+   "role": "broken_citation",
+   "text": "  > [edge: satisfies] -> regulatory_review.md#@requirement:relipient-sanctions-screening"
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "4d5eaa6a8b7a3bd973ed6073e88cd054f2f388b8ee42b6648a5db5983b64a712",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/broken-cross-file-citation-2",
+ "witness": {
+  "broken_token": "regulatory_review.md#@requirement:relipient-sanctions-screening",
+  "file": "fraud_controls.md",
+  "intended_id": "@requirement:recipient-sanctions-screening",
+  "line": 43
+ }
+}

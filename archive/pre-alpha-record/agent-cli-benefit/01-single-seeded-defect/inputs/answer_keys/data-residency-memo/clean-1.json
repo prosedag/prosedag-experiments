@@ -1,0 +1,28 @@
+{
+ "base_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "clean",
+  "document": "data-residency-memo",
+  "seed": 1
+ },
+ "nodes": [],
+ "schema_version": 1,
+ "sites": [],
+ "variant_files": {
+  "data_residency_memo.md": "d80263a17d2b3b25c3e4447955396f9396dc7fee3724deab9343b077ec6c082b"
+ },
+ "variant_id": "data-residency-memo/clean-1",
+ "witness": null
+}

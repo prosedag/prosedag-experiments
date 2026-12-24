@@ -1,0 +1,118 @@
+{
+ "containment_edges": [
+  [
+   "@decision:distributed-redis-cluster-with-read-replicas",
+   "@decision:dual-write-phase"
+  ],
+  [
+   "@decision:distributed-redis-cluster-with-read-replicas",
+   "@invariant:token-structure"
+  ]
+ ],
+ "document": "adr",
+ "edges": [
+  [
+   "@decision:distributed-redis-cluster-with-read-replicas",
+   "@decision:dual-write-phase"
+  ],
+  [
+   "@decision:distributed-redis-cluster-with-read-replicas",
+   "@invariant:token-structure"
+  ],
+  [
+   "@decision:distributed-redis-cluster-with-read-replicas",
+   "@requirement:global-availability"
+  ],
+  [
+   "@decision:dual-write-phase",
+   "@requirement:zero-downtime-rollover"
+  ],
+  [
+   "@mitigation:connection-pooling",
+   "@risk:connection-saturation"
+  ],
+  [
+   "@mitigation:read-your-writes-routing",
+   "@risk:replication-lag"
+  ],
+  [
+   "@scope:authentication-boundary",
+   "@decision:distributed-redis-cluster-with-read-replicas"
+  ]
+ ],
+ "nodes": {
+  "@decision:distributed-redis-cluster-with-read-replicas": {
+   "aliases": [
+    "@decision:distributed-redis-cluster-with"
+   ],
+   "file": "adr.md",
+   "line": 29,
+   "topic": "Distributed Redis Cluster with Read-Replicas",
+   "type": "Decision"
+  },
+  "@decision:dual-write-phase": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 33,
+   "topic": "dual-write phase",
+   "type": "Decision"
+  },
+  "@invariant:token-structure": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 36,
+   "topic": "token structure",
+   "type": "Invariant"
+  },
+  "@mitigation:connection-pooling": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 52,
+   "topic": "connection pooling",
+   "type": "Mitigation"
+  },
+  "@mitigation:read-your-writes-routing": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 46,
+   "topic": "read-your-writes routing",
+   "type": "Mitigation"
+  },
+  "@requirement:global-availability": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 17,
+   "topic": "Global availability",
+   "type": "Requirement"
+  },
+  "@requirement:zero-downtime-rollover": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 20,
+   "topic": "Zero-downtime rollover",
+   "type": "Requirement"
+  },
+  "@risk:connection-saturation": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 49,
+   "topic": "connection saturation",
+   "type": "Risk"
+  },
+  "@risk:replication-lag": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 43,
+   "topic": "replication lag",
+   "type": "Risk"
+  },
+  "@scope:authentication-boundary": {
+   "aliases": [],
+   "file": "adr.md",
+   "line": 23,
+   "topic": "authentication boundary",
+   "type": "Scope"
+  }
+ },
+ "schema_version": 3
+}

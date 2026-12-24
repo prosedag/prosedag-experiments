@@ -1,0 +1,88 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (WP4 Library and Uptake) [@WP4]:** WP4 publishes the calibration library and the adviser protocol, and trains advisers through the cooperative and the national agronomists' association (D4.1 to D4.3, month 36). [-> @WP2 (depends_on); @DEC-OPEN (depends_on); @AIM-3 (implements)]",
+   "base_lines": [
+    157,
+    159
+   ],
+   "before": "**Decision (WP3 Stock Change Design) [@WP3]:** WP3 uses the validated error structure from WP2 and the measured spatial variance from WP1 to simulate stock-change detection and derive sampling rules per field type (D3.1, month 33). [-> @WP2 (depends_on); @AIM-2 (implements)]\n\n**Decision (WP4 Library and Uptake) [@WP4]:** WP4 publishes the calibration library and the adviser protocol, and trains advisers through the cooperative and the national agronomists' association (D4.1 to D4.3, month 36). [-> @WP2 (depends_on); @WP3 (depends_on); @DEC-OPEN (depends_on); @AIM-3 (implements)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_block+remove_citation",
+   "variant_lines": [
+    157,
+    157
+   ]
+  },
+  {
+   "after": "- **Mitigation (Negative Result Value):** A well-powered negative result is itself what the scheme needs to know; WP3 would then derive sampling rules for a hybrid design that uses spectra only to stratify laboratory sampling, and the result would be published regardless. [-> @risk:accuracy-below-target (mitigates)]",
+   "base_lines": [
+    183,
+    183
+   ],
+   "before": "- **Mitigation (Negative Result Value):** A well-powered negative result is itself what the scheme needs to know; WP3 would then derive sampling rules for a hybrid design that uses spectra only to stratify laboratory sampling, and the result would be published regardless. [-> @risk:accuracy-below-target (mitigates); @WP3 (depends_on)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    181,
+    181
+   ]
+  }
+ ],
+ "eligible_sites": 11,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "soil-carbon-grant",
+  "seed": 2
+ },
+ "nodes": [
+  "@decision:wp3-stock-change-design",
+  "@decision:wp4-library-and-uptake",
+  "@mitigation:negative-result-value"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 157,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 157,
+   "role": "removed_declaration",
+   "text": "**Decision (WP4 Library and Uptake) [@WP4]:** WP4 publishes the calibration library and the adviser protocol, and trains advisers through the cooperative and the national agronomists' association (D4.1 to D4.3, month 36). [-> @WP2 (depends_on); @DEC-OPEN (depends_on); @AIM-3 (implements)]"
+  },
+  {
+   "base_line": 159,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 157,
+   "role": "lost_citation",
+   "text": "**Decision (WP4 Library and Uptake) [@WP4]:** WP4 publishes the calibration library and the adviser protocol, and trains advisers through the cooperative and the national agronomists' association (D4.1 to D4.3, month 36). [-> @WP2 (depends_on); @DEC-OPEN (depends_on); @AIM-3 (implements)]"
+  },
+  {
+   "base_line": 183,
+   "contains": [],
+   "file": "soil_carbon_grant.md",
+   "line": 181,
+   "role": "lost_citation",
+   "text": "- **Mitigation (Negative Result Value):** A well-powered negative result is itself what the scheme needs to know; WP3 would then derive sampling rules for a hybrid design that uses spectra only to stratify laboratory sampling, and the result would be published regardless. [-> @risk:accuracy-below-target (mitigates)]"
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "77e902ec9af090d2ce3b3b52b128468a3980305f3f517489955fb91962abb052"
+ },
+ "variant_id": "soil-carbon-grant/removed-premise-2",
+ "witness": {
+  "removed_node": "@decision:wp3-stock-change-design"
+ }
+}

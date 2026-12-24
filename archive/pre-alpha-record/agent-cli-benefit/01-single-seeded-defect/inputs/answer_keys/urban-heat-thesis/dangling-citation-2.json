@@ -1,0 +1,78 @@
+{
+ "base_files": {
+  "urban_heat_thesis_ch4.md": "3f8451b580c0fcfcd8d153ab8ae0fad431d6880cd83bd0251ad7b2f2427fe9e3"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    69,
+    69
+   ],
+   "before": "- **Argument (Cooling Rate Mechanism) [@ARG-COOL]:** Because the daytime UHI is small, almost all of the nocturnal contrast must be generated after sunset; a halving of the early cooling rate is sufficient to produce the observed 3–4 K difference within three hours. [-> @CLM-DAY (depends_on)]",
+   "file": "urban_heat_thesis_ch4.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    69,
+    68
+   ]
+  }
+ ],
+ "eligible_sites": 26,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "urban_heat_thesis_ch4.md",
+    "line": 207,
+    "relation": "depends_on",
+    "source": "@argument:geometry-over-material",
+    "target": "@ARG-COOL"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "urban-heat-thesis",
+  "seed": 2
+ },
+ "nodes": [
+  "@argument:cooling-rate-mechanism",
+  "@argument:geometry-over-material"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 69,
+   "contains": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 69,
+   "role": "removed_declaration",
+   "text": ""
+  },
+  {
+   "base_line": 208,
+   "contains": [
+    "@ARG-COOL"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 207,
+   "role": "dangling_citation",
+   "text": "**Argument (Geometry Over Material) [@ARG-GEOM]:** The nocturnal UHI in Varnholm is primarily a matter of street geometry. Narrow, deep canyons reduce longwave loss to the sky and store heat in walls, which explains why the urban stations cool slowly after sunset and why sky-view factor dominates the statistical model. Vegetation acts as a secondary moderator, through shading during the day and evapotranspiration, rather than as the primary control. [-> @CLM-SVF (depends_on); @CLM-GREEN (depends_on); @ARG-COOL (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "urban_heat_thesis_ch4.md": "0b6474b4cf3cf805478259604e4642ff6d8dc7bdfc0df5c5bcc4e5f7dd87500f"
+ },
+ "variant_id": "urban-heat-thesis/dangling-citation-2",
+ "witness": {
+  "removed_id": "@argument:cooling-rate-mechanism",
+  "targets_as_cited": [
+   "@ARG-COOL"
+  ]
+ }
+}

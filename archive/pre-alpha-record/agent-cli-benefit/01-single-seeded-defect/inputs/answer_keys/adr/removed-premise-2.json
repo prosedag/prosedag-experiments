@@ -1,0 +1,81 @@
+{
+ "base_files": {
+  "adr.md": "a03f527957baa441de8968ed190649d2e8c9c4cfd3fd02a1cebf60103aa087e1",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    17,
+    19
+   ],
+   "before": "- **Requirement [Formal] (Global availability):** Session retrieval P99 latency must\n  remain below 15ms globally across US-East and EU-West regions.\n",
+   "file": "adr.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    17,
+    16
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    31,
+    31
+   ],
+   "before": "[→ @requirement:global-availability (constrains)]",
+   "file": "adr.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    28,
+    27
+   ]
+  }
+ ],
+ "eligible_sites": 2,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "adr",
+  "seed": 2
+ },
+ "nodes": [
+  "@requirement:global-availability",
+  "@decision:distributed-redis-cluster-with-read-replicas"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 17,
+   "contains": [],
+   "file": "adr.md",
+   "line": 17,
+   "role": "removed_declaration",
+   "text": "- **Requirement [Formal] (Zero-downtime rollover):** Migration must not invalidate"
+  },
+  {
+   "base_line": 31,
+   "contains": [],
+   "file": "adr.md",
+   "line": 28,
+   "role": "lost_citation",
+   "text": ""
+  }
+ ],
+ "variant_files": {
+  "adr.md": "4add40fce05431bcaaaf86c6a9b47495f7539de606f07b0c32deed04913208bf",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "variant_id": "adr/removed-premise-2",
+ "witness": {
+  "removed_node": "@requirement:global-availability"
+ }
+}

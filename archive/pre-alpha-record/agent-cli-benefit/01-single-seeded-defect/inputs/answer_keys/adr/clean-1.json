@@ -1,0 +1,30 @@
+{
+ "base_files": {
+  "adr.md": "a03f527957baa441de8968ed190649d2e8c9c4cfd3fd02a1cebf60103aa087e1",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "clean",
+  "document": "adr",
+  "seed": 1
+ },
+ "nodes": [],
+ "schema_version": 1,
+ "sites": [],
+ "variant_files": {
+  "adr.md": "a03f527957baa441de8968ed190649d2e8c9c4cfd3fd02a1cebf60103aa087e1",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "variant_id": "adr/clean-1",
+ "witness": null
+}

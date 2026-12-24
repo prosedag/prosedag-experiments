@@ -1,0 +1,98 @@
+{
+ "base_files": {
+  "argument.md": "f50a28885396d81ece5ed030e6c557556287d2599c1bb223650deff97ca218e1",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    70,
+    74
+   ],
+   "before": "**Sub-question [Derivable] (Driver independence) [@OQ-S.2]:** Is the secondary driver in §1\nlogically independent of the primary driver, or does it follow from it? If the\nsecondary driver is redundant, §2 Requirement (joint closure condition) reduces to\na single-driver condition and §3 Closure simplifies accordingly.\n",
+   "file": "argument.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    70,
+    69
+   ]
+  }
+ ],
+ "eligible_sites": 2,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "argument.md",
+    "line": 16,
+    "relation": "challenged-by",
+    "source": "@argument:primary-driver",
+    "target": "@OQ-S.2"
+   },
+   {
+    "file": "argument.md",
+    "line": 56,
+    "relation": "challenged-by",
+    "source": "@claim:central-thesis",
+    "target": "@OQ-S.2"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "argument",
+  "seed": 2
+ },
+ "nodes": [
+  "@sub-question:driver-independence",
+  "@argument:primary-driver",
+  "@claim:central-thesis"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 70,
+   "contains": [],
+   "file": "argument.md",
+   "line": 70,
+   "role": "removed_declaration",
+   "text": "> *Are the two drivers independent, or is one derivable from the other?*"
+  },
+  {
+   "base_line": 16,
+   "contains": [
+    "@OQ-S.2"
+   ],
+   "file": "argument.md",
+   "line": 16,
+   "role": "dangling_citation",
+   "text": "  All downstream nodes either qualify, challenge, or close this claim. [→ @OQ-S.2 (challenged-by)]"
+  },
+  {
+   "base_line": 56,
+   "contains": [
+    "@OQ-S.2"
+   ],
+   "file": "argument.md",
+   "line": 56,
+   "role": "dangling_citation",
+   "text": "  open questions are pre-audit conditions for. [→ @OQ-S.1, @OQ-S.2 (challenged-by)]"
+  }
+ ],
+ "variant_files": {
+  "argument.md": "bc95364e1c10a323eff9a4b25b2efa82debb4be09cf6042c8e490ce5cd4f7c12",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "variant_id": "argument/dangling-citation-2",
+ "witness": {
+  "removed_id": "@sub-question:driver-independence",
+  "targets_as_cited": [
+   "@OQ-S.2"
+  ]
+ }
+}

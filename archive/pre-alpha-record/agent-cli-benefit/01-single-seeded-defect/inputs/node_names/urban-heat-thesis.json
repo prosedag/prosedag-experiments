@@ -1,0 +1,1662 @@
+{
+ "containment_edges": [
+  [
+   "@claim:cool-roof-limited",
+   "@argument:roofs-above-canopy"
+  ],
+  [
+   "@claim:daytime-decoupling",
+   "@evidence:overpass-regression"
+  ],
+  [
+   "@claim:delayed-urban-cooling",
+   "@argument:cooling-rate-mechanism"
+  ],
+  [
+   "@claim:delayed-urban-cooling",
+   "@evidence:evening-cooling-rates"
+  ],
+  [
+   "@claim:green-cover-effect",
+   "@evidence:green-cover-coefficients"
+  ],
+  [
+   "@claim:harbour-late-summer-warming",
+   "@sub-question:harbour-heat-seasonality"
+  ],
+  [
+   "@claim:heatwave-amplification",
+   "@scope:one-heatwave-only"
+  ],
+  [
+   "@claim:intra-urban-gradient",
+   "@evidence:district-ranking"
+  ],
+  [
+   "@claim:material-swap-experiment",
+   "@evidence:sensitivity-run-output"
+  ],
+  [
+   "@claim:model-reproduces-pattern",
+   "@evidence:model-validation-statistics"
+  ],
+  [
+   "@claim:model-reproduces-pattern",
+   "@scope:three-day-simulation"
+  ],
+  [
+   "@claim:night-coupling-better",
+   "@evidence:ecostress-night-passes"
+  ],
+  [
+   "@claim:nocturnal-uhi-magnitude",
+   "@evidence:heatwave-night-peak"
+  ],
+  [
+   "@claim:nocturnal-uhi-magnitude",
+   "@evidence:summer-night-means"
+  ],
+  [
+   "@claim:sky-view-dominance",
+   "@evidence:mixed-model-results"
+  ],
+  [
+   "@claim:strong-daytime-suhi",
+   "@evidence:landsat-composite"
+  ],
+  [
+   "@claim:tree-scenario-effect",
+   "@evidence:scenario-s1-output"
+  ],
+  [
+   "@claim:weak-daytime-uhi",
+   "@evidence:daytime-station-spread"
+  ],
+  [
+   "@claim:weather-dependence",
+   "@evidence:weather-class-stratification"
+  ],
+  [
+   "@claim:winter-uhi-smaller",
+   "@closure:seasonal-answer"
+  ],
+  [
+   "@decision:reference-profile-forcing",
+   "@constraint:no-urban-profile"
+  ],
+  [
+   "@decision:scenario-design",
+   "@constraint:building-volumes-fixed"
+  ],
+  [
+   "@decision:scenario-design",
+   "@constraint:municipal-plan-setbacks"
+  ],
+  [
+   "@goal:rq1-canopy-uhi-pattern",
+   "@sub-question:nocturnal-peak-timing"
+  ],
+  [
+   "@goal:rq1-canopy-uhi-pattern",
+   "@sub-question:seasonal-contrast"
+  ],
+  [
+   "@goal:rq2-surface-air-coupling",
+   "@sub-question:coupling-metric"
+  ],
+  [
+   "@requirement:trees-before-roofs",
+   "@scope:indoor-benefits-kept"
+  ],
+  [
+   "@risk:domain-transferability",
+   "@scope:s-ndre-kaj-only"
+  ],
+  [
+   "@risk:interpolation-outside-range",
+   "@mitigation:targeted-infill-stations"
+  ],
+  [
+   "@risk:mounting-height-offset",
+   "@mitigation:height-profile-check"
+  ],
+  [
+   "@risk:network-representativeness",
+   "@scope:sampled-settings-only"
+  ],
+  [
+   "@risk:rural-reference-choice",
+   "@mitigation:multi-reference-ensemble"
+  ],
+  [
+   "@risk:two-summer-record",
+   "@mitigation:weather-class-reporting"
+  ]
+ ],
+ "document": "urban-heat-thesis",
+ "edges": [
+  [
+   "@argument:cooling-rate-mechanism",
+   "@claim:weak-daytime-uhi"
+  ],
+  [
+   "@argument:geometry-over-material",
+   "@argument:cooling-rate-mechanism"
+  ],
+  [
+   "@argument:geometry-over-material",
+   "@claim:green-cover-effect"
+  ],
+  [
+   "@argument:geometry-over-material",
+   "@claim:sky-view-dominance"
+  ],
+  [
+   "@argument:geometry-reinforces-mismatch",
+   "@risk:viewing-geometry"
+  ],
+  [
+   "@argument:integrated-heat-account",
+   "@argument:geometry-over-material"
+  ],
+  [
+   "@argument:integrated-heat-account",
+   "@argument:surface-air-mismatch"
+  ],
+  [
+   "@argument:integrated-heat-account",
+   "@claim:material-swap-experiment"
+  ],
+  [
+   "@argument:integrated-heat-account",
+   "@claim:weather-dependence"
+  ],
+  [
+   "@argument:integrated-heat-account",
+   "@claim:within-city-dominance"
+  ],
+  [
+   "@argument:roofs-above-canopy",
+   "@argument:surface-air-mismatch"
+  ],
+  [
+   "@argument:surface-air-mismatch",
+   "@claim:daytime-decoupling"
+  ],
+  [
+   "@argument:surface-air-mismatch",
+   "@claim:night-coupling-better"
+  ],
+  [
+   "@argument:surface-air-mismatch",
+   "@claim:nocturnal-uhi-magnitude"
+  ],
+  [
+   "@argument:surface-air-mismatch",
+   "@claim:strong-daytime-suhi"
+  ],
+  [
+   "@argument:surface-air-mismatch",
+   "@claim:weak-daytime-uhi"
+  ],
+  [
+   "@claim:combined-non-additive",
+   "@claim:cool-roof-limited"
+  ],
+  [
+   "@claim:combined-non-additive",
+   "@claim:tree-scenario-effect"
+  ],
+  [
+   "@claim:cool-roof-limited",
+   "@argument:roofs-above-canopy"
+  ],
+  [
+   "@claim:cool-roof-limited",
+   "@decision:scenario-design"
+  ],
+  [
+   "@claim:daytime-decoupling",
+   "@closure:metric-choice"
+  ],
+  [
+   "@claim:daytime-decoupling",
+   "@evidence:overpass-regression"
+  ],
+  [
+   "@claim:delayed-urban-cooling",
+   "@argument:cooling-rate-mechanism"
+  ],
+  [
+   "@claim:delayed-urban-cooling",
+   "@evidence:evening-cooling-rates"
+  ],
+  [
+   "@claim:green-cover-effect",
+   "@evidence:green-cover-coefficients"
+  ],
+  [
+   "@claim:harbour-late-summer-warming",
+   "@sub-question:harbour-heat-seasonality"
+  ],
+  [
+   "@claim:heatwave-amplification",
+   "@claim:weather-dependence"
+  ],
+  [
+   "@claim:heatwave-amplification",
+   "@scope:one-heatwave-only"
+  ],
+  [
+   "@claim:hotspot-misranking",
+   "@argument:surface-air-mismatch"
+  ],
+  [
+   "@claim:hotspot-misranking",
+   "@claim:intra-urban-gradient"
+  ],
+  [
+   "@claim:intra-urban-gradient",
+   "@evidence:district-ranking"
+  ],
+  [
+   "@claim:material-swap-experiment",
+   "@argument:geometry-over-material"
+  ],
+  [
+   "@claim:material-swap-experiment",
+   "@evidence:sensitivity-run-output"
+  ],
+  [
+   "@claim:model-reproduces-pattern",
+   "@decision:reference-profile-forcing"
+  ],
+  [
+   "@claim:model-reproduces-pattern",
+   "@evidence:model-validation-statistics"
+  ],
+  [
+   "@claim:model-reproduces-pattern",
+   "@scope:three-day-simulation"
+  ],
+  [
+   "@claim:night-coupling-better",
+   "@closure:metric-choice"
+  ],
+  [
+   "@claim:night-coupling-better",
+   "@evidence:ecostress-night-passes"
+  ],
+  [
+   "@claim:night-is-priority",
+   "@argument:integrated-heat-account"
+  ],
+  [
+   "@claim:night-is-priority",
+   "@claim:heatwave-amplification"
+  ],
+  [
+   "@claim:nocturnal-uhi-magnitude",
+   "@evidence:heatwave-night-peak"
+  ],
+  [
+   "@claim:nocturnal-uhi-magnitude",
+   "@evidence:summer-night-means"
+  ],
+  [
+   "@claim:sky-view-dominance",
+   "@evidence:mixed-model-results"
+  ],
+  [
+   "@claim:strong-daytime-suhi",
+   "@constraint:landsat-overpass-time"
+  ],
+  [
+   "@claim:strong-daytime-suhi",
+   "@evidence:landsat-composite"
+  ],
+  [
+   "@claim:tree-scenario-effect",
+   "@decision:scenario-design"
+  ],
+  [
+   "@claim:tree-scenario-effect",
+   "@evidence:scenario-s1-output"
+  ],
+  [
+   "@claim:weak-daytime-uhi",
+   "@evidence:daytime-station-spread"
+  ],
+  [
+   "@claim:weather-dependence",
+   "@evidence:weather-class-stratification"
+  ],
+  [
+   "@claim:winter-uhi-smaller",
+   "@closure:seasonal-answer"
+  ],
+  [
+   "@claim:within-city-dominance",
+   "@claim:intra-urban-gradient"
+  ],
+  [
+   "@claim:within-city-dominance",
+   "@claim:nocturnal-uhi-magnitude"
+  ],
+  [
+   "@claim:within-city-dominance",
+   "@mitigation:multi-reference-ensemble"
+  ],
+  [
+   "@closure:metric-choice",
+   "@sub-question:coupling-metric"
+  ],
+  [
+   "@closure:peak-timing-answer",
+   "@claim:delayed-urban-cooling"
+  ],
+  [
+   "@closure:peak-timing-answer",
+   "@sub-question:nocturnal-peak-timing"
+  ],
+  [
+   "@closure:rq1-answer",
+   "@claim:heatwave-amplification"
+  ],
+  [
+   "@closure:rq1-answer",
+   "@claim:nocturnal-uhi-magnitude"
+  ],
+  [
+   "@closure:rq1-answer",
+   "@claim:within-city-dominance"
+  ],
+  [
+   "@closure:rq1-answer",
+   "@goal:rq1-canopy-uhi-pattern"
+  ],
+  [
+   "@closure:rq2-answer",
+   "@claim:hotspot-misranking"
+  ],
+  [
+   "@closure:rq2-answer",
+   "@claim:night-coupling-better"
+  ],
+  [
+   "@closure:rq2-answer",
+   "@goal:rq2-surface-air-coupling"
+  ],
+  [
+   "@closure:rq3-answer",
+   "@argument:geometry-over-material"
+  ],
+  [
+   "@closure:rq3-answer",
+   "@goal:rq3-morphology-drivers"
+  ],
+  [
+   "@closure:rq3-answer",
+   "@risk:anthropogenic-heat-alternative"
+  ],
+  [
+   "@closure:rq4-answer",
+   "@claim:cool-roof-limited"
+  ],
+  [
+   "@closure:rq4-answer",
+   "@goal:rq4-mitigation-potential"
+  ],
+  [
+   "@closure:rq4-answer",
+   "@mitigation:canyon-width-rule"
+  ],
+  [
+   "@closure:seasonal-answer",
+   "@sub-question:seasonal-contrast"
+  ],
+  [
+   "@constraint:approved-volumes",
+   "@requirement:sky-view-design-rule"
+  ],
+  [
+   "@decision:reference-profile-forcing",
+   "@constraint:no-urban-profile"
+  ],
+  [
+   "@decision:reference-profile-forcing",
+   "@mitigation:multi-reference-ensemble"
+  ],
+  [
+   "@decision:scenario-design",
+   "@claim:model-reproduces-pattern"
+  ],
+  [
+   "@decision:scenario-design",
+   "@constraint:building-volumes-fixed"
+  ],
+  [
+   "@decision:scenario-design",
+   "@constraint:municipal-plan-setbacks"
+  ],
+  [
+   "@decision:scenario-design",
+   "@scope:three-day-simulation"
+  ],
+  [
+   "@evidence:district-ranking",
+   "@evidence:summer-night-means"
+  ],
+  [
+   "@evidence:green-cover-coefficients",
+   "@evidence:mixed-model-results"
+  ],
+  [
+   "@evidence:model-validation-statistics",
+   "@invariant:calibration-traceability"
+  ],
+  [
+   "@evidence:narrow-canyon-warming",
+   "@risk:nocturnal-canopy-trapping"
+  ],
+  [
+   "@evidence:sensitivity-run-output",
+   "@claim:model-reproduces-pattern"
+  ],
+  [
+   "@evidence:summer-heat-inventory",
+   "@claim:model-reproduces-pattern"
+  ],
+  [
+   "@evidence:summer-heat-inventory",
+   "@risk:anthropogenic-heat-alternative"
+  ],
+  [
+   "@evidence:traffic-night-profile",
+   "@risk:anthropogenic-heat-alternative"
+  ],
+  [
+   "@goal:rq1-canopy-uhi-pattern",
+   "@sub-question:nocturnal-peak-timing"
+  ],
+  [
+   "@goal:rq1-canopy-uhi-pattern",
+   "@sub-question:seasonal-contrast"
+  ],
+  [
+   "@goal:rq2-surface-air-coupling",
+   "@sub-question:coupling-metric"
+  ],
+  [
+   "@mitigation:bootstrap-intervals",
+   "@risk:small-night-sample"
+  ],
+  [
+   "@mitigation:canyon-width-rule",
+   "@risk:nocturnal-canopy-trapping"
+  ],
+  [
+   "@mitigation:climate-zone-weighting",
+   "@risk:network-representativeness"
+  ],
+  [
+   "@mitigation:collocated-reference-test",
+   "@risk:radiation-shield-bias"
+  ],
+  [
+   "@mitigation:district-specific-guidance",
+   "@risk:citywide-rule-overreach"
+  ],
+  [
+   "@mitigation:emissivity-sensitivity",
+   "@risk:emissivity-error"
+  ],
+  [
+   "@mitigation:hierarchical-partitioning",
+   "@risk:predictor-collinearity"
+  ],
+  [
+   "@mitigation:night-emphasis",
+   "@risk:afternoon-overestimate"
+  ],
+  [
+   "@mitigation:targeted-infill-stations",
+   "@mitigation:climate-zone-weighting"
+  ],
+  [
+   "@mitigation:weather-class-reporting",
+   "@claim:weather-dependence"
+  ],
+  [
+   "@requirement:air-temperature-heat-map",
+   "@claim:hotspot-misranking"
+  ],
+  [
+   "@requirement:air-temperature-heat-map",
+   "@claim:night-is-priority"
+  ],
+  [
+   "@requirement:air-temperature-heat-map",
+   "@claim:sky-view-dominance"
+  ],
+  [
+   "@requirement:network-continuation",
+   "@invariant:calibration-traceability"
+  ],
+  [
+   "@requirement:network-continuation",
+   "@requirement:air-temperature-heat-map"
+  ],
+  [
+   "@requirement:network-continuation",
+   "@scope:campaign-period"
+  ],
+  [
+   "@requirement:sky-view-design-rule",
+   "@argument:geometry-over-material"
+  ],
+  [
+   "@requirement:sky-view-design-rule",
+   "@claim:material-swap-experiment"
+  ],
+  [
+   "@requirement:trees-before-roofs",
+   "@claim:cool-roof-limited"
+  ],
+  [
+   "@requirement:trees-before-roofs",
+   "@claim:tree-scenario-effect"
+  ],
+  [
+   "@requirement:trees-before-roofs",
+   "@constraint:municipal-plan-setbacks"
+  ],
+  [
+   "@requirement:trees-before-roofs",
+   "@mitigation:canyon-width-rule"
+  ],
+  [
+   "@requirement:trees-before-roofs",
+   "@scope:indoor-benefits-kept"
+  ],
+  [
+   "@risk:afternoon-overestimate",
+   "@claim:model-reproduces-pattern"
+  ],
+  [
+   "@risk:anthropogenic-heat-alternative",
+   "@argument:geometry-over-material"
+  ],
+  [
+   "@risk:citywide-rule-overreach",
+   "@requirement:sky-view-design-rule"
+  ],
+  [
+   "@risk:citywide-rule-overreach",
+   "@risk:domain-transferability"
+  ],
+  [
+   "@risk:domain-transferability",
+   "@claim:tree-scenario-effect"
+  ],
+  [
+   "@risk:domain-transferability",
+   "@scope:s-ndre-kaj-only"
+  ],
+  [
+   "@risk:emissivity-error",
+   "@argument:surface-air-mismatch"
+  ],
+  [
+   "@risk:interpolation-outside-range",
+   "@mitigation:targeted-infill-stations"
+  ],
+  [
+   "@risk:interpolation-outside-range",
+   "@requirement:air-temperature-heat-map"
+  ],
+  [
+   "@risk:interpolation-outside-range",
+   "@scope:sampled-settings-only"
+  ],
+  [
+   "@risk:mounting-height-offset",
+   "@claim:nocturnal-uhi-magnitude"
+  ],
+  [
+   "@risk:mounting-height-offset",
+   "@constraint:sensor-mounting-height"
+  ],
+  [
+   "@risk:mounting-height-offset",
+   "@mitigation:height-profile-check"
+  ],
+  [
+   "@risk:network-representativeness",
+   "@claim:green-cover-effect"
+  ],
+  [
+   "@risk:network-representativeness",
+   "@claim:sky-view-dominance"
+  ],
+  [
+   "@risk:network-representativeness",
+   "@scope:sampled-settings-only"
+  ],
+  [
+   "@risk:nocturnal-canopy-trapping",
+   "@argument:geometry-over-material"
+  ],
+  [
+   "@risk:nocturnal-canopy-trapping",
+   "@claim:tree-scenario-effect"
+  ],
+  [
+   "@risk:predictor-collinearity",
+   "@claim:sky-view-dominance"
+  ],
+  [
+   "@risk:radiation-shield-bias",
+   "@claim:nocturnal-uhi-magnitude"
+  ],
+  [
+   "@risk:rural-reference-choice",
+   "@claim:nocturnal-uhi-magnitude"
+  ],
+  [
+   "@risk:rural-reference-choice",
+   "@mitigation:multi-reference-ensemble"
+  ],
+  [
+   "@risk:small-night-sample",
+   "@claim:night-coupling-better"
+  ],
+  [
+   "@risk:two-summer-record",
+   "@claim:nocturnal-uhi-magnitude"
+  ],
+  [
+   "@risk:two-summer-record",
+   "@mitigation:weather-class-reporting"
+  ],
+  [
+   "@risk:two-summer-record",
+   "@scope:campaign-period"
+  ],
+  [
+   "@risk:viewing-geometry",
+   "@argument:surface-air-mismatch"
+  ],
+  [
+   "@scope:air-temperature-only",
+   "@claim:cool-roof-limited"
+  ],
+  [
+   "@scope:exposure-not-risk",
+   "@claim:night-is-priority"
+  ],
+  [
+   "@scope:indoor-benefits-kept",
+   "@scope:air-temperature-only"
+  ],
+  [
+   "@scope:one-heatwave-only",
+   "@scope:campaign-period"
+  ],
+  [
+   "@scope:single-city-case",
+   "@argument:integrated-heat-account"
+  ],
+  [
+   "@scope:two-satellite-platforms",
+   "@argument:surface-air-mismatch"
+  ],
+  [
+   "@sub-question:heat-equity-framing",
+   "@requirement:air-temperature-heat-map"
+  ],
+  [
+   "@sub-question:indoor-night-heat",
+   "@claim:night-is-priority"
+  ],
+  [
+   "@sub-question:night-satellite-proxy",
+   "@claim:night-coupling-better"
+  ],
+  [
+   "@sub-question:night-satellite-proxy",
+   "@claim:sky-view-dominance"
+  ],
+  [
+   "@sub-question:species-for-narrow-streets",
+   "@mitigation:canyon-width-rule"
+  ],
+  [
+   "@sub-question:winter-waste-heat",
+   "@sub-question:seasonal-contrast"
+  ]
+ ],
+ "nodes": {
+  "@argument:cooling-rate-mechanism": {
+   "aliases": [
+    "@ARG-COOL"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 69,
+   "topic": "Cooling Rate Mechanism",
+   "type": "Argument"
+  },
+  "@argument:geometry-over-material": {
+   "aliases": [
+    "@ARG-GEOM"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 208,
+   "topic": "Geometry Over Material",
+   "type": "Argument"
+  },
+  "@argument:geometry-reinforces-mismatch": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 163,
+   "topic": "Geometry Reinforces Mismatch",
+   "type": "Argument"
+  },
+  "@argument:integrated-heat-account": {
+   "aliases": [
+    "@ARG-INTEGRATED"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 280,
+   "topic": "Integrated Heat Account",
+   "type": "Argument"
+  },
+  "@argument:roofs-above-canopy": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 259,
+   "topic": "Roofs Above Canopy",
+   "type": "Argument"
+  },
+  "@argument:surface-air-mismatch": {
+   "aliases": [
+    "@ARG-MISMATCH"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 141,
+   "topic": "Surface Air Mismatch",
+   "type": "Argument"
+  },
+  "@claim:combined-non-additive": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 261,
+   "topic": "Combined Non Additive",
+   "type": "Claim"
+  },
+  "@claim:cool-roof-limited": {
+   "aliases": [
+    "@CLM-ROOF"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 257,
+   "topic": "Cool Roof Limited",
+   "type": "Claim"
+  },
+  "@claim:daytime-decoupling": {
+   "aliases": [
+    "@CLM-DECOUPLE"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 129,
+   "topic": "Daytime Decoupling",
+   "type": "Claim"
+  },
+  "@claim:delayed-urban-cooling": {
+   "aliases": [
+    "@CLM-COOL"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 66,
+   "topic": "Delayed Urban Cooling",
+   "type": "Claim"
+  },
+  "@claim:green-cover-effect": {
+   "aliases": [
+    "@CLM-GREEN"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 177,
+   "topic": "Green Cover Effect",
+   "type": "Claim"
+  },
+  "@claim:harbour-late-summer-warming": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 191,
+   "topic": "Harbour Late Summer Warming",
+   "type": "Claim"
+  },
+  "@claim:heatwave-amplification": {
+   "aliases": [
+    "@CLM-HEATWAVE"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 93,
+   "topic": "Heatwave Amplification",
+   "type": "Claim"
+  },
+  "@claim:hotspot-misranking": {
+   "aliases": [
+    "@CLM-MISRANK"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 149,
+   "topic": "Hotspot Misranking",
+   "type": "Claim"
+  },
+  "@claim:intra-urban-gradient": {
+   "aliases": [
+    "@CLM-SPATIAL"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 103,
+   "topic": "Intra Urban Gradient",
+   "type": "Claim"
+  },
+  "@claim:material-swap-experiment": {
+   "aliases": [
+    "@CLM-SWAP"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 227,
+   "topic": "Material Swap Experiment",
+   "type": "Claim"
+  },
+  "@claim:model-reproduces-pattern": {
+   "aliases": [
+    "@CLM-MODEL"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 218,
+   "topic": "Model Reproduces Pattern",
+   "type": "Claim"
+  },
+  "@claim:night-coupling-better": {
+   "aliases": [
+    "@CLM-NIGHTCOUPLE"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 133,
+   "topic": "Night Coupling Better",
+   "type": "Claim"
+  },
+  "@claim:night-is-priority": {
+   "aliases": [
+    "@CLM-PRIORITY"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 288,
+   "topic": "Night Is Priority",
+   "type": "Claim"
+  },
+  "@claim:nocturnal-uhi-magnitude": {
+   "aliases": [
+    "@CLM-NOCT"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 42,
+   "topic": "Nocturnal UHI Magnitude",
+   "type": "Claim"
+  },
+  "@claim:sky-view-dominance": {
+   "aliases": [
+    "@CLM-SVF"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 173,
+   "topic": "Sky View Dominance",
+   "type": "Claim"
+  },
+  "@claim:strong-daytime-suhi": {
+   "aliases": [
+    "@CLM-SUHI"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 119,
+   "topic": "Strong Daytime SUHI",
+   "type": "Claim"
+  },
+  "@claim:tree-scenario-effect": {
+   "aliases": [
+    "@CLM-TREES"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 253,
+   "topic": "Tree Scenario Effect",
+   "type": "Claim"
+  },
+  "@claim:weak-daytime-uhi": {
+   "aliases": [
+    "@CLM-DAY"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 60,
+   "topic": "Weak Daytime UHI",
+   "type": "Claim"
+  },
+  "@claim:weather-dependence": {
+   "aliases": [
+    "@CLM-WX"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 87,
+   "topic": "Weather Dependence",
+   "type": "Claim"
+  },
+  "@claim:winter-uhi-smaller": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 97,
+   "topic": "Winter UHI Smaller",
+   "type": "Claim"
+  },
+  "@claim:within-city-dominance": {
+   "aliases": [
+    "@CLM-INTRA"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 107,
+   "topic": "Within City Dominance",
+   "type": "Claim"
+  },
+  "@closure:metric-choice": {
+   "aliases": [
+    "@CLO-METRIC"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 127,
+   "topic": "Metric Choice",
+   "type": "Closure"
+  },
+  "@closure:peak-timing-answer": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 83,
+   "topic": "Peak Timing Answer",
+   "type": "Closure"
+  },
+  "@closure:rq1-answer": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 292,
+   "topic": "RQ1 Answer",
+   "type": "Closure"
+  },
+  "@closure:rq2-answer": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 294,
+   "topic": "RQ2 Answer",
+   "type": "Closure"
+  },
+  "@closure:rq3-answer": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 296,
+   "topic": "RQ3 Answer",
+   "type": "Closure"
+  },
+  "@closure:rq4-answer": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 298,
+   "topic": "RQ4 Answer",
+   "type": "Closure"
+  },
+  "@closure:seasonal-answer": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 99,
+   "topic": "Seasonal Answer",
+   "type": "Closure"
+  },
+  "@constraint:approved-volumes": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 320,
+   "topic": "Approved Volumes",
+   "type": "Constraint"
+  },
+  "@constraint:building-volumes-fixed": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 249,
+   "topic": "Building Volumes Fixed",
+   "type": "Constraint"
+  },
+  "@constraint:landsat-overpass-time": {
+   "aliases": [
+    "@CON-OVERPASS"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 28,
+   "topic": "Landsat Overpass Time",
+   "type": "Constraint"
+  },
+  "@constraint:municipal-plan-setbacks": {
+   "aliases": [
+    "@CON-SETBACK"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 248,
+   "topic": "Municipal Plan Setbacks",
+   "type": "Constraint"
+  },
+  "@constraint:no-urban-profile": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 216,
+   "topic": "No Urban Profile",
+   "type": "Constraint"
+  },
+  "@constraint:sensor-mounting-height": {
+   "aliases": [
+    "@CON-HEIGHT"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 32,
+   "topic": "Sensor Mounting Height",
+   "type": "Constraint"
+  },
+  "@decision:reference-profile-forcing": {
+   "aliases": [
+    "@DEC-FORCING"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 214,
+   "topic": "Reference Profile Forcing",
+   "type": "Decision"
+  },
+  "@decision:scenario-design": {
+   "aliases": [
+    "@DEC-SCEN"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 246,
+   "topic": "Scenario Design",
+   "type": "Decision"
+  },
+  "@evidence:daytime-station-spread": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 62,
+   "topic": "Daytime Station Spread",
+   "type": "Evidence"
+  },
+  "@evidence:district-ranking": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 105,
+   "topic": "District Ranking",
+   "type": "Evidence"
+  },
+  "@evidence:ecostress-night-passes": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 135,
+   "topic": "ECOSTRESS Night Passes",
+   "type": "Evidence"
+  },
+  "@evidence:evening-cooling-rates": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 68,
+   "topic": "Evening Cooling Rates",
+   "type": "Evidence"
+  },
+  "@evidence:green-cover-coefficients": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 179,
+   "topic": "Green Cover Coefficients",
+   "type": "Evidence"
+  },
+  "@evidence:heatwave-night-peak": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 45,
+   "topic": "Heatwave Night Peak",
+   "type": "Evidence"
+  },
+  "@evidence:landsat-composite": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 121,
+   "topic": "Landsat Composite",
+   "type": "Evidence"
+  },
+  "@evidence:mixed-model-results": {
+   "aliases": [
+    "@EV-MIXED"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 175,
+   "topic": "Mixed Model Results",
+   "type": "Evidence"
+  },
+  "@evidence:model-validation-statistics": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 220,
+   "topic": "Model Validation Statistics",
+   "type": "Evidence"
+  },
+  "@evidence:narrow-canyon-warming": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 267,
+   "topic": "Narrow Canyon Warming",
+   "type": "Evidence"
+  },
+  "@evidence:overpass-regression": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 131,
+   "topic": "Overpass Regression",
+   "type": "Evidence"
+  },
+  "@evidence:scenario-s1-output": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 255,
+   "topic": "Scenario S1 Output",
+   "type": "Evidence"
+  },
+  "@evidence:sensitivity-run-output": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 229,
+   "topic": "Sensitivity Run Output",
+   "type": "Evidence"
+  },
+  "@evidence:summer-heat-inventory": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 240,
+   "topic": "Summer Heat Inventory",
+   "type": "Evidence"
+  },
+  "@evidence:summer-night-means": {
+   "aliases": [
+    "@EV-NIGHTMEANS"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 44,
+   "topic": "Summer Night Means",
+   "type": "Evidence"
+  },
+  "@evidence:traffic-night-profile": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 239,
+   "topic": "Traffic Night Profile",
+   "type": "Evidence"
+  },
+  "@evidence:weather-class-stratification": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 89,
+   "topic": "Weather Class Stratification",
+   "type": "Evidence"
+  },
+  "@goal:rq1-canopy-uhi-pattern": {
+   "aliases": [
+    "@RQ1"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 11,
+   "topic": "RQ1 Canopy UHI Pattern",
+   "type": "Goal"
+  },
+  "@goal:rq2-surface-air-coupling": {
+   "aliases": [
+    "@RQ2"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 16,
+   "topic": "RQ2 Surface Air Coupling",
+   "type": "Goal"
+  },
+  "@goal:rq3-morphology-drivers": {
+   "aliases": [
+    "@RQ3"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 20,
+   "topic": "RQ3 Morphology Drivers",
+   "type": "Goal"
+  },
+  "@goal:rq4-mitigation-potential": {
+   "aliases": [
+    "@RQ4"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 22,
+   "topic": "RQ4 Mitigation Potential",
+   "type": "Goal"
+  },
+  "@invariant:calibration-traceability": {
+   "aliases": [
+    "@INV-CAL"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 30,
+   "topic": "Calibration Traceability",
+   "type": "Invariant"
+  },
+  "@mitigation:bootstrap-intervals": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 137,
+   "topic": "Bootstrap Intervals",
+   "type": "Mitigation"
+  },
+  "@mitigation:canyon-width-rule": {
+   "aliases": [
+    "@MIT-WIDTH"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 268,
+   "topic": "Canyon Width Rule",
+   "type": "Mitigation"
+  },
+  "@mitigation:climate-zone-weighting": {
+   "aliases": [
+    "@MIT-LCZ"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 203,
+   "topic": "Climate Zone Weighting",
+   "type": "Mitigation"
+  },
+  "@mitigation:collocated-reference-test": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 75,
+   "topic": "Collocated Reference Test",
+   "type": "Mitigation"
+  },
+  "@mitigation:district-specific-guidance": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 342,
+   "topic": "District Specific Guidance",
+   "type": "Mitigation"
+  },
+  "@mitigation:emissivity-sensitivity": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 159,
+   "topic": "Emissivity Sensitivity",
+   "type": "Mitigation"
+  },
+  "@mitigation:height-profile-check": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 352,
+   "topic": "Height Profile Check",
+   "type": "Mitigation"
+  },
+  "@mitigation:hierarchical-partitioning": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 199,
+   "topic": "Hierarchical Partitioning",
+   "type": "Mitigation"
+  },
+  "@mitigation:multi-reference-ensemble": {
+   "aliases": [
+    "@MIT-ENSEMBLE"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 79,
+   "topic": "Multi Reference Ensemble",
+   "type": "Mitigation"
+  },
+  "@mitigation:night-emphasis": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 222,
+   "topic": "Night Emphasis",
+   "type": "Mitigation"
+  },
+  "@mitigation:targeted-infill-stations": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 313,
+   "topic": "Targeted Infill Stations",
+   "type": "Mitigation"
+  },
+  "@mitigation:weather-class-reporting": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 356,
+   "topic": "Weather Class Reporting",
+   "type": "Mitigation"
+  },
+  "@requirement:air-temperature-heat-map": {
+   "aliases": [
+    "@REQ-AIRMAP"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 306,
+   "topic": "Air Temperature Heat Map",
+   "type": "Requirement"
+  },
+  "@requirement:network-continuation": {
+   "aliases": [
+    "@REQ-NETWORK"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 331,
+   "topic": "Network Continuation",
+   "type": "Requirement"
+  },
+  "@requirement:sky-view-design-rule": {
+   "aliases": [
+    "@REQ-SVF"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 315,
+   "topic": "Sky View Design Rule",
+   "type": "Requirement"
+  },
+  "@requirement:trees-before-roofs": {
+   "aliases": [
+    "@REQ-TREES"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 322,
+   "topic": "Trees Before Roofs",
+   "type": "Requirement"
+  },
+  "@risk:afternoon-overestimate": {
+   "aliases": [
+    "@RISK-AFTERNOON"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 221,
+   "topic": "Afternoon Overestimate",
+   "type": "Risk"
+  },
+  "@risk:anthropogenic-heat-alternative": {
+   "aliases": [
+    "@RISK-AH"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 237,
+   "topic": "Anthropogenic Heat Alternative",
+   "type": "Risk"
+  },
+  "@risk:citywide-rule-overreach": {
+   "aliases": [
+    "@RISK-OVERREACH"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 340,
+   "topic": "Citywide Rule Overreach",
+   "type": "Risk"
+  },
+  "@risk:domain-transferability": {
+   "aliases": [
+    "@RISK-TRANSFER"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 270,
+   "topic": "Domain Transferability",
+   "type": "Risk"
+  },
+  "@risk:emissivity-error": {
+   "aliases": [
+    "@RISK-EMIS"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 157,
+   "topic": "Emissivity Error",
+   "type": "Risk"
+  },
+  "@risk:interpolation-outside-range": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 312,
+   "topic": "Interpolation Outside Range",
+   "type": "Risk"
+  },
+  "@risk:mounting-height-offset": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 350,
+   "topic": "Mounting Height Offset",
+   "type": "Risk"
+  },
+  "@risk:network-representativeness": {
+   "aliases": [
+    "@RISK-SITING"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 201,
+   "topic": "Network Representativeness",
+   "type": "Risk"
+  },
+  "@risk:nocturnal-canopy-trapping": {
+   "aliases": [
+    "@RISK-TRAP"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 265,
+   "topic": "Nocturnal Canopy Trapping",
+   "type": "Risk"
+  },
+  "@risk:predictor-collinearity": {
+   "aliases": [
+    "@RISK-COLLIN"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 197,
+   "topic": "Predictor Collinearity",
+   "type": "Risk"
+  },
+  "@risk:radiation-shield-bias": {
+   "aliases": [
+    "@RISK-SHIELD"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 73,
+   "topic": "Radiation Shield Bias",
+   "type": "Risk"
+  },
+  "@risk:rural-reference-choice": {
+   "aliases": [
+    "@RISK-REF"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 77,
+   "topic": "Rural Reference Choice",
+   "type": "Risk"
+  },
+  "@risk:small-night-sample": {
+   "aliases": [
+    "@RISK-NIGHTN"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 136,
+   "topic": "Small Night Sample",
+   "type": "Risk"
+  },
+  "@risk:two-summer-record": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 354,
+   "topic": "Two Summer Record",
+   "type": "Risk"
+  },
+  "@risk:viewing-geometry": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 161,
+   "topic": "Viewing Geometry",
+   "type": "Risk"
+  },
+  "@scope:air-temperature-only": {
+   "aliases": [
+    "@SCOPE-AIRT"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 274,
+   "topic": "Air Temperature Only",
+   "type": "Scope"
+  },
+  "@scope:campaign-period": {
+   "aliases": [
+    "@SCOPE-PERIOD"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 26,
+   "topic": "Campaign Period",
+   "type": "Scope"
+  },
+  "@scope:exposure-not-risk": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 358,
+   "topic": "Exposure Not Risk",
+   "type": "Scope"
+  },
+  "@scope:indoor-benefits-kept": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 329,
+   "topic": "Indoor Benefits Kept",
+   "type": "Scope"
+  },
+  "@scope:one-heatwave-only": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 95,
+   "topic": "One Heatwave Only",
+   "type": "Scope"
+  },
+  "@scope:s-ndre-kaj-only": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 272,
+   "topic": "Søndre Kaj Only",
+   "type": "Scope"
+  },
+  "@scope:sampled-settings-only": {
+   "aliases": [
+    "@SCOPE-SETTINGS"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 204,
+   "topic": "Sampled Settings Only",
+   "type": "Scope"
+  },
+  "@scope:single-city-case": {
+   "aliases": [
+    "@SCOPE-CITY"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 348,
+   "topic": "Single City Case",
+   "type": "Scope"
+  },
+  "@scope:three-day-simulation": {
+   "aliases": [
+    "@SCOPE-SIM"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 223,
+   "topic": "Three Day Simulation",
+   "type": "Scope"
+  },
+  "@scope:two-satellite-platforms": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 165,
+   "topic": "Two Satellite Platforms",
+   "type": "Scope"
+  },
+  "@sub-question:coupling-metric": {
+   "aliases": [
+    "@SQ-METRIC"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 18,
+   "topic": "Coupling Metric",
+   "type": "Sub-question"
+  },
+  "@sub-question:harbour-heat-seasonality": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 193,
+   "topic": "Harbour Heat Seasonality",
+   "type": "Sub-question"
+  },
+  "@sub-question:heat-equity-framing": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 368,
+   "topic": "Heat Equity Framing",
+   "type": "Sub-question"
+  },
+  "@sub-question:indoor-night-heat": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 364,
+   "topic": "Indoor Night Heat",
+   "type": "Sub-question"
+  },
+  "@sub-question:night-satellite-proxy": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 372,
+   "topic": "Night Satellite Proxy",
+   "type": "Sub-question"
+  },
+  "@sub-question:nocturnal-peak-timing": {
+   "aliases": [
+    "@SQ-PEAK"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 13,
+   "topic": "Nocturnal Peak Timing",
+   "type": "Sub-question"
+  },
+  "@sub-question:seasonal-contrast": {
+   "aliases": [
+    "@SQ-SEASON"
+   ],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 14,
+   "topic": "Seasonal Contrast",
+   "type": "Sub-question"
+  },
+  "@sub-question:species-for-narrow-streets": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 366,
+   "topic": "Species For Narrow Streets",
+   "type": "Sub-question"
+  },
+  "@sub-question:winter-waste-heat": {
+   "aliases": [],
+   "file": "urban_heat_thesis_ch4.md",
+   "line": 370,
+   "topic": "Winter Waste Heat",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

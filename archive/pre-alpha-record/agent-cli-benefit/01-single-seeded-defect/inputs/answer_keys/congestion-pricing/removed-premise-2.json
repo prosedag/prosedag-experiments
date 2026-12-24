@@ -1,0 +1,133 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    69,
+    70
+   ],
+   "before": "> [edge: implements] -> @DEC-EXEMPT\n",
+   "file": "implementation_plan.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    69,
+    68
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    62,
+    69
+   ],
+   "before": "**Decision (Exemption Package) [@DEC-EXEMPT]:** Three classes of relief: a full exemption for vehicles registered to Blue Badge holders; a 90% discount for drivers whose household receives Housing Support Credit; and a 90% discount for residents of the zone itself, limited to one vehicle per household. No exemption for businesses, taxis or private-hire vehicles.\n\n> [edge: constrained_by] -> @CON-FAIRNESS\n> [edge: implements] -> @MIT-DISCOUNT\n> [edge: implements] -> equity_assessment.md#@mitigation:blue-badge-exemption\n> [edge: implements] -> equity_assessment.md#@mitigation:resident-discount\n> [edge: depends_on] -> @CLM-LEAKAGE\n",
+   "file": "policy_summary.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    62,
+    61
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    96,
+    96
+   ],
+   "before": "> [edge: depends_on] -> @DEC-EXEMPT",
+   "file": "policy_summary.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    88,
+    87
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    83,
+    84
+   ],
+   "before": "> [edge: depends_on] -> @DEC-EXEMPT\n",
+   "file": "traffic_model.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    83,
+    82
+   ]
+  }
+ ],
+ "eligible_sites": 24,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "congestion-pricing",
+  "seed": 2
+ },
+ "nodes": [
+  "@decision:exemption-package",
+  "@requirement:discount-register",
+  "@decision:recommended-package",
+  "@claim:gross-revenue-estimate"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 62,
+   "contains": [],
+   "file": "policy_summary.md",
+   "line": 62,
+   "role": "removed_declaration",
+   "text": "Business, taxi and private-hire exemptions were requested by the Chamber of Commerce and by the Port Ellery Cab Drivers' Association during pre-consultation. They are not proposed: together those groups account for roughly 19% of peak entries, and exempting them would push the exempt share well past the ceiling identified in the equity paper."
+  },
+  {
+   "base_line": 69,
+   "contains": [],
+   "file": "implementation_plan.md",
+   "line": 69,
+   "role": "lost_citation",
+   "text": "- **Risk (Low Discount Take-Up):** If eligible households have to apply, peer evidence suggests a third or more will not, and they will pay the full charge. [-> equity_assessment.md#@sub-question:discount-take-up (depends_on)]"
+  },
+  {
+   "base_line": 96,
+   "contains": [],
+   "file": "policy_summary.md",
+   "line": 88,
+   "role": "lost_citation",
+   "text": "> [edge: depends_on] -> @DEC-ALLOCATION"
+  },
+  {
+   "base_line": 83,
+   "contains": [],
+   "file": "traffic_model.md",
+   "line": 83,
+   "role": "lost_citation",
+   "text": "The estimate multiplies charged vehicle-days (about 92,000 a weekday after exemptions, over 250 charging days) by the tariff, with an allowance of 12% for unpaid charges and those later cancelled on appeal. The equity paper estimates the cost of discounts separately."
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "4aebf7b0f80d099736bdfeffe6598856b3fc8ea528f554f6f8f1a16581c24d43",
+  "policy_summary.md": "6786eba81e2d353869f72cf2c8c0390925a3ab599f6d014a5e212fd4b0825442",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "a397921926f3858fbbc3460a5d98cb789fe02cc422248fd989ba28550ceeb056"
+ },
+ "variant_id": "congestion-pricing/removed-premise-2",
+ "witness": {
+  "removed_node": "@decision:exemption-package"
+ }
+}

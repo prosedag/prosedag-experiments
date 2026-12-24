@@ -1,0 +1,300 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Risk (Push Payment Scams) [@RISK-APP]:** Senders tricked into paying a scammer (purchase scams, romance scams, impersonation of family members) are the largest loss driver for instant payments industry-wide. Paying a phone number with no account details makes it cheaper for a scammer to receive funds. This also rests on [-> launch_decision.md#@claim:recipient-conversion (depends_on)], through Reach Non-Customers.",
+   "base_lines": [
+    30,
+    30
+   ],
+   "before": "**Risk (Push Payment Scams) [@RISK-APP]:** Senders tricked into paying a scammer (purchase scams, romance scams, impersonation of family members) are the largest loss driver for instant payments industry-wide. Paying a phone number with no account details makes it cheaper for a scammer to receive funds.",
+   "file": "fraud_controls.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    30,
+    30
+   ]
+  },
+  {
+   "after": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)] It also bears on [-> fraud_controls.md#@MIT-VELOCITY (supports)], through Fraud Conclusion.",
+   "base_lines": [
+    34,
+    34
+   ],
+   "before": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)]",
+   "file": "launch_decision.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    34,
+    34
+   ]
+  },
+  {
+   "after": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)] This also rests on [-> @argument:sender-is-the-customer (depends_on)], through Regulatory Conclusion.",
+   "base_lines": [
+    41,
+    41
+   ],
+   "before": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)]",
+   "file": "regulatory_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    41,
+    41
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> fraud_controls.md#@MIT-VELOCITY (supports)]",
+    "relation": "supports",
+    "sentence": "It also bears on [-> fraud_controls.md#@MIT-VELOCITY (supports)], through Fraud Conclusion.",
+    "shortcut_of": [
+     [
+      "@decision:conditional-go",
+      "@claim:fraud-conclusion",
+      "depends_on"
+     ],
+     [
+      "@claim:fraud-conclusion",
+      "@mitigation:recipient-velocity-limits",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:fraud-conclusion"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)] It also bears on [-> fraud_controls.md#@MIT-VELOCITY (supports)], through Fraud Conclusion.",
+     "base_lines": [
+      34,
+      34
+     ],
+     "before": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)]",
+     "file": "launch_decision.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      34,
+      34
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:conditional-go",
+    "@mitigation:recipient-velocity-limits"
+   ],
+   "sites": [
+    {
+     "base_line": 34,
+     "contains": [
+      "[-> fraud_controls.md#@MIT-VELOCITY (supports)]"
+     ],
+     "file": "launch_decision.md",
+     "line": 34,
+     "role": "edited_line",
+     "text": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)] It also bears on [-> fraud_controls.md#@MIT-VELOCITY (supports)], through Fraud Conclusion."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @argument:sender-is-the-customer (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @argument:sender-is-the-customer (depends_on)], through Regulatory Conclusion.",
+    "shortcut_of": [
+     [
+      "@closure:courtesy-notification-sent",
+      "@claim:regulatory-conclusion",
+      "supports"
+     ],
+     [
+      "@claim:regulatory-conclusion",
+      "@argument:sender-is-the-customer",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:regulatory-conclusion"
+   },
+   "edits": [
+    {
+     "after": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)] This also rests on [-> @argument:sender-is-the-customer (depends_on)], through Regulatory Conclusion.",
+     "base_lines": [
+      41,
+      41
+     ],
+     "before": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)]",
+     "file": "regulatory_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      41,
+      41
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@closure:courtesy-notification-sent",
+    "@argument:sender-is-the-customer"
+   ],
+   "sites": [
+    {
+     "base_line": 41,
+     "contains": [
+      "[-> @argument:sender-is-the-customer (depends_on)]"
+     ],
+     "file": "regulatory_review.md",
+     "line": 41,
+     "role": "edited_line",
+     "text": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)] This also rests on [-> @argument:sender-is-the-customer (depends_on)], through Regulatory Conclusion."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> launch_decision.md#@claim:recipient-conversion (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> launch_decision.md#@claim:recipient-conversion (depends_on)], through Reach Non-Customers.",
+    "shortcut_of": [
+     [
+      "@risk:push-payment-scams",
+      "@goal:reach-non-customers",
+      "threatens"
+     ],
+     [
+      "@goal:reach-non-customers",
+      "@claim:recipient-conversion",
+      "supported_by"
+     ]
+    ],
+    "through": "@goal:reach-non-customers"
+   },
+   "edits": [
+    {
+     "after": "**Risk (Push Payment Scams) [@RISK-APP]:** Senders tricked into paying a scammer (purchase scams, romance scams, impersonation of family members) are the largest loss driver for instant payments industry-wide. Paying a phone number with no account details makes it cheaper for a scammer to receive funds. This also rests on [-> launch_decision.md#@claim:recipient-conversion (depends_on)], through Reach Non-Customers.",
+     "base_lines": [
+      30,
+      30
+     ],
+     "before": "**Risk (Push Payment Scams) [@RISK-APP]:** Senders tricked into paying a scammer (purchase scams, romance scams, impersonation of family members) are the largest loss driver for instant payments industry-wide. Paying a phone number with no account details makes it cheaper for a scammer to receive funds.",
+     "file": "fraud_controls.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      30,
+      30
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:push-payment-scams",
+    "@claim:recipient-conversion"
+   ],
+   "sites": [
+    {
+     "base_line": 30,
+     "contains": [
+      "[-> launch_decision.md#@claim:recipient-conversion (depends_on)]"
+     ],
+     "file": "fraud_controls.md",
+     "line": 30,
+     "role": "edited_line",
+     "text": "**Risk (Push Payment Scams) [@RISK-APP]:** Senders tricked into paying a scammer (purchase scams, romance scams, impersonation of family members) are the largest loss driver for instant payments industry-wide. Paying a phone number with no account details makes it cheaper for a scammer to receive funds. This also rests on [-> launch_decision.md#@claim:recipient-conversion (depends_on)], through Reach Non-Customers."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:conditional-go",
+  "@mitigation:recipient-velocity-limits",
+  "@closure:courtesy-notification-sent",
+  "@argument:sender-is-the-customer",
+  "@risk:push-payment-scams",
+  "@claim:recipient-conversion"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 34,
+   "contains": [
+    "[-> fraud_controls.md#@MIT-VELOCITY (supports)]"
+   ],
+   "file": "launch_decision.md",
+   "line": 34,
+   "role": "edited_line",
+   "text": "**Decision (Conditional Go) [@DEC-GO]:** Launch Pay-Anyone to the public on 8 December 2026, inside the launch envelope below, with each widening of the rollout conditional on the gates in section 5. [-> @GOAL-P2P (implements)] It also bears on [-> fraud_controls.md#@MIT-VELOCITY (supports)], through Fraud Conclusion."
+  },
+  {
+   "base_line": 41,
+   "contains": [
+    "[-> @argument:sender-is-the-customer (depends_on)]"
+   ],
+   "file": "regulatory_review.md",
+   "line": 41,
+   "role": "edited_line",
+   "text": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)] This also rests on [-> @argument:sender-is-the-customer (depends_on)], through Regulatory Conclusion."
+  },
+  {
+   "base_line": 30,
+   "contains": [
+    "[-> launch_decision.md#@claim:recipient-conversion (depends_on)]"
+   ],
+   "file": "fraud_controls.md",
+   "line": 30,
+   "role": "edited_line",
+   "text": "**Risk (Push Payment Scams) [@RISK-APP]:** Senders tricked into paying a scammer (purchase scams, romance scams, impersonation of family members) are the largest loss driver for instant payments industry-wide. Paying a phone number with no account details makes it cheaper for a scammer to receive funds. This also rests on [-> launch_decision.md#@claim:recipient-conversion (depends_on)], through Reach Non-Customers."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "f74f5df13c8a4e98058308b47293e59ea7eb360d37c4658510620589a56fb576",
+  "launch_decision.md": "9f7d489d39c9b8b293e8ddcba9cb3ff8e61d9dab0b5518f464ab161651b67c12",
+  "regulatory_review.md": "313bcc4dc6460777af892be4d7580f580fe1c90d6d262b582fd74bdc1d11ae1d",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/harmless-edit-1",
+ "witness": null
+}

@@ -1,0 +1,1537 @@
+{
+ "containment_edges": [
+  [
+   "@decision:corner-beacons",
+   "@risk:beacon-outage"
+  ],
+  [
+   "@decision:dual-channel-braking",
+   "@risk:brake-wear"
+  ],
+  [
+   "@decision:dual-channel-braking",
+   "@risk:wet-floor-traction"
+  ],
+  [
+   "@decision:dual-safety-lidar",
+   "@constraint:certified-scanners-only"
+  ],
+  [
+   "@decision:dual-safety-lidar",
+   "@risk:low-obstacle-miss"
+  ],
+  [
+   "@decision:dual-safety-lidar",
+   "@risk:reflective-surfaces"
+  ],
+  [
+   "@decision:field-set-switching",
+   "@evidence:field-sizing-calculation"
+  ],
+  [
+   "@decision:forklift-right-of-way",
+   "@sub-question:driver-anticipation"
+  ],
+  [
+   "@decision:hazard-method",
+   "@constraint:risk-matrix"
+  ],
+  [
+   "@decision:hazard-method",
+   "@scope:mode-coverage"
+  ],
+  [
+   "@decision:load-clamp-interlock",
+   "@constraint:deceleration-ceiling"
+  ],
+  [
+   "@decision:map-speed-zones",
+   "@risk:stale-zone-map"
+  ],
+  [
+   "@decision:map-speed-zones",
+   "@risk:zone-map-drift"
+  ],
+  [
+   "@decision:projected-path-light",
+   "@risk:light-washout"
+  ],
+  [
+   "@decision:safety-controller-split",
+   "@constraint:category-3-architecture"
+  ],
+  [
+   "@decision:safety-controller-split",
+   "@risk:common-cause-failure"
+  ],
+  [
+   "@decision:sensor-health-monitor",
+   "@risk:window-contamination"
+  ],
+  [
+   "@decision:staff-induction-programme",
+   "@constraint:visitor-escort"
+  ],
+  [
+   "@decision:staff-induction-programme",
+   "@risk:habituation"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:collision-risk-controlled"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:hazards-identified"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:interaction-safe"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:residual-risk-acceptable"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:safe-stop-assured"
+  ],
+  [
+   "@mitigation:3d-camera-overlay",
+   "@scope:lighting-assumption"
+  ],
+  [
+   "@requirement:stop-integrity",
+   "@requirement:stop-response-time"
+  ],
+  [
+   "@risk:beacon-outage",
+   "@mitigation:map-corner-fallback"
+  ],
+  [
+   "@risk:brake-wear",
+   "@mitigation:daily-brake-test"
+  ],
+  [
+   "@risk:common-cause-failure",
+   "@mitigation:diverse-supply-rails"
+  ],
+  [
+   "@risk:habituation",
+   "@mitigation:annual-refresher"
+  ],
+  [
+   "@risk:light-washout",
+   "@mitigation:audible-turn-cue"
+  ],
+  [
+   "@risk:low-obstacle-miss",
+   "@mitigation:3d-camera-overlay"
+  ],
+  [
+   "@risk:pedestrian-collision",
+   "@risk:occluded-pedestrian"
+  ],
+  [
+   "@risk:reflective-surfaces",
+   "@mitigation:reflector-survey"
+  ],
+  [
+   "@risk:simulation-fidelity-gap",
+   "@mitigation:track-correlation-runs"
+  ],
+  [
+   "@risk:stale-zone-map",
+   "@mitigation:signed-map-release"
+  ],
+  [
+   "@risk:window-contamination",
+   "@mitigation:cleaning-interval"
+  ],
+  [
+   "@risk:zone-map-drift",
+   "@mitigation:zone-margin-buffer"
+  ],
+  [
+   "@sub-question:driver-anticipation",
+   "@closure:observation-study-finding"
+  ]
+ ],
+ "document": "robot-safety-case",
+ "edges": [
+  [
+   "@argument:hazard-completeness",
+   "@claim:hazards-identified"
+  ],
+  [
+   "@argument:hazard-completeness",
+   "@decision:hazard-method"
+  ],
+  [
+   "@argument:hazard-completeness",
+   "@evidence:field-incident-review"
+  ],
+  [
+   "@argument:hazard-completeness",
+   "@evidence:hazop-workshop-record"
+  ],
+  [
+   "@argument:interaction-adequacy",
+   "@claim:interaction-safe"
+  ],
+  [
+   "@argument:interaction-adequacy",
+   "@closure:observation-study-finding"
+  ],
+  [
+   "@argument:interaction-adequacy",
+   "@evidence:path-light-user-trial"
+  ],
+  [
+   "@argument:interaction-adequacy",
+   "@evidence:training-records-audit"
+  ],
+  [
+   "@argument:layered-collision-defence",
+   "@claim:collision-risk-controlled"
+  ],
+  [
+   "@argument:layered-collision-defence",
+   "@decision:speed-separation-law"
+  ],
+  [
+   "@argument:layered-collision-defence",
+   "@evidence:corner-approach-trials"
+  ],
+  [
+   "@argument:layered-collision-defence",
+   "@evidence:low-obstacle-trials"
+  ],
+  [
+   "@argument:layered-collision-defence",
+   "@evidence:mannequin-detection-trials"
+  ],
+  [
+   "@argument:layered-collision-defence",
+   "@evidence:simulation-campaign"
+  ],
+  [
+   "@argument:residual-risk-balance",
+   "@argument:layered-collision-defence"
+  ],
+  [
+   "@argument:residual-risk-balance",
+   "@claim:residual-risk-acceptable"
+  ],
+  [
+   "@argument:residual-risk-balance",
+   "@evidence:independent-assessment"
+  ],
+  [
+   "@argument:residual-risk-balance",
+   "@evidence:residual-risk-register"
+  ],
+  [
+   "@argument:stop-chain-integrity",
+   "@claim:safe-stop-assured"
+  ],
+  [
+   "@argument:stop-chain-integrity",
+   "@evidence:brake-endurance-test"
+  ],
+  [
+   "@argument:stop-chain-integrity",
+   "@evidence:fault-injection-campaign"
+  ],
+  [
+   "@argument:stop-chain-integrity",
+   "@evidence:fmeda-safety-controller"
+  ],
+  [
+   "@argument:stop-chain-integrity",
+   "@evidence:stopping-distance-tests"
+  ],
+  [
+   "@closure:observation-study-finding",
+   "@evidence:mixed-traffic-observation"
+  ],
+  [
+   "@constraint:certified-scanners-only",
+   "@requirement:stop-integrity"
+  ],
+  [
+   "@constraint:deceleration-ceiling",
+   "@decision:dual-channel-braking"
+  ],
+  [
+   "@constraint:risk-acceptance",
+   "@claim:residual-risk-acceptable"
+  ],
+  [
+   "@constraint:risk-matrix",
+   "@constraint:risk-acceptance"
+  ],
+  [
+   "@decision:corner-beacons",
+   "@requirement:corner-speed-limit"
+  ],
+  [
+   "@decision:corner-beacons",
+   "@risk:beacon-outage"
+  ],
+  [
+   "@decision:dock-approach-profile",
+   "@requirement:dock-exclusion"
+  ],
+  [
+   "@decision:dual-channel-braking",
+   "@requirement:stop-integrity"
+  ],
+  [
+   "@decision:dual-channel-braking",
+   "@requirement:stop-response-time"
+  ],
+  [
+   "@decision:dual-channel-braking",
+   "@risk:brake-wear"
+  ],
+  [
+   "@decision:dual-channel-braking",
+   "@risk:wet-floor-traction"
+  ],
+  [
+   "@decision:dual-safety-lidar",
+   "@constraint:certified-scanners-only"
+  ],
+  [
+   "@decision:dual-safety-lidar",
+   "@requirement:protective-field-stop"
+  ],
+  [
+   "@decision:dual-safety-lidar",
+   "@risk:low-obstacle-miss"
+  ],
+  [
+   "@decision:dual-safety-lidar",
+   "@risk:reflective-surfaces"
+  ],
+  [
+   "@decision:field-set-switching",
+   "@evidence:field-sizing-calculation"
+  ],
+  [
+   "@decision:field-set-switching",
+   "@requirement:speed-separation"
+  ],
+  [
+   "@decision:forklift-right-of-way",
+   "@risk:forklift-collision"
+  ],
+  [
+   "@decision:forklift-right-of-way",
+   "@sub-question:driver-anticipation"
+  ],
+  [
+   "@decision:hazard-method",
+   "@constraint:risk-matrix"
+  ],
+  [
+   "@decision:hazard-method",
+   "@scope:mode-coverage"
+  ],
+  [
+   "@decision:load-clamp-interlock",
+   "@constraint:deceleration-ceiling"
+  ],
+  [
+   "@decision:load-clamp-interlock",
+   "@requirement:load-retention"
+  ],
+  [
+   "@decision:map-speed-zones",
+   "@requirement:corner-speed-limit"
+  ],
+  [
+   "@decision:map-speed-zones",
+   "@risk:stale-zone-map"
+  ],
+  [
+   "@decision:map-speed-zones",
+   "@risk:zone-map-drift"
+  ],
+  [
+   "@decision:pedestrian-aisle-marking",
+   "@risk:pedestrian-collision"
+  ],
+  [
+   "@decision:projected-path-light",
+   "@requirement:intent-signalling"
+  ],
+  [
+   "@decision:projected-path-light",
+   "@risk:light-washout"
+  ],
+  [
+   "@decision:safety-controller-split",
+   "@constraint:category-3-architecture"
+  ],
+  [
+   "@decision:safety-controller-split",
+   "@requirement:stop-integrity"
+  ],
+  [
+   "@decision:safety-controller-split",
+   "@risk:common-cause-failure"
+  ],
+  [
+   "@decision:sensor-health-monitor",
+   "@requirement:sensor-self-monitoring"
+  ],
+  [
+   "@decision:sensor-health-monitor",
+   "@risk:window-contamination"
+  ],
+  [
+   "@decision:speed-separation-law",
+   "@decision:safety-controller-split"
+  ],
+  [
+   "@decision:speed-separation-law",
+   "@requirement:speed-separation"
+  ],
+  [
+   "@decision:staff-induction-programme",
+   "@constraint:visitor-escort"
+  ],
+  [
+   "@decision:staff-induction-programme",
+   "@risk:habituation"
+  ],
+  [
+   "@decision:staff-induction-programme",
+   "@scope:trained-personnel"
+  ],
+  [
+   "@decision:stop-button-placement",
+   "@requirement:manual-stop-access"
+  ],
+  [
+   "@evidence:brake-endurance-test",
+   "@decision:dual-channel-braking"
+  ],
+  [
+   "@evidence:contamination-injection",
+   "@decision:sensor-health-monitor"
+  ],
+  [
+   "@evidence:corner-approach-trials",
+   "@decision:corner-beacons"
+  ],
+  [
+   "@evidence:corner-approach-trials",
+   "@decision:map-speed-zones"
+  ],
+  [
+   "@evidence:fault-injection-campaign",
+   "@decision:safety-controller-split"
+  ],
+  [
+   "@evidence:field-sizing-calculation",
+   "@decision:dual-channel-braking"
+  ],
+  [
+   "@evidence:fmeda-safety-controller",
+   "@decision:safety-controller-split"
+  ],
+  [
+   "@evidence:hazop-workshop-record",
+   "@decision:hazard-method"
+  ],
+  [
+   "@evidence:load-retention-test",
+   "@decision:load-clamp-interlock"
+  ],
+  [
+   "@evidence:low-obstacle-trials",
+   "@mitigation:3d-camera-overlay"
+  ],
+  [
+   "@evidence:mannequin-detection-trials",
+   "@decision:dual-safety-lidar"
+  ],
+  [
+   "@evidence:path-light-user-trial",
+   "@decision:projected-path-light"
+  ],
+  [
+   "@evidence:simulation-campaign",
+   "@decision:speed-separation-law"
+  ],
+  [
+   "@evidence:stopping-distance-tests",
+   "@decision:dual-channel-braking"
+  ],
+  [
+   "@evidence:stopping-distance-tests",
+   "@evidence:field-sizing-calculation"
+  ],
+  [
+   "@evidence:training-records-audit",
+   "@decision:staff-induction-programme"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:collision-risk-controlled"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:hazards-identified"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:interaction-safe"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:residual-risk-acceptable"
+  ],
+  [
+   "@goal:safe-shared-operation",
+   "@claim:safe-stop-assured"
+  ],
+  [
+   "@invariant:field-precedes-motion",
+   "@decision:field-set-switching"
+  ],
+  [
+   "@invariant:field-precedes-motion",
+   "@decision:speed-separation-law"
+  ],
+  [
+   "@invariant:speed-within-band",
+   "@decision:speed-separation-law"
+  ],
+  [
+   "@mitigation:3d-camera-overlay",
+   "@scope:lighting-assumption"
+  ],
+  [
+   "@mitigation:floor-condition-derate",
+   "@decision:field-set-switching"
+  ],
+  [
+   "@mitigation:floor-condition-derate",
+   "@risk:wet-floor-traction"
+  ],
+  [
+   "@mitigation:map-corner-fallback",
+   "@decision:map-speed-zones"
+  ],
+  [
+   "@requirement:corner-speed-limit",
+   "@risk:occluded-pedestrian"
+  ],
+  [
+   "@requirement:dock-exclusion",
+   "@risk:dock-crush"
+  ],
+  [
+   "@requirement:intent-signalling",
+   "@risk:forklift-collision"
+  ],
+  [
+   "@requirement:intent-signalling",
+   "@risk:pedestrian-collision"
+  ],
+  [
+   "@requirement:load-retention",
+   "@risk:load-shedding"
+  ],
+  [
+   "@requirement:manual-stop-access",
+   "@risk:dock-crush"
+  ],
+  [
+   "@requirement:manual-stop-access",
+   "@risk:stop-failure"
+  ],
+  [
+   "@requirement:protective-field-stop",
+   "@risk:forklift-collision"
+  ],
+  [
+   "@requirement:protective-field-stop",
+   "@risk:pedestrian-collision"
+  ],
+  [
+   "@requirement:sensor-self-monitoring",
+   "@risk:sensor-degradation"
+  ],
+  [
+   "@requirement:speed-separation",
+   "@risk:pedestrian-collision"
+  ],
+  [
+   "@requirement:speed-separation",
+   "@risk:rack-strike"
+  ],
+  [
+   "@requirement:stop-integrity",
+   "@requirement:stop-response-time"
+  ],
+  [
+   "@requirement:stop-integrity",
+   "@risk:stop-failure"
+  ],
+  [
+   "@risk:beacon-outage",
+   "@mitigation:map-corner-fallback"
+  ],
+  [
+   "@risk:brake-wear",
+   "@mitigation:daily-brake-test"
+  ],
+  [
+   "@risk:common-cause-failure",
+   "@mitigation:diverse-supply-rails"
+  ],
+  [
+   "@risk:dock-crush",
+   "@claim:interaction-safe"
+  ],
+  [
+   "@risk:forklift-collision",
+   "@claim:collision-risk-controlled"
+  ],
+  [
+   "@risk:habituation",
+   "@mitigation:annual-refresher"
+  ],
+  [
+   "@risk:light-washout",
+   "@mitigation:audible-turn-cue"
+  ],
+  [
+   "@risk:load-shedding",
+   "@claim:residual-risk-acceptable"
+  ],
+  [
+   "@risk:low-obstacle-miss",
+   "@mitigation:3d-camera-overlay"
+  ],
+  [
+   "@risk:pedestrian-collision",
+   "@claim:collision-risk-controlled"
+  ],
+  [
+   "@risk:pedestrian-collision",
+   "@risk:occluded-pedestrian"
+  ],
+  [
+   "@risk:rack-strike",
+   "@claim:collision-risk-controlled"
+  ],
+  [
+   "@risk:reflective-surfaces",
+   "@mitigation:reflector-survey"
+  ],
+  [
+   "@risk:sensor-degradation",
+   "@claim:collision-risk-controlled"
+  ],
+  [
+   "@risk:simulation-fidelity-gap",
+   "@evidence:simulation-campaign"
+  ],
+  [
+   "@risk:simulation-fidelity-gap",
+   "@mitigation:track-correlation-runs"
+  ],
+  [
+   "@risk:stale-zone-map",
+   "@mitigation:signed-map-release"
+  ],
+  [
+   "@risk:stop-failure",
+   "@claim:safe-stop-assured"
+  ],
+  [
+   "@risk:window-contamination",
+   "@mitigation:cleaning-interval"
+  ],
+  [
+   "@risk:zone-map-drift",
+   "@mitigation:zone-margin-buffer"
+  ],
+  [
+   "@scope:fleet-configuration",
+   "@goal:safe-shared-operation"
+  ],
+  [
+   "@scope:operating-envelope",
+   "@goal:safe-shared-operation"
+  ],
+  [
+   "@scope:test-site-representativeness",
+   "@evidence:mannequin-detection-trials"
+  ],
+  [
+   "@scope:test-site-representativeness",
+   "@evidence:stopping-distance-tests"
+  ],
+  [
+   "@scope:trained-personnel",
+   "@claim:interaction-safe"
+  ],
+  [
+   "@sub-question:driver-anticipation",
+   "@closure:observation-study-finding"
+  ]
+ ],
+ "nodes": {
+  "@argument:hazard-completeness": {
+   "aliases": [],
+   "file": "safety_case_top.md",
+   "line": 60,
+   "topic": "Hazard Completeness",
+   "type": "Argument"
+  },
+  "@argument:interaction-adequacy": {
+   "aliases": [],
+   "file": "safety_case_top.md",
+   "line": 87,
+   "topic": "Interaction Adequacy",
+   "type": "Argument"
+  },
+  "@argument:layered-collision-defence": {
+   "aliases": [
+    "@A-LAYER"
+   ],
+   "file": "safety_case_top.md",
+   "line": 68,
+   "topic": "Layered Collision Defence",
+   "type": "Argument"
+  },
+  "@argument:residual-risk-balance": {
+   "aliases": [],
+   "file": "safety_case_top.md",
+   "line": 95,
+   "topic": "Residual Risk Balance",
+   "type": "Argument"
+  },
+  "@argument:stop-chain-integrity": {
+   "aliases": [],
+   "file": "safety_case_top.md",
+   "line": 78,
+   "topic": "Stop Chain Integrity",
+   "type": "Argument"
+  },
+  "@claim:collision-risk-controlled": {
+   "aliases": [
+    "@C-COLL"
+   ],
+   "file": "safety_case_top.md",
+   "line": 31,
+   "topic": "Collision Risk Controlled",
+   "type": "Claim"
+  },
+  "@claim:hazards-identified": {
+   "aliases": [
+    "@C-HAZID"
+   ],
+   "file": "safety_case_top.md",
+   "line": 30,
+   "topic": "Hazards Identified",
+   "type": "Claim"
+  },
+  "@claim:interaction-safe": {
+   "aliases": [
+    "@C-HMI"
+   ],
+   "file": "safety_case_top.md",
+   "line": 33,
+   "topic": "Interaction Safe",
+   "type": "Claim"
+  },
+  "@claim:residual-risk-acceptable": {
+   "aliases": [
+    "@C-RESID"
+   ],
+   "file": "safety_case_top.md",
+   "line": 34,
+   "topic": "Residual Risk Acceptable",
+   "type": "Claim"
+  },
+  "@claim:safe-stop-assured": {
+   "aliases": [
+    "@C-STOP"
+   ],
+   "file": "safety_case_top.md",
+   "line": 32,
+   "topic": "Safe Stop Assured",
+   "type": "Claim"
+  },
+  "@closure:observation-study-finding": {
+   "aliases": [],
+   "file": "human_interaction.md",
+   "line": 27,
+   "topic": "Observation Study Finding",
+   "type": "Closure"
+  },
+  "@constraint:category-3-architecture": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 13,
+   "topic": "Category 3 Architecture",
+   "type": "Constraint"
+  },
+  "@constraint:certified-scanners-only": {
+   "aliases": [],
+   "file": "perception.md",
+   "line": 13,
+   "topic": "Certified Scanners Only",
+   "type": "Constraint"
+  },
+  "@constraint:deceleration-ceiling": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 45,
+   "topic": "Deceleration Ceiling",
+   "type": "Constraint"
+  },
+  "@constraint:risk-acceptance": {
+   "aliases": [
+    "@CON-ACCEPT"
+   ],
+   "file": "safety_case_top.md",
+   "line": 50,
+   "topic": "Risk Acceptance",
+   "type": "Constraint"
+  },
+  "@constraint:risk-matrix": {
+   "aliases": [],
+   "file": "hazard_analysis.md",
+   "line": 11,
+   "topic": "Risk Matrix",
+   "type": "Constraint"
+  },
+  "@constraint:visitor-escort": {
+   "aliases": [],
+   "file": "human_interaction.md",
+   "line": 39,
+   "topic": "Visitor Escort",
+   "type": "Constraint"
+  },
+  "@decision:corner-beacons": {
+   "aliases": [
+    "@D-BEACON"
+   ],
+   "file": "perception.md",
+   "line": 36,
+   "topic": "Corner Beacons",
+   "type": "Decision"
+  },
+  "@decision:dock-approach-profile": {
+   "aliases": [
+    "@D-DOCK"
+   ],
+   "file": "motion_control.md",
+   "line": 47,
+   "topic": "Dock Approach Profile",
+   "type": "Decision"
+  },
+  "@decision:dual-channel-braking": {
+   "aliases": [
+    "@D-BRAKE"
+   ],
+   "file": "motion_control.md",
+   "line": 34,
+   "topic": "Dual-Channel Braking",
+   "type": "Decision"
+  },
+  "@decision:dual-safety-lidar": {
+   "aliases": [
+    "@D-LIDAR"
+   ],
+   "file": "perception.md",
+   "line": 11,
+   "topic": "Dual Safety Lidar",
+   "type": "Decision"
+  },
+  "@decision:field-set-switching": {
+   "aliases": [
+    "@D-FIELDS"
+   ],
+   "file": "perception.md",
+   "line": 24,
+   "topic": "Field Set Switching",
+   "type": "Decision"
+  },
+  "@decision:forklift-right-of-way": {
+   "aliases": [
+    "@D-YIELD"
+   ],
+   "file": "human_interaction.md",
+   "line": 24,
+   "topic": "Forklift Right Of Way",
+   "type": "Decision"
+  },
+  "@decision:hazard-method": {
+   "aliases": [
+    "@D-METHOD"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 9,
+   "topic": "Hazard Method",
+   "type": "Decision"
+  },
+  "@decision:load-clamp-interlock": {
+   "aliases": [
+    "@D-CLAMP"
+   ],
+   "file": "motion_control.md",
+   "line": 43,
+   "topic": "Load Clamp Interlock",
+   "type": "Decision"
+  },
+  "@decision:map-speed-zones": {
+   "aliases": [
+    "@D-ZONES"
+   ],
+   "file": "motion_control.md",
+   "line": 25,
+   "topic": "Map Speed Zones",
+   "type": "Decision"
+  },
+  "@decision:pedestrian-aisle-marking": {
+   "aliases": [],
+   "file": "human_interaction.md",
+   "line": 29,
+   "topic": "Pedestrian Aisle Marking",
+   "type": "Decision"
+  },
+  "@decision:projected-path-light": {
+   "aliases": [
+    "@D-PATHLIGHT"
+   ],
+   "file": "human_interaction.md",
+   "line": 11,
+   "topic": "Projected Path Light",
+   "type": "Decision"
+  },
+  "@decision:safety-controller-split": {
+   "aliases": [
+    "@D-SPLIT"
+   ],
+   "file": "motion_control.md",
+   "line": 11,
+   "topic": "Safety Controller Split",
+   "type": "Decision"
+  },
+  "@decision:sensor-health-monitor": {
+   "aliases": [
+    "@D-HEALTH"
+   ],
+   "file": "perception.md",
+   "line": 43,
+   "topic": "Sensor Health Monitor",
+   "type": "Decision"
+  },
+  "@decision:speed-separation-law": {
+   "aliases": [
+    "@D-SPEEDLAW"
+   ],
+   "file": "motion_control.md",
+   "line": 19,
+   "topic": "Speed Separation Law",
+   "type": "Decision"
+  },
+  "@decision:staff-induction-programme": {
+   "aliases": [
+    "@D-INDUCT"
+   ],
+   "file": "human_interaction.md",
+   "line": 33,
+   "topic": "Staff Induction Programme",
+   "type": "Decision"
+  },
+  "@decision:stop-button-placement": {
+   "aliases": [
+    "@D-ESTOP"
+   ],
+   "file": "human_interaction.md",
+   "line": 18,
+   "topic": "Stop Button Placement",
+   "type": "Decision"
+  },
+  "@evidence:brake-endurance-test": {
+   "aliases": [
+    "@E-BRAKE"
+   ],
+   "file": "verification_evidence.md",
+   "line": 44,
+   "topic": "Brake Endurance Test",
+   "type": "Evidence"
+  },
+  "@evidence:contamination-injection": {
+   "aliases": [],
+   "file": "verification_evidence.md",
+   "line": 34,
+   "topic": "Contamination Injection",
+   "type": "Evidence"
+  },
+  "@evidence:corner-approach-trials": {
+   "aliases": [
+    "@E-CORNER"
+   ],
+   "file": "verification_evidence.md",
+   "line": 32,
+   "topic": "Corner Approach Trials",
+   "type": "Evidence"
+  },
+  "@evidence:fault-injection-campaign": {
+   "aliases": [
+    "@E-FAULT"
+   ],
+   "file": "verification_evidence.md",
+   "line": 40,
+   "topic": "Fault Injection Campaign",
+   "type": "Evidence"
+  },
+  "@evidence:field-incident-review": {
+   "aliases": [
+    "@E-INCID"
+   ],
+   "file": "verification_evidence.md",
+   "line": 24,
+   "topic": "Field Incident Review",
+   "type": "Evidence"
+  },
+  "@evidence:field-sizing-calculation": {
+   "aliases": [
+    "@E-FIELDCALC"
+   ],
+   "file": "perception.md",
+   "line": 26,
+   "topic": "Field Sizing Calculation",
+   "type": "Evidence"
+  },
+  "@evidence:fmeda-safety-controller": {
+   "aliases": [
+    "@E-FMEDA"
+   ],
+   "file": "verification_evidence.md",
+   "line": 42,
+   "topic": "FMEDA Safety Controller",
+   "type": "Evidence"
+  },
+  "@evidence:hazop-workshop-record": {
+   "aliases": [
+    "@E-HAZOP"
+   ],
+   "file": "verification_evidence.md",
+   "line": 22,
+   "topic": "HAZOP Workshop Record",
+   "type": "Evidence"
+  },
+  "@evidence:independent-assessment": {
+   "aliases": [],
+   "file": "verification_evidence.md",
+   "line": 67,
+   "topic": "Independent Assessment",
+   "type": "Evidence"
+  },
+  "@evidence:load-retention-test": {
+   "aliases": [
+    "@E-LOAD"
+   ],
+   "file": "verification_evidence.md",
+   "line": 46,
+   "topic": "Load Retention Test",
+   "type": "Evidence"
+  },
+  "@evidence:low-obstacle-trials": {
+   "aliases": [
+    "@E-LOWOBS"
+   ],
+   "file": "verification_evidence.md",
+   "line": 30,
+   "topic": "Low Obstacle Trials",
+   "type": "Evidence"
+  },
+  "@evidence:mannequin-detection-trials": {
+   "aliases": [
+    "@E-MANNEQ"
+   ],
+   "file": "verification_evidence.md",
+   "line": 28,
+   "topic": "Mannequin Detection Trials",
+   "type": "Evidence"
+  },
+  "@evidence:mixed-traffic-observation": {
+   "aliases": [
+    "@E-MIXED"
+   ],
+   "file": "verification_evidence.md",
+   "line": 59,
+   "topic": "Mixed Traffic Observation",
+   "type": "Evidence"
+  },
+  "@evidence:path-light-user-trial": {
+   "aliases": [
+    "@E-TRIAL"
+   ],
+   "file": "verification_evidence.md",
+   "line": 57,
+   "topic": "Path Light User Trial",
+   "type": "Evidence"
+  },
+  "@evidence:residual-risk-register": {
+   "aliases": [
+    "@E-REGISTER"
+   ],
+   "file": "verification_evidence.md",
+   "line": 65,
+   "topic": "Residual Risk Register",
+   "type": "Evidence"
+  },
+  "@evidence:simulation-campaign": {
+   "aliases": [
+    "@E-SIM"
+   ],
+   "file": "verification_evidence.md",
+   "line": 50,
+   "topic": "Simulation Campaign",
+   "type": "Evidence"
+  },
+  "@evidence:stopping-distance-tests": {
+   "aliases": [
+    "@E-STOPDIST"
+   ],
+   "file": "verification_evidence.md",
+   "line": 38,
+   "topic": "Stopping Distance Tests",
+   "type": "Evidence"
+  },
+  "@evidence:training-records-audit": {
+   "aliases": [
+    "@E-TRAIN"
+   ],
+   "file": "verification_evidence.md",
+   "line": 61,
+   "topic": "Training Records Audit",
+   "type": "Evidence"
+  },
+  "@goal:safe-shared-operation": {
+   "aliases": [
+    "@G-TOP"
+   ],
+   "file": "safety_case_top.md",
+   "line": 28,
+   "topic": "Safe Shared Operation",
+   "type": "Goal"
+  },
+  "@invariant:field-precedes-motion": {
+   "aliases": [
+    "@INV-FIELD"
+   ],
+   "file": "perception.md",
+   "line": 28,
+   "topic": "Field Precedes Motion",
+   "type": "Invariant"
+  },
+  "@invariant:speed-within-band": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 21,
+   "topic": "Speed Within Band",
+   "type": "Invariant"
+  },
+  "@mitigation:3d-camera-overlay": {
+   "aliases": [
+    "@M-CAMERA"
+   ],
+   "file": "perception.md",
+   "line": 15,
+   "topic": "3D Camera Overlay",
+   "type": "Mitigation"
+  },
+  "@mitigation:annual-refresher": {
+   "aliases": [],
+   "file": "human_interaction.md",
+   "line": 38,
+   "topic": "Annual Refresher",
+   "type": "Mitigation"
+  },
+  "@mitigation:audible-turn-cue": {
+   "aliases": [],
+   "file": "human_interaction.md",
+   "line": 14,
+   "topic": "Audible Turn Cue",
+   "type": "Mitigation"
+  },
+  "@mitigation:cleaning-interval": {
+   "aliases": [],
+   "file": "perception.md",
+   "line": 46,
+   "topic": "Cleaning Interval",
+   "type": "Mitigation"
+  },
+  "@mitigation:daily-brake-test": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 37,
+   "topic": "Daily Brake Test",
+   "type": "Mitigation"
+  },
+  "@mitigation:diverse-supply-rails": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 15,
+   "topic": "Diverse Supply Rails",
+   "type": "Mitigation"
+  },
+  "@mitigation:floor-condition-derate": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 39,
+   "topic": "Floor Condition Derate",
+   "type": "Mitigation"
+  },
+  "@mitigation:map-corner-fallback": {
+   "aliases": [],
+   "file": "perception.md",
+   "line": 39,
+   "topic": "Map Corner Fallback",
+   "type": "Mitigation"
+  },
+  "@mitigation:reflector-survey": {
+   "aliases": [],
+   "file": "perception.md",
+   "line": 18,
+   "topic": "Reflector Survey",
+   "type": "Mitigation"
+  },
+  "@mitigation:signed-map-release": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 30,
+   "topic": "Signed Map Release",
+   "type": "Mitigation"
+  },
+  "@mitigation:track-correlation-runs": {
+   "aliases": [],
+   "file": "verification_evidence.md",
+   "line": 53,
+   "topic": "Track Correlation Runs",
+   "type": "Mitigation"
+  },
+  "@mitigation:zone-margin-buffer": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 28,
+   "topic": "Zone Margin Buffer",
+   "type": "Mitigation"
+  },
+  "@requirement:corner-speed-limit": {
+   "aliases": [
+    "@SR-03"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 68,
+   "topic": "Corner Speed Limit",
+   "type": "Requirement"
+  },
+  "@requirement:dock-exclusion": {
+   "aliases": [
+    "@SR-08"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 80,
+   "topic": "Dock Exclusion",
+   "type": "Requirement"
+  },
+  "@requirement:intent-signalling": {
+   "aliases": [
+    "@SR-06"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 76,
+   "topic": "Intent Signalling",
+   "type": "Requirement"
+  },
+  "@requirement:load-retention": {
+   "aliases": [
+    "@SR-07"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 78,
+   "topic": "Load Retention",
+   "type": "Requirement"
+  },
+  "@requirement:manual-stop-access": {
+   "aliases": [
+    "@SR-09"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 82,
+   "topic": "Manual Stop Access",
+   "type": "Requirement"
+  },
+  "@requirement:protective-field-stop": {
+   "aliases": [
+    "@SR-01"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 64,
+   "topic": "Protective Field Stop",
+   "type": "Requirement"
+  },
+  "@requirement:sensor-self-monitoring": {
+   "aliases": [
+    "@SR-05"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 74,
+   "topic": "Sensor Self-Monitoring",
+   "type": "Requirement"
+  },
+  "@requirement:speed-separation": {
+   "aliases": [
+    "@SR-02"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 66,
+   "topic": "Speed Separation",
+   "type": "Requirement"
+  },
+  "@requirement:stop-integrity": {
+   "aliases": [
+    "@SR-04"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 70,
+   "topic": "Stop Integrity",
+   "type": "Requirement"
+  },
+  "@requirement:stop-response-time": {
+   "aliases": [
+    "@SR-04A"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 72,
+   "topic": "Stop Response Time",
+   "type": "Requirement"
+  },
+  "@risk:beacon-outage": {
+   "aliases": [],
+   "file": "perception.md",
+   "line": 38,
+   "topic": "Beacon Outage",
+   "type": "Risk"
+  },
+  "@risk:brake-wear": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 36,
+   "topic": "Brake Wear",
+   "type": "Risk"
+  },
+  "@risk:common-cause-failure": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 14,
+   "topic": "Common Cause Failure",
+   "type": "Risk"
+  },
+  "@risk:dock-crush": {
+   "aliases": [
+    "@H-DOCK"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 48,
+   "topic": "Dock Crush",
+   "type": "Risk"
+  },
+  "@risk:forklift-collision": {
+   "aliases": [
+    "@H-FORK"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 36,
+   "topic": "Forklift Collision",
+   "type": "Risk"
+  },
+  "@risk:habituation": {
+   "aliases": [],
+   "file": "human_interaction.md",
+   "line": 37,
+   "topic": "Habituation",
+   "type": "Risk"
+  },
+  "@risk:light-washout": {
+   "aliases": [],
+   "file": "human_interaction.md",
+   "line": 13,
+   "topic": "Light Washout",
+   "type": "Risk"
+  },
+  "@risk:load-shedding": {
+   "aliases": [
+    "@H-LOAD"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 44,
+   "topic": "Load Shedding",
+   "type": "Risk"
+  },
+  "@risk:low-obstacle-miss": {
+   "aliases": [
+    "@R-LOWOBS"
+   ],
+   "file": "perception.md",
+   "line": 14,
+   "topic": "Low Obstacle Miss",
+   "type": "Risk"
+  },
+  "@risk:occluded-pedestrian": {
+   "aliases": [
+    "@H-OCCLUDED"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 34,
+   "topic": "Occluded Pedestrian",
+   "type": "Risk"
+  },
+  "@risk:pedestrian-collision": {
+   "aliases": [
+    "@H-PED"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 30,
+   "topic": "Pedestrian Collision",
+   "type": "Risk"
+  },
+  "@risk:rack-strike": {
+   "aliases": [],
+   "file": "hazard_analysis.md",
+   "line": 40,
+   "topic": "Rack Strike",
+   "type": "Risk"
+  },
+  "@risk:reflective-surfaces": {
+   "aliases": [],
+   "file": "perception.md",
+   "line": 17,
+   "topic": "Reflective Surfaces",
+   "type": "Risk"
+  },
+  "@risk:sensor-degradation": {
+   "aliases": [
+    "@H-SENSE"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 56,
+   "topic": "Sensor Degradation",
+   "type": "Risk"
+  },
+  "@risk:simulation-fidelity-gap": {
+   "aliases": [],
+   "file": "verification_evidence.md",
+   "line": 52,
+   "topic": "Simulation Fidelity Gap",
+   "type": "Risk"
+  },
+  "@risk:stale-zone-map": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 29,
+   "topic": "Stale Zone Map",
+   "type": "Risk"
+  },
+  "@risk:stop-failure": {
+   "aliases": [
+    "@H-STOP"
+   ],
+   "file": "hazard_analysis.md",
+   "line": 52,
+   "topic": "Stop Failure",
+   "type": "Risk"
+  },
+  "@risk:wet-floor-traction": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 38,
+   "topic": "Wet Floor Traction",
+   "type": "Risk"
+  },
+  "@risk:window-contamination": {
+   "aliases": [],
+   "file": "perception.md",
+   "line": 45,
+   "topic": "Window Contamination",
+   "type": "Risk"
+  },
+  "@risk:zone-map-drift": {
+   "aliases": [],
+   "file": "motion_control.md",
+   "line": 27,
+   "topic": "Zone Map Drift",
+   "type": "Risk"
+  },
+  "@scope:fleet-configuration": {
+   "aliases": [],
+   "file": "safety_case_top.md",
+   "line": 44,
+   "topic": "Fleet Configuration",
+   "type": "Scope"
+  },
+  "@scope:lighting-assumption": {
+   "aliases": [],
+   "file": "perception.md",
+   "line": 16,
+   "topic": "Lighting Assumption",
+   "type": "Scope"
+  },
+  "@scope:mode-coverage": {
+   "aliases": [],
+   "file": "hazard_analysis.md",
+   "line": 12,
+   "topic": "Mode Coverage",
+   "type": "Scope"
+  },
+  "@scope:operating-envelope": {
+   "aliases": [
+    "@SC-ENV"
+   ],
+   "file": "safety_case_top.md",
+   "line": 42,
+   "topic": "Operating Envelope",
+   "type": "Scope"
+  },
+  "@scope:test-site-representativeness": {
+   "aliases": [],
+   "file": "verification_evidence.md",
+   "line": 18,
+   "topic": "Test Site Representativeness",
+   "type": "Scope"
+  },
+  "@scope:trained-personnel": {
+   "aliases": [
+    "@SC-TRAIN"
+   ],
+   "file": "safety_case_top.md",
+   "line": 46,
+   "topic": "Trained Personnel",
+   "type": "Scope"
+  },
+  "@sub-question:driver-anticipation": {
+   "aliases": [],
+   "file": "human_interaction.md",
+   "line": 26,
+   "topic": "Driver Anticipation",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

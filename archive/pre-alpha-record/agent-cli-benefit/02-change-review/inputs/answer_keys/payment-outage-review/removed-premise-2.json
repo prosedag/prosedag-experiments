@@ -1,0 +1,102 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "- **Risk (Replication Lag Postings) [@RISK-LAG]:** Writes accepted in `fra-2` but not yet replicated could be posted again in `ams-1` when `authz` retried them, producing duplicate ledger entries.",
+   "base_lines": [
+    123,
+    123
+   ],
+   "before": "- **Risk (Replication Lag Postings) [@RISK-LAG]:** Writes accepted in `fra-2` but not yet replicated could be posted again in `ams-1` when `authz` retried them, producing duplicate ledger entries. [-> @INV-POSTING (threatens)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    123,
+    123
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    142,
+    143
+   ],
+   "before": "**Invariant (Single Ledger Posting) [@INV-POSTING]:** Each authorisation produces at most one ledger posting, whatever retries, failovers or replays take place.\n",
+   "file": "payment_outage_review.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    142,
+    141
+   ]
+  },
+  {
+   "after": "**Mitigation (Posting Idempotency Keys) [@MIT-IDEMPOTENCY]:** Every ledger posting carries the authorisation's scheme trace ID as an idempotency key, with uniqueness enforced in the ledger in both regions. [-> @RISK-LAG (mitigates)]",
+   "base_lines": [
+    186,
+    186
+   ],
+   "before": "**Mitigation (Posting Idempotency Keys) [@MIT-IDEMPOTENCY]:** Every ledger posting carries the authorisation's scheme trace ID as an idempotency key, with uniqueness enforced in the ledger in both regions. [-> @INV-POSTING (satisfies)] [-> @RISK-LAG (mitigates)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    184,
+    184
+   ]
+  }
+ ],
+ "eligible_sites": 10,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "payment-outage-review",
+  "seed": 2
+ },
+ "nodes": [
+  "@invariant:single-ledger-posting",
+  "@risk:replication-lag-postings",
+  "@mitigation:posting-idempotency-keys"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 142,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 142,
+   "role": "removed_declaration",
+   "text": "**Requirement [Functional] (Overlapping Trust Bundles) [@REQ-OVERLAP]:** A rotation of any mesh CA must distribute the new certificate to every trust bundle, and must confirm that every sidecar has loaded it, before any leaf certificate is issued from the new CA. [-> @CLAIM-PIPELINE (depends_on)]"
+  },
+  {
+   "base_line": 123,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 123,
+   "role": "lost_citation",
+   "text": "- **Risk (Replication Lag Postings) [@RISK-LAG]:** Writes accepted in `fra-2` but not yet replicated could be posted again in `ams-1` when `authz` retried them, producing duplicate ledger entries."
+  },
+  {
+   "base_line": 186,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 184,
+   "role": "lost_citation",
+   "text": "**Mitigation (Posting Idempotency Keys) [@MIT-IDEMPOTENCY]:** Every ledger posting carries the authorisation's scheme trace ID as an idempotency key, with uniqueness enforced in the ledger in both regions. [-> @RISK-LAG (mitigates)]"
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "9a8aaa7c6d71471ad4e8de15a7816b40688c6dc3b82c797e2e477fde0b4dc7d4"
+ },
+ "variant_id": "payment-outage-review/removed-premise-2",
+ "witness": {
+  "removed_node": "@invariant:single-ledger-posting"
+ }
+}

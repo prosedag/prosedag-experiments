@@ -1,0 +1,119 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> transport.md#@evidence:edge-of-field-trial (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "This also rests on Edge-of-Field Trial."
+ },
+ "edits": [
+  {
+   "after": "- **Invariant (One Operation Per Sample):** Every row of every stream belongs to exactly one operation, the one at the root of its record. Samples are never shared between records. This also rests on Edge-of-Field Trial. [-> transport.md#@evidence:edge-of-field-trial (depends_on)]",
+   "base_lines": [
+    54,
+    54
+   ],
+   "before": "- **Invariant (One Operation Per Sample):** Every row of every stream belongs to exactly one operation, the one at the root of its record. Samples are never shared between records.",
+   "file": "data_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    54,
+    54
+   ]
+  }
+ ],
+ "eligible_sites": 1408,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:channelled-streams",
+   "@decision:chunked-cbor-package",
+   "@decision:chunked-https-upload",
+   "@decision:independent-chunks",
+   "@evidence:edge-of-field-trial",
+   "@invariant:one-operation-per-sample"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "farm-data-standard",
+  "seed": 2
+ },
+ "nodes": [
+  "@invariant:one-operation-per-sample",
+  "@evidence:edge-of-field-trial",
+  "@decision:chunked-https-upload",
+  "@decision:independent-chunks",
+  "@decision:chunked-cbor-package",
+  "@decision:channelled-streams"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 54,
+   "contains": [
+    "[-> transport.md#@evidence:edge-of-field-trial (depends_on)]"
+   ],
+   "file": "data_model.md",
+   "line": 54,
+   "role": "edited_line",
+   "text": "- **Invariant (One Operation Per Sample):** Every row of every stream belongs to exactly one operation, the one at the root of its record. Samples are never shared between records. This also rests on Edge-of-Field Trial. [-> transport.md#@evidence:edge-of-field-trial (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "c0e13eca4a99edeeebf19f4a9eaf74f0055c8bc476be080c503d1d6e28c3c263",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@invariant:one-operation-per-sample",
+    "@evidence:edge-of-field-trial",
+    "depends_on"
+   ],
+   [
+    "@evidence:edge-of-field-trial",
+    "@decision:chunked-https-upload",
+    "supports"
+   ],
+   [
+    "@decision:chunked-https-upload",
+    "@decision:independent-chunks",
+    "depends_on"
+   ],
+   [
+    "@decision:independent-chunks",
+    "@decision:chunked-cbor-package",
+    "depends_on"
+   ],
+   [
+    "@decision:chunked-cbor-package",
+    "@decision:channelled-streams",
+    "depends_on"
+   ],
+   [
+    "@decision:channelled-streams",
+    "@invariant:one-operation-per-sample",
+    "contains"
+   ]
+  ]
+ }
+}

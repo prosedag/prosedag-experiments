@@ -1,0 +1,361 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      19,
+      20
+     ],
+     "before": "**Invariant (v1 Behaviour Frozen) [@INV-FROZEN]:** From 1 December 2026 until removal, v1 responses keep their current status codes, field sets, ordering and error bodies for every request; the only permitted difference is the addition of deprecation headers.\n",
+     "file": "versioning_policy.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      19,
+      18
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "gateway_changes.md",
+      "line": 30,
+      "relation": "constrained_by",
+      "source": "@decision:v1-translation-shim",
+      "target": "versioning_policy.md#@invariant:v1-behaviour-frozen"
+     },
+     {
+      "file": "gateway_changes.md",
+      "line": 35,
+      "relation": "threatens",
+      "source": "@risk:translation-fidelity",
+      "target": "versioning_policy.md#@invariant:v1-behaviour-frozen"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@invariant:v1-behaviour-frozen",
+    "@decision:v1-translation-shim",
+    "@risk:translation-fidelity"
+   ],
+   "sites": [
+    {
+     "base_line": 19,
+     "contains": [],
+     "file": "versioning_policy.md",
+     "line": 19,
+     "role": "removed_declaration",
+     "text": "## 3. Deprecation notice"
+    },
+    {
+     "base_line": 30,
+     "contains": [
+      "versioning_policy.md#@invariant:v1-behaviour-frozen"
+     ],
+     "file": "gateway_changes.md",
+     "line": 30,
+     "role": "dangling_citation",
+     "text": "> [edge: constrained_by] -> versioning_policy.md#@invariant:v1-behaviour-frozen"
+    },
+    {
+     "base_line": 35,
+     "contains": [
+      "versioning_policy.md#@invariant:v1-behaviour-frozen"
+     ],
+     "file": "gateway_changes.md",
+     "line": 35,
+     "role": "dangling_citation",
+     "text": "  > [edge: threatens] -> versioning_policy.md#@invariant:v1-behaviour-frozen"
+    }
+   ],
+   "witness": {
+    "removed_id": "@invariant:v1-behaviour-frozen",
+    "targets_as_cited": [
+     "versioning_policy.md#@invariant:v1-behaviour-frozen"
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "gateway_changes.md#@requirement:telemetry-freshness"
+   },
+   "edits": [
+    {
+     "after": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshsess",
+     "base_lines": [
+      43,
+      43
+     ],
+     "before": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshness",
+     "file": "client_migration.md",
+     "kind": "break_target",
+     "variant_lines": [
+      43,
+      43
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "client_migration.md",
+      "line": 43,
+      "relation": "depends_on",
+      "source": "@decision:migration-dashboard",
+      "target": "gateway_changes.md#@requirement:telemetry-freshsess"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:migration-dashboard",
+    "@requirement:telemetry-freshness"
+   ],
+   "sites": [
+    {
+     "base_line": 43,
+     "contains": [
+      "gateway_changes.md#@requirement:telemetry-freshsess"
+     ],
+     "file": "client_migration.md",
+     "line": 43,
+     "role": "broken_citation",
+     "text": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshsess"
+    }
+   ],
+   "witness": {
+    "broken_token": "gateway_changes.md#@requirement:telemetry-freshsess",
+    "file": "client_migration.md",
+    "intended_id": "@requirement:telemetry-freshness",
+    "line": 43
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshsess",
+   "base_lines": [
+    43,
+    43
+   ],
+   "before": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshness",
+   "file": "client_migration.md",
+   "kind": "break_target",
+   "variant_lines": [
+    43,
+    43
+   ]
+  },
+  {
+   "after": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)] This also rests on [-> versioning_policy.md#@REQ-PATH (depends_on)], through Edge Version Router.",
+   "base_lines": [
+    55,
+    55
+   ],
+   "before": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)]",
+   "file": "gateway_changes.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    55,
+    55
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    19,
+    20
+   ],
+   "before": "**Invariant (v1 Behaviour Frozen) [@INV-FROZEN]:** From 1 December 2026 until removal, v1 responses keep their current status codes, field sets, ordering and error bodies for every request; the only permitted difference is the addition of deprecation headers.\n",
+   "file": "versioning_policy.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    19,
+    18
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "gateway_changes.md",
+    "line": 30,
+    "relation": "constrained_by",
+    "source": "@decision:v1-translation-shim",
+    "target": "versioning_policy.md#@invariant:v1-behaviour-frozen"
+   },
+   {
+    "file": "gateway_changes.md",
+    "line": 35,
+    "relation": "threatens",
+    "source": "@risk:translation-fidelity",
+    "target": "versioning_policy.md#@invariant:v1-behaviour-frozen"
+   },
+   {
+    "file": "client_migration.md",
+    "line": 43,
+    "relation": "depends_on",
+    "source": "@decision:migration-dashboard",
+    "target": "gateway_changes.md#@requirement:telemetry-freshsess"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> versioning_policy.md#@REQ-PATH (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> versioning_policy.md#@REQ-PATH (depends_on)], through Edge Version Router.",
+    "shortcut_of": [
+     [
+      "@decision:header-injection-stage",
+      "@decision:edge-version-router",
+      "depends_on"
+     ],
+     [
+      "@decision:edge-version-router",
+      "@requirement:version-in-path",
+      "satisfies"
+     ]
+    ],
+    "through": "@decision:edge-version-router"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)] This also rests on [-> versioning_policy.md#@REQ-PATH (depends_on)], through Edge Version Router.",
+     "base_lines": [
+      55,
+      55
+     ],
+     "before": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)]",
+     "file": "gateway_changes.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      55,
+      55
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:header-injection-stage",
+    "@requirement:version-in-path"
+   ],
+   "sites": [
+    {
+     "base_line": 55,
+     "contains": [
+      "[-> versioning_policy.md#@REQ-PATH (depends_on)]"
+     ],
+     "file": "gateway_changes.md",
+     "line": 55,
+     "role": "edited_line",
+     "text": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)] This also rests on [-> versioning_policy.md#@REQ-PATH (depends_on)], through Edge Version Router."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+broken-cross-file-citation",
+  "document": "api-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@invariant:v1-behaviour-frozen",
+  "@decision:v1-translation-shim",
+  "@risk:translation-fidelity",
+  "@decision:migration-dashboard",
+  "@requirement:telemetry-freshness",
+  "@decision:header-injection-stage",
+  "@requirement:version-in-path"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 19,
+   "contains": [],
+   "file": "versioning_policy.md",
+   "line": 19,
+   "role": "removed_declaration",
+   "text": "## 3. Deprecation notice"
+  },
+  {
+   "base_line": 30,
+   "contains": [
+    "versioning_policy.md#@invariant:v1-behaviour-frozen"
+   ],
+   "file": "gateway_changes.md",
+   "line": 30,
+   "role": "dangling_citation",
+   "text": "> [edge: constrained_by] -> versioning_policy.md#@invariant:v1-behaviour-frozen"
+  },
+  {
+   "base_line": 35,
+   "contains": [
+    "versioning_policy.md#@invariant:v1-behaviour-frozen"
+   ],
+   "file": "gateway_changes.md",
+   "line": 35,
+   "role": "dangling_citation",
+   "text": "  > [edge: threatens] -> versioning_policy.md#@invariant:v1-behaviour-frozen"
+  },
+  {
+   "base_line": 43,
+   "contains": [
+    "gateway_changes.md#@requirement:telemetry-freshsess"
+   ],
+   "file": "client_migration.md",
+   "line": 43,
+   "role": "broken_citation",
+   "text": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshsess"
+  },
+  {
+   "base_line": 55,
+   "contains": [
+    "[-> versioning_policy.md#@REQ-PATH (depends_on)]"
+   ],
+   "file": "gateway_changes.md",
+   "line": 55,
+   "role": "edited_line",
+   "text": "**Decision (Header Injection Stage):** A response stage on the v1 route table adds the `Deprecation`, `Sunset` and `Link` headers to every v1 response, including errors and translated responses, so no backend needs to know about them. [-> @DEC-ROUTER (depends_on)] This also rests on [-> versioning_policy.md#@REQ-PATH (depends_on)], through Edge Version Router."
+  }
+ ],
+ "variant_files": {
+  "client_migration.md": "f466e1be45ebbe1b89f2eafda89f5c0a54bba1481471aa621237ed9d3d8d3d83",
+  "gateway_changes.md": "db67b8bf0eba89de14c3624a1e32554a6314c511893da731f2d2378f99f42fcc",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "63bc80e56a77905665861b2a062f0d56c91dbb02f772f398642963d847795cfc"
+ },
+ "variant_id": "api-migration/dangling-citation+broken-cross-file-citation-1",
+ "witness": null
+}

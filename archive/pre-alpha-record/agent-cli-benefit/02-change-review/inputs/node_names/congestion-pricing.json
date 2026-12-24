@@ -1,0 +1,1300 @@
+{
+ "containment_edges": [
+  [
+   "@claim:boundary-diversion",
+   "@evidence:junction-capacity-survey"
+  ],
+  [
+   "@claim:bus-frequency-gain",
+   "@evidence:operator-cost-rates"
+  ],
+  [
+   "@claim:charge-response-curve",
+   "@scope:model-validity-range"
+  ],
+  [
+   "@claim:elasticity-assumption",
+   "@evidence:peer-city-outturn"
+  ],
+  [
+   "@claim:elasticity-assumption",
+   "@evidence:stated-preference-survey"
+  ],
+  [
+   "@claim:exemption-leakage-limit",
+   "@evidence:peer-exemption-outturn"
+  ],
+  [
+   "@claim:low-income-driver-share",
+   "@evidence:household-travel-survey"
+  ],
+  [
+   "@claim:net-revenue-forecast",
+   "@evidence:operating-cost-benchmark"
+  ],
+  [
+   "@claim:traffic-reduction-forecast",
+   "@evidence:cordon-count-2025"
+  ],
+  [
+   "@claim:transit-access-gap",
+   "@evidence:accessibility-mapping"
+  ],
+  [
+   "@claim:weekend-congestion-low",
+   "@evidence:weekend-count-data"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:active-travel-programme"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:bus-service-uplift"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:eastern-corridor-fund"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:hardship-fund"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:operating-reserve"
+  ],
+  [
+   "@decision:early-bus-improvements",
+   "@risk:grant-not-confirmed"
+  ],
+  [
+   "@decision:launch-date",
+   "@risk:procurement-delay"
+  ],
+  [
+   "@decision:recommended-package",
+   "@claim:package-meets-conditions"
+  ],
+  [
+   "@goal:reduce-central-congestion",
+   "@decision:charge-level"
+  ],
+  [
+   "@goal:reduce-central-congestion",
+   "@decision:charge-zone-boundary"
+  ],
+  [
+   "@requirement:camera-enforcement-network",
+   "@requirement:plate-read-accuracy"
+  ],
+  [
+   "@requirement:discount-register",
+   "@risk:low-discount-take-up"
+  ],
+  [
+   "@risk:disabled-access-loss",
+   "@mitigation:blue-badge-exemption"
+  ],
+  [
+   "@risk:eastern-isolation",
+   "@mitigation:eastern-bus-upgrade"
+  ],
+  [
+   "@risk:elasticity-overstated",
+   "@mitigation:sensitivity-range"
+  ],
+  [
+   "@risk:general-fund-diversion",
+   "@mitigation:additionality-report"
+  ],
+  [
+   "@risk:grant-not-confirmed",
+   "@mitigation:launch-gate"
+  ],
+  [
+   "@risk:legal-challenge",
+   "@mitigation:statutory-consultation"
+  ],
+  [
+   "@risk:low-discount-take-up",
+   "@mitigation:automatic-enrolment"
+  ],
+  [
+   "@risk:procurement-delay",
+   "@mitigation:schedule-float"
+  ],
+  [
+   "@risk:regressive-burden",
+   "@mitigation:low-income-discount"
+  ],
+  [
+   "@risk:revenue-decline",
+   "@evidence:peer-revenue-trend"
+  ],
+  [
+   "@risk:shift-worker-exposure",
+   "@mitigation:hardship-fund-access"
+  ],
+  [
+   "@risk:wrongful-penalties",
+   "@mitigation:manual-review-step"
+  ],
+  [
+   "@risk:zone-resident-burden",
+   "@mitigation:resident-discount"
+  ]
+ ],
+ "document": "congestion-pricing",
+ "edges": [
+  [
+   "@claim:boundary-diversion",
+   "@claim:charge-response-curve"
+  ],
+  [
+   "@claim:boundary-diversion",
+   "@evidence:junction-capacity-survey"
+  ],
+  [
+   "@claim:bus-frequency-gain",
+   "@claim:bus-speed-gain"
+  ],
+  [
+   "@claim:bus-frequency-gain",
+   "@evidence:operator-cost-rates"
+  ],
+  [
+   "@claim:bus-speed-gain",
+   "@claim:traffic-reduction-forecast"
+  ],
+  [
+   "@claim:charge-response-curve",
+   "@claim:elasticity-assumption"
+  ],
+  [
+   "@claim:charge-response-curve",
+   "@scope:model-validity-range"
+  ],
+  [
+   "@claim:discount-cost-estimate",
+   "@mitigation:low-income-discount"
+  ],
+  [
+   "@claim:discount-cost-estimate",
+   "@mitigation:resident-discount"
+  ],
+  [
+   "@claim:elasticity-assumption",
+   "@evidence:peer-city-outturn"
+  ],
+  [
+   "@claim:elasticity-assumption",
+   "@evidence:stated-preference-survey"
+  ],
+  [
+   "@claim:emissions-reduction",
+   "@claim:traffic-reduction-forecast"
+  ],
+  [
+   "@claim:exemption-leakage-limit",
+   "@claim:charge-response-curve"
+  ],
+  [
+   "@claim:exemption-leakage-limit",
+   "@evidence:peer-exemption-outturn"
+  ],
+  [
+   "@claim:gross-revenue-estimate",
+   "@claim:traffic-reduction-forecast"
+  ],
+  [
+   "@claim:gross-revenue-estimate",
+   "@decision:exemption-package"
+  ],
+  [
+   "@claim:low-income-driver-share",
+   "@evidence:household-travel-survey"
+  ],
+  [
+   "@claim:net-equity-outcome",
+   "@claim:bus-speed-gain"
+  ],
+  [
+   "@claim:net-equity-outcome",
+   "@decision:early-bus-improvements"
+  ],
+  [
+   "@claim:net-equity-outcome",
+   "@mitigation:blue-badge-exemption"
+  ],
+  [
+   "@claim:net-equity-outcome",
+   "@mitigation:eastern-bus-upgrade"
+  ],
+  [
+   "@claim:net-equity-outcome",
+   "@mitigation:low-income-discount"
+  ],
+  [
+   "@claim:net-revenue-forecast",
+   "@claim:discount-cost-estimate"
+  ],
+  [
+   "@claim:net-revenue-forecast",
+   "@claim:gross-revenue-estimate"
+  ],
+  [
+   "@claim:net-revenue-forecast",
+   "@evidence:operating-cost-benchmark"
+  ],
+  [
+   "@claim:package-meets-conditions",
+   "@claim:net-equity-outcome"
+  ],
+  [
+   "@claim:package-meets-conditions",
+   "@constraint:fair-burden-principle"
+  ],
+  [
+   "@claim:package-meets-conditions",
+   "@constraint:revenue-ring-fence"
+  ],
+  [
+   "@claim:traffic-reduction-forecast",
+   "@claim:charge-response-curve"
+  ],
+  [
+   "@claim:traffic-reduction-forecast",
+   "@decision:charge-level"
+  ],
+  [
+   "@claim:traffic-reduction-forecast",
+   "@evidence:cordon-count-2025"
+  ],
+  [
+   "@claim:transit-access-gap",
+   "@evidence:accessibility-mapping"
+  ],
+  [
+   "@claim:weekend-congestion-low",
+   "@evidence:weekend-count-data"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@claim:net-revenue-forecast"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@constraint:revenue-ring-fence"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:active-travel-programme"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:bus-service-uplift"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:eastern-corridor-fund"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:hardship-fund"
+  ],
+  [
+   "@decision:allocation-formula",
+   "@decision:operating-reserve"
+  ],
+  [
+   "@decision:bus-service-uplift",
+   "@claim:bus-frequency-gain"
+  ],
+  [
+   "@decision:charge-level",
+   "@claim:charge-response-curve"
+  ],
+  [
+   "@decision:charge-level",
+   "@claim:low-income-driver-share"
+  ],
+  [
+   "@decision:charge-level",
+   "@claim:weekend-congestion-low"
+  ],
+  [
+   "@decision:charge-zone-boundary",
+   "@claim:boundary-diversion"
+  ],
+  [
+   "@decision:early-bus-improvements",
+   "@decision:eastern-corridor-fund"
+  ],
+  [
+   "@decision:early-bus-improvements",
+   "@mitigation:eastern-bus-upgrade"
+  ],
+  [
+   "@decision:early-bus-improvements",
+   "@risk:grant-not-confirmed"
+  ],
+  [
+   "@decision:eastern-corridor-fund",
+   "@mitigation:eastern-bus-upgrade"
+  ],
+  [
+   "@decision:exemption-package",
+   "@claim:exemption-leakage-limit"
+  ],
+  [
+   "@decision:exemption-package",
+   "@constraint:fair-burden-principle"
+  ],
+  [
+   "@decision:exemption-package",
+   "@mitigation:blue-badge-exemption"
+  ],
+  [
+   "@decision:exemption-package",
+   "@mitigation:low-income-discount"
+  ],
+  [
+   "@decision:exemption-package",
+   "@mitigation:resident-discount"
+  ],
+  [
+   "@decision:launch-date",
+   "@constraint:procurement-lead-time"
+  ],
+  [
+   "@decision:launch-date",
+   "@decision:early-bus-improvements"
+  ],
+  [
+   "@decision:launch-date",
+   "@decision:shadow-running"
+  ],
+  [
+   "@decision:launch-date",
+   "@risk:procurement-delay"
+  ],
+  [
+   "@decision:operating-reserve",
+   "@risk:revenue-decline"
+  ],
+  [
+   "@decision:recommended-package",
+   "@claim:package-meets-conditions"
+  ],
+  [
+   "@decision:recommended-package",
+   "@decision:allocation-formula"
+  ],
+  [
+   "@decision:recommended-package",
+   "@decision:charge-level"
+  ],
+  [
+   "@decision:recommended-package",
+   "@decision:charge-zone-boundary"
+  ],
+  [
+   "@decision:recommended-package",
+   "@decision:exemption-package"
+  ],
+  [
+   "@decision:recommended-package",
+   "@decision:launch-date"
+  ],
+  [
+   "@decision:recommended-package",
+   "@goal:cut-central-emissions"
+  ],
+  [
+   "@decision:recommended-package",
+   "@goal:improve-bus-reliability"
+  ],
+  [
+   "@decision:recommended-package",
+   "@goal:reduce-central-congestion"
+  ],
+  [
+   "@goal:cut-central-emissions",
+   "@claim:emissions-reduction"
+  ],
+  [
+   "@goal:improve-bus-reliability",
+   "@claim:bus-speed-gain"
+  ],
+  [
+   "@goal:improve-bus-reliability",
+   "@decision:bus-service-uplift"
+  ],
+  [
+   "@goal:reduce-central-congestion",
+   "@decision:charge-level"
+  ],
+  [
+   "@goal:reduce-central-congestion",
+   "@decision:charge-zone-boundary"
+  ],
+  [
+   "@mitigation:hardship-fund-access",
+   "@decision:hardship-fund"
+  ],
+  [
+   "@mitigation:manual-review-step",
+   "@requirement:plate-read-accuracy"
+  ],
+  [
+   "@mitigation:signal-retiming",
+   "@requirement:monitoring-programme"
+  ],
+  [
+   "@mitigation:signal-retiming",
+   "@risk:ring-road-saturation"
+  ],
+  [
+   "@mitigation:statutory-consultation",
+   "@claim:net-equity-outcome"
+  ],
+  [
+   "@mitigation:twelve-month-review",
+   "@requirement:monitoring-programme"
+  ],
+  [
+   "@mitigation:twelve-month-review",
+   "@risk:retail-footfall-loss"
+  ],
+  [
+   "@requirement:camera-enforcement-network",
+   "@decision:charge-level"
+  ],
+  [
+   "@requirement:camera-enforcement-network",
+   "@decision:charge-zone-boundary"
+  ],
+  [
+   "@requirement:camera-enforcement-network",
+   "@requirement:plate-read-accuracy"
+  ],
+  [
+   "@requirement:data-retention-limit",
+   "@requirement:camera-enforcement-network"
+  ],
+  [
+   "@requirement:discount-register",
+   "@decision:exemption-package"
+  ],
+  [
+   "@requirement:discount-register",
+   "@risk:low-discount-take-up"
+  ],
+  [
+   "@requirement:monitoring-programme",
+   "@evidence:cordon-count-2025"
+  ],
+  [
+   "@requirement:payment-channels",
+   "@decision:charge-level"
+  ],
+  [
+   "@risk:disabled-access-loss",
+   "@decision:charge-level"
+  ],
+  [
+   "@risk:disabled-access-loss",
+   "@mitigation:blue-badge-exemption"
+  ],
+  [
+   "@risk:eastern-isolation",
+   "@claim:transit-access-gap"
+  ],
+  [
+   "@risk:eastern-isolation",
+   "@decision:charge-level"
+  ],
+  [
+   "@risk:eastern-isolation",
+   "@mitigation:eastern-bus-upgrade"
+  ],
+  [
+   "@risk:elasticity-overstated",
+   "@claim:elasticity-assumption"
+  ],
+  [
+   "@risk:elasticity-overstated",
+   "@mitigation:sensitivity-range"
+  ],
+  [
+   "@risk:general-fund-diversion",
+   "@decision:allocation-formula"
+  ],
+  [
+   "@risk:general-fund-diversion",
+   "@mitigation:additionality-report"
+  ],
+  [
+   "@risk:grant-not-confirmed",
+   "@mitigation:launch-gate"
+  ],
+  [
+   "@risk:legal-challenge",
+   "@decision:launch-date"
+  ],
+  [
+   "@risk:legal-challenge",
+   "@mitigation:statutory-consultation"
+  ],
+  [
+   "@risk:low-discount-take-up",
+   "@mitigation:automatic-enrolment"
+  ],
+  [
+   "@risk:low-discount-take-up",
+   "@sub-question:discount-take-up"
+  ],
+  [
+   "@risk:procurement-delay",
+   "@mitigation:schedule-float"
+  ],
+  [
+   "@risk:regressive-burden",
+   "@claim:low-income-driver-share"
+  ],
+  [
+   "@risk:regressive-burden",
+   "@decision:charge-level"
+  ],
+  [
+   "@risk:regressive-burden",
+   "@mitigation:low-income-discount"
+  ],
+  [
+   "@risk:retail-footfall-loss",
+   "@decision:charge-level"
+  ],
+  [
+   "@risk:revenue-decline",
+   "@decision:bus-service-uplift"
+  ],
+  [
+   "@risk:revenue-decline",
+   "@evidence:peer-revenue-trend"
+  ],
+  [
+   "@risk:revenue-decline",
+   "@sub-question:long-run-elasticity"
+  ],
+  [
+   "@risk:ring-road-saturation",
+   "@decision:charge-zone-boundary"
+  ],
+  [
+   "@risk:shift-worker-exposure",
+   "@decision:charge-level"
+  ],
+  [
+   "@risk:shift-worker-exposure",
+   "@mitigation:hardship-fund-access"
+  ],
+  [
+   "@risk:wrongful-penalties",
+   "@decision:launch-date"
+  ],
+  [
+   "@risk:wrongful-penalties",
+   "@mitigation:manual-review-step"
+  ],
+  [
+   "@risk:zone-resident-burden",
+   "@decision:charge-zone-boundary"
+  ],
+  [
+   "@risk:zone-resident-burden",
+   "@mitigation:resident-discount"
+  ],
+  [
+   "@sub-question:debt-financing",
+   "@decision:eastern-corridor-fund"
+  ],
+  [
+   "@sub-question:discount-take-up",
+   "@mitigation:low-income-discount"
+  ],
+  [
+   "@sub-question:long-run-elasticity",
+   "@claim:traffic-reduction-forecast"
+  ],
+  [
+   "@sub-question:weekend-charge-extension",
+   "@mitigation:twelve-month-review"
+  ]
+ ],
+ "nodes": {
+  "@claim:boundary-diversion": {
+   "aliases": [
+    "@CLM-DIVERSION"
+   ],
+   "file": "traffic_model.md",
+   "line": 51,
+   "topic": "Boundary Diversion",
+   "type": "Claim"
+  },
+  "@claim:bus-frequency-gain": {
+   "aliases": [
+    "@CLM-BUS-FREQ"
+   ],
+   "file": "revenue_use.md",
+   "line": 56,
+   "topic": "Bus Frequency Gain",
+   "type": "Claim"
+  },
+  "@claim:bus-speed-gain": {
+   "aliases": [
+    "@CLM-BUS-SPEED"
+   ],
+   "file": "traffic_model.md",
+   "line": 69,
+   "topic": "Bus Speed Gain",
+   "type": "Claim"
+  },
+  "@claim:charge-response-curve": {
+   "aliases": [
+    "@CLM-RESPONSE"
+   ],
+   "file": "traffic_model.md",
+   "line": 26,
+   "topic": "Charge Response Curve",
+   "type": "Claim"
+  },
+  "@claim:discount-cost-estimate": {
+   "aliases": [
+    "@CLM-DISCOUNT-COST"
+   ],
+   "file": "equity_assessment.md",
+   "line": 71,
+   "topic": "Discount Cost Estimate",
+   "type": "Claim"
+  },
+  "@claim:elasticity-assumption": {
+   "aliases": [
+    "@CLM-ELASTICITY"
+   ],
+   "file": "traffic_model.md",
+   "line": 17,
+   "topic": "Elasticity Assumption",
+   "type": "Claim"
+  },
+  "@claim:emissions-reduction": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 75,
+   "topic": "Emissions Reduction",
+   "type": "Claim"
+  },
+  "@claim:exemption-leakage-limit": {
+   "aliases": [
+    "@CLM-LEAKAGE"
+   ],
+   "file": "equity_assessment.md",
+   "line": 63,
+   "topic": "Exemption Leakage Limit",
+   "type": "Claim"
+  },
+  "@claim:gross-revenue-estimate": {
+   "aliases": [
+    "@CLM-GROSS-REV"
+   ],
+   "file": "traffic_model.md",
+   "line": 81,
+   "topic": "Gross Revenue Estimate",
+   "type": "Claim"
+  },
+  "@claim:low-income-driver-share": {
+   "aliases": [
+    "@CLM-LOWINC"
+   ],
+   "file": "equity_assessment.md",
+   "line": 15,
+   "topic": "Low-Income Driver Share",
+   "type": "Claim"
+  },
+  "@claim:net-equity-outcome": {
+   "aliases": [
+    "@CLM-NET-EQUITY"
+   ],
+   "file": "equity_assessment.md",
+   "line": 75,
+   "topic": "Net Equity Outcome",
+   "type": "Claim"
+  },
+  "@claim:net-revenue-forecast": {
+   "aliases": [
+    "@CLM-NET-REV"
+   ],
+   "file": "revenue_use.md",
+   "line": 14,
+   "topic": "Net Revenue Forecast",
+   "type": "Claim"
+  },
+  "@claim:package-meets-conditions": {
+   "aliases": [],
+   "file": "policy_summary.md",
+   "line": 103,
+   "topic": "Package Meets Conditions",
+   "type": "Claim"
+  },
+  "@claim:traffic-reduction-forecast": {
+   "aliases": [
+    "@CLM-REDUCTION"
+   ],
+   "file": "traffic_model.md",
+   "line": 42,
+   "topic": "Traffic Reduction Forecast",
+   "type": "Claim"
+  },
+  "@claim:transit-access-gap": {
+   "aliases": [
+    "@CLM-ACCESS-GAP"
+   ],
+   "file": "equity_assessment.md",
+   "line": 21,
+   "topic": "Transit Access Gap",
+   "type": "Claim"
+  },
+  "@claim:weekend-congestion-low": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 63,
+   "topic": "Weekend Congestion Low",
+   "type": "Claim"
+  },
+  "@constraint:fair-burden-principle": {
+   "aliases": [
+    "@CON-FAIRNESS"
+   ],
+   "file": "policy_summary.md",
+   "line": 54,
+   "topic": "Fair Burden Principle",
+   "type": "Constraint"
+  },
+  "@constraint:procurement-lead-time": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 13,
+   "topic": "Procurement Lead Time",
+   "type": "Constraint"
+  },
+  "@constraint:revenue-ring-fence": {
+   "aliases": [
+    "@CON-RINGFENCE"
+   ],
+   "file": "policy_summary.md",
+   "line": 56,
+   "topic": "Revenue Ring-Fence",
+   "type": "Constraint"
+  },
+  "@decision:active-travel-programme": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 48,
+   "topic": "Active Travel Programme",
+   "type": "Decision"
+  },
+  "@decision:allocation-formula": {
+   "aliases": [
+    "@DEC-ALLOCATION"
+   ],
+   "file": "revenue_use.md",
+   "line": 41,
+   "topic": "Allocation Formula",
+   "type": "Decision"
+  },
+  "@decision:bus-service-uplift": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 46,
+   "topic": "Bus Service Uplift",
+   "type": "Decision"
+  },
+  "@decision:charge-level": {
+   "aliases": [
+    "@DEC-CHARGE"
+   ],
+   "file": "policy_summary.md",
+   "line": 37,
+   "topic": "Charge Level",
+   "type": "Decision"
+  },
+  "@decision:charge-zone-boundary": {
+   "aliases": [
+    "@DEC-ZONE"
+   ],
+   "file": "policy_summary.md",
+   "line": 33,
+   "topic": "Charge Zone Boundary",
+   "type": "Decision"
+  },
+  "@decision:early-bus-improvements": {
+   "aliases": [
+    "@DEC-EARLY-BUS"
+   ],
+   "file": "implementation_plan.md",
+   "line": 41,
+   "topic": "Early Bus Improvements",
+   "type": "Decision"
+  },
+  "@decision:eastern-corridor-fund": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 47,
+   "topic": "Eastern Corridor Fund",
+   "type": "Decision"
+  },
+  "@decision:exemption-package": {
+   "aliases": [
+    "@DEC-EXEMPT"
+   ],
+   "file": "policy_summary.md",
+   "line": 62,
+   "topic": "Exemption Package",
+   "type": "Decision"
+  },
+  "@decision:hardship-fund": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 49,
+   "topic": "Hardship Fund",
+   "type": "Decision"
+  },
+  "@decision:launch-date": {
+   "aliases": [
+    "@DEC-LAUNCH"
+   ],
+   "file": "implementation_plan.md",
+   "line": 26,
+   "topic": "Launch Date",
+   "type": "Decision"
+  },
+  "@decision:operating-reserve": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 50,
+   "topic": "Operating Reserve",
+   "type": "Decision"
+  },
+  "@decision:recommended-package": {
+   "aliases": [
+    "@DEC-PACKAGE"
+   ],
+   "file": "policy_summary.md",
+   "line": 92,
+   "topic": "Recommended Package",
+   "type": "Decision"
+  },
+  "@decision:shadow-running": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 37,
+   "topic": "Shadow Running",
+   "type": "Decision"
+  },
+  "@evidence:accessibility-mapping": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 23,
+   "topic": "Accessibility Mapping",
+   "type": "Evidence"
+  },
+  "@evidence:cordon-count-2025": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 47,
+   "topic": "Cordon Count 2025",
+   "type": "Evidence"
+  },
+  "@evidence:household-travel-survey": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 17,
+   "topic": "Household Travel Survey",
+   "type": "Evidence"
+  },
+  "@evidence:junction-capacity-survey": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 53,
+   "topic": "Junction Capacity Survey",
+   "type": "Evidence"
+  },
+  "@evidence:operating-cost-benchmark": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 19,
+   "topic": "Operating Cost Benchmark",
+   "type": "Evidence"
+  },
+  "@evidence:operator-cost-rates": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 60,
+   "topic": "Operator Cost Rates",
+   "type": "Evidence"
+  },
+  "@evidence:peer-city-outturn": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 20,
+   "topic": "Peer City Outturn",
+   "type": "Evidence"
+  },
+  "@evidence:peer-exemption-outturn": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 67,
+   "topic": "Peer Exemption Outturn",
+   "type": "Evidence"
+  },
+  "@evidence:peer-revenue-trend": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 35,
+   "topic": "Peer Revenue Trend",
+   "type": "Evidence"
+  },
+  "@evidence:stated-preference-survey": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 19,
+   "topic": "Stated Preference Survey",
+   "type": "Evidence"
+  },
+  "@evidence:weekend-count-data": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 65,
+   "topic": "Weekend Count Data",
+   "type": "Evidence"
+  },
+  "@goal:cut-central-emissions": {
+   "aliases": [
+    "@GOAL-AIR"
+   ],
+   "file": "policy_summary.md",
+   "line": 50,
+   "topic": "Cut Central Emissions",
+   "type": "Goal"
+  },
+  "@goal:improve-bus-reliability": {
+   "aliases": [
+    "@GOAL-BUS"
+   ],
+   "file": "policy_summary.md",
+   "line": 45,
+   "topic": "Improve Bus Reliability",
+   "type": "Goal"
+  },
+  "@goal:reduce-central-congestion": {
+   "aliases": [
+    "@GOAL-CONGESTION"
+   ],
+   "file": "policy_summary.md",
+   "line": 31,
+   "topic": "Reduce Central Congestion",
+   "type": "Goal"
+  },
+  "@mitigation:additionality-report": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 70,
+   "topic": "Additionality Report",
+   "type": "Mitigation"
+  },
+  "@mitigation:automatic-enrolment": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 72,
+   "topic": "Automatic Enrolment",
+   "type": "Mitigation"
+  },
+  "@mitigation:blue-badge-exemption": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 43,
+   "topic": "Blue Badge Exemption",
+   "type": "Mitigation"
+  },
+  "@mitigation:eastern-bus-upgrade": {
+   "aliases": [
+    "@MIT-EASTERN"
+   ],
+   "file": "equity_assessment.md",
+   "line": 37,
+   "topic": "Eastern Bus Upgrade",
+   "type": "Mitigation"
+  },
+  "@mitigation:hardship-fund-access": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 55,
+   "topic": "Hardship Fund Access",
+   "type": "Mitigation"
+  },
+  "@mitigation:launch-gate": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 46,
+   "topic": "Launch Gate",
+   "type": "Mitigation"
+  },
+  "@mitigation:low-income-discount": {
+   "aliases": [
+    "@MIT-DISCOUNT"
+   ],
+   "file": "equity_assessment.md",
+   "line": 31,
+   "topic": "Low-Income Discount",
+   "type": "Mitigation"
+  },
+  "@mitigation:manual-review-step": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 61,
+   "topic": "Manual Review Step",
+   "type": "Mitigation"
+  },
+  "@mitigation:resident-discount": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 49,
+   "topic": "Resident Discount",
+   "type": "Mitigation"
+  },
+  "@mitigation:schedule-float": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 33,
+   "topic": "Schedule Float",
+   "type": "Mitigation"
+  },
+  "@mitigation:sensitivity-range": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 24,
+   "topic": "Sensitivity Range",
+   "type": "Mitigation"
+  },
+  "@mitigation:signal-retiming": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 59,
+   "topic": "Signal Retiming",
+   "type": "Mitigation"
+  },
+  "@mitigation:statutory-consultation": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 90,
+   "topic": "Statutory Consultation",
+   "type": "Mitigation"
+  },
+  "@mitigation:twelve-month-review": {
+   "aliases": [],
+   "file": "policy_summary.md",
+   "line": 80,
+   "topic": "Twelve-Month Review",
+   "type": "Mitigation"
+  },
+  "@requirement:camera-enforcement-network": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 50,
+   "topic": "Camera Enforcement Network",
+   "type": "Requirement"
+  },
+  "@requirement:data-retention-limit": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 74,
+   "topic": "Data Retention Limit",
+   "type": "Requirement"
+  },
+  "@requirement:discount-register": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 67,
+   "topic": "Discount Register",
+   "type": "Requirement"
+  },
+  "@requirement:monitoring-programme": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 80,
+   "topic": "Monitoring Programme",
+   "type": "Requirement"
+  },
+  "@requirement:payment-channels": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 63,
+   "topic": "Payment Channels",
+   "type": "Requirement"
+  },
+  "@requirement:plate-read-accuracy": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 55,
+   "topic": "Plate Read Accuracy",
+   "type": "Requirement"
+  },
+  "@risk:disabled-access-loss": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 39,
+   "topic": "Disabled Access Loss",
+   "type": "Risk"
+  },
+  "@risk:eastern-isolation": {
+   "aliases": [
+    "@RISK-EASTERN"
+   ],
+   "file": "equity_assessment.md",
+   "line": 33,
+   "topic": "Eastern Isolation",
+   "type": "Risk"
+  },
+  "@risk:elasticity-overstated": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 22,
+   "topic": "Elasticity Overstated",
+   "type": "Risk"
+  },
+  "@risk:general-fund-diversion": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 66,
+   "topic": "General Fund Diversion",
+   "type": "Risk"
+  },
+  "@risk:grant-not-confirmed": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 45,
+   "topic": "Grant Not Confirmed",
+   "type": "Risk"
+  },
+  "@risk:legal-challenge": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 86,
+   "topic": "Legal Challenge",
+   "type": "Risk"
+  },
+  "@risk:low-discount-take-up": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 71,
+   "topic": "Low Discount Take-Up",
+   "type": "Risk"
+  },
+  "@risk:procurement-delay": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 32,
+   "topic": "Procurement Delay",
+   "type": "Risk"
+  },
+  "@risk:regressive-burden": {
+   "aliases": [
+    "@RISK-REGRESSIVE"
+   ],
+   "file": "equity_assessment.md",
+   "line": 27,
+   "topic": "Regressive Burden",
+   "type": "Risk"
+  },
+  "@risk:retail-footfall-loss": {
+   "aliases": [],
+   "file": "policy_summary.md",
+   "line": 76,
+   "topic": "Retail Footfall Loss",
+   "type": "Risk"
+  },
+  "@risk:revenue-decline": {
+   "aliases": [
+    "@RISK-REV-DECLINE"
+   ],
+   "file": "revenue_use.md",
+   "line": 30,
+   "topic": "Revenue Decline",
+   "type": "Risk"
+  },
+  "@risk:ring-road-saturation": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 55,
+   "topic": "Ring Road Saturation",
+   "type": "Risk"
+  },
+  "@risk:shift-worker-exposure": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 51,
+   "topic": "Shift Worker Exposure",
+   "type": "Risk"
+  },
+  "@risk:wrongful-penalties": {
+   "aliases": [],
+   "file": "implementation_plan.md",
+   "line": 57,
+   "topic": "Wrongful Penalties",
+   "type": "Risk"
+  },
+  "@risk:zone-resident-burden": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 45,
+   "topic": "Zone Resident Burden",
+   "type": "Risk"
+  },
+  "@scope:model-validity-range": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 28,
+   "topic": "Model Validity Range",
+   "type": "Scope"
+  },
+  "@sub-question:debt-financing": {
+   "aliases": [],
+   "file": "revenue_use.md",
+   "line": 72,
+   "topic": "Debt Financing",
+   "type": "Sub-question"
+  },
+  "@sub-question:discount-take-up": {
+   "aliases": [],
+   "file": "equity_assessment.md",
+   "line": 82,
+   "topic": "Discount Take-Up",
+   "type": "Sub-question"
+  },
+  "@sub-question:long-run-elasticity": {
+   "aliases": [],
+   "file": "traffic_model.md",
+   "line": 89,
+   "topic": "Long-Run Elasticity",
+   "type": "Sub-question"
+  },
+  "@sub-question:weekend-charge-extension": {
+   "aliases": [],
+   "file": "policy_summary.md",
+   "line": 86,
+   "topic": "Weekend Charge Extension",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

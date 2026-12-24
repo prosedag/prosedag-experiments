@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    50,
+    53
+   ],
+   "before": "**Goal (Cut Central Emissions) [@GOAL-AIR]:** Bring annual mean nitrogen dioxide at the Market Quarter monitoring station below the national limit of 40 µg/m³, from 44 µg/m³ in 2025.\n\n> [edge: supported_by] -> traffic_model.md#@claim:emissions-reduction\n",
+   "file": "policy_summary.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    50,
+    49
+   ]
+  }
+ ],
+ "eligible_sites": 27,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "policy_summary.md",
+    "line": 97,
+    "relation": "supports",
+    "source": "@decision:recommended-package",
+    "target": "@GOAL-AIR"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "congestion-pricing",
+  "seed": 2
+ },
+ "nodes": [
+  "@goal:cut-central-emissions",
+  "@decision:recommended-package"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 50,
+   "contains": [],
+   "file": "policy_summary.md",
+   "line": 50,
+   "role": "removed_declaration",
+   "text": "**Constraint (Fair Burden Principle) [@CON-FAIRNESS]:** Motion CM-2026-031 requires that any charge \"must not place a disproportionate burden on households in the lowest income quintile or on disabled residents\", and that the package must show how this is achieved before Council votes."
+  },
+  {
+   "base_line": 101,
+   "contains": [
+    "@GOAL-AIR"
+   ],
+   "file": "policy_summary.md",
+   "line": 97,
+   "role": "dangling_citation",
+   "text": "> [edge: supports] -> @GOAL-AIR"
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "965c63e9ed77c7cc2bf0f184d67866adbb908fbab51d2eced985deda78d3f404",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "variant_id": "congestion-pricing/dangling-citation-2",
+ "witness": {
+  "removed_id": "@goal:cut-central-emissions",
+  "targets_as_cited": [
+   "@GOAL-AIR"
+  ]
+ }
+}

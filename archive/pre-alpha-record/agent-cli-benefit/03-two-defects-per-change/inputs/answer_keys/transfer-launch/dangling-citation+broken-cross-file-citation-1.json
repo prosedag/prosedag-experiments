@@ -1,0 +1,364 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      51,
+      52
+     ],
+     "before": "- **Mitigation (Step-Up On Send) [@MIT-STEPUP]:** Every Pay-Anyone send requires biometric re-authentication on a bound device, and Pay-Anyone is disabled for 72 hours after the mobile carrier signals a SIM change on the sender's number.\n",
+     "file": "security_review.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      51,
+      50
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "fraud_controls.md",
+      "line": 49,
+      "relation": "mitigated_by",
+      "source": "@risk:takeover-drain",
+      "target": "security_review.md#@mitigation:step-up-on-send"
+     },
+     {
+      "file": "security_review.md",
+      "line": 13,
+      "relation": "depends_on",
+      "source": "@claim:security-conclusion",
+      "target": "@MIT-STEPUP"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:step-up-on-send",
+    "@risk:takeover-drain",
+    "@claim:security-conclusion"
+   ],
+   "sites": [
+    {
+     "base_line": 51,
+     "contains": [],
+     "file": "security_review.md",
+     "line": 51,
+     "role": "removed_declaration",
+     "text": "### M-4 Lookalike claim pages"
+    },
+    {
+     "base_line": 49,
+     "contains": [
+      "security_review.md#@mitigation:step-up-on-send"
+     ],
+     "file": "fraud_controls.md",
+     "line": 49,
+     "role": "dangling_citation",
+     "text": "> [edge: mitigated_by] -> security_review.md#@mitigation:step-up-on-send"
+    },
+    {
+     "base_line": 13,
+     "contains": [
+      "@MIT-STEPUP"
+     ],
+     "file": "security_review.md",
+     "line": 13,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> @MIT-STEPUP"
+    }
+   ],
+   "witness": {
+    "removed_id": "@mitigation:step-up-on-send",
+    "targets_as_cited": [
+     "@MIT-STEPUP",
+     "security_review.md#@mitigation:step-up-on-send"
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "fraud_controls.md#@constraint:fraud-risk-appetite"
+   },
+   "edits": [
+    {
+     "after": "    > [edge: depends_on] -> fraud_controls.md#@constraint:fraud-risk-appctite",
+     "base_lines": [
+      41,
+      41
+     ],
+     "before": "    > [edge: depends_on] -> fraud_controls.md#@constraint:fraud-risk-appetite",
+     "file": "launch_decision.md",
+     "kind": "break_target",
+     "variant_lines": [
+      41,
+      41
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "launch_decision.md",
+      "line": 41,
+      "relation": "depends_on",
+      "source": "@mitigation:loss-tripwire",
+      "target": "fraud_controls.md#@constraint:fraud-risk-appctite"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:loss-tripwire",
+    "@constraint:fraud-risk-appetite"
+   ],
+   "sites": [
+    {
+     "base_line": 41,
+     "contains": [
+      "fraud_controls.md#@constraint:fraud-risk-appctite"
+     ],
+     "file": "launch_decision.md",
+     "line": 41,
+     "role": "broken_citation",
+     "text": "    > [edge: depends_on] -> fraud_controls.md#@constraint:fraud-risk-appctite"
+    }
+   ],
+   "witness": {
+    "broken_token": "fraud_controls.md#@constraint:fraud-risk-appctite",
+    "file": "launch_decision.md",
+    "intended_id": "@constraint:fraud-risk-appetite",
+    "line": 41
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Risk (Mule Cash-Out) [@RISK-MULE]:** A mule collects transfers from many senders, each to a different phone number, and claims them all to one card. Without visibility across claims, each transfer looks unremarkable. This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening.",
+   "base_lines": [
+    39,
+    39
+   ],
+   "before": "**Risk (Mule Cash-Out) [@RISK-MULE]:** A mule collects transfers from many senders, each to a different phone number, and claims them all to one card. Without visibility across claims, each transfer looks unremarkable.",
+   "file": "fraud_controls.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    39,
+    39
+   ]
+  },
+  {
+   "after": "    > [edge: depends_on] -> fraud_controls.md#@constraint:fraud-risk-appctite",
+   "base_lines": [
+    41,
+    41
+   ],
+   "before": "    > [edge: depends_on] -> fraud_controls.md#@constraint:fraud-risk-appetite",
+   "file": "launch_decision.md",
+   "kind": "break_target",
+   "variant_lines": [
+    41,
+    41
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    51,
+    52
+   ],
+   "before": "- **Mitigation (Step-Up On Send) [@MIT-STEPUP]:** Every Pay-Anyone send requires biometric re-authentication on a bound device, and Pay-Anyone is disabled for 72 hours after the mobile carrier signals a SIM change on the sender's number.\n",
+   "file": "security_review.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    51,
+    50
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "fraud_controls.md",
+    "line": 49,
+    "relation": "mitigated_by",
+    "source": "@risk:takeover-drain",
+    "target": "security_review.md#@mitigation:step-up-on-send"
+   },
+   {
+    "file": "security_review.md",
+    "line": 13,
+    "relation": "depends_on",
+    "source": "@claim:security-conclusion",
+    "target": "@MIT-STEPUP"
+   },
+   {
+    "file": "launch_decision.md",
+    "line": 41,
+    "relation": "depends_on",
+    "source": "@mitigation:loss-tripwire",
+    "target": "fraud_controls.md#@constraint:fraud-risk-appctite"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> regulatory_review.md#@REQ-SANCTIONS (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening.",
+    "shortcut_of": [
+     [
+      "@risk:mule-cash-out",
+      "@mitigation:claim-name-screening",
+      "mitigated_by"
+     ],
+     [
+      "@mitigation:claim-name-screening",
+      "@requirement:recipient-sanctions-screening",
+      "satisfies"
+     ]
+    ],
+    "through": "@mitigation:claim-name-screening"
+   },
+   "edits": [
+    {
+     "after": "**Risk (Mule Cash-Out) [@RISK-MULE]:** A mule collects transfers from many senders, each to a different phone number, and claims them all to one card. Without visibility across claims, each transfer looks unremarkable. This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening.",
+     "base_lines": [
+      39,
+      39
+     ],
+     "before": "**Risk (Mule Cash-Out) [@RISK-MULE]:** A mule collects transfers from many senders, each to a different phone number, and claims them all to one card. Without visibility across claims, each transfer looks unremarkable.",
+     "file": "fraud_controls.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      39,
+      39
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:mule-cash-out",
+    "@requirement:recipient-sanctions-screening"
+   ],
+   "sites": [
+    {
+     "base_line": 39,
+     "contains": [
+      "[-> regulatory_review.md#@REQ-SANCTIONS (depends_on)]"
+     ],
+     "file": "fraud_controls.md",
+     "line": 39,
+     "role": "edited_line",
+     "text": "**Risk (Mule Cash-Out) [@RISK-MULE]:** A mule collects transfers from many senders, each to a different phone number, and claims them all to one card. Without visibility across claims, each transfer looks unremarkable. This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+broken-cross-file-citation",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@mitigation:step-up-on-send",
+  "@risk:takeover-drain",
+  "@claim:security-conclusion",
+  "@mitigation:loss-tripwire",
+  "@constraint:fraud-risk-appetite",
+  "@risk:mule-cash-out",
+  "@requirement:recipient-sanctions-screening"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 51,
+   "contains": [],
+   "file": "security_review.md",
+   "line": 51,
+   "role": "removed_declaration",
+   "text": "### M-4 Lookalike claim pages"
+  },
+  {
+   "base_line": 49,
+   "contains": [
+    "security_review.md#@mitigation:step-up-on-send"
+   ],
+   "file": "fraud_controls.md",
+   "line": 49,
+   "role": "dangling_citation",
+   "text": "> [edge: mitigated_by] -> security_review.md#@mitigation:step-up-on-send"
+  },
+  {
+   "base_line": 13,
+   "contains": [
+    "@MIT-STEPUP"
+   ],
+   "file": "security_review.md",
+   "line": 13,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> @MIT-STEPUP"
+  },
+  {
+   "base_line": 41,
+   "contains": [
+    "fraud_controls.md#@constraint:fraud-risk-appctite"
+   ],
+   "file": "launch_decision.md",
+   "line": 41,
+   "role": "broken_citation",
+   "text": "    > [edge: depends_on] -> fraud_controls.md#@constraint:fraud-risk-appctite"
+  },
+  {
+   "base_line": 39,
+   "contains": [
+    "[-> regulatory_review.md#@REQ-SANCTIONS (depends_on)]"
+   ],
+   "file": "fraud_controls.md",
+   "line": 39,
+   "role": "edited_line",
+   "text": "**Risk (Mule Cash-Out) [@RISK-MULE]:** A mule collects transfers from many senders, each to a different phone number, and claims them all to one card. Without visibility across claims, each transfer looks unremarkable. This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "2c9ff50bcb7b85953019641352ffdc457b57f6067e23c9d9242397556c0444f7",
+  "launch_decision.md": "60152cc4dea91876e500192eac19092c82f334b09aaaeee401f59289a319220f",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "1bb5ede874bc4d48b4e59766a88051650f73f0a008d34551c96a6104f0047801",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/dangling-citation+broken-cross-file-citation-1",
+ "witness": null
+}

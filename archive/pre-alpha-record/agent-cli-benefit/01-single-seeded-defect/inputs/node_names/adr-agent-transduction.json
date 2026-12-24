@@ -1,0 +1,149 @@
+{
+ "containment_edges": [
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@evidence:pipeline-transduction-test"
+  ],
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@mitigation:downstream-invalidation-heuristic"
+  ],
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@mitigation:scopestack-injection"
+  ],
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@mitigation:short-topic-rule"
+  ],
+  [
+   "@goal:reliable-agent-transduction",
+   "@decision:four-pass-xml-scaffolding"
+  ],
+  [
+   "@goal:reliable-agent-transduction",
+   "@risk:char-offset-truncation-drift"
+  ],
+  [
+   "@goal:reliable-agent-transduction",
+   "@risk:scopestack-desync"
+  ],
+  [
+   "@goal:reliable-agent-transduction",
+   "@risk:single-pass-scan-collapse"
+  ]
+ ],
+ "document": "adr-agent-transduction",
+ "edges": [
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@evidence:pipeline-transduction-test"
+  ],
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@mitigation:downstream-invalidation-heuristic"
+  ],
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@mitigation:scopestack-injection"
+  ],
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@mitigation:short-topic-rule"
+  ],
+  [
+   "@decision:four-pass-xml-scaffolding",
+   "@risk:single-pass-scan-collapse"
+  ],
+  [
+   "@goal:reliable-agent-transduction",
+   "@decision:four-pass-xml-scaffolding"
+  ],
+  [
+   "@goal:reliable-agent-transduction",
+   "@risk:char-offset-truncation-drift"
+  ],
+  [
+   "@goal:reliable-agent-transduction",
+   "@risk:scopestack-desync"
+  ],
+  [
+   "@goal:reliable-agent-transduction",
+   "@risk:single-pass-scan-collapse"
+  ],
+  [
+   "@mitigation:scopestack-injection",
+   "@risk:scopestack-desync"
+  ],
+  [
+   "@mitigation:short-topic-rule",
+   "@risk:char-offset-truncation-drift"
+  ]
+ ],
+ "nodes": {
+  "@decision:four-pass-xml-scaffolding": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 35,
+   "topic": "Four-Pass XML Scaffolding",
+   "type": "Decision"
+  },
+  "@evidence:pipeline-transduction-test": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 53,
+   "topic": "Pipeline Transduction Test",
+   "type": "Evidence"
+  },
+  "@goal:reliable-agent-transduction": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 23,
+   "topic": "Reliable Agent Transduction",
+   "type": "Goal"
+  },
+  "@mitigation:downstream-invalidation-heuristic": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 49,
+   "topic": "Downstream Invalidation Heuristic",
+   "type": "Mitigation"
+  },
+  "@mitigation:scopestack-injection": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 44,
+   "topic": "ScopeStack Injection",
+   "type": "Mitigation"
+  },
+  "@mitigation:short-topic-rule": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 40,
+   "topic": "Short Topic Rule",
+   "type": "Mitigation"
+  },
+  "@risk:char-offset-truncation-drift": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 29,
+   "topic": "Char-Offset Truncation Drift",
+   "type": "Risk"
+  },
+  "@risk:scopestack-desync": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 32,
+   "topic": "ScopeStack Desync",
+   "type": "Risk"
+  },
+  "@risk:single-pass-scan-collapse": {
+   "aliases": [],
+   "file": "adr_agent_transduction.md",
+   "line": 26,
+   "topic": "Single-Pass Scan Collapse",
+   "type": "Risk"
+  }
+ },
+ "schema_version": 3
+}

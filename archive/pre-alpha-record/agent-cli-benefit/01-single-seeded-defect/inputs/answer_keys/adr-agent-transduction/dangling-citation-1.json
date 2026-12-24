@@ -1,0 +1,80 @@
+{
+ "base_files": {
+  "adr_agent_transduction.md": "5c8ffdf07c904ec47f9adb5ef6bab50efb228d487f2f113c17a38b0addaffca0",
+  "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    32,
+    34
+   ],
+   "before": "* **Risk (ScopeStack Desync):** LLMs unaware of CommonMark AST scoping rules attach\n  list nodes to outer headings or emit orphaned Form 2.6 cross-boundary blocks.\n",
+   "file": "adr_agent_transduction.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    32,
+    31
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "adr_agent_transduction.md",
+    "line": 44,
+    "relation": "mitigates",
+    "source": "@mitigation:scopestack-injection",
+    "target": "@risk:scopestack-desync"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "adr-agent-transduction",
+  "seed": 1
+ },
+ "nodes": [
+  "@risk:scopestack-desync",
+  "@mitigation:scopestack-injection"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 32,
+   "contains": [],
+   "file": "adr_agent_transduction.md",
+   "line": 32,
+   "role": "removed_declaration",
+   "text": "* **Decision (Four-Pass XML Scaffolding):** Enforce multi-stage chain-of-thought"
+  },
+  {
+   "base_line": 47,
+   "contains": [
+    "@risk:scopestack-desync"
+   ],
+   "file": "adr_agent_transduction.md",
+   "line": 44,
+   "role": "dangling_citation",
+   "text": "    [-> @risk:scopestack-desync (mitigates)]"
+  }
+ ],
+ "variant_files": {
+  "adr_agent_transduction.md": "b19fba7a9101d0e0a9d54bf48555fd9032e95ac2c9024e9d7a18b9f5750a7540",
+  "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+ },
+ "variant_id": "adr-agent-transduction/dangling-citation-1",
+ "witness": {
+  "removed_id": "@risk:scopestack-desync",
+  "targets_as_cited": [
+   "@risk:scopestack-desync"
+  ]
+ }
+}

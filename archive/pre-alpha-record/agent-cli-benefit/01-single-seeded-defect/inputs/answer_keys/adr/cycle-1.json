@@ -1,0 +1,93 @@
+{
+ "base_files": {
+  "adr.md": "a03f527957baa441de8968ed190649d2e8c9c4cfd3fd02a1cebf60103aa087e1",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[→ @scope:authentication-boundary (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "This also rests on authentication boundary."
+ },
+ "edits": [
+  {
+   "after": "  active user sessions or require scheduled platform maintenance windows. This also rests on authentication boundary. [→ @scope:authentication-boundary (depends_on)]",
+   "base_lines": [
+    21,
+    21
+   ],
+   "before": "  active user sessions or require scheduled platform maintenance windows.",
+   "file": "adr.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    21,
+    21
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:distributed-redis-cluster-with-read-replicas",
+   "@decision:dual-write-phase",
+   "@requirement:zero-downtime-rollover",
+   "@scope:authentication-boundary"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "adr",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:zero-downtime-rollover",
+  "@scope:authentication-boundary",
+  "@decision:distributed-redis-cluster-with-read-replicas",
+  "@decision:dual-write-phase"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 21,
+   "contains": [
+    "[→ @scope:authentication-boundary (depends_on)]"
+   ],
+   "file": "adr.md",
+   "line": 21,
+   "role": "edited_line",
+   "text": "  active user sessions or require scheduled platform maintenance windows. This also rests on authentication boundary. [→ @scope:authentication-boundary (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "adr.md": "a0f94fd67798e933f492cbc85f5bb89c83309f69c646d2842aefd23d2168c713",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "variant_id": "adr/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@requirement:zero-downtime-rollover",
+    "@scope:authentication-boundary",
+    "depends_on"
+   ],
+   [
+    "@scope:authentication-boundary",
+    "@decision:distributed-redis-cluster-with-read-replicas",
+    "constrains"
+   ],
+   [
+    "@decision:distributed-redis-cluster-with-read-replicas",
+    "@decision:dual-write-phase",
+    "contains"
+   ],
+   [
+    "@decision:dual-write-phase",
+    "@requirement:zero-downtime-rollover",
+    "implements"
+   ]
+  ]
+ }
+}

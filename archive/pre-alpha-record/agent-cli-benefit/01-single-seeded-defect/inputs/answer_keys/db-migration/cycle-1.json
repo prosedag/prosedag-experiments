@@ -1,0 +1,100 @@
+{
+ "base_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "3910262550889672b660b6c47407d507e5309d50e8f56827f377c26abb84e405"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[-> @decision:dual-write-proxy (gates)]",
+  "relation": "gates",
+  "sentence": "This should be read with Dual-Write Proxy in mind."
+ },
+ "edits": [
+  {
+   "after": "Execution follows [-> @decision:read-cutover]. This should be read with Dual-Write Proxy in mind. [-> @decision:dual-write-proxy (gates)]",
+   "base_lines": [
+    40,
+    40
+   ],
+   "before": "Execution follows [-> @decision:read-cutover].",
+   "file": "db_migration.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    40,
+    40
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:cdc-backfill",
+   "@decision:dual-write-proxy",
+   "@decision:read-cutover",
+   "@decision:retire-v14",
+   "@invariant:checksum-parity"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "db-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:retire-v14",
+  "@decision:dual-write-proxy",
+  "@decision:cdc-backfill",
+  "@invariant:checksum-parity",
+  "@decision:read-cutover"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 40,
+   "contains": [
+    "[-> @decision:dual-write-proxy (gates)]"
+   ],
+   "file": "db_migration.md",
+   "line": 40,
+   "role": "edited_line",
+   "text": "Execution follows [-> @decision:read-cutover]. This should be read with Dual-Write Proxy in mind. [-> @decision:dual-write-proxy (gates)]"
+  }
+ ],
+ "variant_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "bdb2320a6ceaebdb6394977c12037d8fd8691da2bb4f0c458da122612e801230"
+ },
+ "variant_id": "db-migration/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@decision:retire-v14",
+    "@decision:dual-write-proxy",
+    "gates"
+   ],
+   [
+    "@decision:dual-write-proxy",
+    "@decision:cdc-backfill",
+    "gates"
+   ],
+   [
+    "@decision:cdc-backfill",
+    "@invariant:checksum-parity",
+    "enables"
+   ],
+   [
+    "@invariant:checksum-parity",
+    "@decision:read-cutover",
+    "gates"
+   ],
+   [
+    "@decision:read-cutover",
+    "@decision:retire-v14",
+    "gates"
+   ]
+  ]
+ }
+}

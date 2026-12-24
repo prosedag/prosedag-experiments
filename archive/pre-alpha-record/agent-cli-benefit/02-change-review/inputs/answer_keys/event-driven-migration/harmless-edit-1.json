@@ -1,0 +1,83 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @argument:ops-capacity-decides (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It assumes Ops Capacity Decides holds.",
+  "shortcut_of": [
+   [
+    "@decision:protobuf-contracts",
+    "@decision:event-carried-state",
+    "depends_on"
+   ],
+   [
+    "@decision:event-carried-state",
+    "@decision:json-schema-contracts",
+    "depends_on"
+   ],
+   [
+    "@decision:json-schema-contracts",
+    "@decision:managed-kafka-backbone",
+    "depends_on"
+   ],
+   [
+    "@decision:managed-kafka-backbone",
+    "@argument:ops-capacity-decides",
+    "contains"
+   ]
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Decision (Protobuf Contracts) [@DEC-PROTOBUF]:** All order-domain events move to Protobuf schemas in the registry with `BACKWARD_TRANSITIVE` compatibility. Field numbers are never reused, removed fields are reserved, and the build fails if a schema change is not registry-compatible. It assumes Ops Capacity Decides holds. [-> @argument:ops-capacity-decides (depends_on)]",
+   "base_lines": [
+    330,
+    330
+   ],
+   "before": "**Decision (Protobuf Contracts) [@DEC-PROTOBUF]:** All order-domain events move to Protobuf schemas in the registry with `BACKWARD_TRANSITIVE` compatibility. Field numbers are never reused, removed fields are reserved, and the build fails if a schema change is not registry-compatible.",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    330,
+    330
+   ]
+  }
+ ],
+ "eligible_sites": 1278,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "harmless-edit",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:protobuf-contracts",
+  "@argument:ops-capacity-decides"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 330,
+   "contains": [
+    "[-> @argument:ops-capacity-decides (depends_on)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 330,
+   "role": "edited_line",
+   "text": "**Decision (Protobuf Contracts) [@DEC-PROTOBUF]:** All order-domain events move to Protobuf schemas in the registry with `BACKWARD_TRANSITIVE` compatibility. Field numbers are never reused, removed fields are reserved, and the build fails if a schema change is not registry-compatible. It assumes Ops Capacity Decides holds. [-> @argument:ops-capacity-decides (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "0a828649267711b8abe3d62f880303020ac2ab66f094bcef0e21269bc67da312"
+ },
+ "variant_id": "event-driven-migration/harmless-edit-1",
+ "witness": null
+}

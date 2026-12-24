@@ -1,0 +1,99 @@
+{
+ "base_files": {
+  "auth_service.md": "bd300e0b7386dac039ffb8bae71e2eb94b3c1b9a1cf641787e2e49df1ecc7fda",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    13,
+    14
+   ],
+   "before": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema]\n",
+   "file": "auth_service.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    13,
+    12
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "billing_service.md",
+    "line": 16,
+    "relation": "relies_on",
+    "source": "@decision:local-jwks-cache",
+    "target": "auth_service.md#@requirement:key-rotation"
+   }
+  ],
+  "dangling_refs": [
+   {
+    "file": "billing_service.md",
+    "line": 15,
+    "source": "@decision:local-jwks-cache",
+    "target": "auth_service.md#@requirement:key-rotation"
+   }
+  ],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "workspace",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:key-rotation",
+  "@decision:local-jwks-cache"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 13,
+   "contains": [],
+   "file": "auth_service.md",
+   "line": 13,
+   "role": "removed_declaration",
+   "text": "- **Scope (token-lifetime):** Access tokens are strictly valid for 15 minutes; refresh tokens handle session renewal. [→ @invariant:jwt-schema (constrains)]"
+  },
+  {
+   "base_line": 15,
+   "contains": [
+    "auth_service.md#@requirement:key-rotation"
+   ],
+   "file": "billing_service.md",
+   "line": 15,
+   "role": "dangling_citation",
+   "text": "- **Decision (local-jwks-cache):** Cache Auth Service public keys locally with a 24-hour TTL to prevent authorization latency spikes. [→ auth_service.md#@requirement:key-rotation]"
+  },
+  {
+   "base_line": 16,
+   "contains": [
+    "auth_service.md#@requirement:key-rotation"
+   ],
+   "file": "billing_service.md",
+   "line": 16,
+   "role": "dangling_citation",
+   "text": "  > [edge: relies_on] -> auth_service.md#@requirement:key-rotation"
+  }
+ ],
+ "variant_files": {
+  "auth_service.md": "15afe90e162f8e55d48297d3c19d12f314844e08c2af7ac041f496ff2c58c52d",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "variant_id": "workspace/dangling-citation-1",
+ "witness": {
+  "removed_id": "@requirement:key-rotation",
+  "targets_as_cited": [
+   "auth_service.md#@requirement:key-rotation"
+  ]
+ }
+}

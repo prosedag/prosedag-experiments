@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "argument.md": "f50a28885396d81ece5ed030e6c557556287d2599c1bb223650deff97ca218e1",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[→ @argument:secondary-driver (challenged-by)]",
+  "relation": "challenged-by",
+  "sentence": "Secondary driver bears on this as well."
+ },
+ "edits": [
+  {
+   "after": "  OQ-S.3 can be evaluated, because the closure depends on scope independence. Secondary driver bears on this as well. [→ @argument:secondary-driver (challenged-by)]",
+   "base_lines": [
+    87,
+    87
+   ],
+   "before": "  OQ-S.3 can be evaluated, because the closure depends on scope independence.",
+   "file": "argument.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    87,
+    87
+   ]
+  }
+ ],
+ "eligible_sites": 4,
+ "expected": {
+  "cycle_nodes": [
+   "@argument:secondary-driver",
+   "@requirement:resolution-order",
+   "@sub-question:closure-strictness"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "argument",
+  "seed": 2
+ },
+ "nodes": [
+  "@requirement:resolution-order",
+  "@argument:secondary-driver",
+  "@sub-question:closure-strictness"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 87,
+   "contains": [
+    "[→ @argument:secondary-driver (challenged-by)]"
+   ],
+   "file": "argument.md",
+   "line": 87,
+   "role": "edited_line",
+   "text": "  OQ-S.3 can be evaluated, because the closure depends on scope independence. Secondary driver bears on this as well. [→ @argument:secondary-driver (challenged-by)]"
+  }
+ ],
+ "variant_files": {
+  "argument.md": "ee3858dd0dc331bc9851c717a46df9fabb6e92fad711c8583c8e5b4aea47c7ae",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "variant_id": "argument/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@requirement:resolution-order",
+    "@argument:secondary-driver",
+    "challenged-by"
+   ],
+   [
+    "@argument:secondary-driver",
+    "@sub-question:closure-strictness",
+    "challenged-by"
+   ],
+   [
+    "@sub-question:closure-strictness",
+    "@requirement:resolution-order",
+    "contains"
+   ]
+  ]
+ }
+}

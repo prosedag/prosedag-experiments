@@ -1,0 +1,397 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @REQ-RETRY (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "Bounded Retry Budget bears on this as well."
+   },
+   "edits": [
+    {
+     "after": "- **Evidence (Staging Reproduction):** On 20 October we repeated the rotation in an isolated environment, with sidecars pinned to the ledger's proxy version. The failure reproduced within 90 seconds of the first leaf certificate being issued. Bounded Retry Budget bears on this as well. [-> @REQ-RETRY (depends_on)]",
+     "base_lines": [
+      75,
+      75
+     ],
+     "before": "- **Evidence (Staging Reproduction):** On 20 October we repeated the rotation in an isolated environment, with sidecars pinned to the ledger's proxy version. The failure reproduced within 90 seconds of the first leaf certificate being issued.",
+     "file": "payment_outage_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      74,
+      74
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:retry-amplification",
+     "@claim:trust-bundle-mismatch",
+     "@evidence:staging-reproduction",
+     "@requirement:bounded-retry-budget"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@evidence:staging-reproduction",
+    "@requirement:bounded-retry-budget",
+    "@claim:retry-amplification",
+    "@claim:trust-bundle-mismatch"
+   ],
+   "sites": [
+    {
+     "base_line": 75,
+     "contains": [
+      "[-> @REQ-RETRY (depends_on)]"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 74,
+     "role": "edited_line",
+     "text": "- **Evidence (Staging Reproduction):** On 20 October we repeated the rotation in an isolated environment, with sidecars pinned to the ledger's proxy version. The failure reproduced within 90 seconds of the first leaf certificate being issued. Bounded Retry Budget bears on this as well. [-> @REQ-RETRY (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@evidence:staging-reproduction",
+      "@requirement:bounded-retry-budget",
+      "depends_on"
+     ],
+     [
+      "@requirement:bounded-retry-budget",
+      "@claim:retry-amplification",
+      "depends_on"
+     ],
+     [
+      "@claim:retry-amplification",
+      "@claim:trust-bundle-mismatch",
+      "depends_on"
+     ],
+     [
+      "@claim:trust-bundle-mismatch",
+      "@evidence:staging-reproduction",
+      "supported_by"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@goal:prevent-recurrence",
+    "@mitigation:failover-pre-check",
+    "@mitigation:per-region-trust-roots",
+    "@risk:shared-trust-domain"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@goal:prevent-recurrence",
+     "@mitigation:failover-pre-check",
+     "@mitigation:per-region-trust-roots",
+     "@risk:shared-trust-domain"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      23,
+      23
+     ],
+     "before": "> [edge: depends_on] -> @REQ-FAILOVER",
+     "file": "payment_outage_review.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      23,
+      22
+     ]
+    },
+    {
+     "after": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path.",
+     "base_lines": [
+      148,
+      148
+     ],
+     "before": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path. [-> @RISK-SHARED (mitigates)]",
+     "file": "payment_outage_review.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      147,
+      147
+     ]
+    },
+    {
+     "after": "**Mitigation (Per-Region Trust Roots) [@MIT-ROOTS]:** Give `fra-2` and `ams-1` separate intermediate CAs under a cross-signed root, and rotate them at least seven days apart. [-> @sub-question:root-per-region (depends_on)]",
+     "base_lines": [
+      180,
+      180
+     ],
+     "before": "**Mitigation (Per-Region Trust Roots) [@MIT-ROOTS]:** Give `fra-2` and `ams-1` separate intermediate CAs under a cross-signed root, and rotate them at least seven days apart. [-> @REQ-FAILOVER (satisfies)] [-> @sub-question:root-per-region (depends_on)]",
+     "file": "payment_outage_review.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      179,
+      179
+     ]
+    },
+    {
+     "after": "**Mitigation (Failover Pre-Check):** RB-LED-07 now requires a synthetic `authz`-to-ledger transaction against the target region before any traffic moves, and adds a check of the trust bundle to the \"saturated\" diagnosis branch. [-> @RISK-SHARED (mitigates)]",
+     "base_lines": [
+      182,
+      182
+     ],
+     "before": "**Mitigation (Failover Pre-Check):** RB-LED-07 now requires a synthetic `authz`-to-ledger transaction against the target region before any traffic moves, and adds a check of the trust bundle to the \"saturated\" diagnosis branch. [-> @REQ-FAILOVER (implements)] [-> @RISK-SHARED (mitigates)]",
+     "file": "payment_outage_review.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      181,
+      181
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@requirement:independent-failover-domain"
+    ]
+   },
+   "nodes": [
+    "@requirement:independent-failover-domain"
+   ],
+   "sites": [
+    {
+     "base_line": 148,
+     "contains": [],
+     "file": "payment_outage_review.md",
+     "line": 147,
+     "role": "isolated_declaration",
+     "text": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path."
+    }
+   ],
+   "witness": {
+    "node": "@requirement:independent-failover-domain"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    23,
+    23
+   ],
+   "before": "> [edge: depends_on] -> @REQ-FAILOVER",
+   "file": "payment_outage_review.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    23,
+    22
+   ]
+  },
+  {
+   "after": "- **Evidence (Staging Reproduction):** On 20 October we repeated the rotation in an isolated environment, with sidecars pinned to the ledger's proxy version. The failure reproduced within 90 seconds of the first leaf certificate being issued. Bounded Retry Budget bears on this as well. [-> @REQ-RETRY (depends_on)]",
+   "base_lines": [
+    75,
+    75
+   ],
+   "before": "- **Evidence (Staging Reproduction):** On 20 October we repeated the rotation in an isolated environment, with sidecars pinned to the ledger's proxy version. The failure reproduced within 90 seconds of the first leaf certificate being issued.",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    74,
+    74
+   ]
+  },
+  {
+   "after": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path.",
+   "base_lines": [
+    148,
+    148
+   ],
+   "before": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path. [-> @RISK-SHARED (mitigates)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    147,
+    147
+   ]
+  },
+  {
+   "after": "**Mitigation (Per-Region Trust Roots) [@MIT-ROOTS]:** Give `fra-2` and `ams-1` separate intermediate CAs under a cross-signed root, and rotate them at least seven days apart. [-> @sub-question:root-per-region (depends_on)]",
+   "base_lines": [
+    180,
+    180
+   ],
+   "before": "**Mitigation (Per-Region Trust Roots) [@MIT-ROOTS]:** Give `fra-2` and `ams-1` separate intermediate CAs under a cross-signed root, and rotate them at least seven days apart. [-> @REQ-FAILOVER (satisfies)] [-> @sub-question:root-per-region (depends_on)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    179,
+    179
+   ]
+  },
+  {
+   "after": "**Mitigation (Failover Pre-Check):** RB-LED-07 now requires a synthetic `authz`-to-ledger transaction against the target region before any traffic moves, and adds a check of the trust bundle to the \"saturated\" diagnosis branch. [-> @RISK-SHARED (mitigates)]",
+   "base_lines": [
+    182,
+    182
+   ],
+   "before": "**Mitigation (Failover Pre-Check):** RB-LED-07 now requires a synthetic `authz`-to-ledger transaction against the target region before any traffic moves, and adds a check of the trust bundle to the \"saturated\" diagnosis branch. [-> @REQ-FAILOVER (implements)] [-> @RISK-SHARED (mitigates)]",
+   "file": "payment_outage_review.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    181,
+    181
+   ]
+  },
+  {
+   "after": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)] It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap.",
+   "base_lines": [
+    199,
+    199
+   ],
+   "before": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)]",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    198,
+    198
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:retry-amplification",
+   "@claim:trust-bundle-mismatch",
+   "@evidence:staging-reproduction",
+   "@requirement:bounded-retry-budget"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:independent-failover-domain"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLAIM-PIPELINE (qualifies)]",
+    "relation": "qualifies",
+    "sentence": "It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap.",
+    "shortcut_of": [
+     [
+      "@sub-question:staging-coverage-gap",
+      "@claim:bundle-propagation-gap",
+      "qualifies"
+     ],
+     [
+      "@claim:bundle-propagation-gap",
+      "@claim:single-step-rotation",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:bundle-propagation-gap"
+   },
+   "edits": [
+    {
+     "after": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)] It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap.",
+     "base_lines": [
+      199,
+      199
+     ],
+     "before": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)]",
+     "file": "payment_outage_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      198,
+      198
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@sub-question:staging-coverage-gap",
+    "@claim:single-step-rotation"
+   ],
+   "sites": [
+    {
+     "base_line": 199,
+     "contains": [
+      "[-> @CLAIM-PIPELINE (qualifies)]"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 198,
+     "role": "edited_line",
+     "text": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)] It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:staging-reproduction",
+  "@requirement:bounded-retry-budget",
+  "@claim:retry-amplification",
+  "@claim:trust-bundle-mismatch",
+  "@requirement:independent-failover-domain",
+  "@sub-question:staging-coverage-gap",
+  "@claim:single-step-rotation"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 75,
+   "contains": [
+    "[-> @REQ-RETRY (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 74,
+   "role": "edited_line",
+   "text": "- **Evidence (Staging Reproduction):** On 20 October we repeated the rotation in an isolated environment, with sidecars pinned to the ledger's proxy version. The failure reproduced within 90 seconds of the first leaf certificate being issued. Bounded Retry Budget bears on this as well. [-> @REQ-RETRY (depends_on)]"
+  },
+  {
+   "base_line": 148,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 147,
+   "role": "isolated_declaration",
+   "text": "**Requirement [Functional] (Independent Failover Domain) [@REQ-FAILOVER]:** A regional failover target must not share a certificate or configuration rollout step with the region it replaces, and failover must not begin until the target region's health has been checked on the failing path."
+  },
+  {
+   "base_line": 199,
+   "contains": [
+    "[-> @CLAIM-PIPELINE (qualifies)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 198,
+   "role": "edited_line",
+   "text": "**Sub-question [Empirical] (Staging Coverage Gap):** Why did the October 2026 pre-production rotation pass? Early evidence suggests the staging `ledger` namespace was never pinned and runs v1.24, so staging could not show the failure. We have not yet confirmed whether any other production namespaces differ from staging in the same way. [-> @CLAIM-PROPAGATION (qualifies)] It also bears on [-> @CLAIM-PIPELINE (qualifies)], through Bundle Propagation Gap."
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "59cf3bf2645b26cca160053ff3b0a31a8aed9e12f4f26806d3e89cf14a1be2f1"
+ },
+ "variant_id": "payment-outage-review/cycle+disconnected-node-1",
+ "witness": null
+}

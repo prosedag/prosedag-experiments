@@ -1,0 +1,320 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "topic",
+    "new_id": "@decision:post-sunset-responce",
+    "new_topic": "Post-Sunset Responce"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Post-Sunset Responce):** From 1 December 2027, every v1 path returns `410 Gone` with a body naming the v2 equivalent and the migration guide, for twelve months; after that, v1 paths return a plain `404`. [-> @REQ-SUNSET (depends_on)]",
+     "base_lines": [
+      49,
+      49
+     ],
+     "before": "**Decision (Post-Sunset Response):** From 1 December 2027, every v1 path returns `410 Gone` with a body naming the v2 equivalent and the migration guide, for twelve months; after that, v1 paths return a plain `404`. [-> @REQ-SUNSET (depends_on)]",
+     "file": "versioning_policy.md",
+     "kind": "rename_topic",
+     "variant_lines": [
+      49,
+      49
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "overview.md",
+      "line": 30,
+      "relation": "depends_on",
+      "source": "@closure:retirement-criteria",
+      "target": "versioning_policy.md#@decision:post-sunset-response"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@closure:retirement-criteria",
+    "@decision:post-sunset-responce",
+    "@decision:post-sunset-response"
+   ],
+   "sites": [
+    {
+     "base_line": 49,
+     "contains": [
+      "Post-Sunset Responce"
+     ],
+     "file": "versioning_policy.md",
+     "line": 49,
+     "role": "renamed_declaration",
+     "text": "**Decision (Post-Sunset Responce):** From 1 December 2027, every v1 path returns `410 Gone` with a body naming the v2 equivalent and the migration guide, for twelve months; after that, v1 paths return a plain `404`. [-> @REQ-SUNSET (depends_on)]"
+    },
+    {
+     "base_line": 30,
+     "contains": [
+      "versioning_policy.md#@decision:post-sunset-response"
+     ],
+     "file": "overview.md",
+     "line": 30,
+     "role": "dangling_citation",
+     "text": "  > [edge: depends_on] -> versioning_policy.md#@decision:post-sunset-response"
+    }
+   ],
+   "witness": {
+    "broken_token": "versioning_policy.md#@decision:post-sunset-response",
+    "file": "overview.md",
+    "intended_base_id": "@decision:post-sunset-response",
+    "intended_id": "@decision:post-sunset-responce",
+    "line": 30
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@requirement:telemetry-freshness"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@requirement:telemetry-freshness"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      43,
+      44
+     ],
+     "before": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshness\n",
+     "file": "client_migration.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      43,
+      42
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@decision:migration-dashboard"
+    ]
+   },
+   "nodes": [
+    "@decision:migration-dashboard"
+   ],
+   "sites": [
+    {
+     "base_line": 41,
+     "contains": [],
+     "file": "client_migration.md",
+     "line": 41,
+     "role": "isolated_declaration",
+     "text": "**Decision (Migration Dashboard) [@DEC-DASHBOARD]:** Each account's developer console gets a v1 usage page listing, per key, every v1 endpoint called in the last 30 days, its v2 equivalent and the matching section of the migration guide."
+    }
+   ],
+   "witness": {
+    "node": "@decision:migration-dashboard"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    43,
+    44
+   ],
+   "before": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshness\n",
+   "file": "client_migration.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    43,
+    42
+   ]
+  },
+  {
+   "after": "**Risk (Gateway Saturation):** Serving v1 through a translation layer adds CPU work at the edge, and a capacity shortfall during the busiest brownout month could degrade v2 traffic too. This also rests on [-> gateway_changes.md#@risk:no-rollback-path (depends_on)], through v1 Translation Shim.",
+   "base_lines": [
+    50,
+    50
+   ],
+   "before": "**Risk (Gateway Saturation):** Serving v1 through a translation layer adds CPU work at the edge, and a capacity shortfall during the busiest brownout month could degrade v2 traffic too.",
+   "file": "overview.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    50,
+    50
+   ]
+  },
+  {
+   "after": "**Decision (Post-Sunset Responce):** From 1 December 2027, every v1 path returns `410 Gone` with a body naming the v2 equivalent and the migration guide, for twelve months; after that, v1 paths return a plain `404`. [-> @REQ-SUNSET (depends_on)]",
+   "base_lines": [
+    49,
+    49
+   ],
+   "before": "**Decision (Post-Sunset Response):** From 1 December 2027, every v1 path returns `410 Gone` with a body naming the v2 equivalent and the migration guide, for twelve months; after that, v1 paths return a plain `404`. [-> @REQ-SUNSET (depends_on)]",
+   "file": "versioning_policy.md",
+   "kind": "rename_topic",
+   "variant_lines": [
+    49,
+    49
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "overview.md",
+    "line": 30,
+    "relation": "depends_on",
+    "source": "@closure:retirement-criteria",
+    "target": "versioning_policy.md#@decision:post-sunset-response"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@decision:migration-dashboard"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> gateway_changes.md#@risk:no-rollback-path (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> gateway_changes.md#@risk:no-rollback-path (depends_on)], through v1 Translation Shim.",
+    "shortcut_of": [
+     [
+      "@risk:gateway-saturation",
+      "@decision:v1-translation-shim",
+      "threatens"
+     ],
+     [
+      "@decision:v1-translation-shim",
+      "@risk:no-rollback-path",
+      "threatened_by"
+     ]
+    ],
+    "through": "@decision:v1-translation-shim"
+   },
+   "edits": [
+    {
+     "after": "**Risk (Gateway Saturation):** Serving v1 through a translation layer adds CPU work at the edge, and a capacity shortfall during the busiest brownout month could degrade v2 traffic too. This also rests on [-> gateway_changes.md#@risk:no-rollback-path (depends_on)], through v1 Translation Shim.",
+     "base_lines": [
+      50,
+      50
+     ],
+     "before": "**Risk (Gateway Saturation):** Serving v1 through a translation layer adds CPU work at the edge, and a capacity shortfall during the busiest brownout month could degrade v2 traffic too.",
+     "file": "overview.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      50,
+      50
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:gateway-saturation",
+    "@risk:no-rollback-path"
+   ],
+   "sites": [
+    {
+     "base_line": 50,
+     "contains": [
+      "[-> gateway_changes.md#@risk:no-rollback-path (depends_on)]"
+     ],
+     "file": "overview.md",
+     "line": 50,
+     "role": "edited_line",
+     "text": "**Risk (Gateway Saturation):** Serving v1 through a translation layer adds CPU work at the edge, and a capacity shortfall during the busiest brownout month could degrade v2 traffic too. This also rests on [-> gateway_changes.md#@risk:no-rollback-path (depends_on)], through v1 Translation Shim."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "broken-cross-file-citation+disconnected-node",
+  "document": "api-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@closure:retirement-criteria",
+  "@decision:post-sunset-responce",
+  "@decision:post-sunset-response",
+  "@decision:migration-dashboard",
+  "@risk:gateway-saturation",
+  "@risk:no-rollback-path"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 49,
+   "contains": [
+    "Post-Sunset Responce"
+   ],
+   "file": "versioning_policy.md",
+   "line": 49,
+   "role": "renamed_declaration",
+   "text": "**Decision (Post-Sunset Responce):** From 1 December 2027, every v1 path returns `410 Gone` with a body naming the v2 equivalent and the migration guide, for twelve months; after that, v1 paths return a plain `404`. [-> @REQ-SUNSET (depends_on)]"
+  },
+  {
+   "base_line": 30,
+   "contains": [
+    "versioning_policy.md#@decision:post-sunset-response"
+   ],
+   "file": "overview.md",
+   "line": 30,
+   "role": "dangling_citation",
+   "text": "  > [edge: depends_on] -> versioning_policy.md#@decision:post-sunset-response"
+  },
+  {
+   "base_line": 41,
+   "contains": [],
+   "file": "client_migration.md",
+   "line": 41,
+   "role": "isolated_declaration",
+   "text": "**Decision (Migration Dashboard) [@DEC-DASHBOARD]:** Each account's developer console gets a v1 usage page listing, per key, every v1 endpoint called in the last 30 days, its v2 equivalent and the matching section of the migration guide."
+  },
+  {
+   "base_line": 50,
+   "contains": [
+    "[-> gateway_changes.md#@risk:no-rollback-path (depends_on)]"
+   ],
+   "file": "overview.md",
+   "line": 50,
+   "role": "edited_line",
+   "text": "**Risk (Gateway Saturation):** Serving v1 through a translation layer adds CPU work at the edge, and a capacity shortfall during the busiest brownout month could degrade v2 traffic too. This also rests on [-> gateway_changes.md#@risk:no-rollback-path (depends_on)], through v1 Translation Shim."
+  }
+ ],
+ "variant_files": {
+  "client_migration.md": "08757a290d9bde3883a387a2ab131618f7f0ca20b84b614873ab7e4cf6cbb2c5",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "44c927f10ebc24656f1f95796c51500b18e40ccc45daf0072dd4340eefecfc67",
+  "versioning_policy.md": "0c12a351a09fd3f04b9b67a9b3e87904b084df822bac9eff628680eaacbd3b11"
+ },
+ "variant_id": "api-migration/broken-cross-file-citation+disconnected-node-1",
+ "witness": null
+}

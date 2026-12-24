@@ -1,0 +1,1979 @@
+{
+ "containment_edges": [
+  [
+   "@decision:channelled-streams",
+   "@invariant:monotonic-timestamps"
+  ],
+  [
+   "@decision:channelled-streams",
+   "@invariant:one-operation-per-sample"
+  ],
+  [
+   "@decision:chunked-cbor-package",
+   "@constraint:chunk-size-cap"
+  ],
+  [
+   "@decision:chunked-https-upload",
+   "@constraint:tls-1-3-only"
+  ],
+  [
+   "@decision:consent-grants",
+   "@mitigation:short-grant-validity"
+  ],
+  [
+   "@decision:independent-chunks",
+   "@claim:repetition-overhead-small"
+  ],
+  [
+   "@decision:namespaced-extensions",
+   "@constraint:no-extension-entities"
+  ],
+  [
+   "@decision:open-validator",
+   "@constraint:validator-not-normative"
+  ],
+  [
+   "@decision:package-signature",
+   "@constraint:signature-verification-offline"
+  ],
+  [
+   "@decision:package-signature",
+   "@evidence:signing-cost"
+  ],
+  [
+   "@decision:per-machine-keys",
+   "@mitigation:certificate-revocation"
+  ],
+  [
+   "@decision:per-machine-keys",
+   "@mitigation:secure-element-storage"
+  ],
+  [
+   "@decision:position-with-quality",
+   "@constraint:datum-drift"
+  ],
+  [
+   "@decision:reference-corpus",
+   "@claim:exact-comparison-possible"
+  ],
+  [
+   "@decision:semantic-versioning",
+   "@invariant:meaning-never-changes"
+  ],
+  [
+   "@decision:time-ordered-uuids",
+   "@constraint:clock-before-identity"
+  ],
+  [
+   "@requirement:compact-records",
+   "@claim:size-is-achievable"
+  ],
+  [
+   "@risk:conflicting-re-export",
+   "@mitigation:revision-counter"
+  ],
+  [
+   "@risk:conversion-precision-loss",
+   "@mitigation:declared-resolution"
+  ],
+  [
+   "@risk:corpus-blind-spots",
+   "@mitigation:plugfest-contributions"
+  ],
+  [
+   "@risk:critical-flag-abuse",
+   "@mitigation:critical-flag-limits"
+  ],
+  [
+   "@risk:draft-drift",
+   "@mitigation:single-data-model"
+  ],
+  [
+   "@risk:fat32-file-limit",
+   "@mitigation:package-splitting"
+  ],
+  [
+   "@risk:grant-friction",
+   "@mitigation:delegated-grants"
+  ],
+  [
+   "@risk:major-version-split",
+   "@mitigation:major-overlap-period"
+  ],
+  [
+   "@risk:missing-manifest",
+   "@mitigation:manifest-recovery"
+  ],
+  [
+   "@risk:scope-creep",
+   "@mitigation:scope-gate"
+  ],
+  [
+   "@risk:semantic-errors-undetected",
+   "@mitigation:physical-run-test"
+  ],
+  [
+   "@risk:split-operations",
+   "@mitigation:continuation-link"
+  ],
+  [
+   "@risk:storage-exhaustion",
+   "@mitigation:oldest-delivered-first"
+  ],
+  [
+   "@risk:unsigned-basic-producers",
+   "@mitigation:signing-mandatory-2029"
+  ],
+  [
+   "@risk:zstd-pressure",
+   "@mitigation:optional-codec-flag"
+  ]
+ ],
+ "document": "farm-data-standard",
+ "edges": [
+  [
+   "@claim:consumer-burden-low",
+   "@decision:conformance-profiles"
+  ],
+  [
+   "@claim:consumer-burden-low",
+   "@goal:low-adoption-cost"
+  ],
+  [
+   "@constraint:chunk-size-cap",
+   "@constraint:fielded-hardware"
+  ],
+  [
+   "@constraint:fielded-hardware",
+   "@goal:low-adoption-cost"
+  ],
+  [
+   "@constraint:reuse-open-standards",
+   "@goal:low-adoption-cost"
+  ],
+  [
+   "@constraint:royalty-free",
+   "@goal:low-adoption-cost"
+  ],
+  [
+   "@decision:canonical-unit-registry",
+   "@decision:channelled-streams"
+  ],
+  [
+   "@decision:canonical-unit-registry",
+   "@decision:semantic-versioning"
+  ],
+  [
+   "@decision:canonical-unit-registry",
+   "@requirement:unambiguous-units"
+  ],
+  [
+   "@decision:channelled-streams",
+   "@invariant:monotonic-timestamps"
+  ],
+  [
+   "@decision:channelled-streams",
+   "@invariant:one-operation-per-sample"
+  ],
+  [
+   "@decision:channelled-streams",
+   "@requirement:compact-records"
+  ],
+  [
+   "@decision:channelled-streams",
+   "@requirement:partial-reading"
+  ],
+  [
+   "@decision:chunked-cbor-package",
+   "@constraint:chunk-size-cap"
+  ],
+  [
+   "@decision:chunked-cbor-package",
+   "@constraint:reuse-open-standards"
+  ],
+  [
+   "@decision:chunked-cbor-package",
+   "@decision:channelled-streams"
+  ],
+  [
+   "@decision:chunked-cbor-package",
+   "@evidence:trial-day-benchmark"
+  ],
+  [
+   "@decision:chunked-cbor-package",
+   "@requirement:compact-records"
+  ],
+  [
+   "@decision:chunked-cbor-package",
+   "@requirement:constrained-producers"
+  ],
+  [
+   "@decision:chunked-https-upload",
+   "@constraint:reuse-open-standards"
+  ],
+  [
+   "@decision:chunked-https-upload",
+   "@constraint:tls-1-3-only"
+  ],
+  [
+   "@decision:chunked-https-upload",
+   "@decision:independent-chunks"
+  ],
+  [
+   "@decision:chunked-https-upload",
+   "@decision:store-and-forward"
+  ],
+  [
+   "@decision:chunked-https-upload",
+   "@requirement:resumable-transfer"
+  ],
+  [
+   "@decision:codec-negotiation",
+   "@decision:chunked-https-upload"
+  ],
+  [
+   "@decision:codec-negotiation",
+   "@mitigation:optional-codec-flag"
+  ],
+  [
+   "@decision:conformance-profiles",
+   "@goal:low-adoption-cost"
+  ],
+  [
+   "@decision:conformance-profiles",
+   "@requirement:testable-conformance"
+  ],
+  [
+   "@decision:consent-grants",
+   "@decision:chunked-https-upload"
+  ],
+  [
+   "@decision:consent-grants",
+   "@decision:operation-as-root"
+  ],
+  [
+   "@decision:consent-grants",
+   "@mitigation:short-grant-validity"
+  ],
+  [
+   "@decision:consent-grants",
+   "@requirement:grower-consent"
+  ],
+  [
+   "@decision:critical-extensions",
+   "@risk:silent-semantic-drop"
+  ],
+  [
+   "@decision:deflate-baseline",
+   "@constraint:royalty-free"
+  ],
+  [
+   "@decision:deflate-baseline",
+   "@decision:chunked-cbor-package"
+  ],
+  [
+   "@decision:idempotent-receipt",
+   "@decision:chunked-https-upload"
+  ],
+  [
+   "@decision:idempotent-receipt",
+   "@invariant:identifier-stability"
+  ],
+  [
+   "@decision:independent-chunks",
+   "@claim:repetition-overhead-small"
+  ],
+  [
+   "@decision:independent-chunks",
+   "@decision:chunked-cbor-package"
+  ],
+  [
+   "@decision:independent-chunks",
+   "@requirement:partial-reading"
+  ],
+  [
+   "@decision:independent-chunks",
+   "@requirement:resumable-transfer"
+  ],
+  [
+   "@decision:mark-after-testing",
+   "@decision:open-validator"
+  ],
+  [
+   "@decision:mark-after-testing",
+   "@decision:plugfests"
+  ],
+  [
+   "@decision:mark-after-testing",
+   "@risk:vendor-fork"
+  ],
+  [
+   "@decision:must-ignore-rule",
+   "@decision:independent-chunks"
+  ],
+  [
+   "@decision:must-ignore-rule",
+   "@decision:namespaced-extensions"
+  ],
+  [
+   "@decision:must-ignore-rule",
+   "@requirement:partial-reading"
+  ],
+  [
+   "@decision:must-ignore-rule",
+   "@requirement:version-compatibility"
+  ],
+  [
+   "@decision:namespaced-extensions",
+   "@constraint:no-extension-entities"
+  ],
+  [
+   "@decision:namespaced-extensions",
+   "@decision:semantic-versioning"
+  ],
+  [
+   "@decision:namespaced-extensions",
+   "@requirement:vendor-extensions"
+  ],
+  [
+   "@decision:namespaced-extensions",
+   "@scope:no-hosting-service"
+  ],
+  [
+   "@decision:no-location-anonymisation",
+   "@decision:consent-grants"
+  ],
+  [
+   "@decision:no-location-anonymisation",
+   "@risk:location-re-identification"
+  ],
+  [
+   "@decision:open-validator",
+   "@constraint:royalty-free"
+  ],
+  [
+   "@decision:open-validator",
+   "@constraint:validator-not-normative"
+  ],
+  [
+   "@decision:open-validator",
+   "@decision:reference-corpus"
+  ],
+  [
+   "@decision:operation-as-root",
+   "@requirement:application-traceability"
+  ],
+  [
+   "@decision:operation-as-root",
+   "@requirement:grower-consent"
+  ],
+  [
+   "@decision:package-signature",
+   "@constraint:reuse-open-standards"
+  ],
+  [
+   "@decision:package-signature",
+   "@constraint:signature-verification-offline"
+  ],
+  [
+   "@decision:package-signature",
+   "@decision:chunked-cbor-package"
+  ],
+  [
+   "@decision:package-signature",
+   "@evidence:signing-cost"
+  ],
+  [
+   "@decision:package-signature",
+   "@requirement:record-provenance"
+  ],
+  [
+   "@decision:package-signature",
+   "@requirement:tamper-evidence"
+  ],
+  [
+   "@decision:package-signature",
+   "@risk:record-falsification"
+  ],
+  [
+   "@decision:per-machine-keys",
+   "@decision:package-signature"
+  ],
+  [
+   "@decision:per-machine-keys",
+   "@mitigation:certificate-revocation"
+  ],
+  [
+   "@decision:per-machine-keys",
+   "@mitigation:secure-element-storage"
+  ],
+  [
+   "@decision:plugfests",
+   "@decision:usb-package-directory"
+  ],
+  [
+   "@decision:plugfests",
+   "@goal:vendor-neutral-exchange"
+  ],
+  [
+   "@decision:position-with-quality",
+   "@constraint:datum-drift"
+  ],
+  [
+   "@decision:position-with-quality",
+   "@decision:channelled-streams"
+  ],
+  [
+   "@decision:position-with-quality",
+   "@requirement:positional-quality"
+  ],
+  [
+   "@decision:product-application-link",
+   "@decision:canonical-unit-registry"
+  ],
+  [
+   "@decision:product-application-link",
+   "@requirement:application-traceability"
+  ],
+  [
+   "@decision:reference-corpus",
+   "@claim:exact-comparison-possible"
+  ],
+  [
+   "@decision:reference-corpus",
+   "@decision:conformance-profiles"
+  ],
+  [
+   "@decision:reference-corpus",
+   "@decision:scaled-integer-columns"
+  ],
+  [
+   "@decision:scaled-integer-columns",
+   "@decision:independent-chunks"
+  ],
+  [
+   "@decision:scaled-integer-columns",
+   "@invariant:monotonic-timestamps"
+  ],
+  [
+   "@decision:scaled-integer-columns",
+   "@mitigation:declared-resolution"
+  ],
+  [
+   "@decision:scaled-integer-columns",
+   "@requirement:constrained-producers"
+  ],
+  [
+   "@decision:scaled-integer-columns",
+   "@requirement:lossless-core-fields"
+  ],
+  [
+   "@decision:section-state-bitmask",
+   "@decision:channelled-streams"
+  ],
+  [
+   "@decision:semantic-versioning",
+   "@invariant:meaning-never-changes"
+  ],
+  [
+   "@decision:semantic-versioning",
+   "@requirement:version-compatibility"
+  ],
+  [
+   "@decision:seven-part-structure",
+   "@goal:vendor-neutral-exchange"
+  ],
+  [
+   "@decision:store-and-forward",
+   "@requirement:offline-operation"
+  ],
+  [
+   "@decision:time-ordered-uuids",
+   "@constraint:clock-before-identity"
+  ],
+  [
+   "@decision:time-ordered-uuids",
+   "@constraint:reuse-open-standards"
+  ],
+  [
+   "@decision:time-ordered-uuids",
+   "@requirement:offline-operation"
+  ],
+  [
+   "@decision:usb-package-directory",
+   "@decision:idempotent-receipt"
+  ],
+  [
+   "@decision:usb-package-directory",
+   "@requirement:offline-operation"
+  ],
+  [
+   "@evidence:edge-of-field-trial",
+   "@decision:chunked-https-upload"
+  ],
+  [
+   "@evidence:edge-of-field-trial",
+   "@requirement:compact-records"
+  ],
+  [
+   "@evidence:precedent-count",
+   "@mitigation:extension-promotion"
+  ],
+  [
+   "@evidence:signing-cost",
+   "@constraint:fielded-hardware"
+  ],
+  [
+   "@invariant:acknowledge-after-persist",
+   "@decision:idempotent-receipt"
+  ],
+  [
+   "@invariant:exact-round-trip",
+   "@decision:reference-corpus"
+  ],
+  [
+   "@invariant:exact-round-trip",
+   "@decision:scaled-integer-columns"
+  ],
+  [
+   "@invariant:identifier-stability",
+   "@decision:time-ordered-uuids"
+  ],
+  [
+   "@invariant:meaning-never-changes",
+   "@invariant:identifier-stability"
+  ],
+  [
+   "@invariant:monotonic-timestamps",
+   "@requirement:utc-timestamps"
+  ],
+  [
+   "@invariant:signed-means-final",
+   "@mitigation:revision-counter"
+  ],
+  [
+   "@mitigation:certificate-revocation",
+   "@risk:key-extraction"
+  ],
+  [
+   "@mitigation:critical-flag-limits",
+   "@decision:conformance-profiles"
+  ],
+  [
+   "@mitigation:declared-resolution",
+   "@requirement:lossless-core-fields"
+  ],
+  [
+   "@mitigation:extension-promotion",
+   "@constraint:royalty-free"
+  ],
+  [
+   "@mitigation:extension-promotion",
+   "@decision:namespaced-extensions"
+  ],
+  [
+   "@mitigation:extension-promotion",
+   "@decision:semantic-versioning"
+  ],
+  [
+   "@mitigation:manifest-recovery",
+   "@decision:independent-chunks"
+  ],
+  [
+   "@mitigation:optional-codec-flag",
+   "@decision:critical-extensions"
+  ],
+  [
+   "@mitigation:package-splitting",
+   "@mitigation:continuation-link"
+  ],
+  [
+   "@mitigation:plugfest-contributions",
+   "@decision:plugfests"
+  ],
+  [
+   "@mitigation:revision-counter",
+   "@decision:package-signature"
+  ],
+  [
+   "@mitigation:scope-gate",
+   "@scope:no-machine-control"
+  ],
+  [
+   "@mitigation:secure-element-storage",
+   "@risk:key-extraction"
+  ],
+  [
+   "@mitigation:short-grant-validity",
+   "@risk:stale-consent"
+  ],
+  [
+   "@mitigation:signing-mandatory-2029",
+   "@decision:package-signature"
+  ],
+  [
+   "@requirement:application-traceability",
+   "@evidence:stakeholder-survey"
+  ],
+  [
+   "@requirement:compact-records",
+   "@claim:size-is-achievable"
+  ],
+  [
+   "@requirement:compact-records",
+   "@evidence:field-logging-trial"
+  ],
+  [
+   "@requirement:compact-records",
+   "@requirement:offline-operation"
+  ],
+  [
+   "@requirement:constrained-producers",
+   "@constraint:fielded-hardware"
+  ],
+  [
+   "@requirement:grower-consent",
+   "@goal:grower-data-control"
+  ],
+  [
+   "@requirement:lossless-core-fields",
+   "@evidence:stakeholder-survey"
+  ],
+  [
+   "@requirement:lossless-core-fields",
+   "@goal:vendor-neutral-exchange"
+  ],
+  [
+   "@requirement:offline-operation",
+   "@evidence:stakeholder-survey"
+  ],
+  [
+   "@requirement:offline-operation",
+   "@goal:low-adoption-cost"
+  ],
+  [
+   "@requirement:partial-reading",
+   "@evidence:stakeholder-survey"
+  ],
+  [
+   "@requirement:positional-quality",
+   "@requirement:lossless-core-fields"
+  ],
+  [
+   "@requirement:record-provenance",
+   "@goal:grower-data-control"
+  ],
+  [
+   "@requirement:resumable-transfer",
+   "@requirement:offline-operation"
+  ],
+  [
+   "@requirement:tamper-evidence",
+   "@requirement:application-traceability"
+  ],
+  [
+   "@requirement:tamper-evidence",
+   "@requirement:record-provenance"
+  ],
+  [
+   "@requirement:testable-conformance",
+   "@goal:vendor-neutral-exchange"
+  ],
+  [
+   "@requirement:unambiguous-units",
+   "@requirement:lossless-core-fields"
+  ],
+  [
+   "@requirement:utc-timestamps",
+   "@requirement:application-traceability"
+  ],
+  [
+   "@requirement:vendor-extensions",
+   "@requirement:version-compatibility"
+  ],
+  [
+   "@requirement:version-compatibility",
+   "@goal:long-term-readability"
+  ],
+  [
+   "@risk:conflicting-re-export",
+   "@decision:idempotent-receipt"
+  ],
+  [
+   "@risk:conflicting-re-export",
+   "@mitigation:revision-counter"
+  ],
+  [
+   "@risk:conversion-precision-loss",
+   "@decision:canonical-unit-registry"
+  ],
+  [
+   "@risk:conversion-precision-loss",
+   "@mitigation:declared-resolution"
+  ],
+  [
+   "@risk:corpus-blind-spots",
+   "@decision:reference-corpus"
+  ],
+  [
+   "@risk:corpus-blind-spots",
+   "@mitigation:plugfest-contributions"
+  ],
+  [
+   "@risk:critical-flag-abuse",
+   "@decision:critical-extensions"
+  ],
+  [
+   "@risk:critical-flag-abuse",
+   "@mitigation:critical-flag-limits"
+  ],
+  [
+   "@risk:draft-drift",
+   "@decision:seven-part-structure"
+  ],
+  [
+   "@risk:draft-drift",
+   "@mitigation:single-data-model"
+  ],
+  [
+   "@risk:fat32-file-limit",
+   "@decision:usb-package-directory"
+  ],
+  [
+   "@risk:fat32-file-limit",
+   "@mitigation:package-splitting"
+  ],
+  [
+   "@risk:grant-friction",
+   "@decision:consent-grants"
+  ],
+  [
+   "@risk:grant-friction",
+   "@mitigation:delegated-grants"
+  ],
+  [
+   "@risk:location-re-identification",
+   "@goal:grower-data-control"
+  ],
+  [
+   "@risk:major-version-split",
+   "@decision:semantic-versioning"
+  ],
+  [
+   "@risk:major-version-split",
+   "@goal:long-term-readability"
+  ],
+  [
+   "@risk:major-version-split",
+   "@mitigation:major-overlap-period"
+  ],
+  [
+   "@risk:mislabelled-quantity",
+   "@decision:canonical-unit-registry"
+  ],
+  [
+   "@risk:missing-manifest",
+   "@decision:chunked-cbor-package"
+  ],
+  [
+   "@risk:missing-manifest",
+   "@mitigation:manifest-recovery"
+  ],
+  [
+   "@risk:record-falsification",
+   "@requirement:application-traceability"
+  ],
+  [
+   "@risk:registry-lag",
+   "@mitigation:extension-promotion"
+  ],
+  [
+   "@risk:scope-creep",
+   "@goal:low-adoption-cost"
+  ],
+  [
+   "@risk:scope-creep",
+   "@mitigation:scope-gate"
+  ],
+  [
+   "@risk:self-certification-fraud",
+   "@decision:mark-after-testing"
+  ],
+  [
+   "@risk:semantic-errors-undetected",
+   "@decision:open-validator"
+  ],
+  [
+   "@risk:semantic-errors-undetected",
+   "@mitigation:physical-run-test"
+  ],
+  [
+   "@risk:semantic-errors-undetected",
+   "@risk:mislabelled-quantity"
+  ],
+  [
+   "@risk:silent-semantic-drop",
+   "@decision:must-ignore-rule"
+  ],
+  [
+   "@risk:split-operations",
+   "@decision:operation-as-root"
+  ],
+  [
+   "@risk:split-operations",
+   "@mitigation:continuation-link"
+  ],
+  [
+   "@risk:stale-consent",
+   "@requirement:grower-consent"
+  ],
+  [
+   "@risk:storage-exhaustion",
+   "@decision:store-and-forward"
+  ],
+  [
+   "@risk:storage-exhaustion",
+   "@mitigation:oldest-delivered-first"
+  ],
+  [
+   "@risk:unsigned-basic-producers",
+   "@decision:conformance-profiles"
+  ],
+  [
+   "@risk:unsigned-basic-producers",
+   "@mitigation:signing-mandatory-2029"
+  ],
+  [
+   "@risk:unsigned-basic-producers",
+   "@requirement:tamper-evidence"
+  ],
+  [
+   "@risk:vendor-fork",
+   "@goal:vendor-neutral-exchange"
+  ],
+  [
+   "@risk:vendor-fork",
+   "@mitigation:extension-promotion"
+  ],
+  [
+   "@risk:zstd-pressure",
+   "@decision:deflate-baseline"
+  ],
+  [
+   "@risk:zstd-pressure",
+   "@mitigation:optional-codec-flag"
+  ],
+  [
+   "@scope:no-agronomic-logic",
+   "@goal:vendor-neutral-exchange"
+  ],
+  [
+   "@scope:no-hosting-service",
+   "@goal:grower-data-control"
+  ],
+  [
+   "@scope:no-machine-control",
+   "@goal:vendor-neutral-exchange"
+  ],
+  [
+   "@sub-question:codec-energy-cost",
+   "@decision:deflate-baseline"
+  ],
+  [
+   "@sub-question:contractor-consent",
+   "@requirement:grower-consent"
+  ],
+  [
+   "@sub-question:field-identity-mapping",
+   "@decision:time-ordered-uuids"
+  ],
+  [
+   "@sub-question:live-preview-channel",
+   "@decision:store-and-forward"
+  ],
+  [
+   "@sub-question:livestock-in-v2",
+   "@risk:scope-creep"
+  ],
+  [
+   "@sub-question:namespace-squatting",
+   "@decision:namespaced-extensions"
+  ],
+  [
+   "@sub-question:operator-countersignature",
+   "@decision:package-signature"
+  ],
+  [
+   "@sub-question:registry-version-pinning",
+   "@decision:semantic-versioning"
+  ],
+  [
+   "@sub-question:sample-rate-ceiling",
+   "@requirement:compact-records"
+  ],
+  [
+   "@sub-question:third-party-test-labs",
+   "@decision:mark-after-testing"
+  ]
+ ],
+ "nodes": {
+  "@claim:consumer-burden-low": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 29,
+   "topic": "Consumer Burden Low",
+   "type": "Claim"
+  },
+  "@claim:exact-comparison-possible": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 39,
+   "topic": "Exact Comparison Possible",
+   "type": "Claim"
+  },
+  "@claim:repetition-overhead-small": {
+   "aliases": [],
+   "file": "encoding.md",
+   "line": 41,
+   "topic": "Repetition Overhead Small",
+   "type": "Claim"
+  },
+  "@claim:size-is-achievable": {
+   "aliases": [],
+   "file": "requirements.md",
+   "line": 46,
+   "topic": "Size Is Achievable",
+   "type": "Claim"
+  },
+  "@constraint:chunk-size-cap": {
+   "aliases": [
+    "@CON-CHUNK"
+   ],
+   "file": "encoding.md",
+   "line": 29,
+   "topic": "Chunk Size Cap",
+   "type": "Constraint"
+  },
+  "@constraint:clock-before-identity": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 35,
+   "topic": "Clock Before Identity",
+   "type": "Constraint"
+  },
+  "@constraint:datum-drift": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 81,
+   "topic": "Datum Drift",
+   "type": "Constraint"
+  },
+  "@constraint:fielded-hardware": {
+   "aliases": [
+    "@CON-HW"
+   ],
+   "file": "charter.md",
+   "line": 49,
+   "topic": "Fielded Hardware",
+   "type": "Constraint"
+  },
+  "@constraint:no-extension-entities": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 32,
+   "topic": "No Extension Entities",
+   "type": "Constraint"
+  },
+  "@constraint:reuse-open-standards": {
+   "aliases": [
+    "@CON-REUSE"
+   ],
+   "file": "charter.md",
+   "line": 47,
+   "topic": "Reuse Open Standards",
+   "type": "Constraint"
+  },
+  "@constraint:royalty-free": {
+   "aliases": [
+    "@CON-RF"
+   ],
+   "file": "charter.md",
+   "line": 45,
+   "topic": "Royalty-Free",
+   "type": "Constraint"
+  },
+  "@constraint:signature-verification-offline": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 34,
+   "topic": "Signature Verification Offline",
+   "type": "Constraint"
+  },
+  "@constraint:tls-1-3-only": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 28,
+   "topic": "TLS 1.3 Only",
+   "type": "Constraint"
+  },
+  "@constraint:validator-not-normative": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 47,
+   "topic": "Validator Not Normative",
+   "type": "Constraint"
+  },
+  "@decision:canonical-unit-registry": {
+   "aliases": [
+    "@DEC-UNITS"
+   ],
+   "file": "data_model.md",
+   "line": 60,
+   "topic": "Canonical Unit Registry",
+   "type": "Decision"
+  },
+  "@decision:channelled-streams": {
+   "aliases": [
+    "@DEC-STREAMS"
+   ],
+   "file": "data_model.md",
+   "line": 45,
+   "topic": "Channelled Streams",
+   "type": "Decision"
+  },
+  "@decision:chunked-cbor-package": {
+   "aliases": [
+    "@DEC-PACKAGE"
+   ],
+   "file": "encoding.md",
+   "line": 22,
+   "topic": "Chunked CBOR Package",
+   "type": "Decision"
+  },
+  "@decision:chunked-https-upload": {
+   "aliases": [
+    "@DEC-UPLOAD"
+   ],
+   "file": "transport.md",
+   "line": 22,
+   "topic": "Chunked HTTPS Upload",
+   "type": "Decision"
+  },
+  "@decision:codec-negotiation": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 34,
+   "topic": "Codec Negotiation",
+   "type": "Decision"
+  },
+  "@decision:conformance-profiles": {
+   "aliases": [
+    "@DEC-PROFILES"
+   ],
+   "file": "conformance.md",
+   "line": 9,
+   "topic": "Conformance Profiles",
+   "type": "Decision"
+  },
+  "@decision:consent-grants": {
+   "aliases": [
+    "@DEC-CONSENT"
+   ],
+   "file": "security.md",
+   "line": 52,
+   "topic": "Consent Grants",
+   "type": "Decision"
+  },
+  "@decision:critical-extensions": {
+   "aliases": [
+    "@DEC-CRITICAL"
+   ],
+   "file": "extensibility.md",
+   "line": 42,
+   "topic": "Critical Extensions",
+   "type": "Decision"
+  },
+  "@decision:deflate-baseline": {
+   "aliases": [
+    "@DEC-DEFLATE"
+   ],
+   "file": "encoding.md",
+   "line": 60,
+   "topic": "Deflate Baseline",
+   "type": "Decision"
+  },
+  "@decision:idempotent-receipt": {
+   "aliases": [
+    "@DEC-IDEMPOTENT"
+   ],
+   "file": "transport.md",
+   "line": 40,
+   "topic": "Idempotent Receipt",
+   "type": "Decision"
+  },
+  "@decision:independent-chunks": {
+   "aliases": [
+    "@DEC-CHUNK-INDEP"
+   ],
+   "file": "encoding.md",
+   "line": 36,
+   "topic": "Independent Chunks",
+   "type": "Decision"
+  },
+  "@decision:mark-after-testing": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 63,
+   "topic": "Mark After Testing",
+   "type": "Decision"
+  },
+  "@decision:must-ignore-rule": {
+   "aliases": [
+    "@DEC-MUST-IGNORE"
+   ],
+   "file": "extensibility.md",
+   "line": 34,
+   "topic": "Must-Ignore Rule",
+   "type": "Decision"
+  },
+  "@decision:namespaced-extensions": {
+   "aliases": [
+    "@DEC-NAMESPACE"
+   ],
+   "file": "extensibility.md",
+   "line": 27,
+   "topic": "Namespaced Extensions",
+   "type": "Decision"
+  },
+  "@decision:no-location-anonymisation": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 62,
+   "topic": "No Location Anonymisation",
+   "type": "Decision"
+  },
+  "@decision:open-validator": {
+   "aliases": [
+    "@DEC-VALIDATOR"
+   ],
+   "file": "conformance.md",
+   "line": 43,
+   "topic": "Open Validator",
+   "type": "Decision"
+  },
+  "@decision:operation-as-root": {
+   "aliases": [
+    "@DEC-OPERATION"
+   ],
+   "file": "data_model.md",
+   "line": 20,
+   "topic": "Operation as Root",
+   "type": "Decision"
+  },
+  "@decision:package-signature": {
+   "aliases": [
+    "@DEC-SIGNATURE"
+   ],
+   "file": "security.md",
+   "line": 27,
+   "topic": "Package Signature",
+   "type": "Decision"
+  },
+  "@decision:per-machine-keys": {
+   "aliases": [
+    "@DEC-MACHINE-KEYS"
+   ],
+   "file": "security.md",
+   "line": 39,
+   "topic": "Per-Machine Keys",
+   "type": "Decision"
+  },
+  "@decision:plugfests": {
+   "aliases": [
+    "@DEC-PLUGFEST"
+   ],
+   "file": "conformance.md",
+   "line": 56,
+   "topic": "Plugfests",
+   "type": "Decision"
+  },
+  "@decision:position-with-quality": {
+   "aliases": [
+    "@DEC-POSITION"
+   ],
+   "file": "data_model.md",
+   "line": 77,
+   "topic": "Position With Quality",
+   "type": "Decision"
+  },
+  "@decision:product-application-link": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 85,
+   "topic": "Product Application Link",
+   "type": "Decision"
+  },
+  "@decision:reference-corpus": {
+   "aliases": [
+    "@DEC-CORPUS"
+   ],
+   "file": "conformance.md",
+   "line": 35,
+   "topic": "Reference Corpus",
+   "type": "Decision"
+  },
+  "@decision:scaled-integer-columns": {
+   "aliases": [
+    "@DEC-SCALED-INT"
+   ],
+   "file": "encoding.md",
+   "line": 45,
+   "topic": "Scaled Integer Columns",
+   "type": "Decision"
+  },
+  "@decision:section-state-bitmask": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 56,
+   "topic": "Section State Bitmask",
+   "type": "Decision"
+  },
+  "@decision:semantic-versioning": {
+   "aliases": [
+    "@DEC-SEMVER"
+   ],
+   "file": "extensibility.md",
+   "line": 9,
+   "topic": "Semantic Versioning",
+   "type": "Decision"
+  },
+  "@decision:seven-part-structure": {
+   "aliases": [
+    "@DEC-PARTS"
+   ],
+   "file": "charter.md",
+   "line": 53,
+   "topic": "Seven-Part Structure",
+   "type": "Decision"
+  },
+  "@decision:store-and-forward": {
+   "aliases": [
+    "@DEC-STORE-FWD"
+   ],
+   "file": "transport.md",
+   "line": 11,
+   "topic": "Store and Forward",
+   "type": "Decision"
+  },
+  "@decision:time-ordered-uuids": {
+   "aliases": [
+    "@DEC-IDS"
+   ],
+   "file": "data_model.md",
+   "line": 30,
+   "topic": "Time-Ordered UUIDs",
+   "type": "Decision"
+  },
+  "@decision:usb-package-directory": {
+   "aliases": [
+    "@DEC-MEDIA"
+   ],
+   "file": "transport.md",
+   "line": 53,
+   "topic": "USB Package Directory",
+   "type": "Decision"
+  },
+  "@evidence:edge-of-field-trial": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 30,
+   "topic": "Edge-of-Field Trial",
+   "type": "Evidence"
+  },
+  "@evidence:field-logging-trial": {
+   "aliases": [
+    "@EV-TRIAL"
+   ],
+   "file": "requirements.md",
+   "line": 22,
+   "topic": "Field Logging Trial",
+   "type": "Evidence"
+  },
+  "@evidence:precedent-count": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 55,
+   "topic": "Precedent Count",
+   "type": "Evidence"
+  },
+  "@evidence:signing-cost": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 35,
+   "topic": "Signing Cost",
+   "type": "Evidence"
+  },
+  "@evidence:stakeholder-survey": {
+   "aliases": [
+    "@EV-SURVEY"
+   ],
+   "file": "requirements.md",
+   "line": 20,
+   "topic": "Stakeholder Survey",
+   "type": "Evidence"
+  },
+  "@evidence:trial-day-benchmark": {
+   "aliases": [
+    "@EV-BENCH"
+   ],
+   "file": "encoding.md",
+   "line": 18,
+   "topic": "Trial Day Benchmark",
+   "type": "Evidence"
+  },
+  "@goal:grower-data-control": {
+   "aliases": [
+    "@G-CONTROL"
+   ],
+   "file": "charter.md",
+   "line": 21,
+   "topic": "Grower Data Control",
+   "type": "Goal"
+  },
+  "@goal:long-term-readability": {
+   "aliases": [
+    "@G-LONGEVITY"
+   ],
+   "file": "charter.md",
+   "line": 19,
+   "topic": "Long-Term Readability",
+   "type": "Goal"
+  },
+  "@goal:low-adoption-cost": {
+   "aliases": [
+    "@G-ADOPT"
+   ],
+   "file": "charter.md",
+   "line": 17,
+   "topic": "Low Adoption Cost",
+   "type": "Goal"
+  },
+  "@goal:vendor-neutral-exchange": {
+   "aliases": [
+    "@G-INTEROP"
+   ],
+   "file": "charter.md",
+   "line": 15,
+   "topic": "Vendor-Neutral Exchange",
+   "type": "Goal"
+  },
+  "@invariant:acknowledge-after-persist": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 49,
+   "topic": "Acknowledge After Persist",
+   "type": "Invariant"
+  },
+  "@invariant:exact-round-trip": {
+   "aliases": [],
+   "file": "encoding.md",
+   "line": 52,
+   "topic": "Exact Round Trip",
+   "type": "Invariant"
+  },
+  "@invariant:identifier-stability": {
+   "aliases": [
+    "@INV-ID-STABLE"
+   ],
+   "file": "data_model.md",
+   "line": 37,
+   "topic": "Identifier Stability",
+   "type": "Invariant"
+  },
+  "@invariant:meaning-never-changes": {
+   "aliases": [
+    "@INV-MEANING"
+   ],
+   "file": "extensibility.md",
+   "line": 13,
+   "topic": "Meaning Never Changes",
+   "type": "Invariant"
+  },
+  "@invariant:monotonic-timestamps": {
+   "aliases": [
+    "@INV-MONOTONIC"
+   ],
+   "file": "data_model.md",
+   "line": 50,
+   "topic": "Monotonic Timestamps",
+   "type": "Invariant"
+  },
+  "@invariant:one-operation-per-sample": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 54,
+   "topic": "One Operation Per Sample",
+   "type": "Invariant"
+  },
+  "@invariant:signed-means-final": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 44,
+   "topic": "Signed Means Final",
+   "type": "Invariant"
+  },
+  "@mitigation:certificate-revocation": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 42,
+   "topic": "Certificate Revocation",
+   "type": "Mitigation"
+  },
+  "@mitigation:continuation-link": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 26,
+   "topic": "Continuation Link",
+   "type": "Mitigation"
+  },
+  "@mitigation:critical-flag-limits": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 45,
+   "topic": "Critical Flag Limits",
+   "type": "Mitigation"
+  },
+  "@mitigation:declared-resolution": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 65,
+   "topic": "Declared Resolution",
+   "type": "Mitigation"
+  },
+  "@mitigation:delegated-grants": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 60,
+   "topic": "Delegated Grants",
+   "type": "Mitigation"
+  },
+  "@mitigation:extension-promotion": {
+   "aliases": [
+    "@MIT-PROMOTE"
+   ],
+   "file": "extensibility.md",
+   "line": 51,
+   "topic": "Extension Promotion",
+   "type": "Mitigation"
+  },
+  "@mitigation:major-overlap-period": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 21,
+   "topic": "Major Overlap Period",
+   "type": "Mitigation"
+  },
+  "@mitigation:manifest-recovery": {
+   "aliases": [],
+   "file": "encoding.md",
+   "line": 34,
+   "topic": "Manifest Recovery",
+   "type": "Mitigation"
+  },
+  "@mitigation:oldest-delivered-first": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 16,
+   "topic": "Oldest Delivered First",
+   "type": "Mitigation"
+  },
+  "@mitigation:optional-codec-flag": {
+   "aliases": [],
+   "file": "encoding.md",
+   "line": 65,
+   "topic": "Optional Codec Flag",
+   "type": "Mitigation"
+  },
+  "@mitigation:package-splitting": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 58,
+   "topic": "Package Splitting",
+   "type": "Mitigation"
+  },
+  "@mitigation:physical-run-test": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 52,
+   "topic": "Physical Run Test",
+   "type": "Mitigation"
+  },
+  "@mitigation:plugfest-contributions": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 41,
+   "topic": "Plugfest Contributions",
+   "type": "Mitigation"
+  },
+  "@mitigation:revision-counter": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 45,
+   "topic": "Revision Counter",
+   "type": "Mitigation"
+  },
+  "@mitigation:scope-gate": {
+   "aliases": [],
+   "file": "charter.md",
+   "line": 74,
+   "topic": "Scope Gate",
+   "type": "Mitigation"
+  },
+  "@mitigation:secure-element-storage": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 41,
+   "topic": "Secure Element Storage",
+   "type": "Mitigation"
+  },
+  "@mitigation:short-grant-validity": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 58,
+   "topic": "Short Grant Validity",
+   "type": "Mitigation"
+  },
+  "@mitigation:signing-mandatory-2029": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 25,
+   "topic": "Signing Mandatory 2029",
+   "type": "Mitigation"
+  },
+  "@mitigation:single-data-model": {
+   "aliases": [],
+   "file": "charter.md",
+   "line": 56,
+   "topic": "Single Data Model",
+   "type": "Mitigation"
+  },
+  "@requirement:application-traceability": {
+   "aliases": [
+    "@REQ-TRACE"
+   ],
+   "file": "requirements.md",
+   "line": 56,
+   "topic": "Application Traceability",
+   "type": "Requirement"
+  },
+  "@requirement:compact-records": {
+   "aliases": [
+    "@REQ-SIZE"
+   ],
+   "file": "requirements.md",
+   "line": 44,
+   "topic": "Compact Records",
+   "type": "Requirement"
+  },
+  "@requirement:constrained-producers": {
+   "aliases": [
+    "@REQ-CONSTRAINED"
+   ],
+   "file": "requirements.md",
+   "line": 48,
+   "topic": "Constrained Producers",
+   "type": "Requirement"
+  },
+  "@requirement:grower-consent": {
+   "aliases": [
+    "@REQ-CONSENT"
+   ],
+   "file": "requirements.md",
+   "line": 64,
+   "topic": "Grower Consent",
+   "type": "Requirement"
+  },
+  "@requirement:lossless-core-fields": {
+   "aliases": [
+    "@REQ-LOSSLESS"
+   ],
+   "file": "requirements.md",
+   "line": 26,
+   "topic": "Lossless Core Fields",
+   "type": "Requirement"
+  },
+  "@requirement:offline-operation": {
+   "aliases": [
+    "@REQ-OFFLINE"
+   ],
+   "file": "requirements.md",
+   "line": 40,
+   "topic": "Offline Operation",
+   "type": "Requirement"
+  },
+  "@requirement:partial-reading": {
+   "aliases": [
+    "@REQ-PARTIAL"
+   ],
+   "file": "requirements.md",
+   "line": 36,
+   "topic": "Partial Reading",
+   "type": "Requirement"
+  },
+  "@requirement:positional-quality": {
+   "aliases": [
+    "@REQ-POSITION"
+   ],
+   "file": "requirements.md",
+   "line": 32,
+   "topic": "Positional Quality",
+   "type": "Requirement"
+  },
+  "@requirement:record-provenance": {
+   "aliases": [
+    "@REQ-PROVENANCE"
+   ],
+   "file": "requirements.md",
+   "line": 58,
+   "topic": "Record Provenance",
+   "type": "Requirement"
+  },
+  "@requirement:resumable-transfer": {
+   "aliases": [
+    "@REQ-RESUME"
+   ],
+   "file": "requirements.md",
+   "line": 52,
+   "topic": "Resumable Transfer",
+   "type": "Requirement"
+  },
+  "@requirement:tamper-evidence": {
+   "aliases": [
+    "@REQ-INTEGRITY"
+   ],
+   "file": "requirements.md",
+   "line": 62,
+   "topic": "Tamper Evidence",
+   "type": "Requirement"
+  },
+  "@requirement:testable-conformance": {
+   "aliases": [
+    "@REQ-TESTABLE"
+   ],
+   "file": "requirements.md",
+   "line": 76,
+   "topic": "Testable Conformance",
+   "type": "Requirement"
+  },
+  "@requirement:unambiguous-units": {
+   "aliases": [
+    "@REQ-UNITS"
+   ],
+   "file": "requirements.md",
+   "line": 30,
+   "topic": "Unambiguous Units",
+   "type": "Requirement"
+  },
+  "@requirement:utc-timestamps": {
+   "aliases": [
+    "@REQ-TIME"
+   ],
+   "file": "requirements.md",
+   "line": 34,
+   "topic": "UTC Timestamps",
+   "type": "Requirement"
+  },
+  "@requirement:vendor-extensions": {
+   "aliases": [
+    "@REQ-EXTEND"
+   ],
+   "file": "requirements.md",
+   "line": 74,
+   "topic": "Vendor Extensions",
+   "type": "Requirement"
+  },
+  "@requirement:version-compatibility": {
+   "aliases": [
+    "@REQ-VERSION"
+   ],
+   "file": "requirements.md",
+   "line": 70,
+   "topic": "Version Compatibility",
+   "type": "Requirement"
+  },
+  "@risk:conflicting-re-export": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 44,
+   "topic": "Conflicting Re-Export",
+   "type": "Risk"
+  },
+  "@risk:conversion-precision-loss": {
+   "aliases": [
+    "@RISK-PRECISION"
+   ],
+   "file": "data_model.md",
+   "line": 64,
+   "topic": "Conversion Precision Loss",
+   "type": "Risk"
+  },
+  "@risk:corpus-blind-spots": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 40,
+   "topic": "Corpus Blind Spots",
+   "type": "Risk"
+  },
+  "@risk:critical-flag-abuse": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 44,
+   "topic": "Critical Flag Abuse",
+   "type": "Risk"
+  },
+  "@risk:draft-drift": {
+   "aliases": [],
+   "file": "charter.md",
+   "line": 55,
+   "topic": "Draft Drift",
+   "type": "Risk"
+  },
+  "@risk:fat32-file-limit": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 57,
+   "topic": "FAT32 File Limit",
+   "type": "Risk"
+  },
+  "@risk:grant-friction": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 59,
+   "topic": "Grant Friction",
+   "type": "Risk"
+  },
+  "@risk:key-extraction": {
+   "aliases": [
+    "@RISK-KEY-EXTRACT"
+   ],
+   "file": "security.md",
+   "line": 15,
+   "topic": "Key Extraction",
+   "type": "Risk"
+  },
+  "@risk:location-re-identification": {
+   "aliases": [
+    "@RISK-LOCATION"
+   ],
+   "file": "security.md",
+   "line": 17,
+   "topic": "Location Re-Identification",
+   "type": "Risk"
+  },
+  "@risk:major-version-split": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 17,
+   "topic": "Major Version Split",
+   "type": "Risk"
+  },
+  "@risk:mislabelled-quantity": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 69,
+   "topic": "Mislabelled Quantity",
+   "type": "Risk"
+  },
+  "@risk:missing-manifest": {
+   "aliases": [],
+   "file": "encoding.md",
+   "line": 33,
+   "topic": "Missing Manifest",
+   "type": "Risk"
+  },
+  "@risk:record-falsification": {
+   "aliases": [
+    "@RISK-FALSIFY"
+   ],
+   "file": "security.md",
+   "line": 11,
+   "topic": "Record Falsification",
+   "type": "Risk"
+  },
+  "@risk:registry-lag": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 57,
+   "topic": "Registry Lag",
+   "type": "Risk"
+  },
+  "@risk:scope-creep": {
+   "aliases": [
+    "@RISK-SCOPE"
+   ],
+   "file": "charter.md",
+   "line": 72,
+   "topic": "Scope Creep",
+   "type": "Risk"
+  },
+  "@risk:self-certification-fraud": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 67,
+   "topic": "Self-Certification Fraud",
+   "type": "Risk"
+  },
+  "@risk:semantic-errors-undetected": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 48,
+   "topic": "Semantic Errors Undetected",
+   "type": "Risk"
+  },
+  "@risk:silent-semantic-drop": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 40,
+   "topic": "Silent Semantic Drop",
+   "type": "Risk"
+  },
+  "@risk:split-operations": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 25,
+   "topic": "Split Operations",
+   "type": "Risk"
+  },
+  "@risk:stale-consent": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 21,
+   "topic": "Stale Consent",
+   "type": "Risk"
+  },
+  "@risk:storage-exhaustion": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 15,
+   "topic": "Storage Exhaustion",
+   "type": "Risk"
+  },
+  "@risk:unsigned-basic-producers": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 21,
+   "topic": "Unsigned Basic Producers",
+   "type": "Risk"
+  },
+  "@risk:vendor-fork": {
+   "aliases": [
+    "@RISK-FORK"
+   ],
+   "file": "charter.md",
+   "line": 76,
+   "topic": "Vendor Fork",
+   "type": "Risk"
+  },
+  "@risk:zstd-pressure": {
+   "aliases": [],
+   "file": "encoding.md",
+   "line": 64,
+   "topic": "Zstd Pressure",
+   "type": "Risk"
+  },
+  "@scope:no-agronomic-logic": {
+   "aliases": [],
+   "file": "charter.md",
+   "line": 33,
+   "topic": "No Agronomic Logic",
+   "type": "Scope"
+  },
+  "@scope:no-hosting-service": {
+   "aliases": [],
+   "file": "charter.md",
+   "line": 37,
+   "topic": "No Hosting Service",
+   "type": "Scope"
+  },
+  "@scope:no-machine-control": {
+   "aliases": [
+    "@SCOPE-CONTROL"
+   ],
+   "file": "charter.md",
+   "line": 29,
+   "topic": "No Machine Control",
+   "type": "Scope"
+  },
+  "@sub-question:codec-energy-cost": {
+   "aliases": [],
+   "file": "encoding.md",
+   "line": 69,
+   "topic": "Codec Energy Cost",
+   "type": "Sub-question"
+  },
+  "@sub-question:contractor-consent": {
+   "aliases": [],
+   "file": "requirements.md",
+   "line": 84,
+   "topic": "Contractor Consent",
+   "type": "Sub-question"
+  },
+  "@sub-question:field-identity-mapping": {
+   "aliases": [],
+   "file": "data_model.md",
+   "line": 41,
+   "topic": "Field Identity Mapping",
+   "type": "Sub-question"
+  },
+  "@sub-question:live-preview-channel": {
+   "aliases": [],
+   "file": "transport.md",
+   "line": 18,
+   "topic": "Live Preview Channel",
+   "type": "Sub-question"
+  },
+  "@sub-question:livestock-in-v2": {
+   "aliases": [],
+   "file": "charter.md",
+   "line": 82,
+   "topic": "Livestock in V2",
+   "type": "Sub-question"
+  },
+  "@sub-question:namespace-squatting": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 59,
+   "topic": "Namespace Squatting",
+   "type": "Sub-question"
+  },
+  "@sub-question:operator-countersignature": {
+   "aliases": [],
+   "file": "security.md",
+   "line": 48,
+   "topic": "Operator Countersignature",
+   "type": "Sub-question"
+  },
+  "@sub-question:registry-version-pinning": {
+   "aliases": [],
+   "file": "extensibility.md",
+   "line": 23,
+   "topic": "Registry Version Pinning",
+   "type": "Sub-question"
+  },
+  "@sub-question:sample-rate-ceiling": {
+   "aliases": [],
+   "file": "requirements.md",
+   "line": 82,
+   "topic": "Sample Rate Ceiling",
+   "type": "Sub-question"
+  },
+  "@sub-question:third-party-test-labs": {
+   "aliases": [],
+   "file": "conformance.md",
+   "line": 69,
+   "topic": "Third-Party Test Labs",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

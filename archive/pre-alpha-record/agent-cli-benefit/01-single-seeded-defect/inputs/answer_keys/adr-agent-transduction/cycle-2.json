@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "adr_agent_transduction.md": "5c8ffdf07c904ec47f9adb5ef6bab50efb228d487f2f113c17a38b0addaffca0",
+  "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[-> @goal:reliable-agent-transduction (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "This should be read with Reliable Agent Transduction in mind."
+ },
+ "edits": [
+  {
+   "after": "    [-> @risk:scopestack-desync (mitigates)] This should be read with Reliable Agent Transduction in mind. [-> @goal:reliable-agent-transduction (depends_on)]",
+   "base_lines": [
+    47,
+    47
+   ],
+   "before": "    [-> @risk:scopestack-desync (mitigates)]",
+   "file": "adr_agent_transduction.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    47,
+    47
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:four-pass-xml-scaffolding",
+   "@goal:reliable-agent-transduction",
+   "@mitigation:scopestack-injection"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "adr-agent-transduction",
+  "seed": 2
+ },
+ "nodes": [
+  "@mitigation:scopestack-injection",
+  "@goal:reliable-agent-transduction",
+  "@decision:four-pass-xml-scaffolding"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 47,
+   "contains": [
+    "[-> @goal:reliable-agent-transduction (depends_on)]"
+   ],
+   "file": "adr_agent_transduction.md",
+   "line": 47,
+   "role": "edited_line",
+   "text": "    [-> @risk:scopestack-desync (mitigates)] This should be read with Reliable Agent Transduction in mind. [-> @goal:reliable-agent-transduction (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "adr_agent_transduction.md": "2047834a36d1b8d8a61a37b5028be80469342e3481d7d1bd70a32e5d9c70ba3e",
+  "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+ },
+ "variant_id": "adr-agent-transduction/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@mitigation:scopestack-injection",
+    "@goal:reliable-agent-transduction",
+    "depends_on"
+   ],
+   [
+    "@goal:reliable-agent-transduction",
+    "@decision:four-pass-xml-scaffolding",
+    "implements"
+   ],
+   [
+    "@decision:four-pass-xml-scaffolding",
+    "@mitigation:scopestack-injection",
+    "mitigates"
+   ]
+  ]
+ }
+}

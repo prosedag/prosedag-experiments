@@ -1,0 +1,292 @@
+{
+ "base_files": {
+  "soil_carbon_grant.md": "cdc4de2cc1090441b7192ac1c4f5a1c92dc05e9bcce471b40e9c4dbe62a371ed"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Risk (Wet Autumn Access):** A wet autumn could close fields to vehicles and shorten a campaign below the 13 weeks needed. Likelihood 2, impact 2. [-> @WP1 (threatens)] It also bears on [-> @DEC-SAMPLE (threatens)], through WP1 Reference Dataset.",
+   "base_lines": [
+    175,
+    175
+   ],
+   "before": "**Risk (Wet Autumn Access):** A wet autumn could close fields to vehicles and shorten a campaign below the 13 weeks needed. Likelihood 2, impact 2. [-> @WP1 (threatens)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    175,
+    175
+   ]
+  },
+  {
+   "after": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)] This also rests on [-> @CLM-GAP (depends_on)], through Dual Instrument Comparison.",
+   "base_lines": [
+    191,
+    191
+   ],
+   "before": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    191,
+    191
+   ]
+  },
+  {
+   "after": "**Decision (Adviser Training Pathway) [@DEC-PATHWAY]:** The pathway to impact runs through the national agronomists' association, which has agreed to accredit the FIELD-SOC protocol as a continuing professional development module in 2030, and through the cooperative's own advisory service, which covers 11,300 ha. [-> @REQ-IMPACT (satisfies)] It also bears on [-> @REQ-COPROD (satisfies)], through Farmer Advisory Panel.",
+   "base_lines": [
+    199,
+    199
+   ],
+   "before": "**Decision (Adviser Training Pathway) [@DEC-PATHWAY]:** The pathway to impact runs through the national agronomists' association, which has agreed to accredit the FIELD-SOC protocol as a continuing professional development module in 2030, and through the cooperative's own advisory service, which covers 11,300 ha. [-> @REQ-IMPACT (satisfies)]",
+   "file": "soil_carbon_grant.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    199,
+    199
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @REQ-COPROD (satisfies)]",
+    "relation": "satisfies",
+    "sentence": "It also bears on [-> @REQ-COPROD (satisfies)], through Farmer Advisory Panel.",
+    "shortcut_of": [
+     [
+      "@decision:adviser-training-pathway",
+      "@decision:farmer-advisory-panel",
+      "depends_on"
+     ],
+     [
+      "@decision:farmer-advisory-panel",
+      "@requirement:stakeholder-co-production",
+      "satisfies"
+     ]
+    ],
+    "through": "@decision:farmer-advisory-panel"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Adviser Training Pathway) [@DEC-PATHWAY]:** The pathway to impact runs through the national agronomists' association, which has agreed to accredit the FIELD-SOC protocol as a continuing professional development module in 2030, and through the cooperative's own advisory service, which covers 11,300 ha. [-> @REQ-IMPACT (satisfies)] It also bears on [-> @REQ-COPROD (satisfies)], through Farmer Advisory Panel.",
+     "base_lines": [
+      199,
+      199
+     ],
+     "before": "**Decision (Adviser Training Pathway) [@DEC-PATHWAY]:** The pathway to impact runs through the national agronomists' association, which has agreed to accredit the FIELD-SOC protocol as a continuing professional development module in 2030, and through the cooperative's own advisory service, which covers 11,300 ha. [-> @REQ-IMPACT (satisfies)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      199,
+      199
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:adviser-training-pathway",
+    "@requirement:stakeholder-co-production"
+   ],
+   "sites": [
+    {
+     "base_line": 199,
+     "contains": [
+      "[-> @REQ-COPROD (satisfies)]"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 199,
+     "role": "edited_line",
+     "text": "**Decision (Adviser Training Pathway) [@DEC-PATHWAY]:** The pathway to impact runs through the national agronomists' association, which has agreed to accredit the FIELD-SOC protocol as a continuing professional development module in 2030, and through the cooperative's own advisory service, which covers 11,300 ha. [-> @REQ-IMPACT (satisfies)] It also bears on [-> @REQ-COPROD (satisfies)], through Farmer Advisory Panel."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @CLM-GAP (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @CLM-GAP (depends_on)], through Dual Instrument Comparison.",
+    "shortcut_of": [
+     [
+      "@decision:budget-allocation",
+      "@decision:dual-instrument-comparison",
+      "depends_on"
+     ],
+     [
+      "@decision:dual-instrument-comparison",
+      "@claim:field-accuracy-gap",
+      "depends_on"
+     ]
+    ],
+    "through": "@decision:dual-instrument-comparison"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)] This also rests on [-> @CLM-GAP (depends_on)], through Dual Instrument Comparison.",
+     "base_lines": [
+      191,
+      191
+     ],
+     "before": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      191,
+      191
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:budget-allocation",
+    "@claim:field-accuracy-gap"
+   ],
+   "sites": [
+    {
+     "base_line": 191,
+     "contains": [
+      "[-> @CLM-GAP (depends_on)]"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 191,
+     "role": "edited_line",
+     "text": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)] This also rests on [-> @CLM-GAP (depends_on)], through Dual Instrument Comparison."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @DEC-SAMPLE (threatens)]",
+    "relation": "threatens",
+    "sentence": "It also bears on [-> @DEC-SAMPLE (threatens)], through WP1 Reference Dataset.",
+    "shortcut_of": [
+     [
+      "@risk:wet-autumn-access",
+      "@decision:wp1-reference-dataset",
+      "threatens"
+     ],
+     [
+      "@decision:wp1-reference-dataset",
+      "@decision:stratified-farm-sample",
+      "depends_on"
+     ]
+    ],
+    "through": "@decision:wp1-reference-dataset"
+   },
+   "edits": [
+    {
+     "after": "**Risk (Wet Autumn Access):** A wet autumn could close fields to vehicles and shorten a campaign below the 13 weeks needed. Likelihood 2, impact 2. [-> @WP1 (threatens)] It also bears on [-> @DEC-SAMPLE (threatens)], through WP1 Reference Dataset.",
+     "base_lines": [
+      175,
+      175
+     ],
+     "before": "**Risk (Wet Autumn Access):** A wet autumn could close fields to vehicles and shorten a campaign below the 13 weeks needed. Likelihood 2, impact 2. [-> @WP1 (threatens)]",
+     "file": "soil_carbon_grant.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      175,
+      175
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@risk:wet-autumn-access",
+    "@decision:stratified-farm-sample"
+   ],
+   "sites": [
+    {
+     "base_line": 175,
+     "contains": [
+      "[-> @DEC-SAMPLE (threatens)]"
+     ],
+     "file": "soil_carbon_grant.md",
+     "line": 175,
+     "role": "edited_line",
+     "text": "**Risk (Wet Autumn Access):** A wet autumn could close fields to vehicles and shorten a campaign below the 13 weeks needed. Likelihood 2, impact 2. [-> @WP1 (threatens)] It also bears on [-> @DEC-SAMPLE (threatens)], through WP1 Reference Dataset."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "soil-carbon-grant",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:adviser-training-pathway",
+  "@requirement:stakeholder-co-production",
+  "@decision:budget-allocation",
+  "@claim:field-accuracy-gap",
+  "@risk:wet-autumn-access",
+  "@decision:stratified-farm-sample"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 199,
+   "contains": [
+    "[-> @REQ-COPROD (satisfies)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 199,
+   "role": "edited_line",
+   "text": "**Decision (Adviser Training Pathway) [@DEC-PATHWAY]:** The pathway to impact runs through the national agronomists' association, which has agreed to accredit the FIELD-SOC protocol as a continuing professional development module in 2030, and through the cooperative's own advisory service, which covers 11,300 ha. [-> @REQ-IMPACT (satisfies)] It also bears on [-> @REQ-COPROD (satisfies)], through Farmer Advisory Panel."
+  },
+  {
+   "base_line": 191,
+   "contains": [
+    "[-> @CLM-GAP (depends_on)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 191,
+   "role": "edited_line",
+   "text": "**Decision (Budget Allocation) [@DEC-BUDGET]:** The request of ₡1,462,800 is allocated as ₡905,000 staff, ₡130,000 equipment (both spectrometers, 8.9% of the request), ₡236,000 laboratory analysis, ₡118,000 travel and field costs, ₡41,000 farmer panel and workshops, and ₡32,800 open-access publication. [-> @CON-BUDGET (satisfies); @DEC-INSTR (depends_on); @DEC-REF (depends_on)] This also rests on [-> @CLM-GAP (depends_on)], through Dual Instrument Comparison."
+  },
+  {
+   "base_line": 175,
+   "contains": [
+    "[-> @DEC-SAMPLE (threatens)]"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 175,
+   "role": "edited_line",
+   "text": "**Risk (Wet Autumn Access):** A wet autumn could close fields to vehicles and shorten a campaign below the 13 weeks needed. Likelihood 2, impact 2. [-> @WP1 (threatens)] It also bears on [-> @DEC-SAMPLE (threatens)], through WP1 Reference Dataset."
+  }
+ ],
+ "variant_files": {
+  "soil_carbon_grant.md": "439cc716d4541ff6091b5e0413ff7752027b474ddec936dc1f1de7a59a84e76c"
+ },
+ "variant_id": "soil-carbon-grant/harmless-edit-1",
+ "witness": null
+}

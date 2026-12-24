@@ -1,0 +1,37 @@
+{
+ "base_files": {
+  "adr_agent_transduction.md": "5c8ffdf07c904ec47f9adb5ef6bab50efb228d487f2f113c17a38b0addaffca0",
+  "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "clean",
+  "document": "adr-agent-transduction",
+  "seed": 1
+ },
+ "nodes": [],
+ "rendering": {
+  "kind": "lead",
+  "source_files": {
+   "adr_agent_transduction.md": "5c8ffdf07c904ec47f9adb5ef6bab50efb228d487f2f113c17a38b0addaffca0",
+   "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+  }
+ },
+ "schema_version": 1,
+ "sites": [],
+ "variant_files": {
+  "adr_agent_transduction.md": "5c8ffdf07c904ec47f9adb5ef6bab50efb228d487f2f113c17a38b0addaffca0",
+  "config.json": "a164ee6d50f156402d3cfcae0f65515224b9d2ee0c5c123b8f9cbe6da3cdf0c2"
+ },
+ "variant_id": "adr-agent-transduction/clean-1",
+ "witness": null
+}

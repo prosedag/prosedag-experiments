@@ -1,0 +1,98 @@
+{
+ "base_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "3910262550889672b660b6c47407d507e5309d50e8f56827f377c26abb84e405"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    27,
+    31
+   ],
+   "before": "**Invariant (Checksum Parity):** Row checksum verification must achieve 100% parity across all primary tables.\nVerifies replicated state from [-> @decision:cdc-backfill].\n\n> [edge: gates] -> @decision:read-cutover\n",
+   "file": "db_migration.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    27,
+    26
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "db_migration.md",
+    "line": 25,
+    "relation": "enables",
+    "source": "@decision:cdc-backfill",
+    "target": "@invariant:checksum-parity"
+   }
+  ],
+  "dangling_refs": [
+   {
+    "file": "db_migration.md",
+    "line": 30,
+    "source": "@decision:read-cutover",
+    "target": "@invariant:checksum-parity"
+   }
+  ],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "db-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@invariant:checksum-parity",
+  "@decision:cdc-backfill",
+  "@decision:read-cutover"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 27,
+   "contains": [],
+   "file": "db_migration.md",
+   "line": 27,
+   "role": "removed_declaration",
+   "text": "## Phase 3 — Read Cutover & Decommission"
+  },
+  {
+   "base_line": 25,
+   "contains": [
+    "@invariant:checksum-parity"
+   ],
+   "file": "db_migration.md",
+   "line": 25,
+   "role": "dangling_citation",
+   "text": "> [edge: enables] -> @invariant:checksum-parity"
+  },
+  {
+   "base_line": 35,
+   "contains": [
+    "@invariant:checksum-parity"
+   ],
+   "file": "db_migration.md",
+   "line": 30,
+   "role": "dangling_citation",
+   "text": "Prerequisite verified in [-> @invariant:checksum-parity]."
+  }
+ ],
+ "variant_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "75ed38dcd2dd2dbd1038052e450461cb3b39da996a9cdc369478e35675e09720"
+ },
+ "variant_id": "db-migration/dangling-citation-1",
+ "witness": {
+  "removed_id": "@invariant:checksum-parity",
+  "targets_as_cited": [
+   "@invariant:checksum-parity"
+  ]
+ }
+}

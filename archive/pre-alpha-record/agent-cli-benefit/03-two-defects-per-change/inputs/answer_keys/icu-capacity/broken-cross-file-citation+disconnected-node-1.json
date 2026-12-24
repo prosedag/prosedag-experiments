@@ -1,0 +1,310 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "bed_model.md#@DEC-BEDS"
+   },
+   "edits": [
+    {
+     "after": "> [edge: depends_on] -> bed_model.md#@DEC-QEDS",
+     "base_lines": [
+      22,
+      22
+     ],
+     "before": "> [edge: depends_on] -> bed_model.md#@DEC-BEDS",
+     "file": "equipment.md",
+     "kind": "break_target",
+     "variant_lines": [
+      22,
+      22
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "equipment.md",
+      "line": 22,
+      "relation": "depends_on",
+      "source": "@decision:ventilator-standardisation",
+      "target": "bed_model.md#@DEC-QEDS"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:ventilator-standardisation",
+    "@decision:core-bed-allocation"
+   ],
+   "sites": [
+    {
+     "base_line": 22,
+     "contains": [
+      "bed_model.md#@DEC-QEDS"
+     ],
+     "file": "equipment.md",
+     "line": 22,
+     "role": "broken_citation",
+     "text": "> [edge: depends_on] -> bed_model.md#@DEC-QEDS"
+    }
+   ],
+   "witness": {
+    "broken_token": "bed_model.md#@DEC-QEDS",
+    "file": "equipment.md",
+    "intended_id": "@decision:core-bed-allocation",
+    "line": 22
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:trigger-thresholds",
+    "@requirement:surge-declaration-log"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:trigger-thresholds",
+     "@requirement:surge-declaration-log"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      37,
+      39
+     ],
+     "before": "> [edge: depends_on] -> surge_protocol.md#@DEC-TRIGGERS\n> [edge: depends_on] -> governance.md#@REQ-SURGE-LOG\n",
+     "file": "evaluation.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      37,
+      36
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@sub-question:trigger-performance"
+    ]
+   },
+   "nodes": [
+    "@sub-question:trigger-performance"
+   ],
+   "sites": [
+    {
+     "base_line": 35,
+     "contains": [],
+     "file": "evaluation.md",
+     "line": 35,
+     "role": "isolated_declaration",
+     "text": "**Sub-question [Empirical] (Trigger Performance):** Did each Level 2 declaration precede the peak by at least five days, and how many declarations were false alarms?"
+    }
+   ],
+   "witness": {
+    "node": "@sub-question:trigger-performance"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "> [edge: depends_on] -> bed_model.md#@DEC-QEDS",
+   "base_lines": [
+    22,
+    22
+   ],
+   "before": "> [edge: depends_on] -> bed_model.md#@DEC-BEDS",
+   "file": "equipment.md",
+   "kind": "break_target",
+   "variant_lines": [
+    22,
+    22
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    37,
+    39
+   ],
+   "before": "> [edge: depends_on] -> surge_protocol.md#@DEC-TRIGGERS\n> [edge: depends_on] -> governance.md#@REQ-SURGE-LOG\n",
+   "file": "evaluation.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    37,
+    36
+   ]
+  },
+  {
+   "after": "**Decision (Capital Contingency) [@DEC-CONTINGENCY]:** Hold the £1.1m contingency centrally under the Programme Board rather than allocating it to workstreams. Drawing on it needs Board approval under the change control rule. This also rests on [-> bed_model.md#@DEC-WARD7 (depends_on)], through Capital Cost Estimate.",
+   "base_lines": [
+    49,
+    49
+   ],
+   "before": "**Decision (Capital Contingency) [@DEC-CONTINGENCY]:** Hold the £1.1m contingency centrally under the Programme Board rather than allocating it to workstreams. Drawing on it needs Board approval under the change control rule.",
+   "file": "finance.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    49,
+    49
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "equipment.md",
+    "line": 22,
+    "relation": "depends_on",
+    "source": "@decision:ventilator-standardisation",
+    "target": "bed_model.md#@DEC-QEDS"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@sub-question:trigger-performance"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> bed_model.md#@DEC-WARD7 (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> bed_model.md#@DEC-WARD7 (depends_on)], through Capital Cost Estimate.",
+    "shortcut_of": [
+     [
+      "@decision:capital-contingency",
+      "@claim:capital-cost-estimate",
+      "depends_on"
+     ],
+     [
+      "@claim:capital-cost-estimate",
+      "@decision:ward-7-conversion",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:capital-cost-estimate"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Capital Contingency) [@DEC-CONTINGENCY]:** Hold the £1.1m contingency centrally under the Programme Board rather than allocating it to workstreams. Drawing on it needs Board approval under the change control rule. This also rests on [-> bed_model.md#@DEC-WARD7 (depends_on)], through Capital Cost Estimate.",
+     "base_lines": [
+      49,
+      49
+     ],
+     "before": "**Decision (Capital Contingency) [@DEC-CONTINGENCY]:** Hold the £1.1m contingency centrally under the Programme Board rather than allocating it to workstreams. Drawing on it needs Board approval under the change control rule.",
+     "file": "finance.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      49,
+      49
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:capital-contingency",
+    "@decision:ward-7-conversion"
+   ],
+   "sites": [
+    {
+     "base_line": 49,
+     "contains": [
+      "[-> bed_model.md#@DEC-WARD7 (depends_on)]"
+     ],
+     "file": "finance.md",
+     "line": 49,
+     "role": "edited_line",
+     "text": "**Decision (Capital Contingency) [@DEC-CONTINGENCY]:** Hold the £1.1m contingency centrally under the Programme Board rather than allocating it to workstreams. Drawing on it needs Board approval under the change control rule. This also rests on [-> bed_model.md#@DEC-WARD7 (depends_on)], through Capital Cost Estimate."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "broken-cross-file-citation+disconnected-node",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:ventilator-standardisation",
+  "@decision:core-bed-allocation",
+  "@sub-question:trigger-performance",
+  "@decision:capital-contingency",
+  "@decision:ward-7-conversion"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 22,
+   "contains": [
+    "bed_model.md#@DEC-QEDS"
+   ],
+   "file": "equipment.md",
+   "line": 22,
+   "role": "broken_citation",
+   "text": "> [edge: depends_on] -> bed_model.md#@DEC-QEDS"
+  },
+  {
+   "base_line": 35,
+   "contains": [],
+   "file": "evaluation.md",
+   "line": 35,
+   "role": "isolated_declaration",
+   "text": "**Sub-question [Empirical] (Trigger Performance):** Did each Level 2 declaration precede the peak by at least five days, and how many declarations were false alarms?"
+  },
+  {
+   "base_line": 49,
+   "contains": [
+    "[-> bed_model.md#@DEC-WARD7 (depends_on)]"
+   ],
+   "file": "finance.md",
+   "line": 49,
+   "role": "edited_line",
+   "text": "**Decision (Capital Contingency) [@DEC-CONTINGENCY]:** Hold the £1.1m contingency centrally under the Programme Board rather than allocating it to workstreams. Drawing on it needs Board approval under the change control rule. This also rests on [-> bed_model.md#@DEC-WARD7 (depends_on)], through Capital Cost Estimate."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "87c6a78a7402c7dfcbfb99148d31fe2f4bf530dc951524ce55f3e3f505a8963a",
+  "evaluation.md": "cf606f191a60afa2e7f9d14c5d20f624703fd95b7dfef4d59e6b38a9fe2c4feb",
+  "finance.md": "f30b9aca70cb0f13bd96ecd2a316d5f0361a4af0c106b2cad86814ccc5ed2d01",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "variant_id": "icu-capacity/broken-cross-file-citation+disconnected-node-1",
+ "witness": null
+}

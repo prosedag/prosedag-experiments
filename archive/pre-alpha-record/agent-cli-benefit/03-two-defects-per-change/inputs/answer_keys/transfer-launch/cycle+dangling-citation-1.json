@@ -1,0 +1,336 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> launch_decision.md#@DEC-GO (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It holds only as long as Conditional Go does."
+   },
+   "edits": [
+    {
+     "after": "**Requirement [Functional] (Recipient Privacy Notice) [@REQ-PRIVACY]:** We process the phone number, name and card token of people who are not our customers. The claim page must show a short privacy notice before the recipient enters any data, and data about unclaimed transfers must be deleted within 30 days of expiry. It holds only as long as Conditional Go does. [-> launch_decision.md#@DEC-GO (depends_on)]",
+     "base_lines": [
+      26,
+      26
+     ],
+     "before": "**Requirement [Functional] (Recipient Privacy Notice) [@REQ-PRIVACY]:** We process the phone number, name and card token of people who are not our customers. The claim page must show a short privacy notice before the recipient enters any data, and data about unclaimed transfers must be deleted within 30 days of expiry.",
+     "file": "regulatory_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      26,
+      26
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:regulatory-conclusion",
+     "@decision:conditional-go",
+     "@requirement:recipient-privacy-notice"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:recipient-privacy-notice",
+    "@decision:conditional-go",
+    "@claim:regulatory-conclusion"
+   ],
+   "sites": [
+    {
+     "base_line": 26,
+     "contains": [
+      "[-> launch_decision.md#@DEC-GO (depends_on)]"
+     ],
+     "file": "regulatory_review.md",
+     "line": 26,
+     "role": "edited_line",
+     "text": "**Requirement [Functional] (Recipient Privacy Notice) [@REQ-PRIVACY]:** We process the phone number, name and card token of people who are not our customers. The claim page must show a short privacy notice before the recipient enters any data, and data about unclaimed transfers must be deleted within 30 days of expiry. It holds only as long as Conditional Go does. [-> launch_decision.md#@DEC-GO (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@requirement:recipient-privacy-notice",
+      "@decision:conditional-go",
+      "depends_on"
+     ],
+     [
+      "@decision:conditional-go",
+      "@claim:regulatory-conclusion",
+      "depends_on"
+     ],
+     [
+      "@claim:regulatory-conclusion",
+      "@requirement:recipient-privacy-notice",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      43,
+      46
+     ],
+     "before": "**Requirement [Functional] (Scam Victim Pathway) [@REQ-SCAMPATH]:** A sender reporting a scam must reach Fraud Operations within one hour and receive a reimbursement decision within the regulatory timeline.\n\n> [edge: depends_on] -> regulatory_review.md#@requirement:reimbursement-timeline\n",
+     "file": "support_readiness.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      43,
+      42
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "support_readiness.md",
+      "line": 43,
+      "relation": "satisfies",
+      "source": "@decision:dedicated-scam-queue",
+      "target": "@REQ-SCAMPATH"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:scam-victim-pathway",
+    "@decision:dedicated-scam-queue"
+   ],
+   "sites": [
+    {
+     "base_line": 43,
+     "contains": [],
+     "file": "support_readiness.md",
+     "line": 43,
+     "role": "removed_declaration",
+     "text": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback. [-> @REQ-SCAMPATH (satisfies)]"
+    },
+    {
+     "base_line": 47,
+     "contains": [
+      "@REQ-SCAMPATH"
+     ],
+     "file": "support_readiness.md",
+     "line": 43,
+     "role": "dangling_citation",
+     "text": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback. [-> @REQ-SCAMPATH (satisfies)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:scam-victim-pathway",
+    "targets_as_cited": [
+     "@REQ-SCAMPATH"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Requirement [Functional] (Recipient Privacy Notice) [@REQ-PRIVACY]:** We process the phone number, name and card token of people who are not our customers. The claim page must show a short privacy notice before the recipient enters any data, and data about unclaimed transfers must be deleted within 30 days of expiry. It holds only as long as Conditional Go does. [-> launch_decision.md#@DEC-GO (depends_on)]",
+   "base_lines": [
+    26,
+    26
+   ],
+   "before": "**Requirement [Functional] (Recipient Privacy Notice) [@REQ-PRIVACY]:** We process the phone number, name and card token of people who are not our customers. The claim page must show a short privacy notice before the recipient enters any data, and data about unclaimed transfers must be deleted within 30 days of expiry.",
+   "file": "regulatory_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    26,
+    26
+   ]
+  },
+  {
+   "after": "**Claim (Security Conclusion) [@SEC-CONCL]:** Pay-Anyone has no blocking security findings once the two high-severity fixes and the step-up change are in production and the high-severity fixes have been retested externally. We support launch on that basis. This also rests on [-> @REQ-CARDISO (depends_on)], through Vault Tokenisation.",
+   "base_lines": [
+    7,
+    7
+   ],
+   "before": "**Claim (Security Conclusion) [@SEC-CONCL]:** Pay-Anyone has no blocking security findings once the two high-severity fixes and the step-up change are in production and the high-severity fixes have been retested externally. We support launch on that basis.",
+   "file": "security_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    7,
+    7
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    43,
+    46
+   ],
+   "before": "**Requirement [Functional] (Scam Victim Pathway) [@REQ-SCAMPATH]:** A sender reporting a scam must reach Fraud Operations within one hour and receive a reimbursement decision within the regulatory timeline.\n\n> [edge: depends_on] -> regulatory_review.md#@requirement:reimbursement-timeline\n",
+   "file": "support_readiness.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    43,
+    42
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:regulatory-conclusion",
+   "@decision:conditional-go",
+   "@requirement:recipient-privacy-notice"
+  ],
+  "dangling_edges": [
+   {
+    "file": "support_readiness.md",
+    "line": 43,
+    "relation": "satisfies",
+    "source": "@decision:dedicated-scam-queue",
+    "target": "@REQ-SCAMPATH"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @REQ-CARDISO (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @REQ-CARDISO (depends_on)], through Vault Tokenisation.",
+    "shortcut_of": [
+     [
+      "@claim:security-conclusion",
+      "@mitigation:vault-tokenisation",
+      "depends_on"
+     ],
+     [
+      "@mitigation:vault-tokenisation",
+      "@requirement:card-data-isolation",
+      "satisfies"
+     ]
+    ],
+    "through": "@mitigation:vault-tokenisation"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Security Conclusion) [@SEC-CONCL]:** Pay-Anyone has no blocking security findings once the two high-severity fixes and the step-up change are in production and the high-severity fixes have been retested externally. We support launch on that basis. This also rests on [-> @REQ-CARDISO (depends_on)], through Vault Tokenisation.",
+     "base_lines": [
+      7,
+      7
+     ],
+     "before": "**Claim (Security Conclusion) [@SEC-CONCL]:** Pay-Anyone has no blocking security findings once the two high-severity fixes and the step-up change are in production and the high-severity fixes have been retested externally. We support launch on that basis.",
+     "file": "security_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      7,
+      7
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:security-conclusion",
+    "@requirement:card-data-isolation"
+   ],
+   "sites": [
+    {
+     "base_line": 7,
+     "contains": [
+      "[-> @REQ-CARDISO (depends_on)]"
+     ],
+     "file": "security_review.md",
+     "line": 7,
+     "role": "edited_line",
+     "text": "**Claim (Security Conclusion) [@SEC-CONCL]:** Pay-Anyone has no blocking security findings once the two high-severity fixes and the step-up change are in production and the high-severity fixes have been retested externally. We support launch on that basis. This also rests on [-> @REQ-CARDISO (depends_on)], through Vault Tokenisation."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:recipient-privacy-notice",
+  "@decision:conditional-go",
+  "@claim:regulatory-conclusion",
+  "@requirement:scam-victim-pathway",
+  "@decision:dedicated-scam-queue",
+  "@claim:security-conclusion",
+  "@requirement:card-data-isolation"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 26,
+   "contains": [
+    "[-> launch_decision.md#@DEC-GO (depends_on)]"
+   ],
+   "file": "regulatory_review.md",
+   "line": 26,
+   "role": "edited_line",
+   "text": "**Requirement [Functional] (Recipient Privacy Notice) [@REQ-PRIVACY]:** We process the phone number, name and card token of people who are not our customers. The claim page must show a short privacy notice before the recipient enters any data, and data about unclaimed transfers must be deleted within 30 days of expiry. It holds only as long as Conditional Go does. [-> launch_decision.md#@DEC-GO (depends_on)]"
+  },
+  {
+   "base_line": 43,
+   "contains": [],
+   "file": "support_readiness.md",
+   "line": 43,
+   "role": "removed_declaration",
+   "text": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback. [-> @REQ-SCAMPATH (satisfies)]"
+  },
+  {
+   "base_line": 47,
+   "contains": [
+    "@REQ-SCAMPATH"
+   ],
+   "file": "support_readiness.md",
+   "line": 43,
+   "role": "dangling_citation",
+   "text": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback. [-> @REQ-SCAMPATH (satisfies)]"
+  },
+  {
+   "base_line": 7,
+   "contains": [
+    "[-> @REQ-CARDISO (depends_on)]"
+   ],
+   "file": "security_review.md",
+   "line": 7,
+   "role": "edited_line",
+   "text": "**Claim (Security Conclusion) [@SEC-CONCL]:** Pay-Anyone has no blocking security findings once the two high-severity fixes and the step-up change are in production and the high-severity fixes have been retested externally. We support launch on that basis. This also rests on [-> @REQ-CARDISO (depends_on)], through Vault Tokenisation."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "086f5bb38e937a4503bb2ab31f1a780127b0e98318a8d0ec5277fa25baa0dfc6",
+  "security_review.md": "d1e184937c3bd32039a8884c9ba2a98876b99cf6f5fc9f94ef2d295c5ce654a8",
+  "support_readiness.md": "1fc1b553b2eb0b0196fa968a4df400fd5fe09d9960773269abb6959b12ba61af"
+ },
+ "variant_id": "transfer-launch/cycle+dangling-citation-1",
+ "witness": null
+}

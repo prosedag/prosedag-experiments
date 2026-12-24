@@ -1,0 +1,86 @@
+{
+ "base_files": {
+  "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+  "recipe.md": "15da1df1917a572b1cd93caa7da8021d4d40456cbefcd942fb0a333bbe423d71"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[-> @constraint:fat-exclusion (requires)]",
+  "relation": "requires",
+  "sentence": "Fat Exclusion bears on this as well."
+ },
+ "edits": [
+  {
+   "after": "  continuous ribbon (figure-8 test passes). [→ @step:sift-dry-mix, @step:whip-meringue] Fat Exclusion bears on this as well. [-> @constraint:fat-exclusion (requires)]",
+   "base_lines": [
+    52,
+    52
+   ],
+   "before": "  continuous ribbon (figure-8 test passes). [→ @step:sift-dry-mix, @step:whip-meringue]",
+   "file": "recipe.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    52,
+    52
+   ]
+  }
+ ],
+ "eligible_sites": 18,
+ "expected": {
+  "cycle_nodes": [
+   "@constraint:fat-exclusion",
+   "@step:macaronage",
+   "@step:whip-meringue"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "recipe",
+  "seed": 2
+ },
+ "nodes": [
+  "@step:macaronage",
+  "@constraint:fat-exclusion",
+  "@step:whip-meringue"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 52,
+   "contains": [
+    "[-> @constraint:fat-exclusion (requires)]"
+   ],
+   "file": "recipe.md",
+   "line": 52,
+   "role": "edited_line",
+   "text": "  continuous ribbon (figure-8 test passes). [→ @step:sift-dry-mix, @step:whip-meringue] Fat Exclusion bears on this as well. [-> @constraint:fat-exclusion (requires)]"
+  }
+ ],
+ "variant_files": {
+  "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+  "recipe.md": "67a2845f9a319bd28c04eced637fc005bae41b944eb3c0ed55716e585b0cf0ba"
+ },
+ "variant_id": "recipe/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@step:macaronage",
+    "@constraint:fat-exclusion",
+    "requires"
+   ],
+   [
+    "@constraint:fat-exclusion",
+    "@step:whip-meringue",
+    "constrains"
+   ],
+   [
+    "@step:whip-meringue",
+    "@step:macaronage",
+    "feeds"
+   ]
+  ]
+ }
+}

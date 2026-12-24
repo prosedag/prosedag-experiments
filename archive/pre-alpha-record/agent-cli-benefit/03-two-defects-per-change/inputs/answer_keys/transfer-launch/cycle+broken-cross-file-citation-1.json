@@ -1,0 +1,341 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> launch_decision.md#@sub-question:wait-for-name-check (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It assumes Wait For Name Check holds."
+   },
+   "edits": [
+    {
+     "after": "- **Mitigation (Vendor Agent Wave) [@MIT-VENDOR]:** Sixteen agents from our outsourcing partner, Northgate Contact, start on 1 December for phases 1 and 2. A second wave of twelve is needed before 100%. [-> @CON-NOTICE (depends_on)] It assumes Wait For Name Check holds. [-> launch_decision.md#@sub-question:wait-for-name-check (depends_on)]",
+     "base_lines": [
+      23,
+      23
+     ],
+     "before": "- **Mitigation (Vendor Agent Wave) [@MIT-VENDOR]:** Sixteen agents from our outsourcing partner, Northgate Contact, start on 1 December for phases 1 and 2. A second wave of twelve is needed before 100%. [-> @CON-NOTICE (depends_on)]",
+     "file": "support_readiness.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      23,
+      23
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:support-ready",
+     "@closure:delay-rejected",
+     "@decision:conditional-go",
+     "@mitigation:vendor-agent-wave",
+     "@sub-question:wait-for-name-check"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:vendor-agent-wave",
+    "@sub-question:wait-for-name-check",
+    "@closure:delay-rejected",
+    "@decision:conditional-go",
+    "@claim:support-ready"
+   ],
+   "sites": [
+    {
+     "base_line": 23,
+     "contains": [
+      "[-> launch_decision.md#@sub-question:wait-for-name-check (depends_on)]"
+     ],
+     "file": "support_readiness.md",
+     "line": 23,
+     "role": "edited_line",
+     "text": "- **Mitigation (Vendor Agent Wave) [@MIT-VENDOR]:** Sixteen agents from our outsourcing partner, Northgate Contact, start on 1 December for phases 1 and 2. A second wave of twelve is needed before 100%. [-> @CON-NOTICE (depends_on)] It assumes Wait For Name Check holds. [-> launch_decision.md#@sub-question:wait-for-name-check (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@mitigation:vendor-agent-wave",
+      "@sub-question:wait-for-name-check",
+      "depends_on"
+     ],
+     [
+      "@sub-question:wait-for-name-check",
+      "@closure:delay-rejected",
+      "defended_by"
+     ],
+     [
+      "@closure:delay-rejected",
+      "@decision:conditional-go",
+      "supports"
+     ],
+     [
+      "@decision:conditional-go",
+      "@claim:support-ready",
+      "depends_on"
+     ],
+     [
+      "@claim:support-ready",
+      "@mitigation:vendor-agent-wave",
+      "depends_on"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "launch_decision.md#@mitigation:loss-tripwire"
+   },
+   "edits": [
+    {
+     "after": "> [edge: implements] -> launch_decision.md#@mitigation:losu-tripwire",
+     "base_lines": [
+      61,
+      61
+     ],
+     "before": "> [edge: implements] -> launch_decision.md#@mitigation:loss-tripwire",
+     "file": "fraud_controls.md",
+     "kind": "break_target",
+     "variant_lines": [
+      61,
+      61
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "fraud_controls.md",
+      "line": 61,
+      "relation": "implements",
+      "source": "@mitigation:loss-monitoring-feed",
+      "target": "launch_decision.md#@mitigation:losu-tripwire"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:loss-monitoring-feed",
+    "@mitigation:loss-tripwire"
+   ],
+   "sites": [
+    {
+     "base_line": 61,
+     "contains": [
+      "launch_decision.md#@mitigation:losu-tripwire"
+     ],
+     "file": "fraud_controls.md",
+     "line": 61,
+     "role": "broken_citation",
+     "text": "> [edge: implements] -> launch_decision.md#@mitigation:losu-tripwire"
+    }
+   ],
+   "witness": {
+    "broken_token": "launch_decision.md#@mitigation:losu-tripwire",
+    "file": "fraud_controls.md",
+    "intended_id": "@mitigation:loss-tripwire",
+    "line": 61
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "> [edge: implements] -> launch_decision.md#@mitigation:losu-tripwire",
+   "base_lines": [
+    61,
+    61
+   ],
+   "before": "> [edge: implements] -> launch_decision.md#@mitigation:loss-tripwire",
+   "file": "fraud_controls.md",
+   "kind": "break_target",
+   "variant_lines": [
+    61,
+    61
+   ]
+  },
+  {
+   "after": "- **Argument (Delay Costs More):** Waiting about five months forgoes an estimated 15,000 recipient conversions and our head start over competitors, while the claim-time name screening that Fraud Strategy has built already gives most of the protection the scheme service would add for transfers of this size. This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening.",
+   "base_lines": [
+    62,
+    62
+   ],
+   "before": "- **Argument (Delay Costs More):** Waiting about five months forgoes an estimated 15,000 recipient conversions and our head start over competitors, while the claim-time name screening that Fraud Strategy has built already gives most of the protection the scheme service would add for transfers of this size.",
+   "file": "launch_decision.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    62,
+    62
+   ]
+  },
+  {
+   "after": "- **Mitigation (Vendor Agent Wave) [@MIT-VENDOR]:** Sixteen agents from our outsourcing partner, Northgate Contact, start on 1 December for phases 1 and 2. A second wave of twelve is needed before 100%. [-> @CON-NOTICE (depends_on)] It assumes Wait For Name Check holds. [-> launch_decision.md#@sub-question:wait-for-name-check (depends_on)]",
+   "base_lines": [
+    23,
+    23
+   ],
+   "before": "- **Mitigation (Vendor Agent Wave) [@MIT-VENDOR]:** Sixteen agents from our outsourcing partner, Northgate Contact, start on 1 December for phases 1 and 2. A second wave of twelve is needed before 100%. [-> @CON-NOTICE (depends_on)]",
+   "file": "support_readiness.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    23,
+    23
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:support-ready",
+   "@closure:delay-rejected",
+   "@decision:conditional-go",
+   "@mitigation:vendor-agent-wave",
+   "@sub-question:wait-for-name-check"
+  ],
+  "dangling_edges": [
+   {
+    "file": "fraud_controls.md",
+    "line": 61,
+    "relation": "implements",
+    "source": "@mitigation:loss-monitoring-feed",
+    "target": "launch_decision.md#@mitigation:losu-tripwire"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> regulatory_review.md#@REQ-SANCTIONS (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening.",
+    "shortcut_of": [
+     [
+      "@argument:delay-costs-more",
+      "@mitigation:claim-name-screening",
+      "depends_on"
+     ],
+     [
+      "@mitigation:claim-name-screening",
+      "@requirement:recipient-sanctions-screening",
+      "satisfies"
+     ]
+    ],
+    "through": "@mitigation:claim-name-screening"
+   },
+   "edits": [
+    {
+     "after": "- **Argument (Delay Costs More):** Waiting about five months forgoes an estimated 15,000 recipient conversions and our head start over competitors, while the claim-time name screening that Fraud Strategy has built already gives most of the protection the scheme service would add for transfers of this size. This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening.",
+     "base_lines": [
+      62,
+      62
+     ],
+     "before": "- **Argument (Delay Costs More):** Waiting about five months forgoes an estimated 15,000 recipient conversions and our head start over competitors, while the claim-time name screening that Fraud Strategy has built already gives most of the protection the scheme service would add for transfers of this size.",
+     "file": "launch_decision.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      62,
+      62
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@argument:delay-costs-more",
+    "@requirement:recipient-sanctions-screening"
+   ],
+   "sites": [
+    {
+     "base_line": 62,
+     "contains": [
+      "[-> regulatory_review.md#@REQ-SANCTIONS (depends_on)]"
+     ],
+     "file": "launch_decision.md",
+     "line": 62,
+     "role": "edited_line",
+     "text": "- **Argument (Delay Costs More):** Waiting about five months forgoes an estimated 15,000 recipient conversions and our head start over competitors, while the claim-time name screening that Fraud Strategy has built already gives most of the protection the scheme service would add for transfers of this size. This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+broken-cross-file-citation",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@mitigation:vendor-agent-wave",
+  "@sub-question:wait-for-name-check",
+  "@closure:delay-rejected",
+  "@decision:conditional-go",
+  "@claim:support-ready",
+  "@mitigation:loss-monitoring-feed",
+  "@mitigation:loss-tripwire",
+  "@argument:delay-costs-more",
+  "@requirement:recipient-sanctions-screening"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 23,
+   "contains": [
+    "[-> launch_decision.md#@sub-question:wait-for-name-check (depends_on)]"
+   ],
+   "file": "support_readiness.md",
+   "line": 23,
+   "role": "edited_line",
+   "text": "- **Mitigation (Vendor Agent Wave) [@MIT-VENDOR]:** Sixteen agents from our outsourcing partner, Northgate Contact, start on 1 December for phases 1 and 2. A second wave of twelve is needed before 100%. [-> @CON-NOTICE (depends_on)] It assumes Wait For Name Check holds. [-> launch_decision.md#@sub-question:wait-for-name-check (depends_on)]"
+  },
+  {
+   "base_line": 61,
+   "contains": [
+    "launch_decision.md#@mitigation:losu-tripwire"
+   ],
+   "file": "fraud_controls.md",
+   "line": 61,
+   "role": "broken_citation",
+   "text": "> [edge: implements] -> launch_decision.md#@mitigation:losu-tripwire"
+  },
+  {
+   "base_line": 62,
+   "contains": [
+    "[-> regulatory_review.md#@REQ-SANCTIONS (depends_on)]"
+   ],
+   "file": "launch_decision.md",
+   "line": 62,
+   "role": "edited_line",
+   "text": "- **Argument (Delay Costs More):** Waiting about five months forgoes an estimated 15,000 recipient conversions and our head start over competitors, while the claim-time name screening that Fraud Strategy has built already gives most of the protection the scheme service would add for transfers of this size. This also rests on [-> regulatory_review.md#@REQ-SANCTIONS (depends_on)], through Claim Name Screening."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "35dea928901c21dd32dbd63c859c919f2606d4067c134135f79affdbe26b19de",
+  "launch_decision.md": "3028de36e7cf95e48aace7436708aa5d00900310274ad3147781dd6585fd5268",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "b52e05a05e40c09c9dd3b4f21004146dd6d0eb29d62dfd92e9ecbfd5c3e9ade7"
+ },
+ "variant_id": "transfer-launch/cycle+broken-cross-file-citation-1",
+ "witness": null
+}

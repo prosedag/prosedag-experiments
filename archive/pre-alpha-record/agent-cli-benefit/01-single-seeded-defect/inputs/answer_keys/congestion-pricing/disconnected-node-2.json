@@ -1,0 +1,85 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@claim:package-meets-conditions",
+   "@decision:allocation-formula"
+  ]
+ },
+ "edits": [
+  {
+   "after": "- **Claim (Package Meets Conditions):** Taken together, the charge level, exemptions and revenue allocation satisfy both conditions of motion CM-2026-031: the burden on the lowest income quintile is offset by discounts and bus improvements, and all net proceeds stay within transport. [-> @CON-FAIRNESS (satisfies)]",
+   "base_lines": [
+    103,
+    103
+   ],
+   "before": "- **Claim (Package Meets Conditions):** Taken together, the charge level, exemptions and revenue allocation satisfy both conditions of motion CM-2026-031: the burden on the lowest income quintile is offset by discounts and bus improvements, and all net proceeds stay within transport. [-> @CON-FAIRNESS (satisfies); @CON-RINGFENCE (satisfies)]",
+   "file": "policy_summary.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    103,
+    103
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    44,
+    44
+   ],
+   "before": "> [edge: constrained_by] -> @CON-RINGFENCE",
+   "file": "revenue_use.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    44,
+    43
+   ]
+  }
+ ],
+ "eligible_sites": 19,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@constraint:revenue-ring-fence"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "congestion-pricing",
+  "seed": 2
+ },
+ "nodes": [
+  "@constraint:revenue-ring-fence"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 56,
+   "contains": [],
+   "file": "policy_summary.md",
+   "line": 56,
+   "role": "isolated_declaration",
+   "text": "**Constraint (Revenue Ring-Fence) [@CON-RINGFENCE]:** Under section 14 of the Regional Transport Levies Act, net proceeds from a road-user charge must be spent on transport purposes within the charging authority's area for at least the first ten years of operation."
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "cfe6566c5cd880e566f6c81d6ad31fb9c399d0533b3cdad45484f0f328af091d",
+  "revenue_use.md": "7a2172cc89e2f8f2c15d81a7f1a97d606d1fc873836f96d32eb3e58a4e53bbc6",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "variant_id": "congestion-pricing/disconnected-node-2",
+ "witness": {
+  "node": "@constraint:revenue-ring-fence"
+ }
+}

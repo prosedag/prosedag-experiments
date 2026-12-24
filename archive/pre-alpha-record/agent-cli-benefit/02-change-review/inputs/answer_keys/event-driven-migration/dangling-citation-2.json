@@ -1,0 +1,78 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    104,
+    105
+   ],
+   "before": "**Evidence (Rewrite Estimate) [@EV-REWRITE]:** A big-bang rewrite was costed by an external estimator at 26 to 34 months, which overruns the 18-month window, and would leave the business on a frozen Ledgerline for most of that time.\n",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    104,
+    103
+   ]
+  }
+ ],
+ "eligible_sites": 32,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "event_driven_migration_adrs.md",
+    "line": 113,
+    "relation": "supported_by",
+    "source": "@decision:strangler-fig-migration",
+    "target": "@EV-REWRITE"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "event-driven-migration",
+  "seed": 2
+ },
+ "nodes": [
+  "@evidence:rewrite-estimate",
+  "@decision:strangler-fig-migration"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 104,
+   "contains": [],
+   "file": "event_driven_migration_adrs.md",
+   "line": 104,
+   "role": "removed_declaration",
+   "text": "The alternative is to put a facade in front of Ledgerline and move capabilities out one at a time."
+  },
+  {
+   "base_line": 115,
+   "contains": [
+    "@EV-REWRITE"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 113,
+   "role": "dangling_citation",
+   "text": "> [edge: supported_by] -> @EV-REWRITE"
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "721b7963807dd95a96f3796577c3decc0f08d2629e79a78d4f117fbfe34269f4"
+ },
+ "variant_id": "event-driven-migration/dangling-citation-2",
+ "witness": {
+  "removed_id": "@evidence:rewrite-estimate",
+  "targets_as_cited": [
+   "@EV-REWRITE"
+  ]
+ }
+}

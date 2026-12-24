@@ -1,0 +1,826 @@
+{
+ "containment_edges": [
+  [
+   "@claim:bundle-propagation-gap",
+   "@evidence:proxy-version-pin"
+  ],
+  [
+   "@claim:detection-gap",
+   "@evidence:alert-inventory"
+  ],
+  [
+   "@claim:failover-worsened-outage",
+   "@evidence:secondary-region-errors"
+  ],
+  [
+   "@claim:retry-amplification",
+   "@argument:retry-multiplication"
+  ],
+  [
+   "@claim:retry-amplification",
+   "@evidence:ledger-request-rate"
+  ],
+  [
+   "@claim:single-step-rotation",
+   "@evidence:pipeline-definition"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@argument:onset-correlation"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@evidence:sidecar-handshake-logs"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@evidence:staging-reproduction"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@evidence:trust-bundle-diff"
+  ],
+  [
+   "@decision:disable-client-retries",
+   "@risk:lost-transient-successes"
+  ],
+  [
+   "@decision:dual-intermediate-rollback",
+   "@risk:restart-storm"
+  ],
+  [
+   "@decision:enable-scheme-stand-in",
+   "@constraint:stand-in-ceiling"
+  ],
+  [
+   "@decision:enable-scheme-stand-in",
+   "@risk:unfunded-approvals"
+  ],
+  [
+   "@decision:hold-settlement-file",
+   "@risk:merchant-funding-delay"
+  ],
+  [
+   "@decision:regional-failover",
+   "@evidence:runbook-prescription"
+  ],
+  [
+   "@decision:regional-failover",
+   "@risk:replication-lag-postings"
+  ],
+  [
+   "@decision:regional-failover",
+   "@risk:shared-trust-domain"
+  ],
+  [
+   "@goal:prevent-recurrence",
+   "@scope:review-boundaries"
+  ],
+  [
+   "@mitigation:shared-retry-budget",
+   "@risk:retry-tuning-regression"
+  ],
+  [
+   "@risk:restart-storm",
+   "@mitigation:wave-restarts"
+  ],
+  [
+   "@risk:unfunded-approvals",
+   "@mitigation:stand-in-reconciliation"
+  ],
+  [
+   "@sub-question:duplicate-postings",
+   "@closure:duplicates-reversed"
+  ],
+  [
+   "@sub-question:duplicate-postings",
+   "@evidence:reconciliation-run"
+  ]
+ ],
+ "document": "payment-outage-review",
+ "edges": [
+  [
+   "@claim:bundle-propagation-gap",
+   "@claim:single-step-rotation"
+  ],
+  [
+   "@claim:bundle-propagation-gap",
+   "@evidence:proxy-version-pin"
+  ],
+  [
+   "@claim:detection-gap",
+   "@claim:trust-bundle-mismatch"
+  ],
+  [
+   "@claim:detection-gap",
+   "@evidence:alert-inventory"
+  ],
+  [
+   "@claim:failover-worsened-outage",
+   "@claim:retry-amplification"
+  ],
+  [
+   "@claim:failover-worsened-outage",
+   "@evidence:secondary-region-errors"
+  ],
+  [
+   "@claim:failover-worsened-outage",
+   "@sub-question:failover-net-cost"
+  ],
+  [
+   "@claim:retry-amplification",
+   "@argument:retry-multiplication"
+  ],
+  [
+   "@claim:retry-amplification",
+   "@claim:trust-bundle-mismatch"
+  ],
+  [
+   "@claim:retry-amplification",
+   "@evidence:ledger-request-rate"
+  ],
+  [
+   "@claim:single-step-rotation",
+   "@evidence:pipeline-definition"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@argument:onset-correlation"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@claim:bundle-propagation-gap"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@evidence:sidecar-handshake-logs"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@evidence:staging-reproduction"
+  ],
+  [
+   "@claim:trust-bundle-mismatch",
+   "@evidence:trust-bundle-diff"
+  ],
+  [
+   "@closure:duplicates-reversed",
+   "@decision:hold-settlement-file"
+  ],
+  [
+   "@decision:disable-client-retries",
+   "@claim:retry-amplification"
+  ],
+  [
+   "@decision:disable-client-retries",
+   "@risk:lost-transient-successes"
+  ],
+  [
+   "@decision:dual-intermediate-rollback",
+   "@claim:trust-bundle-mismatch"
+  ],
+  [
+   "@decision:dual-intermediate-rollback",
+   "@risk:restart-storm"
+  ],
+  [
+   "@decision:enable-scheme-stand-in",
+   "@constraint:scheme-response-deadline"
+  ],
+  [
+   "@decision:enable-scheme-stand-in",
+   "@constraint:stand-in-ceiling"
+  ],
+  [
+   "@decision:enable-scheme-stand-in",
+   "@risk:unfunded-approvals"
+  ],
+  [
+   "@decision:hold-settlement-file",
+   "@risk:merchant-funding-delay"
+  ],
+  [
+   "@decision:hold-settlement-file",
+   "@risk:replication-lag-postings"
+  ],
+  [
+   "@decision:regional-failover",
+   "@claim:database-saturation"
+  ],
+  [
+   "@decision:regional-failover",
+   "@evidence:runbook-prescription"
+  ],
+  [
+   "@decision:regional-failover",
+   "@risk:replication-lag-postings"
+  ],
+  [
+   "@decision:regional-failover",
+   "@risk:shared-trust-domain"
+  ],
+  [
+   "@evidence:connection-pool-profile",
+   "@claim:database-saturation"
+  ],
+  [
+   "@goal:prevent-recurrence",
+   "@requirement:authorisation-availability"
+  ],
+  [
+   "@goal:prevent-recurrence",
+   "@requirement:bounded-retry-budget"
+  ],
+  [
+   "@goal:prevent-recurrence",
+   "@requirement:failure-mode-detection"
+  ],
+  [
+   "@goal:prevent-recurrence",
+   "@requirement:independent-failover-domain"
+  ],
+  [
+   "@goal:prevent-recurrence",
+   "@requirement:overlapping-trust-bundles"
+  ],
+  [
+   "@goal:prevent-recurrence",
+   "@scope:review-boundaries"
+  ],
+  [
+   "@mitigation:failover-pre-check",
+   "@requirement:independent-failover-domain"
+  ],
+  [
+   "@mitigation:failover-pre-check",
+   "@risk:shared-trust-domain"
+  ],
+  [
+   "@mitigation:gated-rotation-pipeline",
+   "@claim:single-step-rotation"
+  ],
+  [
+   "@mitigation:gated-rotation-pipeline",
+   "@requirement:overlapping-trust-bundles"
+  ],
+  [
+   "@mitigation:handshake-alerting",
+   "@requirement:failure-mode-detection"
+  ],
+  [
+   "@mitigation:ledger-circuit-breaker",
+   "@constraint:scheme-response-deadline"
+  ],
+  [
+   "@mitigation:ledger-circuit-breaker",
+   "@requirement:bounded-retry-budget"
+  ],
+  [
+   "@mitigation:per-region-trust-roots",
+   "@requirement:independent-failover-domain"
+  ],
+  [
+   "@mitigation:per-region-trust-roots",
+   "@sub-question:root-per-region"
+  ],
+  [
+   "@mitigation:posting-idempotency-keys",
+   "@invariant:single-ledger-posting"
+  ],
+  [
+   "@mitigation:posting-idempotency-keys",
+   "@risk:replication-lag-postings"
+  ],
+  [
+   "@mitigation:proxy-version-floor",
+   "@claim:bundle-propagation-gap"
+  ],
+  [
+   "@mitigation:proxy-version-floor",
+   "@requirement:overlapping-trust-bundles"
+  ],
+  [
+   "@mitigation:shared-retry-budget",
+   "@requirement:bounded-retry-budget"
+  ],
+  [
+   "@mitigation:shared-retry-budget",
+   "@risk:retry-tuning-regression"
+  ],
+  [
+   "@mitigation:unpin-ledger-proxy",
+   "@claim:bundle-propagation-gap"
+  ],
+  [
+   "@requirement:bounded-retry-budget",
+   "@claim:retry-amplification"
+  ],
+  [
+   "@requirement:failure-mode-detection",
+   "@claim:detection-gap"
+  ],
+  [
+   "@requirement:independent-failover-domain",
+   "@risk:shared-trust-domain"
+  ],
+  [
+   "@requirement:overlapping-trust-bundles",
+   "@claim:single-step-rotation"
+  ],
+  [
+   "@risk:replication-lag-postings",
+   "@invariant:single-ledger-posting"
+  ],
+  [
+   "@risk:restart-storm",
+   "@mitigation:wave-restarts"
+  ],
+  [
+   "@risk:shared-trust-domain",
+   "@claim:failover-worsened-outage"
+  ],
+  [
+   "@risk:unfunded-approvals",
+   "@mitigation:stand-in-reconciliation"
+  ],
+  [
+   "@sub-question:duplicate-postings",
+   "@closure:duplicates-reversed"
+  ],
+  [
+   "@sub-question:duplicate-postings",
+   "@evidence:reconciliation-run"
+  ],
+  [
+   "@sub-question:duplicate-postings",
+   "@risk:replication-lag-postings"
+  ],
+  [
+   "@sub-question:staging-coverage-gap",
+   "@claim:bundle-propagation-gap"
+  ]
+ ],
+ "nodes": {
+  "@argument:onset-correlation": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 76,
+   "topic": "Onset Correlation",
+   "type": "Argument"
+  },
+  "@argument:retry-multiplication": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 93,
+   "topic": "Retry Multiplication",
+   "type": "Argument"
+  },
+  "@claim:bundle-propagation-gap": {
+   "aliases": [
+    "@CLAIM-PROPAGATION"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 82,
+   "topic": "Bundle Propagation Gap",
+   "type": "Claim"
+  },
+  "@claim:database-saturation": {
+   "aliases": [
+    "@CLAIM-DB"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 105,
+   "topic": "Database Saturation",
+   "type": "Claim"
+  },
+  "@claim:detection-gap": {
+   "aliases": [
+    "@CLAIM-DETECT"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 99,
+   "topic": "Detection Gap",
+   "type": "Claim"
+  },
+  "@claim:failover-worsened-outage": {
+   "aliases": [
+    "@CLAIM-FAILOVER"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 95,
+   "topic": "Failover Worsened Outage",
+   "type": "Claim"
+  },
+  "@claim:retry-amplification": {
+   "aliases": [
+    "@CLAIM-RETRY"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 90,
+   "topic": "Retry Amplification",
+   "type": "Claim"
+  },
+  "@claim:single-step-rotation": {
+   "aliases": [
+    "@CLAIM-PIPELINE"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 86,
+   "topic": "Single-Step Rotation",
+   "type": "Claim"
+  },
+  "@claim:trust-bundle-mismatch": {
+   "aliases": [
+    "@CLAIM-ROOT"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 71,
+   "topic": "Trust Bundle Mismatch",
+   "type": "Claim"
+  },
+  "@closure:duplicates-reversed": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 193,
+   "topic": "Duplicates Reversed",
+   "type": "Closure"
+  },
+  "@constraint:scheme-response-deadline": {
+   "aliases": [
+    "@CON-DEADLINE"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 41,
+   "topic": "Scheme Response Deadline",
+   "type": "Constraint"
+  },
+  "@constraint:stand-in-ceiling": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 115,
+   "topic": "Stand-In Ceiling",
+   "type": "Constraint"
+  },
+  "@decision:disable-client-retries": {
+   "aliases": [
+    "@DEC-RETRY-OFF"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 125,
+   "topic": "Disable Client Retries",
+   "type": "Decision"
+  },
+  "@decision:dual-intermediate-rollback": {
+   "aliases": [
+    "@DEC-ROLLBACK"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 129,
+   "topic": "Dual-Intermediate Rollback",
+   "type": "Decision"
+  },
+  "@decision:enable-scheme-stand-in": {
+   "aliases": [
+    "@DEC-STANDIN"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 113,
+   "topic": "Enable Scheme Stand-In",
+   "type": "Decision"
+  },
+  "@decision:hold-settlement-file": {
+   "aliases": [
+    "@DEC-SETTLE"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 134,
+   "topic": "Hold Settlement File",
+   "type": "Decision"
+  },
+  "@decision:regional-failover": {
+   "aliases": [
+    "@DEC-FAILOVER"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 119,
+   "topic": "Regional Failover",
+   "type": "Decision"
+  },
+  "@evidence:alert-inventory": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 101,
+   "topic": "Alert Inventory",
+   "type": "Evidence"
+  },
+  "@evidence:connection-pool-profile": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 107,
+   "topic": "Connection Pool Profile",
+   "type": "Evidence"
+  },
+  "@evidence:ledger-request-rate": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 92,
+   "topic": "Ledger Request Rate",
+   "type": "Evidence"
+  },
+  "@evidence:pipeline-definition": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 88,
+   "topic": "Pipeline Definition",
+   "type": "Evidence"
+  },
+  "@evidence:proxy-version-pin": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 84,
+   "topic": "Proxy Version Pin",
+   "type": "Evidence"
+  },
+  "@evidence:reconciliation-run": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 192,
+   "topic": "Reconciliation Run",
+   "type": "Evidence"
+  },
+  "@evidence:runbook-prescription": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 121,
+   "topic": "Runbook Prescription",
+   "type": "Evidence"
+  },
+  "@evidence:secondary-region-errors": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 97,
+   "topic": "Secondary Region Errors",
+   "type": "Evidence"
+  },
+  "@evidence:sidecar-handshake-logs": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 73,
+   "topic": "Sidecar Handshake Logs",
+   "type": "Evidence"
+  },
+  "@evidence:staging-reproduction": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 75,
+   "topic": "Staging Reproduction",
+   "type": "Evidence"
+  },
+  "@evidence:trust-bundle-diff": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 74,
+   "topic": "Trust Bundle Diff",
+   "type": "Evidence"
+  },
+  "@goal:prevent-recurrence": {
+   "aliases": [
+    "@GOAL-PREVENT"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 19,
+   "topic": "Prevent Recurrence",
+   "type": "Goal"
+  },
+  "@invariant:single-ledger-posting": {
+   "aliases": [
+    "@INV-POSTING"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 142,
+   "topic": "Single Ledger Posting",
+   "type": "Invariant"
+  },
+  "@mitigation:failover-pre-check": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 182,
+   "topic": "Failover Pre-Check",
+   "type": "Mitigation"
+  },
+  "@mitigation:gated-rotation-pipeline": {
+   "aliases": [
+    "@MIT-GATED"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 168,
+   "topic": "Gated Rotation Pipeline",
+   "type": "Mitigation"
+  },
+  "@mitigation:handshake-alerting": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 184,
+   "topic": "Handshake Alerting",
+   "type": "Mitigation"
+  },
+  "@mitigation:ledger-circuit-breaker": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 178,
+   "topic": "Ledger Circuit Breaker",
+   "type": "Mitigation"
+  },
+  "@mitigation:per-region-trust-roots": {
+   "aliases": [
+    "@MIT-ROOTS"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 180,
+   "topic": "Per-Region Trust Roots",
+   "type": "Mitigation"
+  },
+  "@mitigation:posting-idempotency-keys": {
+   "aliases": [
+    "@MIT-IDEMPOTENCY"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 186,
+   "topic": "Posting Idempotency Keys",
+   "type": "Mitigation"
+  },
+  "@mitigation:proxy-version-floor": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 172,
+   "topic": "Proxy Version Floor",
+   "type": "Mitigation"
+  },
+  "@mitigation:shared-retry-budget": {
+   "aliases": [
+    "@MIT-BUDGET"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 174,
+   "topic": "Shared Retry Budget",
+   "type": "Mitigation"
+  },
+  "@mitigation:stand-in-reconciliation": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 117,
+   "topic": "Stand-In Reconciliation",
+   "type": "Mitigation"
+  },
+  "@mitigation:unpin-ledger-proxy": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 170,
+   "topic": "Unpin Ledger Proxy",
+   "type": "Mitigation"
+  },
+  "@mitigation:wave-restarts": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 132,
+   "topic": "Wave Restarts",
+   "type": "Mitigation"
+  },
+  "@requirement:authorisation-availability": {
+   "aliases": [
+    "@REQ-AVAIL"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 39,
+   "topic": "Authorisation Availability",
+   "type": "Requirement"
+  },
+  "@requirement:bounded-retry-budget": {
+   "aliases": [
+    "@REQ-RETRY"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 146,
+   "topic": "Bounded Retry Budget",
+   "type": "Requirement"
+  },
+  "@requirement:failure-mode-detection": {
+   "aliases": [
+    "@REQ-DETECT"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 150,
+   "topic": "Failure Mode Detection",
+   "type": "Requirement"
+  },
+  "@requirement:independent-failover-domain": {
+   "aliases": [
+    "@REQ-FAILOVER"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 148,
+   "topic": "Independent Failover Domain",
+   "type": "Requirement"
+  },
+  "@requirement:overlapping-trust-bundles": {
+   "aliases": [
+    "@REQ-OVERLAP"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 144,
+   "topic": "Overlapping Trust Bundles",
+   "type": "Requirement"
+  },
+  "@risk:lost-transient-successes": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 127,
+   "topic": "Lost Transient Successes",
+   "type": "Risk"
+  },
+  "@risk:merchant-funding-delay": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 136,
+   "topic": "Merchant Funding Delay",
+   "type": "Risk"
+  },
+  "@risk:replication-lag-postings": {
+   "aliases": [
+    "@RISK-LAG"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 123,
+   "topic": "Replication Lag Postings",
+   "type": "Risk"
+  },
+  "@risk:restart-storm": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 131,
+   "topic": "Restart Storm",
+   "type": "Risk"
+  },
+  "@risk:retry-tuning-regression": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 176,
+   "topic": "Retry Tuning Regression",
+   "type": "Risk"
+  },
+  "@risk:shared-trust-domain": {
+   "aliases": [
+    "@RISK-SHARED"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 122,
+   "topic": "Shared Trust Domain",
+   "type": "Risk"
+  },
+  "@risk:unfunded-approvals": {
+   "aliases": [
+    "@RISK-UNFUNDED"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 116,
+   "topic": "Unfunded Approvals",
+   "type": "Risk"
+  },
+  "@scope:review-boundaries": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 27,
+   "topic": "Review Boundaries",
+   "type": "Scope"
+  },
+  "@sub-question:duplicate-postings": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 190,
+   "topic": "Duplicate Postings",
+   "type": "Sub-question"
+  },
+  "@sub-question:failover-net-cost": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 195,
+   "topic": "Failover Net Cost",
+   "type": "Sub-question"
+  },
+  "@sub-question:root-per-region": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 197,
+   "topic": "Root Per Region",
+   "type": "Sub-question"
+  },
+  "@sub-question:staging-coverage-gap": {
+   "aliases": [],
+   "file": "payment_outage_review.md",
+   "line": 199,
+   "topic": "Staging Coverage Gap",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

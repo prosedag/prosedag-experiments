@@ -1,0 +1,360 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> evaluation.md#@CLOSURE-TEST (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It holds only as long as Programme Closure Test does."
+   },
+   "edits": [
+    {
+     "after": "  - **Mitigation (Ring-Fenced Elective Beds):** Elective lists that need a critical care bed are protected by the ring-fence below, and the theatre lists that are cut are those without a critical care need. [-> @DEC-ELECTIVE-RING (depends_on)] It holds only as long as Programme Closure Test does. [-> evaluation.md#@CLOSURE-TEST (depends_on)]",
+     "base_lines": [
+      47,
+      47
+     ],
+     "before": "  - **Mitigation (Ring-Fenced Elective Beds):** Elective lists that need a critical care bed are protected by the ring-fence below, and the theatre lists that are cut are those without a critical care need. [-> @DEC-ELECTIVE-RING (depends_on)]",
+     "file": "surge_protocol.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      47,
+      47
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:transfer-reduction-estimate",
+     "@closure:programme-closure-test",
+     "@decision:hub-and-spoke-model",
+     "@decision:surge-bed-locations",
+     "@decision:surge-equipment-cache",
+     "@goal:transfer-reduction",
+     "@goal:winter-surge-resilience",
+     "@mitigation:ring-fenced-elective-beds",
+     "@requirement:surge-criterion",
+     "@requirement:transfer-criterion",
+     "@risk:recovery-conversion-impact"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:ring-fenced-elective-beds",
+    "@closure:programme-closure-test",
+    "@requirement:surge-criterion",
+    "@goal:winter-surge-resilience",
+    "@decision:surge-equipment-cache",
+    "@decision:surge-bed-locations",
+    "@risk:recovery-conversion-impact"
+   ],
+   "sites": [
+    {
+     "base_line": 47,
+     "contains": [
+      "[-> evaluation.md#@CLOSURE-TEST (depends_on)]"
+     ],
+     "file": "surge_protocol.md",
+     "line": 47,
+     "role": "edited_line",
+     "text": "  - **Mitigation (Ring-Fenced Elective Beds):** Elective lists that need a critical care bed are protected by the ring-fence below, and the theatre lists that are cut are those without a critical care need. [-> @DEC-ELECTIVE-RING (depends_on)] It holds only as long as Programme Closure Test does. [-> evaluation.md#@CLOSURE-TEST (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@mitigation:ring-fenced-elective-beds",
+      "@closure:programme-closure-test",
+      "depends_on"
+     ],
+     [
+      "@closure:programme-closure-test",
+      "@requirement:surge-criterion",
+      "contains"
+     ],
+     [
+      "@requirement:surge-criterion",
+      "@goal:winter-surge-resilience",
+      "depends_on"
+     ],
+     [
+      "@goal:winter-surge-resilience",
+      "@decision:surge-equipment-cache",
+      "realized_by"
+     ],
+     [
+      "@decision:surge-equipment-cache",
+      "@decision:surge-bed-locations",
+      "depends_on"
+     ],
+     [
+      "@decision:surge-bed-locations",
+      "@risk:recovery-conversion-impact",
+      "threatened_by"
+     ],
+     [
+      "@risk:recovery-conversion-impact",
+      "@mitigation:ring-fenced-elective-beds",
+      "mitigated_by"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:surge-staffing-pool"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:surge-staffing-pool"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      61,
+      62
+     ],
+     "before": "> [edge: supports] -> @DEC-SURGE-POOL\n",
+     "file": "staffing.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      61,
+      60
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@evidence:pool-interest-survey"
+    ]
+   },
+   "nodes": [
+    "@evidence:pool-interest-survey"
+   ],
+   "sites": [
+    {
+     "base_line": 59,
+     "contains": [],
+     "file": "staffing.md",
+     "line": 59,
+     "role": "isolated_declaration",
+     "text": "**Evidence (Pool Interest Survey):** A survey of ward, theatre and recovery nurses in August 2026 found 118 who would volunteer for step-up training if it came with protected study time and a recognised competency."
+    }
+   ],
+   "witness": {
+    "node": "@evidence:pool-interest-survey"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Claim (Revenue Cost Estimate) [@CLM-OPEX]:** The full-year recurrent cost from 2028/29 is £10.0m: This also rests on [-> transfer_network.md#@risk:vehicle-availability (depends_on)], through Dedicated Transfer Team.",
+   "base_lines": [
+    60,
+    60
+   ],
+   "before": "**Claim (Revenue Cost Estimate) [@CLM-OPEX]:** The full-year recurrent cost from 2028/29 is £10.0m:",
+   "file": "finance.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    60,
+    60
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    61,
+    62
+   ],
+   "before": "> [edge: supports] -> @DEC-SURGE-POOL\n",
+   "file": "staffing.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    61,
+    60
+   ]
+  },
+  {
+   "after": "  - **Mitigation (Ring-Fenced Elective Beds):** Elective lists that need a critical care bed are protected by the ring-fence below, and the theatre lists that are cut are those without a critical care need. [-> @DEC-ELECTIVE-RING (depends_on)] It holds only as long as Programme Closure Test does. [-> evaluation.md#@CLOSURE-TEST (depends_on)]",
+   "base_lines": [
+    47,
+    47
+   ],
+   "before": "  - **Mitigation (Ring-Fenced Elective Beds):** Elective lists that need a critical care bed are protected by the ring-fence below, and the theatre lists that are cut are those without a critical care need. [-> @DEC-ELECTIVE-RING (depends_on)]",
+   "file": "surge_protocol.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    47,
+    47
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:transfer-reduction-estimate",
+   "@closure:programme-closure-test",
+   "@decision:hub-and-spoke-model",
+   "@decision:surge-bed-locations",
+   "@decision:surge-equipment-cache",
+   "@goal:transfer-reduction",
+   "@goal:winter-surge-resilience",
+   "@mitigation:ring-fenced-elective-beds",
+   "@requirement:surge-criterion",
+   "@requirement:transfer-criterion",
+   "@risk:recovery-conversion-impact"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@evidence:pool-interest-survey"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> transfer_network.md#@risk:vehicle-availability (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> transfer_network.md#@risk:vehicle-availability (depends_on)], through Dedicated Transfer Team.",
+    "shortcut_of": [
+     [
+      "@claim:revenue-cost-estimate",
+      "@decision:dedicated-transfer-team",
+      "depends_on"
+     ],
+     [
+      "@decision:dedicated-transfer-team",
+      "@risk:vehicle-availability",
+      "threatened_by"
+     ]
+    ],
+    "through": "@decision:dedicated-transfer-team"
+   },
+   "edits": [
+    {
+     "after": "**Claim (Revenue Cost Estimate) [@CLM-OPEX]:** The full-year recurrent cost from 2028/29 is £10.0m: This also rests on [-> transfer_network.md#@risk:vehicle-availability (depends_on)], through Dedicated Transfer Team.",
+     "base_lines": [
+      60,
+      60
+     ],
+     "before": "**Claim (Revenue Cost Estimate) [@CLM-OPEX]:** The full-year recurrent cost from 2028/29 is £10.0m:",
+     "file": "finance.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      60,
+      60
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@claim:revenue-cost-estimate",
+    "@risk:vehicle-availability"
+   ],
+   "sites": [
+    {
+     "base_line": 60,
+     "contains": [
+      "[-> transfer_network.md#@risk:vehicle-availability (depends_on)]"
+     ],
+     "file": "finance.md",
+     "line": 60,
+     "role": "edited_line",
+     "text": "**Claim (Revenue Cost Estimate) [@CLM-OPEX]:** The full-year recurrent cost from 2028/29 is £10.0m: This also rests on [-> transfer_network.md#@risk:vehicle-availability (depends_on)], through Dedicated Transfer Team."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@mitigation:ring-fenced-elective-beds",
+  "@closure:programme-closure-test",
+  "@requirement:surge-criterion",
+  "@goal:winter-surge-resilience",
+  "@decision:surge-equipment-cache",
+  "@decision:surge-bed-locations",
+  "@risk:recovery-conversion-impact",
+  "@evidence:pool-interest-survey",
+  "@claim:revenue-cost-estimate",
+  "@risk:vehicle-availability"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 47,
+   "contains": [
+    "[-> evaluation.md#@CLOSURE-TEST (depends_on)]"
+   ],
+   "file": "surge_protocol.md",
+   "line": 47,
+   "role": "edited_line",
+   "text": "  - **Mitigation (Ring-Fenced Elective Beds):** Elective lists that need a critical care bed are protected by the ring-fence below, and the theatre lists that are cut are those without a critical care need. [-> @DEC-ELECTIVE-RING (depends_on)] It holds only as long as Programme Closure Test does. [-> evaluation.md#@CLOSURE-TEST (depends_on)]"
+  },
+  {
+   "base_line": 59,
+   "contains": [],
+   "file": "staffing.md",
+   "line": 59,
+   "role": "isolated_declaration",
+   "text": "**Evidence (Pool Interest Survey):** A survey of ward, theatre and recovery nurses in August 2026 found 118 who would volunteer for step-up training if it came with protected study time and a recognised competency."
+  },
+  {
+   "base_line": 60,
+   "contains": [
+    "[-> transfer_network.md#@risk:vehicle-availability (depends_on)]"
+   ],
+   "file": "finance.md",
+   "line": 60,
+   "role": "edited_line",
+   "text": "**Claim (Revenue Cost Estimate) [@CLM-OPEX]:** The full-year recurrent cost from 2028/29 is £10.0m: This also rests on [-> transfer_network.md#@risk:vehicle-availability (depends_on)], through Dedicated Transfer Team."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "33aece721751a9316cbb64e54a39a23d00b06cb17ed072387a580bc1bf1373fc",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "c214ce74174fb292ece0d4cef9a8d5d2bf2cd421452197f5f8a943d5acf3e360",
+  "surge_protocol.md": "822e0587278ae7726fe64776989ac407af9f301512981551170c9423456fc6ce",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "variant_id": "icu-capacity/cycle+disconnected-node-1",
+ "witness": null
+}

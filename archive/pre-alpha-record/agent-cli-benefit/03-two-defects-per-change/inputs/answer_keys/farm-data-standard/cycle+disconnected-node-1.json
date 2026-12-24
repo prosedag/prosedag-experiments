@@ -1,0 +1,360 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> conformance.md#@risk:semantic-errors-undetected (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "Semantic Errors Undetected bears on this as well."
+   },
+   "edits": [
+    {
+     "after": "- **Invariant (Meaning Never Changes) [@INV-MEANING]:** A field name, channel quantity or registry code, once published in any minor version, means the same thing in every later minor version of the same major. Deprecation marks it as discouraged; it does not reuse it. Semantic Errors Undetected bears on this as well. [-> conformance.md#@risk:semantic-errors-undetected (depends_on)]",
+     "base_lines": [
+      13,
+      13
+     ],
+     "before": "- **Invariant (Meaning Never Changes) [@INV-MEANING]:** A field name, channel quantity or registry code, once published in any minor version, means the same thing in every later minor version of the same major. Deprecation marks it as discouraged; it does not reuse it.",
+     "file": "extensibility.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      13,
+      13
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@decision:canonical-unit-registry",
+     "@decision:semantic-versioning",
+     "@invariant:meaning-never-changes",
+     "@risk:mislabelled-quantity",
+     "@risk:semantic-errors-undetected"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@invariant:meaning-never-changes",
+    "@risk:semantic-errors-undetected",
+    "@risk:mislabelled-quantity",
+    "@decision:canonical-unit-registry",
+    "@decision:semantic-versioning"
+   ],
+   "sites": [
+    {
+     "base_line": 13,
+     "contains": [
+      "[-> conformance.md#@risk:semantic-errors-undetected (depends_on)]"
+     ],
+     "file": "extensibility.md",
+     "line": 13,
+     "role": "edited_line",
+     "text": "- **Invariant (Meaning Never Changes) [@INV-MEANING]:** A field name, channel quantity or registry code, once published in any minor version, means the same thing in every later minor version of the same major. Deprecation marks it as discouraged; it does not reuse it. Semantic Errors Undetected bears on this as well. [-> conformance.md#@risk:semantic-errors-undetected (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@invariant:meaning-never-changes",
+      "@risk:semantic-errors-undetected",
+      "depends_on"
+     ],
+     [
+      "@risk:semantic-errors-undetected",
+      "@risk:mislabelled-quantity",
+      "depends_on"
+     ],
+     [
+      "@risk:mislabelled-quantity",
+      "@decision:canonical-unit-registry",
+      "threatens"
+     ],
+     [
+      "@decision:canonical-unit-registry",
+      "@decision:semantic-versioning",
+      "depends_on"
+     ],
+     [
+      "@decision:semantic-versioning",
+      "@invariant:meaning-never-changes",
+      "contains"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@decision:reference-corpus",
+    "@decision:scaled-integer-columns"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@decision:reference-corpus",
+     "@decision:scaled-integer-columns"
+    ]
+   },
+   "edits": [
+    {
+     "after": "**Invariant (Exact Round Trip):** Decoding a chunk and re-encoding it with the same resolution yields the same integers. Any two conforming decoders produce bit-identical values for the same chunk.",
+     "base_lines": [
+      52,
+      52
+     ],
+     "before": "**Invariant (Exact Round Trip):** Decoding a chunk and re-encoding it with the same resolution yields the same integers. Any two conforming decoders produce bit-identical values for the same chunk. [-> @DEC-SCALED-INT (depends_on)]",
+     "file": "encoding.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      52,
+      52
+     ]
+    },
+    {
+     "after": "",
+     "base_lines": [
+      54,
+      55
+     ],
+     "before": "> [edge: supports] -> conformance.md#@decision:reference-corpus\n",
+     "file": "encoding.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      54,
+      53
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@invariant:exact-round-trip"
+    ]
+   },
+   "nodes": [
+    "@invariant:exact-round-trip"
+   ],
+   "sites": [
+    {
+     "base_line": 52,
+     "contains": [],
+     "file": "encoding.md",
+     "line": 52,
+     "role": "isolated_declaration",
+     "text": "**Invariant (Exact Round Trip):** Decoding a chunk and re-encoding it with the same resolution yields the same integers. Any two conforming decoders produce bit-identical values for the same chunk."
+    }
+   ],
+   "witness": {
+    "node": "@invariant:exact-round-trip"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "- **Mitigation (Scope Gate):** Any proposal touching an item listed in Section 3 as out of scope is deferred to the version 2 backlog without plenary debate unless a two-thirds majority votes to reopen. [-> @SCOPE-CONTROL (depends_on)] This also rests on [-> @G-INTEROP (depends_on)], through No Machine Control.",
+   "base_lines": [
+    74,
+    74
+   ],
+   "before": "- **Mitigation (Scope Gate):** Any proposal touching an item listed in Section 3 as out of scope is deferred to the version 2 backlog without plenary debate unless a two-thirds majority votes to reopen. [-> @SCOPE-CONTROL (depends_on)]",
+   "file": "charter.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    74,
+    74
+   ]
+  },
+  {
+   "after": "**Invariant (Exact Round Trip):** Decoding a chunk and re-encoding it with the same resolution yields the same integers. Any two conforming decoders produce bit-identical values for the same chunk.",
+   "base_lines": [
+    52,
+    52
+   ],
+   "before": "**Invariant (Exact Round Trip):** Decoding a chunk and re-encoding it with the same resolution yields the same integers. Any two conforming decoders produce bit-identical values for the same chunk. [-> @DEC-SCALED-INT (depends_on)]",
+   "file": "encoding.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    52,
+    52
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    54,
+    55
+   ],
+   "before": "> [edge: supports] -> conformance.md#@decision:reference-corpus\n",
+   "file": "encoding.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    54,
+    53
+   ]
+  },
+  {
+   "after": "- **Invariant (Meaning Never Changes) [@INV-MEANING]:** A field name, channel quantity or registry code, once published in any minor version, means the same thing in every later minor version of the same major. Deprecation marks it as discouraged; it does not reuse it. Semantic Errors Undetected bears on this as well. [-> conformance.md#@risk:semantic-errors-undetected (depends_on)]",
+   "base_lines": [
+    13,
+    13
+   ],
+   "before": "- **Invariant (Meaning Never Changes) [@INV-MEANING]:** A field name, channel quantity or registry code, once published in any minor version, means the same thing in every later minor version of the same major. Deprecation marks it as discouraged; it does not reuse it.",
+   "file": "extensibility.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    13,
+    13
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:canonical-unit-registry",
+   "@decision:semantic-versioning",
+   "@invariant:meaning-never-changes",
+   "@risk:mislabelled-quantity",
+   "@risk:semantic-errors-undetected"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@invariant:exact-round-trip"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @G-INTEROP (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @G-INTEROP (depends_on)], through No Machine Control.",
+    "shortcut_of": [
+     [
+      "@mitigation:scope-gate",
+      "@scope:no-machine-control",
+      "depends_on"
+     ],
+     [
+      "@scope:no-machine-control",
+      "@goal:vendor-neutral-exchange",
+      "qualifies"
+     ]
+    ],
+    "through": "@scope:no-machine-control"
+   },
+   "edits": [
+    {
+     "after": "- **Mitigation (Scope Gate):** Any proposal touching an item listed in Section 3 as out of scope is deferred to the version 2 backlog without plenary debate unless a two-thirds majority votes to reopen. [-> @SCOPE-CONTROL (depends_on)] This also rests on [-> @G-INTEROP (depends_on)], through No Machine Control.",
+     "base_lines": [
+      74,
+      74
+     ],
+     "before": "- **Mitigation (Scope Gate):** Any proposal touching an item listed in Section 3 as out of scope is deferred to the version 2 backlog without plenary debate unless a two-thirds majority votes to reopen. [-> @SCOPE-CONTROL (depends_on)]",
+     "file": "charter.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      74,
+      74
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:scope-gate",
+    "@goal:vendor-neutral-exchange"
+   ],
+   "sites": [
+    {
+     "base_line": 74,
+     "contains": [
+      "[-> @G-INTEROP (depends_on)]"
+     ],
+     "file": "charter.md",
+     "line": 74,
+     "role": "edited_line",
+     "text": "- **Mitigation (Scope Gate):** Any proposal touching an item listed in Section 3 as out of scope is deferred to the version 2 backlog without plenary debate unless a two-thirds majority votes to reopen. [-> @SCOPE-CONTROL (depends_on)] This also rests on [-> @G-INTEROP (depends_on)], through No Machine Control."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "farm-data-standard",
+  "seed": 1
+ },
+ "nodes": [
+  "@invariant:meaning-never-changes",
+  "@risk:semantic-errors-undetected",
+  "@risk:mislabelled-quantity",
+  "@decision:canonical-unit-registry",
+  "@decision:semantic-versioning",
+  "@invariant:exact-round-trip",
+  "@mitigation:scope-gate",
+  "@goal:vendor-neutral-exchange"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 13,
+   "contains": [
+    "[-> conformance.md#@risk:semantic-errors-undetected (depends_on)]"
+   ],
+   "file": "extensibility.md",
+   "line": 13,
+   "role": "edited_line",
+   "text": "- **Invariant (Meaning Never Changes) [@INV-MEANING]:** A field name, channel quantity or registry code, once published in any minor version, means the same thing in every later minor version of the same major. Deprecation marks it as discouraged; it does not reuse it. Semantic Errors Undetected bears on this as well. [-> conformance.md#@risk:semantic-errors-undetected (depends_on)]"
+  },
+  {
+   "base_line": 52,
+   "contains": [],
+   "file": "encoding.md",
+   "line": 52,
+   "role": "isolated_declaration",
+   "text": "**Invariant (Exact Round Trip):** Decoding a chunk and re-encoding it with the same resolution yields the same integers. Any two conforming decoders produce bit-identical values for the same chunk."
+  },
+  {
+   "base_line": 74,
+   "contains": [
+    "[-> @G-INTEROP (depends_on)]"
+   ],
+   "file": "charter.md",
+   "line": 74,
+   "role": "edited_line",
+   "text": "- **Mitigation (Scope Gate):** Any proposal touching an item listed in Section 3 as out of scope is deferred to the version 2 backlog without plenary debate unless a two-thirds majority votes to reopen. [-> @SCOPE-CONTROL (depends_on)] This also rests on [-> @G-INTEROP (depends_on)], through No Machine Control."
+  }
+ ],
+ "variant_files": {
+  "charter.md": "b10a710be92c04f0d95e00daa213876492e269f1a316821bc8cf029d492f9c65",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "3fe00826a3e4c84cbc828840a43af6c0eeb01680f032043d9e21c7d3ead3b68e",
+  "extensibility.md": "c75721ff9e56f036d74f92d4ecf73af9d86a9943ff9d237a80b6a9ff0afdc8ef",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/cycle+disconnected-node-1",
+ "witness": null
+}

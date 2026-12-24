@@ -1,0 +1,80 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@decision:surge-command-structure"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    45,
+    45
+   ],
+   "before": "> [edge: satisfies] -> surge_protocol.md#@REQ-ESCALATION-AUTH",
+   "file": "governance.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    45,
+    44
+   ]
+  }
+ ],
+ "eligible_sites": 53,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:escalation-authority"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:escalation-authority"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 73,
+   "contains": [],
+   "file": "surge_protocol.md",
+   "line": 73,
+   "role": "isolated_declaration",
+   "text": "**Requirement (Escalation Authority) [@REQ-ESCALATION-AUTH]:** Levels 1 and 2 are declared by the site critical care consultant in discussion with the group bed manager. Levels 3 and 4, and release of the elective ring-fence, are declared only by the on-call executive director."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "3feb81edae8b1dae4d889807619af94250c4ab78d03602589018214d2cd83d21",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "variant_id": "icu-capacity/disconnected-node-1",
+ "witness": {
+  "node": "@requirement:escalation-authority"
+ }
+}

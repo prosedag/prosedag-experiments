@@ -1,0 +1,84 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @REQ-ELIG (satisfies)]",
+  "relation": "satisfies",
+  "sentence": "This should be read with Eligibility in mind."
+ },
+ "edits": [
+  {
+   "after": "**Decision (UACR Primary Endpoint) [@DEC-PRIMARY]:** The primary endpoint is the change from baseline to week 24 in log-transformed UACR, using the geometric mean of three first-morning-void samples collected on consecutive days before each of the baseline and week 24 visits. This should be read with Eligibility in mind. [-> @REQ-ELIG (satisfies)]",
+   "base_lines": [
+    113,
+    113
+   ],
+   "before": "**Decision (UACR Primary Endpoint) [@DEC-PRIMARY]:** The primary endpoint is the change from baseline to week 24 in log-transformed UACR, using the geometric mean of three first-morning-void samples collected on consecutive days before each of the baseline and week 24 visits.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    113,
+    113
+   ]
+  }
+ ],
+ "eligible_sites": 306,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:uacr-primary-endpoint",
+   "@requirement:eligibility",
+   "@requirement:uacr-200-to-3000"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "trial-protocol-rationale",
+  "seed": 2
+ },
+ "nodes": [
+  "@decision:uacr-primary-endpoint",
+  "@requirement:eligibility",
+  "@requirement:uacr-200-to-3000"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 113,
+   "contains": [
+    "[-> @REQ-ELIG (satisfies)]"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 113,
+   "role": "edited_line",
+   "text": "**Decision (UACR Primary Endpoint) [@DEC-PRIMARY]:** The primary endpoint is the change from baseline to week 24 in log-transformed UACR, using the geometric mean of three first-morning-void samples collected on consecutive days before each of the baseline and week 24 visits. This should be read with Eligibility in mind. [-> @REQ-ELIG (satisfies)]"
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "b980821b6ad6cd804418c008ad311bfcd13a0ed4f6fd54e3379e777ddb5ee005"
+ },
+ "variant_id": "trial-protocol-rationale/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@decision:uacr-primary-endpoint",
+    "@requirement:eligibility",
+    "satisfies"
+   ],
+   [
+    "@requirement:eligibility",
+    "@requirement:uacr-200-to-3000",
+    "contains"
+   ],
+   [
+    "@requirement:uacr-200-to-3000",
+    "@decision:uacr-primary-endpoint",
+    "depends_on"
+   ]
+  ]
+ }
+}

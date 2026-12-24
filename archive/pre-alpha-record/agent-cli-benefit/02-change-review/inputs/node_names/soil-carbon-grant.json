@@ -1,0 +1,836 @@
+{
+ "containment_edges": [
+  [
+   "@claim:field-accuracy-gap",
+   "@evidence:literature-synthesis"
+  ],
+  [
+   "@claim:field-accuracy-gap",
+   "@evidence:pilot-field-spectra"
+  ],
+  [
+   "@claim:lab-cost-barrier",
+   "@evidence:cooperative-cost-survey"
+  ],
+  [
+   "@claim:lab-cost-barrier",
+   "@evidence:payment-projection"
+  ],
+  [
+   "@claim:moisture-is-correctable",
+   "@argument:physical-basis"
+  ],
+  [
+   "@claim:moisture-is-correctable",
+   "@evidence:epo-pilot-result"
+  ],
+  [
+   "@claim:policy-demand",
+   "@evidence:scheme-consultation-draft"
+  ],
+  [
+   "@claim:threshold-rationale",
+   "@evidence:scheme-uncertainty-rule"
+  ],
+  [
+   "@decision:dual-instrument-comparison",
+   "@evidence:manufacturer-quotes"
+  ],
+  [
+   "@decision:farm-level-validation",
+   "@argument:spatial-leakage"
+  ],
+  [
+   "@decision:stratified-farm-sample",
+   "@argument:stratum-balance"
+  ],
+  [
+   "@decision:stratified-farm-sample",
+   "@constraint:field-access-windows"
+  ],
+  [
+   "@goal:sampling-design-rules",
+   "@sub-question:field-spatial-variance"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@goal:accuracy-benchmark"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@goal:open-calibration-library"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@goal:sampling-design-rules"
+  ]
+ ],
+ "document": "soil-carbon-grant",
+ "edges": [
+  [
+   "@claim:field-accuracy-gap",
+   "@evidence:literature-synthesis"
+  ],
+  [
+   "@claim:field-accuracy-gap",
+   "@evidence:pilot-field-spectra"
+  ],
+  [
+   "@claim:lab-cost-barrier",
+   "@evidence:cooperative-cost-survey"
+  ],
+  [
+   "@claim:lab-cost-barrier",
+   "@evidence:payment-projection"
+  ],
+  [
+   "@claim:moisture-is-correctable",
+   "@argument:physical-basis"
+  ],
+  [
+   "@claim:moisture-is-correctable",
+   "@evidence:epo-pilot-result"
+  ],
+  [
+   "@claim:policy-demand",
+   "@evidence:scheme-consultation-draft"
+  ],
+  [
+   "@claim:threshold-rationale",
+   "@evidence:scheme-uncertainty-rule"
+  ],
+  [
+   "@decision:accuracy-threshold",
+   "@claim:threshold-rationale"
+  ],
+  [
+   "@decision:adviser-training-pathway",
+   "@decision:farmer-advisory-panel"
+  ],
+  [
+   "@decision:adviser-training-pathway",
+   "@decision:wp4-library-and-uptake"
+  ],
+  [
+   "@decision:adviser-training-pathway",
+   "@requirement:pathway-to-impact"
+  ],
+  [
+   "@decision:budget-allocation",
+   "@constraint:budget-ceiling"
+  ],
+  [
+   "@decision:budget-allocation",
+   "@decision:dry-combustion-reference"
+  ],
+  [
+   "@decision:budget-allocation",
+   "@decision:dual-instrument-comparison"
+  ],
+  [
+   "@decision:dry-combustion-reference",
+   "@requirement:reference-method-traceability"
+  ],
+  [
+   "@decision:dual-instrument-comparison",
+   "@claim:field-accuracy-gap"
+  ],
+  [
+   "@decision:dual-instrument-comparison",
+   "@constraint:budget-ceiling"
+  ],
+  [
+   "@decision:dual-instrument-comparison",
+   "@evidence:manufacturer-quotes"
+  ],
+  [
+   "@decision:farm-level-validation",
+   "@argument:spatial-leakage"
+  ],
+  [
+   "@decision:farm-level-validation",
+   "@decision:stratified-farm-sample"
+  ],
+  [
+   "@decision:farmer-advisory-panel",
+   "@decision:stratified-farm-sample"
+  ],
+  [
+   "@decision:farmer-advisory-panel",
+   "@requirement:stakeholder-co-production"
+  ],
+  [
+   "@decision:moisture-correction-method",
+   "@claim:moisture-is-correctable"
+  ],
+  [
+   "@decision:open-licence-release",
+   "@requirement:open-data-deposit"
+  ],
+  [
+   "@decision:stratified-farm-sample",
+   "@argument:stratum-balance"
+  ],
+  [
+   "@decision:stratified-farm-sample",
+   "@constraint:field-access-windows"
+  ],
+  [
+   "@decision:stratified-farm-sample",
+   "@decision:dry-combustion-reference"
+  ],
+  [
+   "@decision:wp1-reference-dataset",
+   "@decision:bulk-density-approach"
+  ],
+  [
+   "@decision:wp1-reference-dataset",
+   "@decision:dry-combustion-reference"
+  ],
+  [
+   "@decision:wp1-reference-dataset",
+   "@decision:stratified-farm-sample"
+  ],
+  [
+   "@decision:wp2-calibration-models",
+   "@decision:accuracy-threshold"
+  ],
+  [
+   "@decision:wp2-calibration-models",
+   "@decision:dual-instrument-comparison"
+  ],
+  [
+   "@decision:wp2-calibration-models",
+   "@decision:farm-level-validation"
+  ],
+  [
+   "@decision:wp2-calibration-models",
+   "@decision:moisture-correction-method"
+  ],
+  [
+   "@decision:wp2-calibration-models",
+   "@decision:wp1-reference-dataset"
+  ],
+  [
+   "@decision:wp2-calibration-models",
+   "@goal:accuracy-benchmark"
+  ],
+  [
+   "@decision:wp3-stock-change-design",
+   "@decision:wp2-calibration-models"
+  ],
+  [
+   "@decision:wp3-stock-change-design",
+   "@goal:sampling-design-rules"
+  ],
+  [
+   "@decision:wp4-library-and-uptake",
+   "@decision:open-licence-release"
+  ],
+  [
+   "@decision:wp4-library-and-uptake",
+   "@decision:wp2-calibration-models"
+  ],
+  [
+   "@decision:wp4-library-and-uptake",
+   "@decision:wp3-stock-change-design"
+  ],
+  [
+   "@decision:wp4-library-and-uptake",
+   "@goal:open-calibration-library"
+  ],
+  [
+   "@evidence:epo-pilot-result",
+   "@evidence:pilot-field-spectra"
+  ],
+  [
+   "@goal:sampling-design-rules",
+   "@sub-question:field-spatial-variance"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@claim:field-accuracy-gap"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@claim:lab-cost-barrier"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@claim:policy-demand"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@goal:accuracy-benchmark"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@goal:open-calibration-library"
+  ],
+  [
+   "@goal:validated-field-protocol",
+   "@goal:sampling-design-rules"
+  ],
+  [
+   "@mitigation:location-coarsening",
+   "@risk:farm-data-sensitivity"
+  ],
+  [
+   "@mitigation:manufacturer-loan-unit",
+   "@risk:instrument-supply-delay"
+  ],
+  [
+   "@mitigation:named-candidate",
+   "@risk:postdoc-recruitment"
+  ],
+  [
+   "@mitigation:negative-result-value",
+   "@decision:wp3-stock-change-design"
+  ],
+  [
+   "@mitigation:negative-result-value",
+   "@risk:accuracy-below-target"
+  ],
+  [
+   "@mitigation:paired-error-budget",
+   "@risk:bulk-density-error"
+  ],
+  [
+   "@mitigation:region-specific-projections",
+   "@risk:projection-transfer-failure"
+  ],
+  [
+   "@mitigation:reserve-farm-panel",
+   "@risk:farm-withdrawal"
+  ],
+  [
+   "@mitigation:reserved-instrument-time",
+   "@risk:reference-lab-throughput"
+  ],
+  [
+   "@mitigation:spring-catch-up-window",
+   "@constraint:field-access-windows"
+  ],
+  [
+   "@mitigation:spring-catch-up-window",
+   "@risk:wet-autumn-access"
+  ],
+  [
+   "@risk:accuracy-below-target",
+   "@goal:accuracy-benchmark"
+  ],
+  [
+   "@risk:bulk-density-error",
+   "@decision:bulk-density-approach"
+  ],
+  [
+   "@risk:farm-data-sensitivity",
+   "@decision:open-licence-release"
+  ],
+  [
+   "@risk:farm-withdrawal",
+   "@decision:stratified-farm-sample"
+  ],
+  [
+   "@risk:instrument-supply-delay",
+   "@decision:wp1-reference-dataset"
+  ],
+  [
+   "@risk:postdoc-recruitment",
+   "@decision:wp2-calibration-models"
+  ],
+  [
+   "@risk:projection-transfer-failure",
+   "@decision:moisture-correction-method"
+  ],
+  [
+   "@risk:reference-lab-throughput",
+   "@decision:dry-combustion-reference"
+  ],
+  [
+   "@risk:wet-autumn-access",
+   "@decision:wp1-reference-dataset"
+  ]
+ ],
+ "nodes": {
+  "@argument:physical-basis": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 60,
+   "topic": "Physical Basis",
+   "type": "Argument"
+  },
+  "@argument:spatial-leakage": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 119,
+   "topic": "Spatial Leakage",
+   "type": "Argument"
+  },
+  "@argument:stratum-balance": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 104,
+   "topic": "Stratum Balance",
+   "type": "Argument"
+  },
+  "@claim:field-accuracy-gap": {
+   "aliases": [
+    "@CLM-GAP"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 52,
+   "topic": "Field Accuracy Gap",
+   "type": "Claim"
+  },
+  "@claim:lab-cost-barrier": {
+   "aliases": [
+    "@CLM-COST"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 45,
+   "topic": "Lab Cost Barrier",
+   "type": "Claim"
+  },
+  "@claim:moisture-is-correctable": {
+   "aliases": [
+    "@CLM-EPO"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 57,
+   "topic": "Moisture Is Correctable",
+   "type": "Claim"
+  },
+  "@claim:policy-demand": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 41,
+   "topic": "Policy Demand",
+   "type": "Claim"
+  },
+  "@claim:threshold-rationale": {
+   "aliases": [
+    "@CLM-THRESH"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 64,
+   "topic": "Threshold Rationale",
+   "type": "Claim"
+  },
+  "@constraint:budget-ceiling": {
+   "aliases": [
+    "@CON-BUDGET"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 80,
+   "topic": "Budget Ceiling",
+   "type": "Constraint"
+  },
+  "@constraint:field-access-windows": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 103,
+   "topic": "Field Access Windows",
+   "type": "Constraint"
+  },
+  "@decision:accuracy-threshold": {
+   "aliases": [
+    "@DEC-THRESH"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 115,
+   "topic": "Accuracy Threshold",
+   "type": "Decision"
+  },
+  "@decision:adviser-training-pathway": {
+   "aliases": [
+    "@DEC-PATHWAY"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 199,
+   "topic": "Adviser Training Pathway",
+   "type": "Decision"
+  },
+  "@decision:budget-allocation": {
+   "aliases": [
+    "@DEC-BUDGET"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 191,
+   "topic": "Budget Allocation",
+   "type": "Decision"
+  },
+  "@decision:bulk-density-approach": {
+   "aliases": [
+    "@DEC-BD"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 123,
+   "topic": "Bulk Density Approach",
+   "type": "Decision"
+  },
+  "@decision:dry-combustion-reference": {
+   "aliases": [
+    "@DEC-REF"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 86,
+   "topic": "Dry Combustion Reference",
+   "type": "Decision"
+  },
+  "@decision:dual-instrument-comparison": {
+   "aliases": [
+    "@DEC-INSTR"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 93,
+   "topic": "Dual Instrument Comparison",
+   "type": "Decision"
+  },
+  "@decision:farm-level-validation": {
+   "aliases": [
+    "@DEC-VALID"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 117,
+   "topic": "Farm Level Validation",
+   "type": "Decision"
+  },
+  "@decision:farmer-advisory-panel": {
+   "aliases": [
+    "@DEC-PANEL"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 137,
+   "topic": "Farmer Advisory Panel",
+   "type": "Decision"
+  },
+  "@decision:moisture-correction-method": {
+   "aliases": [
+    "@DEC-EPO"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 110,
+   "topic": "Moisture Correction Method",
+   "type": "Decision"
+  },
+  "@decision:open-licence-release": {
+   "aliases": [
+    "@DEC-OPEN"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 130,
+   "topic": "Open Licence Release",
+   "type": "Decision"
+  },
+  "@decision:stratified-farm-sample": {
+   "aliases": [
+    "@DEC-SAMPLE"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 101,
+   "topic": "Stratified Farm Sample",
+   "type": "Decision"
+  },
+  "@decision:wp1-reference-dataset": {
+   "aliases": [
+    "@WP1"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 153,
+   "topic": "WP1 Reference Dataset",
+   "type": "Decision"
+  },
+  "@decision:wp2-calibration-models": {
+   "aliases": [
+    "@WP2"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 155,
+   "topic": "WP2 Calibration Models",
+   "type": "Decision"
+  },
+  "@decision:wp3-stock-change-design": {
+   "aliases": [
+    "@WP3"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 157,
+   "topic": "WP3 Stock Change Design",
+   "type": "Decision"
+  },
+  "@decision:wp4-library-and-uptake": {
+   "aliases": [
+    "@WP4"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 159,
+   "topic": "WP4 Library and Uptake",
+   "type": "Decision"
+  },
+  "@evidence:cooperative-cost-survey": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 47,
+   "topic": "Cooperative Cost Survey",
+   "type": "Evidence"
+  },
+  "@evidence:epo-pilot-result": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 59,
+   "topic": "EPO Pilot Result",
+   "type": "Evidence"
+  },
+  "@evidence:literature-synthesis": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 55,
+   "topic": "Literature Synthesis",
+   "type": "Evidence"
+  },
+  "@evidence:manufacturer-quotes": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 95,
+   "topic": "Manufacturer Quotes",
+   "type": "Evidence"
+  },
+  "@evidence:payment-projection": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 48,
+   "topic": "Payment Projection",
+   "type": "Evidence"
+  },
+  "@evidence:pilot-field-spectra": {
+   "aliases": [
+    "@EV-PILOT"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 54,
+   "topic": "Pilot Field Spectra",
+   "type": "Evidence"
+  },
+  "@evidence:scheme-consultation-draft": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 43,
+   "topic": "Scheme Consultation Draft",
+   "type": "Evidence"
+  },
+  "@evidence:scheme-uncertainty-rule": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 66,
+   "topic": "Scheme Uncertainty Rule",
+   "type": "Evidence"
+  },
+  "@goal:accuracy-benchmark": {
+   "aliases": [
+    "@AIM-1"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 26,
+   "topic": "Accuracy Benchmark",
+   "type": "Goal"
+  },
+  "@goal:open-calibration-library": {
+   "aliases": [
+    "@AIM-3"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 29,
+   "topic": "Open Calibration Library",
+   "type": "Goal"
+  },
+  "@goal:sampling-design-rules": {
+   "aliases": [
+    "@AIM-2"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 27,
+   "topic": "Sampling Design Rules",
+   "type": "Goal"
+  },
+  "@goal:validated-field-protocol": {
+   "aliases": [
+    "@GOAL-MAIN"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 24,
+   "topic": "Validated Field Protocol",
+   "type": "Goal"
+  },
+  "@mitigation:location-coarsening": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 133,
+   "topic": "Location Coarsening",
+   "type": "Mitigation"
+  },
+  "@mitigation:manufacturer-loan-unit": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 169,
+   "topic": "Manufacturer Loan Unit",
+   "type": "Mitigation"
+  },
+  "@mitigation:named-candidate": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 187,
+   "topic": "Named Candidate",
+   "type": "Mitigation"
+  },
+  "@mitigation:negative-result-value": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 183,
+   "topic": "Negative Result Value",
+   "type": "Mitigation"
+  },
+  "@mitigation:paired-error-budget": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 126,
+   "topic": "Paired Error Budget",
+   "type": "Mitigation"
+  },
+  "@mitigation:region-specific-projections": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 113,
+   "topic": "Region Specific Projections",
+   "type": "Mitigation"
+  },
+  "@mitigation:reserve-farm-panel": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 173,
+   "topic": "Reserve Farm Panel",
+   "type": "Mitigation"
+  },
+  "@mitigation:reserved-instrument-time": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 89,
+   "topic": "Reserved Instrument Time",
+   "type": "Mitigation"
+  },
+  "@mitigation:spring-catch-up-window": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 177,
+   "topic": "Spring Catch-Up Window",
+   "type": "Mitigation"
+  },
+  "@requirement:open-data-deposit": {
+   "aliases": [
+    "@REQ-DATA"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 74,
+   "topic": "Open Data Deposit",
+   "type": "Requirement"
+  },
+  "@requirement:pathway-to-impact": {
+   "aliases": [
+    "@REQ-IMPACT"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 78,
+   "topic": "Pathway to Impact",
+   "type": "Requirement"
+  },
+  "@requirement:reference-method-traceability": {
+   "aliases": [
+    "@REQ-REF"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 72,
+   "topic": "Reference Method Traceability",
+   "type": "Requirement"
+  },
+  "@requirement:stakeholder-co-production": {
+   "aliases": [
+    "@REQ-COPROD"
+   ],
+   "file": "soil_carbon_grant.md",
+   "line": 76,
+   "topic": "Stakeholder Co-production",
+   "type": "Requirement"
+  },
+  "@risk:accuracy-below-target": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 181,
+   "topic": "Accuracy Below Target",
+   "type": "Risk"
+  },
+  "@risk:bulk-density-error": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 125,
+   "topic": "Bulk Density Error",
+   "type": "Risk"
+  },
+  "@risk:farm-data-sensitivity": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 132,
+   "topic": "Farm Data Sensitivity",
+   "type": "Risk"
+  },
+  "@risk:farm-withdrawal": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 171,
+   "topic": "Farm Withdrawal",
+   "type": "Risk"
+  },
+  "@risk:instrument-supply-delay": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 167,
+   "topic": "Instrument Supply Delay",
+   "type": "Risk"
+  },
+  "@risk:postdoc-recruitment": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 185,
+   "topic": "Postdoc Recruitment",
+   "type": "Risk"
+  },
+  "@risk:projection-transfer-failure": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 112,
+   "topic": "Projection Transfer Failure",
+   "type": "Risk"
+  },
+  "@risk:reference-lab-throughput": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 88,
+   "topic": "Reference Lab Throughput",
+   "type": "Risk"
+  },
+  "@risk:wet-autumn-access": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 175,
+   "topic": "Wet Autumn Access",
+   "type": "Risk"
+  },
+  "@sub-question:field-spatial-variance": {
+   "aliases": [],
+   "file": "soil_carbon_grant.md",
+   "line": 28,
+   "topic": "Field Spatial Variance",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

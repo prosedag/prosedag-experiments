@@ -1,0 +1,80 @@
+{
+ "base_files": {
+  "adr.md": "a03f527957baa441de8968ed190649d2e8c9c4cfd3fd02a1cebf60103aa087e1",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    17,
+    19
+   ],
+   "before": "- **Requirement [Formal] (Global availability):** Session retrieval P99 latency must\n  remain below 15ms globally across US-East and EU-West regions.\n",
+   "file": "adr.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    17,
+    16
+   ]
+  }
+ ],
+ "eligible_sites": 4,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "adr.md",
+    "line": 28,
+    "relation": "constrains",
+    "source": "@decision:distributed-redis-cluster-with-read-replicas",
+    "target": "@requirement:global-availability"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "adr",
+  "seed": 2
+ },
+ "nodes": [
+  "@requirement:global-availability",
+  "@decision:distributed-redis-cluster-with-read-replicas"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 17,
+   "contains": [],
+   "file": "adr.md",
+   "line": 17,
+   "role": "removed_declaration",
+   "text": "- **Requirement [Formal] (Zero-downtime rollover):** Migration must not invalidate"
+  },
+  {
+   "base_line": 31,
+   "contains": [
+    "@requirement:global-availability"
+   ],
+   "file": "adr.md",
+   "line": 28,
+   "role": "dangling_citation",
+   "text": "[→ @requirement:global-availability (constrains)]"
+  }
+ ],
+ "variant_files": {
+  "adr.md": "57ea536050c9ccc021d1ffc1c30ec91fef33ae133ad442f73b429fba4de5d7d3",
+  "config.json": "c570186955c5bdfffd23be6580c9c9c9ae44af07342a257f3dd1e097ed972e3a"
+ },
+ "variant_id": "adr/dangling-citation-2",
+ "witness": {
+  "removed_id": "@requirement:global-availability",
+  "targets_as_cited": [
+   "@requirement:global-availability"
+  ]
+ }
+}

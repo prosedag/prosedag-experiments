@@ -1,0 +1,79 @@
+{
+ "base_files": {
+  "config.json": "86f6c8b60ef23fa32a33ec0eb24a656e693a1e98ad826977d866938443e66d45",
+  "postmortem.md": "9f4e5b9f61eb12d17bc0b9bc22e688b0caacc202e764879ba14dd8cdabbc3cdc"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "neighbours": [
+   "@argument:retry-amplification",
+   "@closure:resilience-guarantee"
+  ]
+ },
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    30,
+    30
+   ],
+   "before": "  [→ @argument:retry-amplification (damps)]",
+   "file": "postmortem.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    30,
+    29
+   ]
+  },
+  {
+   "after": "  [→ @requirement:circuit-breaker (validates)]",
+   "base_lines": [
+    33,
+    33
+   ],
+   "before": "  [→ @requirement:circuit-breaker, @requirement:jittered-backoff (validates)]",
+   "file": "postmortem.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    32,
+    32
+   ]
+  }
+ ],
+ "eligible_sites": 6,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:jittered-backoff"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "postmortem",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:jittered-backoff"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 29,
+   "contains": [],
+   "file": "postmortem.md",
+   "line": 29,
+   "role": "isolated_declaration",
+   "text": "- **Requirement (Jittered Backoff):** Enforce randomized exponential backoff in client-side checkout SDK."
+  }
+ ],
+ "variant_files": {
+  "config.json": "86f6c8b60ef23fa32a33ec0eb24a656e693a1e98ad826977d866938443e66d45",
+  "postmortem.md": "b7b2041e176ffacbaff84b2296b8d784224956266df4fafe0138bb64486b8089"
+ },
+ "variant_id": "postmortem/disconnected-node-1",
+ "witness": {
+  "node": "@requirement:jittered-backoff"
+ }
+}

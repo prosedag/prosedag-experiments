@@ -1,0 +1,384 @@
+{
+ "base_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "cbb509c5991e4de0042b1d3bdcfd3ed6f085e4c9c24cc81c22b01432e1e52ebc",
+  "policy_summary.md": "f6ee2240c602f177c97c3ed8493bf7dbb4f22576a59e11895762bfd7bda24d10",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "2451bbaf07c0cfce68f19bafc59feeb56dc5b6c83db10d076358c78b66f7b08d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @DEC-ALLOCATION (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It holds only as long as Allocation Formula does."
+   },
+   "edits": [
+    {
+     "after": "- **Evidence (Weekend Count Data):** The same 31-point cordon was counted on two weekends in October 2025. It holds only as long as Allocation Formula does. [-> @DEC-ALLOCATION (depends_on)]",
+     "base_lines": [
+      65,
+      65
+     ],
+     "before": "- **Evidence (Weekend Count Data):** The same 31-point cordon was counted on two weekends in October 2025.",
+     "file": "traffic_model.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      65,
+      65
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:bus-frequency-gain",
+     "@claim:bus-speed-gain",
+     "@claim:gross-revenue-estimate",
+     "@claim:net-revenue-forecast",
+     "@claim:traffic-reduction-forecast",
+     "@claim:weekend-congestion-low",
+     "@decision:allocation-formula",
+     "@decision:bus-service-uplift",
+     "@decision:charge-level",
+     "@decision:operating-reserve",
+     "@evidence:weekend-count-data",
+     "@risk:revenue-decline",
+     "@sub-question:long-run-elasticity"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@evidence:weekend-count-data",
+    "@decision:allocation-formula",
+    "@claim:net-revenue-forecast",
+    "@claim:gross-revenue-estimate",
+    "@claim:traffic-reduction-forecast",
+    "@decision:charge-level",
+    "@claim:weekend-congestion-low"
+   ],
+   "sites": [
+    {
+     "base_line": 65,
+     "contains": [
+      "[-> @DEC-ALLOCATION (depends_on)]"
+     ],
+     "file": "traffic_model.md",
+     "line": 65,
+     "role": "edited_line",
+     "text": "- **Evidence (Weekend Count Data):** The same 31-point cordon was counted on two weekends in October 2025. It holds only as long as Allocation Formula does. [-> @DEC-ALLOCATION (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@evidence:weekend-count-data",
+      "@decision:allocation-formula",
+      "depends_on"
+     ],
+     [
+      "@decision:allocation-formula",
+      "@claim:net-revenue-forecast",
+      "depends_on"
+     ],
+     [
+      "@claim:net-revenue-forecast",
+      "@claim:gross-revenue-estimate",
+      "depends_on"
+     ],
+     [
+      "@claim:gross-revenue-estimate",
+      "@claim:traffic-reduction-forecast",
+      "depends_on"
+     ],
+     [
+      "@claim:traffic-reduction-forecast",
+      "@decision:charge-level",
+      "depends_on"
+     ],
+     [
+      "@decision:charge-level",
+      "@claim:weekend-congestion-low",
+      "depends_on"
+     ],
+     [
+      "@claim:weekend-congestion-low",
+      "@evidence:weekend-count-data",
+      "supported_by"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@claim:emissions-reduction",
+    "@decision:recommended-package"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@claim:emissions-reduction",
+     "@decision:recommended-package"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      52,
+      53
+     ],
+     "before": "> [edge: supported_by] -> traffic_model.md#@claim:emissions-reduction\n",
+     "file": "policy_summary.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      52,
+      51
+     ]
+    },
+    {
+     "after": "",
+     "base_lines": [
+      101,
+      101
+     ],
+     "before": "> [edge: supports] -> @GOAL-AIR",
+     "file": "policy_summary.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      99,
+      98
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@goal:cut-central-emissions"
+    ]
+   },
+   "nodes": [
+    "@goal:cut-central-emissions"
+   ],
+   "sites": [
+    {
+     "base_line": 50,
+     "contains": [],
+     "file": "policy_summary.md",
+     "line": 50,
+     "role": "isolated_declaration",
+     "text": "**Goal (Cut Central Emissions) [@GOAL-AIR]:** Bring annual mean nitrogen dioxide at the Market Quarter monitoring station below the national limit of 40 µg/m³, from 44 µg/m³ in 2025."
+    }
+   ],
+   "witness": {
+    "node": "@goal:cut-central-emissions"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "- **Mitigation (Statutory Consultation):** A twelve-week consultation from 1 March 2027 on the charging order and on the equity assessment, with responses published and considered by Committee before the order is made. External counsel has reviewed the consultation plan. [-> @CLM-NET-EQUITY (depends_on)] This also rests on [-> @MIT-EASTERN (depends_on)], through Net Equity Outcome.",
+   "base_lines": [
+    90,
+    90
+   ],
+   "before": "- **Mitigation (Statutory Consultation):** A twelve-week consultation from 1 March 2027 on the charging order and on the equity assessment, with responses published and considered by Committee before the order is made. External counsel has reviewed the consultation plan. [-> @CLM-NET-EQUITY (depends_on)]",
+   "file": "implementation_plan.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    90,
+    90
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    52,
+    53
+   ],
+   "before": "> [edge: supported_by] -> traffic_model.md#@claim:emissions-reduction\n",
+   "file": "policy_summary.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    52,
+    51
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    101,
+    101
+   ],
+   "before": "> [edge: supports] -> @GOAL-AIR",
+   "file": "policy_summary.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    99,
+    98
+   ]
+  },
+  {
+   "after": "- **Evidence (Weekend Count Data):** The same 31-point cordon was counted on two weekends in October 2025. It holds only as long as Allocation Formula does. [-> @DEC-ALLOCATION (depends_on)]",
+   "base_lines": [
+    65,
+    65
+   ],
+   "before": "- **Evidence (Weekend Count Data):** The same 31-point cordon was counted on two weekends in October 2025.",
+   "file": "traffic_model.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    65,
+    65
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:bus-frequency-gain",
+   "@claim:bus-speed-gain",
+   "@claim:gross-revenue-estimate",
+   "@claim:net-revenue-forecast",
+   "@claim:traffic-reduction-forecast",
+   "@claim:weekend-congestion-low",
+   "@decision:allocation-formula",
+   "@decision:bus-service-uplift",
+   "@decision:charge-level",
+   "@decision:operating-reserve",
+   "@evidence:weekend-count-data",
+   "@risk:revenue-decline",
+   "@sub-question:long-run-elasticity"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@goal:cut-central-emissions"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @MIT-EASTERN (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @MIT-EASTERN (depends_on)], through Net Equity Outcome.",
+    "shortcut_of": [
+     [
+      "@mitigation:statutory-consultation",
+      "@claim:net-equity-outcome",
+      "depends_on"
+     ],
+     [
+      "@claim:net-equity-outcome",
+      "@mitigation:eastern-bus-upgrade",
+      "depends_on"
+     ]
+    ],
+    "through": "@claim:net-equity-outcome"
+   },
+   "edits": [
+    {
+     "after": "- **Mitigation (Statutory Consultation):** A twelve-week consultation from 1 March 2027 on the charging order and on the equity assessment, with responses published and considered by Committee before the order is made. External counsel has reviewed the consultation plan. [-> @CLM-NET-EQUITY (depends_on)] This also rests on [-> @MIT-EASTERN (depends_on)], through Net Equity Outcome.",
+     "base_lines": [
+      90,
+      90
+     ],
+     "before": "- **Mitigation (Statutory Consultation):** A twelve-week consultation from 1 March 2027 on the charging order and on the equity assessment, with responses published and considered by Committee before the order is made. External counsel has reviewed the consultation plan. [-> @CLM-NET-EQUITY (depends_on)]",
+     "file": "implementation_plan.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      90,
+      90
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:statutory-consultation",
+    "@mitigation:eastern-bus-upgrade"
+   ],
+   "sites": [
+    {
+     "base_line": 90,
+     "contains": [
+      "[-> @MIT-EASTERN (depends_on)]"
+     ],
+     "file": "implementation_plan.md",
+     "line": 90,
+     "role": "edited_line",
+     "text": "- **Mitigation (Statutory Consultation):** A twelve-week consultation from 1 March 2027 on the charging order and on the equity assessment, with responses published and considered by Committee before the order is made. External counsel has reviewed the consultation plan. [-> @CLM-NET-EQUITY (depends_on)] This also rests on [-> @MIT-EASTERN (depends_on)], through Net Equity Outcome."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "congestion-pricing",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:weekend-count-data",
+  "@decision:allocation-formula",
+  "@claim:net-revenue-forecast",
+  "@claim:gross-revenue-estimate",
+  "@claim:traffic-reduction-forecast",
+  "@decision:charge-level",
+  "@claim:weekend-congestion-low",
+  "@goal:cut-central-emissions",
+  "@mitigation:statutory-consultation",
+  "@mitigation:eastern-bus-upgrade"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 65,
+   "contains": [
+    "[-> @DEC-ALLOCATION (depends_on)]"
+   ],
+   "file": "traffic_model.md",
+   "line": 65,
+   "role": "edited_line",
+   "text": "- **Evidence (Weekend Count Data):** The same 31-point cordon was counted on two weekends in October 2025. It holds only as long as Allocation Formula does. [-> @DEC-ALLOCATION (depends_on)]"
+  },
+  {
+   "base_line": 50,
+   "contains": [],
+   "file": "policy_summary.md",
+   "line": 50,
+   "role": "isolated_declaration",
+   "text": "**Goal (Cut Central Emissions) [@GOAL-AIR]:** Bring annual mean nitrogen dioxide at the Market Quarter monitoring station below the national limit of 40 µg/m³, from 44 µg/m³ in 2025."
+  },
+  {
+   "base_line": 90,
+   "contains": [
+    "[-> @MIT-EASTERN (depends_on)]"
+   ],
+   "file": "implementation_plan.md",
+   "line": 90,
+   "role": "edited_line",
+   "text": "- **Mitigation (Statutory Consultation):** A twelve-week consultation from 1 March 2027 on the charging order and on the equity assessment, with responses published and considered by Committee before the order is made. External counsel has reviewed the consultation plan. [-> @CLM-NET-EQUITY (depends_on)] This also rests on [-> @MIT-EASTERN (depends_on)], through Net Equity Outcome."
+  }
+ ],
+ "variant_files": {
+  "equity_assessment.md": "8a2bdf4aa74d6580f94fa1de3e5d6d7b76a4d861d35bb70750ebee87d5f9554e",
+  "implementation_plan.md": "f86d2f4697320288f0a89c8fe12268f3468817346cd6b94ea498e2315d8d3a50",
+  "policy_summary.md": "b7a3b87cd12d5e5dd77c7f7275b76df08b799bc18298b53bed8aa76c35fdf434",
+  "revenue_use.md": "c8fe405ae9df59984a62d24e80a0b0961c3e1ce771c96e2696aa09356cea1ef9",
+  "traffic_model.md": "438855a3403b2ea765366685a40a5856a3ab64765bd8477a409ef2c086fa30f9"
+ },
+ "variant_id": "congestion-pricing/cycle+disconnected-node-1",
+ "witness": null
+}

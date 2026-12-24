@@ -1,0 +1,99 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @closure:courtesy-notification-sent (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "It holds only as long as Courtesy Notification Sent does."
+ },
+ "edits": [
+  {
+   "after": "**Decision (Funds Stay With Sender) [@DEC-FUNDS]:** Until the recipient claims, the amount stays in the sender's own account as a reservation. Settlement leaves the sender's account directly at claim; no pooled account sits in between. It holds only as long as Courtesy Notification Sent does. [-> @closure:courtesy-notification-sent (depends_on)]",
+   "base_lines": [
+    20,
+    20
+   ],
+   "before": "**Decision (Funds Stay With Sender) [@DEC-FUNDS]:** Until the recipient claims, the amount stays in the sender's own account as a reservation. Settlement leaves the sender's account directly at claim; no pooled account sits in between.",
+   "file": "regulatory_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    20,
+    20
+   ]
+  }
+ ],
+ "eligible_sites": 227,
+ "expected": {
+  "cycle_nodes": [
+   "@argument:sender-is-the-customer",
+   "@claim:regulatory-conclusion",
+   "@closure:courtesy-notification-sent",
+   "@decision:funds-stay-with-sender"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "transfer-launch",
+  "seed": 2
+ },
+ "nodes": [
+  "@decision:funds-stay-with-sender",
+  "@closure:courtesy-notification-sent",
+  "@claim:regulatory-conclusion",
+  "@argument:sender-is-the-customer"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 20,
+   "contains": [
+    "[-> @closure:courtesy-notification-sent (depends_on)]"
+   ],
+   "file": "regulatory_review.md",
+   "line": 20,
+   "role": "edited_line",
+   "text": "**Decision (Funds Stay With Sender) [@DEC-FUNDS]:** Until the recipient claims, the amount stays in the sender's own account as a reservation. Settlement leaves the sender's account directly at claim; no pooled account sits in between. It holds only as long as Courtesy Notification Sent does. [-> @closure:courtesy-notification-sent (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "56ba603c1b2039862970dfbc2aed12ca1debb1a773c74446e5d6ccdc476b354f",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@decision:funds-stay-with-sender",
+    "@closure:courtesy-notification-sent",
+    "depends_on"
+   ],
+   [
+    "@closure:courtesy-notification-sent",
+    "@claim:regulatory-conclusion",
+    "supports"
+   ],
+   [
+    "@claim:regulatory-conclusion",
+    "@argument:sender-is-the-customer",
+    "supported_by"
+   ],
+   [
+    "@argument:sender-is-the-customer",
+    "@decision:funds-stay-with-sender",
+    "depends_on"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "  - **Mitigation (Liver Test Schedule) [@MIT-LFT]:** ALT, AST, alkaline phosphatase and total bilirubin are measured at screening, weeks 1, 2, 4, 6, 8 and then every four weeks, with the densest sampling in the window in which the VLS-101 elevations appeared.",
+   "base_lines": [
+    74,
+    74
+   ],
+   "before": "  - **Mitigation (Liver Test Schedule) [@MIT-LFT]:** ALT, AST, alkaline phosphatase and total bilirubin are measured at screening, weeks 1, 2, 4, 6, 8 and then every four weeks, with the densest sampling in the window in which the VLS-101 elevations appeared. [-> @REQ-HEP-STOP (satisfies)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    74,
+    74
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    162,
+    162
+   ],
+   "before": "- **Requirement [Functional] (Hepatic Stopping Rule) [@REQ-HEP-STOP]:** Study drug must be permanently stopped if ALT or AST rises above 5 × ULN, or above 3 × ULN with total bilirubin above 2 × ULN or with symptoms of hepatitis, or above 3 × ULN persisting for more than two weeks. [-> @CLM-HEPATIC (depends_on)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    162,
+    161
+   ]
+  },
+  {
+   "after": "- **Decision (Arm-Level Stopping Rule) [@DEC-ARM-STOP]:** The DMC will recommend closing an arm if it contains any confirmed Hy's law case, or if the number of participants meeting the hepatic stopping rule exceeds the number in the placebo arm by three or more. Closure of the 100 mg arm would not stop the study, since the remaining doses still answer the dose question.",
+   "base_lines": [
+    181,
+    181
+   ],
+   "before": "- **Decision (Arm-Level Stopping Rule) [@DEC-ARM-STOP]:** The DMC will recommend closing an arm if it contains any confirmed Hy's law case, or if the number of participants meeting the hepatic stopping rule exceeds the number in the placebo arm by three or more. Closure of the 100 mg arm would not stop the study, since the remaining doses still answer the dose question. [-> @REQ-HEP-STOP (satisfies)]",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    180,
+    180
+   ]
+  }
+ ],
+ "eligible_sites": 8,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:hepatic-stopping-rule",
+  "@mitigation:liver-test-schedule",
+  "@decision:arm-level-stopping-rule"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 162,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 162,
+   "role": "removed_declaration",
+   "text": "- **Requirement [Functional] (Renal Stopping Rule) [@REQ-RENAL-STOP]:** Study drug must be interrupted if eGFR falls by more than 30% from baseline, confirmed on repeat testing within seven days, and permanently stopped if the fall persists for four weeks after interruption or if the participant starts dialysis."
+  },
+  {
+   "base_line": 74,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 74,
+   "role": "lost_citation",
+   "text": "  - **Mitigation (Liver Test Schedule) [@MIT-LFT]:** ALT, AST, alkaline phosphatase and total bilirubin are measured at screening, weeks 1, 2, 4, 6, 8 and then every four weeks, with the densest sampling in the window in which the VLS-101 elevations appeared."
+  },
+  {
+   "base_line": 181,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 180,
+   "role": "lost_citation",
+   "text": "- **Decision (Arm-Level Stopping Rule) [@DEC-ARM-STOP]:** The DMC will recommend closing an arm if it contains any confirmed Hy's law case, or if the number of participants meeting the hepatic stopping rule exceeds the number in the placebo arm by three or more. Closure of the 100 mg arm would not stop the study, since the remaining doses still answer the dose question."
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "60d98b2ee0701ecc1bd08c0881030e28c2ab9dd4970728da5d4c92f93aa1964d"
+ },
+ "variant_id": "trial-protocol-rationale/removed-premise-1",
+ "witness": {
+  "removed_node": "@requirement:hepatic-stopping-rule"
+ }
+}

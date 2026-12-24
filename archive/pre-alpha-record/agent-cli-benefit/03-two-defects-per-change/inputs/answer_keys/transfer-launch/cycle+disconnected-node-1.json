@@ -1,0 +1,349 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @closure:delay-rejected (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "It holds only as long as Delay Rejected does."
+   },
+   "edits": [
+    {
+     "after": "  - **Mitigation (Loss Tripwire) [@MIT-TRIPWIRE]:** New-recipient sends pause automatically if the seven-day rolling confirmed fraud loss exceeds 12 basis points of Pay-Anyone volume. Restarting requires the Chief Risk Officer's sign-off. It holds only as long as Delay Rejected does. [-> @closure:delay-rejected (depends_on)]",
+     "base_lines": [
+      40,
+      40
+     ],
+     "before": "  - **Mitigation (Loss Tripwire) [@MIT-TRIPWIRE]:** New-recipient sends pause automatically if the seven-day rolling confirmed fraud loss exceeds 12 basis points of Pay-Anyone volume. Restarting requires the Chief Risk Officer's sign-off.",
+     "file": "launch_decision.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      40,
+      40
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:fraud-conclusion",
+     "@closure:delay-rejected",
+     "@decision:conditional-go",
+     "@mitigation:loss-monitoring-feed",
+     "@mitigation:loss-tripwire",
+     "@risk:residual-fraud-exposure"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:loss-tripwire",
+    "@closure:delay-rejected",
+    "@decision:conditional-go",
+    "@risk:residual-fraud-exposure"
+   ],
+   "sites": [
+    {
+     "base_line": 40,
+     "contains": [
+      "[-> @closure:delay-rejected (depends_on)]"
+     ],
+     "file": "launch_decision.md",
+     "line": 40,
+     "role": "edited_line",
+     "text": "  - **Mitigation (Loss Tripwire) [@MIT-TRIPWIRE]:** New-recipient sends pause automatically if the seven-day rolling confirmed fraud loss exceeds 12 basis points of Pay-Anyone volume. Restarting requires the Chief Risk Officer's sign-off. It holds only as long as Delay Rejected does. [-> @closure:delay-rejected (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@mitigation:loss-tripwire",
+      "@closure:delay-rejected",
+      "depends_on"
+     ],
+     [
+      "@closure:delay-rejected",
+      "@decision:conditional-go",
+      "supports"
+     ],
+     [
+      "@decision:conditional-go",
+      "@risk:residual-fraud-exposure",
+      "threatened_by"
+     ],
+     [
+      "@risk:residual-fraud-exposure",
+      "@mitigation:loss-tripwire",
+      "mitigated_by"
+     ]
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@claim:support-ready",
+    "@requirement:scam-victim-pathway"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@claim:support-ready",
+     "@requirement:scam-victim-pathway"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      15,
+      15
+     ],
+     "before": "> [edge: depends_on] -> @DEC-SCAMQUEUE",
+     "file": "support_readiness.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      15,
+      14
+     ]
+    },
+    {
+     "after": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback.",
+     "base_lines": [
+      47,
+      47
+     ],
+     "before": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback. [-> @REQ-SCAMPATH (satisfies)]",
+     "file": "support_readiness.md",
+     "kind": "remove_citation",
+     "variant_lines": [
+      46,
+      46
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@decision:dedicated-scam-queue"
+    ]
+   },
+   "nodes": [
+    "@decision:dedicated-scam-queue"
+   ],
+   "sites": [
+    {
+     "base_line": 47,
+     "contains": [],
+     "file": "support_readiness.md",
+     "line": 46,
+     "role": "isolated_declaration",
+     "text": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback."
+    }
+   ],
+   "witness": {
+    "node": "@decision:dedicated-scam-queue"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "  - **Mitigation (Loss Tripwire) [@MIT-TRIPWIRE]:** New-recipient sends pause automatically if the seven-day rolling confirmed fraud loss exceeds 12 basis points of Pay-Anyone volume. Restarting requires the Chief Risk Officer's sign-off. It holds only as long as Delay Rejected does. [-> @closure:delay-rejected (depends_on)]",
+   "base_lines": [
+    40,
+    40
+   ],
+   "before": "  - **Mitigation (Loss Tripwire) [@MIT-TRIPWIRE]:** New-recipient sends pause automatically if the seven-day rolling confirmed fraud loss exceeds 12 basis points of Pay-Anyone volume. Restarting requires the Chief Risk Officer's sign-off.",
+   "file": "launch_decision.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    40,
+    40
+   ]
+  },
+  {
+   "after": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)] This also rests on [-> @evidence:external-counsel-opinion (depends_on)], through Regulatory Conclusion.",
+   "base_lines": [
+    41,
+    41
+   ],
+   "before": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)]",
+   "file": "regulatory_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    41,
+    41
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    15,
+    15
+   ],
+   "before": "> [edge: depends_on] -> @DEC-SCAMQUEUE",
+   "file": "support_readiness.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    15,
+    14
+   ]
+  },
+  {
+   "after": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback.",
+   "base_lines": [
+    47,
+    47
+   ],
+   "before": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback. [-> @REQ-SCAMPATH (satisfies)]",
+   "file": "support_readiness.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    46,
+    46
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:fraud-conclusion",
+   "@closure:delay-rejected",
+   "@decision:conditional-go",
+   "@mitigation:loss-monitoring-feed",
+   "@mitigation:loss-tripwire",
+   "@risk:residual-fraud-exposure"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@decision:dedicated-scam-queue"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @evidence:external-counsel-opinion (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @evidence:external-counsel-opinion (depends_on)], through Regulatory Conclusion.",
+    "shortcut_of": [
+     [
+      "@closure:courtesy-notification-sent",
+      "@claim:regulatory-conclusion",
+      "supports"
+     ],
+     [
+      "@claim:regulatory-conclusion",
+      "@evidence:external-counsel-opinion",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:regulatory-conclusion"
+   },
+   "edits": [
+    {
+     "after": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)] This also rests on [-> @evidence:external-counsel-opinion (depends_on)], through Regulatory Conclusion.",
+     "base_lines": [
+      41,
+      41
+     ],
+     "before": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)]",
+     "file": "regulatory_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      41,
+      41
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@closure:courtesy-notification-sent",
+    "@evidence:external-counsel-opinion"
+   ],
+   "sites": [
+    {
+     "base_line": 41,
+     "contains": [
+      "[-> @evidence:external-counsel-opinion (depends_on)]"
+     ],
+     "file": "regulatory_review.md",
+     "line": 41,
+     "role": "edited_line",
+     "text": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)] This also rests on [-> @evidence:external-counsel-opinion (depends_on)], through Regulatory Conclusion."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+disconnected-node",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@mitigation:loss-tripwire",
+  "@closure:delay-rejected",
+  "@decision:conditional-go",
+  "@risk:residual-fraud-exposure",
+  "@decision:dedicated-scam-queue",
+  "@closure:courtesy-notification-sent",
+  "@evidence:external-counsel-opinion"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 40,
+   "contains": [
+    "[-> @closure:delay-rejected (depends_on)]"
+   ],
+   "file": "launch_decision.md",
+   "line": 40,
+   "role": "edited_line",
+   "text": "  - **Mitigation (Loss Tripwire) [@MIT-TRIPWIRE]:** New-recipient sends pause automatically if the seven-day rolling confirmed fraud loss exceeds 12 basis points of Pay-Anyone volume. Restarting requires the Chief Risk Officer's sign-off. It holds only as long as Delay Rejected does. [-> @closure:delay-rejected (depends_on)]"
+  },
+  {
+   "base_line": 47,
+   "contains": [],
+   "file": "support_readiness.md",
+   "line": 46,
+   "role": "isolated_declaration",
+   "text": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback."
+  },
+  {
+   "base_line": 41,
+   "contains": [
+    "[-> @evidence:external-counsel-opinion (depends_on)]"
+   ],
+   "file": "regulatory_review.md",
+   "line": 41,
+   "role": "edited_line",
+   "text": "- **Closure (Courtesy Notification Sent):** No notification is required. We nevertheless sent a courtesy briefing to our supervisory contact on 14 November so that they hear of the launch from us first. [-> @REG-CONCL (supports)] This also rests on [-> @evidence:external-counsel-opinion (depends_on)], through Regulatory Conclusion."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "55b270be2c8ff6296cc50f98294d58e75f901653f80c619ba588f2a2ab73d7f2",
+  "regulatory_review.md": "e90af677b57cf05b0e73cf127fe218a670cdc05abf13813a61268221ab0c5738",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "a08746208f0302c5c76b7af75f063c08d2200f00ea42daab349b9e4d2ce84403"
+ },
+ "variant_id": "transfer-launch/cycle+disconnected-node-1",
+ "witness": null
+}

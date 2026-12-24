@@ -1,0 +1,391 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "cycle",
+   "detail": {
+    "citation": "[-> @DEC-FAILOVER (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "Regional Failover bears on this as well."
+   },
+   "edits": [
+    {
+     "after": "- **Evidence (Trust Bundle Diff):** A snapshot of `ledger-write` sidecar memory taken at 15:24 contained only the 2025 intermediate. At the same moment the control plane was serving a bundle that contained only the 2026 intermediate. Regional Failover bears on this as well. [-> @DEC-FAILOVER (depends_on)]",
+     "base_lines": [
+      74,
+      74
+     ],
+     "before": "- **Evidence (Trust Bundle Diff):** A snapshot of `ledger-write` sidecar memory taken at 15:24 contained only the 2025 intermediate. At the same moment the control plane was serving a bundle that contained only the 2026 intermediate.",
+     "file": "payment_outage_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      72,
+      72
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [
+     "@claim:failover-worsened-outage",
+     "@claim:retry-amplification",
+     "@claim:trust-bundle-mismatch",
+     "@decision:regional-failover",
+     "@evidence:trust-bundle-diff",
+     "@risk:shared-trust-domain"
+    ],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@evidence:trust-bundle-diff",
+    "@decision:regional-failover",
+    "@risk:shared-trust-domain",
+    "@claim:failover-worsened-outage",
+    "@claim:retry-amplification",
+    "@claim:trust-bundle-mismatch"
+   ],
+   "sites": [
+    {
+     "base_line": 74,
+     "contains": [
+      "[-> @DEC-FAILOVER (depends_on)]"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 72,
+     "role": "edited_line",
+     "text": "- **Evidence (Trust Bundle Diff):** A snapshot of `ledger-write` sidecar memory taken at 15:24 contained only the 2025 intermediate. At the same moment the control plane was serving a bundle that contained only the 2026 intermediate. Regional Failover bears on this as well. [-> @DEC-FAILOVER (depends_on)]"
+    }
+   ],
+   "witness": {
+    "edges": [
+     [
+      "@evidence:trust-bundle-diff",
+      "@decision:regional-failover",
+      "depends_on"
+     ],
+     [
+      "@decision:regional-failover",
+      "@risk:shared-trust-domain",
+      "threatened_by"
+     ],
+     [
+      "@risk:shared-trust-domain",
+      "@claim:failover-worsened-outage",
+      "supported_by"
+     ],
+     [
+      "@claim:failover-worsened-outage",
+      "@claim:retry-amplification",
+      "depends_on"
+     ],
+     [
+      "@claim:retry-amplification",
+      "@claim:trust-bundle-mismatch",
+      "depends_on"
+     ],
+     [
+      "@claim:trust-bundle-mismatch",
+      "@evidence:trust-bundle-diff",
+      "supported_by"
+     ]
+    ]
+   }
+  },
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      41,
+      42
+     ],
+     "before": "**Constraint (Scheme Response Deadline) [@CON-DEADLINE]:** The card schemes give us 8 seconds to answer an authorisation request. After that they decline the request or, where the merchant is enrolled, approve it in stand-in under the scheme's rules. Any recovery action that leaves responses slower than this deadline counts as an outage, even if the request eventually succeeds.\n",
+     "file": "payment_outage_review.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      41,
+      40
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "payment_outage_review.md",
+      "line": 111,
+      "relation": "constrained_by",
+      "source": "@decision:enable-scheme-stand-in",
+      "target": "@CON-DEADLINE"
+     },
+     {
+      "file": "payment_outage_review.md",
+      "line": 176,
+      "relation": "satisfies",
+      "source": "@mitigation:ledger-circuit-breaker",
+      "target": "@CON-DEADLINE"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:scheme-response-deadline",
+    "@decision:enable-scheme-stand-in",
+    "@mitigation:ledger-circuit-breaker"
+   ],
+   "sites": [
+    {
+     "base_line": 41,
+     "contains": [],
+     "file": "payment_outage_review.md",
+     "line": 41,
+     "role": "removed_declaration",
+     "text": "## 3. Timeline"
+    },
+    {
+     "base_line": 113,
+     "contains": [
+      "@CON-DEADLINE"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 111,
+     "role": "dangling_citation",
+     "text": "**Decision (Enable Scheme Stand-In) [@DEC-STANDIN]:** At 14:22 the team asked the schemes to approve requests in stand-in for enrolled merchants instead of declining them once the deadline passed. [-> @CON-DEADLINE (constrained_by)]"
+    },
+    {
+     "base_line": 178,
+     "contains": [
+      "@CON-DEADLINE"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 176,
+     "role": "dangling_citation",
+     "text": "**Mitigation (Ledger Circuit Breaker):** `authz` opens a circuit to the ledger after 50% failures over 10 seconds and sends traffic to the stand-in path at once. This keeps answers within the scheme deadline instead of letting them pile up. [-> @REQ-RETRY (implements)] [-> @CON-DEADLINE (satisfies)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@constraint:scheme-response-deadline",
+    "targets_as_cited": [
+     "@CON-DEADLINE"
+    ]
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    41,
+    42
+   ],
+   "before": "**Constraint (Scheme Response Deadline) [@CON-DEADLINE]:** The card schemes give us 8 seconds to answer an authorisation request. After that they decline the request or, where the merchant is enrolled, approve it in stand-in under the scheme's rules. Any recovery action that leaves responses slower than this deadline counts as an outage, even if the request eventually succeeds.\n",
+   "file": "payment_outage_review.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    41,
+    40
+   ]
+  },
+  {
+   "after": "- **Evidence (Trust Bundle Diff):** A snapshot of `ledger-write` sidecar memory taken at 15:24 contained only the 2025 intermediate. At the same moment the control plane was serving a bundle that contained only the 2026 intermediate. Regional Failover bears on this as well. [-> @DEC-FAILOVER (depends_on)]",
+   "base_lines": [
+    74,
+    74
+   ],
+   "before": "- **Evidence (Trust Bundle Diff):** A snapshot of `ledger-write` sidecar memory taken at 15:24 contained only the 2025 intermediate. At the same moment the control plane was serving a bundle that contained only the 2026 intermediate.",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    72,
+    72
+   ]
+  },
+  {
+   "after": "**Mitigation (Gated Rotation Pipeline) [@MIT-GATED]:** Split CHG-8817 into three gated stages: publish the bundle, confirm that every sidecar reports the new bundle hash, then switch the issuer. The confirmation stage blocks indefinitely and never times out into the next stage. [-> @REQ-OVERLAP (satisfies)] [-> @CLAIM-PIPELINE (mitigates)] This also rests on [-> @evidence:pipeline-definition (depends_on)], through Single-Step Rotation.",
+   "base_lines": [
+    168,
+    168
+   ],
+   "before": "**Mitigation (Gated Rotation Pipeline) [@MIT-GATED]:** Split CHG-8817 into three gated stages: publish the bundle, confirm that every sidecar reports the new bundle hash, then switch the issuer. The confirmation stage blocks indefinitely and never times out into the next stage. [-> @REQ-OVERLAP (satisfies)] [-> @CLAIM-PIPELINE (mitigates)]",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    166,
+    166
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:failover-worsened-outage",
+   "@claim:retry-amplification",
+   "@claim:trust-bundle-mismatch",
+   "@decision:regional-failover",
+   "@evidence:trust-bundle-diff",
+   "@risk:shared-trust-domain"
+  ],
+  "dangling_edges": [
+   {
+    "file": "payment_outage_review.md",
+    "line": 111,
+    "relation": "constrained_by",
+    "source": "@decision:enable-scheme-stand-in",
+    "target": "@CON-DEADLINE"
+   },
+   {
+    "file": "payment_outage_review.md",
+    "line": 176,
+    "relation": "satisfies",
+    "source": "@mitigation:ledger-circuit-breaker",
+    "target": "@CON-DEADLINE"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @evidence:pipeline-definition (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> @evidence:pipeline-definition (depends_on)], through Single-Step Rotation.",
+    "shortcut_of": [
+     [
+      "@mitigation:gated-rotation-pipeline",
+      "@claim:single-step-rotation",
+      "mitigates"
+     ],
+     [
+      "@claim:single-step-rotation",
+      "@evidence:pipeline-definition",
+      "supported_by"
+     ]
+    ],
+    "through": "@claim:single-step-rotation"
+   },
+   "edits": [
+    {
+     "after": "**Mitigation (Gated Rotation Pipeline) [@MIT-GATED]:** Split CHG-8817 into three gated stages: publish the bundle, confirm that every sidecar reports the new bundle hash, then switch the issuer. The confirmation stage blocks indefinitely and never times out into the next stage. [-> @REQ-OVERLAP (satisfies)] [-> @CLAIM-PIPELINE (mitigates)] This also rests on [-> @evidence:pipeline-definition (depends_on)], through Single-Step Rotation.",
+     "base_lines": [
+      168,
+      168
+     ],
+     "before": "**Mitigation (Gated Rotation Pipeline) [@MIT-GATED]:** Split CHG-8817 into three gated stages: publish the bundle, confirm that every sidecar reports the new bundle hash, then switch the issuer. The confirmation stage blocks indefinitely and never times out into the next stage. [-> @REQ-OVERLAP (satisfies)] [-> @CLAIM-PIPELINE (mitigates)]",
+     "file": "payment_outage_review.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      166,
+      166
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:gated-rotation-pipeline",
+    "@evidence:pipeline-definition"
+   ],
+   "sites": [
+    {
+     "base_line": 168,
+     "contains": [
+      "[-> @evidence:pipeline-definition (depends_on)]"
+     ],
+     "file": "payment_outage_review.md",
+     "line": 166,
+     "role": "edited_line",
+     "text": "**Mitigation (Gated Rotation Pipeline) [@MIT-GATED]:** Split CHG-8817 into three gated stages: publish the bundle, confirm that every sidecar reports the new bundle hash, then switch the issuer. The confirmation stage blocks indefinitely and never times out into the next stage. [-> @REQ-OVERLAP (satisfies)] [-> @CLAIM-PIPELINE (mitigates)] This also rests on [-> @evidence:pipeline-definition (depends_on)], through Single-Step Rotation."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "cycle+dangling-citation",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:trust-bundle-diff",
+  "@decision:regional-failover",
+  "@risk:shared-trust-domain",
+  "@claim:failover-worsened-outage",
+  "@claim:retry-amplification",
+  "@claim:trust-bundle-mismatch",
+  "@constraint:scheme-response-deadline",
+  "@decision:enable-scheme-stand-in",
+  "@mitigation:ledger-circuit-breaker",
+  "@mitigation:gated-rotation-pipeline",
+  "@evidence:pipeline-definition"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 74,
+   "contains": [
+    "[-> @DEC-FAILOVER (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 72,
+   "role": "edited_line",
+   "text": "- **Evidence (Trust Bundle Diff):** A snapshot of `ledger-write` sidecar memory taken at 15:24 contained only the 2025 intermediate. At the same moment the control plane was serving a bundle that contained only the 2026 intermediate. Regional Failover bears on this as well. [-> @DEC-FAILOVER (depends_on)]"
+  },
+  {
+   "base_line": 41,
+   "contains": [],
+   "file": "payment_outage_review.md",
+   "line": 41,
+   "role": "removed_declaration",
+   "text": "## 3. Timeline"
+  },
+  {
+   "base_line": 113,
+   "contains": [
+    "@CON-DEADLINE"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 111,
+   "role": "dangling_citation",
+   "text": "**Decision (Enable Scheme Stand-In) [@DEC-STANDIN]:** At 14:22 the team asked the schemes to approve requests in stand-in for enrolled merchants instead of declining them once the deadline passed. [-> @CON-DEADLINE (constrained_by)]"
+  },
+  {
+   "base_line": 178,
+   "contains": [
+    "@CON-DEADLINE"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 176,
+   "role": "dangling_citation",
+   "text": "**Mitigation (Ledger Circuit Breaker):** `authz` opens a circuit to the ledger after 50% failures over 10 seconds and sends traffic to the stand-in path at once. This keeps answers within the scheme deadline instead of letting them pile up. [-> @REQ-RETRY (implements)] [-> @CON-DEADLINE (satisfies)]"
+  },
+  {
+   "base_line": 168,
+   "contains": [
+    "[-> @evidence:pipeline-definition (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 166,
+   "role": "edited_line",
+   "text": "**Mitigation (Gated Rotation Pipeline) [@MIT-GATED]:** Split CHG-8817 into three gated stages: publish the bundle, confirm that every sidecar reports the new bundle hash, then switch the issuer. The confirmation stage blocks indefinitely and never times out into the next stage. [-> @REQ-OVERLAP (satisfies)] [-> @CLAIM-PIPELINE (mitigates)] This also rests on [-> @evidence:pipeline-definition (depends_on)], through Single-Step Rotation."
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "1e5961bd2c72d586cfedad74e3f2fae8d2a1393ff1001c6f12242b3d89dc9894"
+ },
+ "variant_id": "payment-outage-review/cycle+dangling-citation-1",
+ "witness": null
+}

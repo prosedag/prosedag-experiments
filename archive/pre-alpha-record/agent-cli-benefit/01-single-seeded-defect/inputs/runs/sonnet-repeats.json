@@ -1,0 +1,51 @@
+{
+ "backend": "claude_cli",
+ "budget_usd_per_session": 1.0,
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": {
+  "cli": "8330bffe8fb8e2ff6400b584755c4748c42af0e76873bb647d68afe593d1f1d7",
+  "files_only": "cee0f781fbd66634c5eb576e9acd87ff9631ba0d0170fb0be3fa1f01f74d52fd"
+ },
+ "run": "sonnet-repeats",
+ "run_budget_usd": 25.0,
+ "timeout_s": 900.0,
+ "tools": [
+  "files_only",
+  "cli"
+ ],
+ "trials": 2,
+ "variants": [
+  "payment-outage-review/dangling-citation-1",
+  "trial-protocol-rationale/removed-premise-2",
+  "data-residency-memo/cycle-1",
+  "data-residency-memo/dangling-citation-2",
+  "api-migration/disconnected-node-1",
+  "api-migration/disconnected-node-2",
+  "robot-safety-case/broken-cross-file-citation-2",
+  "robot-safety-case/removed-premise-2",
+  "congestion-pricing/broken-cross-file-citation-2",
+  "transfer-launch/clean-1",
+  "transfer-launch/cycle-2",
+  "transfer-launch/dangling-citation-2",
+  "transfer-launch/disconnected-node-1",
+  "farm-data-standard/clean-1",
+  "farm-data-standard/removed-premise-2",
+  "icu-capacity/cycle-1",
+  "icu-capacity/cycle-2",
+  "icu-capacity/dangling-citation-2",
+  "icu-capacity/disconnected-node-1",
+  "icu-capacity/removed-premise-2",
+  "adr/cycle-1",
+  "adr/dangling-citation-2",
+  "adr-agent-transduction/dangling-citation-1",
+  "adr-agent-transduction/removed-premise-1",
+  "argument/dangling-citation-2",
+  "db-migration/cycle-1",
+  "policy-memo/clean-1",
+  "policy-memo/cycle-2",
+  "policy-memo/disconnected-node-1",
+  "policy-memo/disconnected-node-2",
+  "postmortem/disconnected-node-2",
+  "recipe/removed-premise-2"
+ ]
+}

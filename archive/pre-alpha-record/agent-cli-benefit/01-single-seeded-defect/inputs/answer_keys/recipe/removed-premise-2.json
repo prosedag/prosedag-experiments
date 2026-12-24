@@ -1,0 +1,81 @@
+{
+ "base_files": {
+  "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+  "recipe.md": "15da1df1917a572b1cd93caa7da8021d4d40456cbefcd942fb0a333bbe423d71"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    73,
+    73
+   ],
+   "before": "  > [edge: yields] -> @outcome:macaron-shells",
+   "file": "recipe.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    73,
+    72
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    75,
+    77
+   ],
+   "before": "- **Outcome (Macaron Shells):** Smooth domed tops with ruffled feet and chewy interior\n  crumb. [→ @step:bake-shells]\n",
+   "file": "recipe.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    74,
+    73
+   ]
+  }
+ ],
+ "eligible_sites": 3,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "recipe",
+  "seed": 2
+ },
+ "nodes": [
+  "@outcome:macaron-shells",
+  "@step:bake-shells"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 75,
+   "contains": [],
+   "file": "recipe.md",
+   "line": 74,
+   "role": "removed_declaration",
+   "text": "---"
+  },
+  {
+   "base_line": 73,
+   "contains": [],
+   "file": "recipe.md",
+   "line": 73,
+   "role": "lost_citation",
+   "text": ""
+  }
+ ],
+ "variant_files": {
+  "config.json": "38f8c26b301161e756e2eeadd81a578af6d4ca481088ff60ad7f4ae7f0e7945f",
+  "recipe.md": "47294891e8902a84ad866652c1912507a97173ef6e539f139a692f19b9979112"
+ },
+ "variant_id": "recipe/removed-premise-2",
+ "witness": {
+  "removed_node": "@outcome:macaron-shells"
+ }
+}

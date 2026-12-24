@@ -1,0 +1,106 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> launch_decision.md#@DEC-PHASE (implements)]",
+  "relation": "implements",
+  "sentence": "This should be read with Phased Rollout in mind."
+ },
+ "edits": [
+  {
+   "after": "**Decision (Rules Before Model) [@DEC-RULES]:** We launch with deterministic rules in the existing payments rules engine. The machine-learning model trained for card-to-card fraud runs in shadow on Pay-Anyone for 60 days and is promoted only if it beats the rules on the 25% phase data. This should be read with Phased Rollout in mind. [-> launch_decision.md#@DEC-PHASE (implements)]",
+   "base_lines": [
+    53,
+    53
+   ],
+   "before": "**Decision (Rules Before Model) [@DEC-RULES]:** We launch with deterministic rules in the existing payments rules engine. The machine-learning model trained for card-to-card fraud runs in shadow on Pay-Anyone for 60 days and is promoted only if it beats the rules on the 25% phase data.",
+   "file": "fraud_controls.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    53,
+    53
+   ]
+  }
+ ],
+ "eligible_sites": 227,
+ "expected": {
+  "cycle_nodes": [
+   "@claim:fraud-conclusion",
+   "@decision:conditional-go",
+   "@decision:phased-rollout",
+   "@decision:rules-before-model",
+   "@mitigation:recipient-velocity-limits"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:rules-before-model",
+  "@decision:phased-rollout",
+  "@decision:conditional-go",
+  "@claim:fraud-conclusion",
+  "@mitigation:recipient-velocity-limits"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 53,
+   "contains": [
+    "[-> launch_decision.md#@DEC-PHASE (implements)]"
+   ],
+   "file": "fraud_controls.md",
+   "line": 53,
+   "role": "edited_line",
+   "text": "**Decision (Rules Before Model) [@DEC-RULES]:** We launch with deterministic rules in the existing payments rules engine. The machine-learning model trained for card-to-card fraud runs in shadow on Pay-Anyone for 60 days and is promoted only if it beats the rules on the 25% phase data. This should be read with Phased Rollout in mind. [-> launch_decision.md#@DEC-PHASE (implements)]"
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "8f6d2be6bd9a2a7ee3e466e5e1176f385c023e93fe2491fcedc9c8da7f255910",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "variant_id": "transfer-launch/cycle-1",
+ "witness": {
+  "edges": [
+   [
+    "@decision:rules-before-model",
+    "@decision:phased-rollout",
+    "implements"
+   ],
+   [
+    "@decision:phased-rollout",
+    "@decision:conditional-go",
+    "implements"
+   ],
+   [
+    "@decision:conditional-go",
+    "@claim:fraud-conclusion",
+    "depends_on"
+   ],
+   [
+    "@claim:fraud-conclusion",
+    "@mitigation:recipient-velocity-limits",
+    "depends_on"
+   ],
+   [
+    "@mitigation:recipient-velocity-limits",
+    "@decision:rules-before-model",
+    "depends_on"
+   ]
+  ]
+ }
+}

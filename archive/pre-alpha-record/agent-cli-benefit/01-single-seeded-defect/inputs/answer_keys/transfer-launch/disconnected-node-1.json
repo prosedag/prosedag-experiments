@@ -1,0 +1,71 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {
+  "neighbours": [
+   "@decision:dedicated-scam-queue",
+   "@requirement:reimbursement-timeline"
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback.",
+   "base_lines": [
+    45,
+    47
+   ],
+   "before": "> [edge: depends_on] -> regulatory_review.md#@requirement:reimbursement-timeline\n\n**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback. [-> @REQ-SCAMPATH (satisfies)]",
+   "file": "support_readiness.md",
+   "kind": "remove_citation+remove_edge_line",
+   "variant_lines": [
+    45,
+    45
+   ]
+  }
+ ],
+ "eligible_sites": 16,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@requirement:scam-victim-pathway"
+  ]
+ },
+ "key": {
+  "defect": "disconnected-node",
+  "document": "transfer-launch",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:scam-victim-pathway"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 43,
+   "contains": [],
+   "file": "support_readiness.md",
+   "line": 43,
+   "role": "isolated_declaration",
+   "text": "**Requirement [Functional] (Scam Victim Pathway) [@REQ-SCAMPATH]:** A sender reporting a scam must reach Fraud Operations within one hour and receive a reimbursement decision within the regulatory timeline."
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "21439fc6e8c932f90957824f87b5336ea598c7840525c9d2495b640f3a9faecf"
+ },
+ "variant_id": "transfer-launch/disconnected-node-1",
+ "witness": {
+  "node": "@requirement:scam-victim-pathway"
+ }
+}

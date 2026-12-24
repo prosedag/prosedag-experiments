@@ -1,0 +1,116 @@
+{
+ "base_files": {
+  "argument.md": "f50a28885396d81ece5ed030e6c557556287d2599c1bb223650deff97ca218e1",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    63,
+    67
+   ],
+   "before": "**Sub-question [Empirical] (Boundary measurability) [@OQ-S.1]:** Is the operating range in\n§1 Scope (boundary condition) stable across contexts, or does it shift with the\nresource level defined in §2 Scope (resource limit)? If coupled, the two scopes\nare not independent constraints and the §3 Claim requires revision.\n",
+   "file": "argument.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    63,
+    62
+   ]
+  }
+ ],
+ "eligible_sites": 2,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "argument.md",
+    "line": 22,
+    "relation": "challenged-by",
+    "source": "@scope:boundary-condition",
+    "target": "@OQ-S.1"
+   },
+   {
+    "file": "argument.md",
+    "line": 56,
+    "relation": "challenged-by",
+    "source": "@claim:central-thesis",
+    "target": "@OQ-S.1"
+   }
+  ],
+  "dangling_refs": [
+   {
+    "file": "argument.md",
+    "line": 33,
+    "source": "@scope:resource-limit",
+    "target": "@OQ-S.1"
+   }
+  ],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "argument",
+  "seed": 1
+ },
+ "nodes": [
+  "@sub-question:boundary-measurability",
+  "@scope:boundary-condition",
+  "@scope:resource-limit",
+  "@claim:central-thesis"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 63,
+   "contains": [],
+   "file": "argument.md",
+   "line": 63,
+   "role": "removed_declaration",
+   "text": "> *Can the boundary be measured independently of the resource limit?*"
+  },
+  {
+   "base_line": 22,
+   "contains": [
+    "@OQ-S.1"
+   ],
+   "file": "argument.md",
+   "line": 22,
+   "role": "dangling_citation",
+   "text": "  Claims do not extend outside it. [→ @OQ-S.1 (challenged-by)]"
+  },
+  {
+   "base_line": 33,
+   "contains": [
+    "@OQ-S.1"
+   ],
+   "file": "argument.md",
+   "line": 33,
+   "role": "dangling_citation",
+   "text": "  resource availability. Removing this assumption weakens the primary driver. [→ @OQ-S.1]"
+  },
+  {
+   "base_line": 56,
+   "contains": [
+    "@OQ-S.1"
+   ],
+   "file": "argument.md",
+   "line": 56,
+   "role": "dangling_citation",
+   "text": "  open questions are pre-audit conditions for. [→ @OQ-S.1, @OQ-S.2 (challenged-by)]"
+  }
+ ],
+ "variant_files": {
+  "argument.md": "7d3dd0a893771266eae56d18e57ed2681d6a3ab524382d54dc7a7da36a8ccb84",
+  "config.json": "f5718b5761591b5b898268dd1a1e0312aae4f16d69dbdc9f2b8b0a9d4c395b2e"
+ },
+ "variant_id": "argument/dangling-citation-1",
+ "witness": {
+  "removed_id": "@sub-question:boundary-measurability",
+  "targets_as_cited": [
+   "@OQ-S.1"
+  ]
+ }
+}

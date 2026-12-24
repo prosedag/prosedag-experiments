@@ -1,0 +1,292 @@
+{
+ "base_files": {
+  "event_driven_migration_adrs.md": "5c7c4c150c2352d38e68df965c34928e6c89e1c4fa64eda7e621cd9ac9d1d15f"
+ },
+ "config_file": null,
+ "defects": [],
+ "detail": {},
+ "edits": [
+  {
+   "after": "**Decision (Managed Kafka Backbone) [@DEC-BACKBONE]:** We adopt the cloud provider's managed Kafka service as the single event backbone for order-domain events. [-> @EV-BACKBONE-LT (supported_by); @EV-BACKBONE-COST (supported_by)] It also bears on [-> @RISK-COEXIST (mitigates)], through Strangler Fig Migration.",
+   "base_lines": [
+    142,
+    142
+   ],
+   "before": "**Decision (Managed Kafka Backbone) [@DEC-BACKBONE]:** We adopt the cloud provider's managed Kafka service as the single event backbone for order-domain events. [-> @EV-BACKBONE-LT (supported_by); @EV-BACKBONE-COST (supported_by)]",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    142,
+    142
+   ]
+  },
+  {
+   "after": "**Decision (Fulfilment Saga Orchestrator) [@DEC-SAGA]:** A dedicated fulfilment orchestrator service drives each order through the five steps by sending commands and consuming reply events, persisting saga state per order and issuing compensating commands when a step fails. It also bears on [-> @risk:consolidated-shipment-ordering (mitigates)], through Order ID Partitioning.",
+   "base_lines": [
+    296,
+    296
+   ],
+   "before": "**Decision (Fulfilment Saga Orchestrator) [@DEC-SAGA]:** A dedicated fulfilment orchestrator service drives each order through the five steps by sending commands and consuming reply events, persisting saga state per order and issuing compensating commands when a step fails.",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    296,
+    296
+   ]
+  },
+  {
+   "after": "  - **Mitigation (Rely On Inbox):** All state-changing consumers already deduplicate under ADR-006; the 9,800 duplicates in the game day produced no double invoices. [-> @DEC-INBOX (depends_on); @EV-GAMEDAY (supported_by)] This also rests on [-> @EV-BILLING-DUP (supported_by)], through Inbox Deduplication.",
+   "base_lines": [
+    394,
+    394
+   ],
+   "before": "  - **Mitigation (Rely On Inbox):** All state-changing consumers already deduplicate under ADR-006; the 9,800 duplicates in the game day produced no double invoices. [-> @DEC-INBOX (depends_on); @EV-GAMEDAY (supported_by)]",
+   "file": "event_driven_migration_adrs.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    394,
+    394
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @RISK-COEXIST (mitigates)]",
+    "relation": "mitigates",
+    "sentence": "It also bears on [-> @RISK-COEXIST (mitigates)], through Strangler Fig Migration.",
+    "shortcut_of": [
+     [
+      "@decision:managed-kafka-backbone",
+      "@decision:strangler-fig-migration",
+      "depends_on"
+     ],
+     [
+      "@decision:strangler-fig-migration",
+      "@risk:long-coexistence",
+      "threatened_by"
+     ]
+    ],
+    "through": "@decision:strangler-fig-migration"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Managed Kafka Backbone) [@DEC-BACKBONE]:** We adopt the cloud provider's managed Kafka service as the single event backbone for order-domain events. [-> @EV-BACKBONE-LT (supported_by); @EV-BACKBONE-COST (supported_by)] It also bears on [-> @RISK-COEXIST (mitigates)], through Strangler Fig Migration.",
+     "base_lines": [
+      142,
+      142
+     ],
+     "before": "**Decision (Managed Kafka Backbone) [@DEC-BACKBONE]:** We adopt the cloud provider's managed Kafka service as the single event backbone for order-domain events. [-> @EV-BACKBONE-LT (supported_by); @EV-BACKBONE-COST (supported_by)]",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      142,
+      142
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:managed-kafka-backbone",
+    "@risk:long-coexistence"
+   ],
+   "sites": [
+    {
+     "base_line": 142,
+     "contains": [
+      "[-> @RISK-COEXIST (mitigates)]"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 142,
+     "role": "edited_line",
+     "text": "**Decision (Managed Kafka Backbone) [@DEC-BACKBONE]:** We adopt the cloud provider's managed Kafka service as the single event backbone for order-domain events. [-> @EV-BACKBONE-LT (supported_by); @EV-BACKBONE-COST (supported_by)] It also bears on [-> @RISK-COEXIST (mitigates)], through Strangler Fig Migration."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @risk:consolidated-shipment-ordering (mitigates)]",
+    "relation": "mitigates",
+    "sentence": "It also bears on [-> @risk:consolidated-shipment-ordering (mitigates)], through Order ID Partitioning.",
+    "shortcut_of": [
+     [
+      "@decision:fulfilment-saga-orchestrator",
+      "@decision:order-id-partitioning",
+      "depends_on"
+     ],
+     [
+      "@decision:order-id-partitioning",
+      "@risk:consolidated-shipment-ordering",
+      "threatened_by"
+     ]
+    ],
+    "through": "@decision:order-id-partitioning"
+   },
+   "edits": [
+    {
+     "after": "**Decision (Fulfilment Saga Orchestrator) [@DEC-SAGA]:** A dedicated fulfilment orchestrator service drives each order through the five steps by sending commands and consuming reply events, persisting saga state per order and issuing compensating commands when a step fails. It also bears on [-> @risk:consolidated-shipment-ordering (mitigates)], through Order ID Partitioning.",
+     "base_lines": [
+      296,
+      296
+     ],
+     "before": "**Decision (Fulfilment Saga Orchestrator) [@DEC-SAGA]:** A dedicated fulfilment orchestrator service drives each order through the five steps by sending commands and consuming reply events, persisting saga state per order and issuing compensating commands when a step fails.",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      296,
+      296
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:fulfilment-saga-orchestrator",
+    "@risk:consolidated-shipment-ordering"
+   ],
+   "sites": [
+    {
+     "base_line": 296,
+     "contains": [
+      "[-> @risk:consolidated-shipment-ordering (mitigates)]"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 296,
+     "role": "edited_line",
+     "text": "**Decision (Fulfilment Saga Orchestrator) [@DEC-SAGA]:** A dedicated fulfilment orchestrator service drives each order through the five steps by sending commands and consuming reply events, persisting saga state per order and issuing compensating commands when a step fails. It also bears on [-> @risk:consolidated-shipment-ordering (mitigates)], through Order ID Partitioning."
+    }
+   ],
+   "witness": null
+  },
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> @EV-BILLING-DUP (supported_by)]",
+    "relation": "supported_by",
+    "sentence": "This also rests on [-> @EV-BILLING-DUP (supported_by)], through Inbox Deduplication.",
+    "shortcut_of": [
+     [
+      "@mitigation:rely-on-inbox",
+      "@decision:inbox-deduplication",
+      "depends_on"
+     ],
+     [
+      "@decision:inbox-deduplication",
+      "@evidence:billing-duplicate-charges",
+      "supported_by"
+     ]
+    ],
+    "through": "@decision:inbox-deduplication"
+   },
+   "edits": [
+    {
+     "after": "  - **Mitigation (Rely On Inbox):** All state-changing consumers already deduplicate under ADR-006; the 9,800 duplicates in the game day produced no double invoices. [-> @DEC-INBOX (depends_on); @EV-GAMEDAY (supported_by)] This also rests on [-> @EV-BILLING-DUP (supported_by)], through Inbox Deduplication.",
+     "base_lines": [
+      394,
+      394
+     ],
+     "before": "  - **Mitigation (Rely On Inbox):** All state-changing consumers already deduplicate under ADR-006; the 9,800 duplicates in the game day produced no double invoices. [-> @DEC-INBOX (depends_on); @EV-GAMEDAY (supported_by)]",
+     "file": "event_driven_migration_adrs.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      394,
+      394
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@mitigation:rely-on-inbox",
+    "@evidence:billing-duplicate-charges"
+   ],
+   "sites": [
+    {
+     "base_line": 394,
+     "contains": [
+      "[-> @EV-BILLING-DUP (supported_by)]"
+     ],
+     "file": "event_driven_migration_adrs.md",
+     "line": 394,
+     "role": "edited_line",
+     "text": "  - **Mitigation (Rely On Inbox):** All state-changing consumers already deduplicate under ADR-006; the 9,800 duplicates in the game day produced no double invoices. [-> @DEC-INBOX (depends_on); @EV-GAMEDAY (supported_by)] This also rests on [-> @EV-BILLING-DUP (supported_by)], through Inbox Deduplication."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "harmless-edit",
+  "document": "event-driven-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:managed-kafka-backbone",
+  "@risk:long-coexistence",
+  "@decision:fulfilment-saga-orchestrator",
+  "@risk:consolidated-shipment-ordering",
+  "@mitigation:rely-on-inbox",
+  "@evidence:billing-duplicate-charges"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 142,
+   "contains": [
+    "[-> @RISK-COEXIST (mitigates)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 142,
+   "role": "edited_line",
+   "text": "**Decision (Managed Kafka Backbone) [@DEC-BACKBONE]:** We adopt the cloud provider's managed Kafka service as the single event backbone for order-domain events. [-> @EV-BACKBONE-LT (supported_by); @EV-BACKBONE-COST (supported_by)] It also bears on [-> @RISK-COEXIST (mitigates)], through Strangler Fig Migration."
+  },
+  {
+   "base_line": 296,
+   "contains": [
+    "[-> @risk:consolidated-shipment-ordering (mitigates)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 296,
+   "role": "edited_line",
+   "text": "**Decision (Fulfilment Saga Orchestrator) [@DEC-SAGA]:** A dedicated fulfilment orchestrator service drives each order through the five steps by sending commands and consuming reply events, persisting saga state per order and issuing compensating commands when a step fails. It also bears on [-> @risk:consolidated-shipment-ordering (mitigates)], through Order ID Partitioning."
+  },
+  {
+   "base_line": 394,
+   "contains": [
+    "[-> @EV-BILLING-DUP (supported_by)]"
+   ],
+   "file": "event_driven_migration_adrs.md",
+   "line": 394,
+   "role": "edited_line",
+   "text": "  - **Mitigation (Rely On Inbox):** All state-changing consumers already deduplicate under ADR-006; the 9,800 duplicates in the game day produced no double invoices. [-> @DEC-INBOX (depends_on); @EV-GAMEDAY (supported_by)] This also rests on [-> @EV-BILLING-DUP (supported_by)], through Inbox Deduplication."
+  }
+ ],
+ "variant_files": {
+  "event_driven_migration_adrs.md": "4cf367071aacfbadbd89277886a2b9e604c558de002e825909a49d80de36d42b"
+ },
+ "variant_id": "event-driven-migration/harmless-edit-1",
+ "witness": null
+}

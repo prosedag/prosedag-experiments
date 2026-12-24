@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "study_id": "agent-cli-benefit/02",
+  "determinism": {
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "question": "Asked only 'I just made this edit. Did it break anything?', does Sonnet with the proseDAG CLI find the seeded consequence of the edit more often than Sonnet with only the files?",
+  "arms": [
+    "sonnet_files_only",
+    "sonnet_cli"
+  ],
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "run_environment": {
+    "effort": "Not recorded. The harness set no effort level, so either the default of Claude Code or a setting of the cloud container applied.",
+    "claude_code": "2.1.330 in the pilot logs of 2026-11-23. Not recorded for these runs.",
+    "prosedag": {
+      "version": "pre-alpha",
+      "note": "A build that is not public, made before the public v0.1.0 release of 2026-12-23. Its package file already said 0.1.0, but the release contains later changes. The product code is identical in every run of the CLI studies."
+    }
+  },
+  "analysis_status": "exploratory",
+  "lineage": {
+    "parent_studies": [
+      "agent-cli-benefit/01"
+    ],
+    "triggered_by": [
+      {
+        "study": "agent-cli-benefit/01",
+        "reason": "Study 01 told the agent which defects to look for; this one asks the way a user would."
+      }
+    ],
+    "consumed_artifacts": []
+  },
+  "deviations": [
+    "Converted after the results existed: the runs, their scorer and their results date from 2026-11-27. Any freeze of this folder is later than the results.",
+    {
+      "file": "defect_scorer.py",
+      "reason": "Shorter rewrite of the original scorer, made after the results existed. It uses plain names and drops unused options. Every session scores the same as before. The original scorer is not public, so this check cannot be repeated from this copy."
+    },
+    "Runs, tools, defect types and test documents were renamed for this study. The list of old names is not included. The text of prompts, guides and agent reports is unchanged.",
+    "The raw session logs are lost. Costs, tool counts and the audit result of each session are kept as recorded and cannot be checked again.",
+    "No pass or fail rule was set before the run, only predictions. The verdict is therefore INCONCLUSIVE by design, and no gates are declared."
+  ]
+}

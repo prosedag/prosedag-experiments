@@ -1,0 +1,97 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "- **Requirement (Elective Criterion):** Cancellations of urgent and cancer elective cases for want of a critical care bed below 2% in every month outside Level 3 surge.",
+   "base_lines": [
+    19,
+    19
+   ],
+   "before": "- **Requirement (Elective Criterion):** Cancellations of urgent and cancer elective cases for want of a critical care bed below 2% in every month outside Level 3 surge. [-> programme_brief.md#@GOAL-ELECTIVE (depends_on)]",
+   "file": "evaluation.md",
+   "kind": "remove_citation",
+   "variant_lines": [
+    19,
+    19
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    66,
+    69
+   ],
+   "before": "**Goal (Elective Surgery Protection) [@GOAL-ELECTIVE]:** Keep cancellations of urgent and cancer elective surgery for want of a critical care bed below 2% of planned cases in every month outside Level 3 surge.\n\n> [edge: realized_by] -> surge_protocol.md#@DEC-ELECTIVE-RING\n",
+   "file": "programme_brief.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    66,
+    65
+   ]
+  }
+ ],
+ "eligible_sites": 40,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@goal:elective-surgery-protection",
+  "@requirement:elective-criterion"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 66,
+   "contains": [],
+   "file": "programme_brief.md",
+   "line": 66,
+   "role": "removed_declaration",
+   "text": "**Requirement (Goal Ownership):** Each goal has a named executive owner (capacity: Chief Operating Officer; surge: Group Medical Director; transfers: Clinical Director for Critical Care; staffing: Chief Nurse; electives: Director of Surgery) who reports progress against it to the Programme Board every month. [-> governance.md#@REQ-REPORTING (depends_on)]"
+  },
+  {
+   "base_line": 19,
+   "contains": [],
+   "file": "evaluation.md",
+   "line": 19,
+   "role": "lost_citation",
+   "text": "- **Requirement (Elective Criterion):** Cancellations of urgent and cancer elective cases for want of a critical care bed below 2% in every month outside Level 3 surge."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "bd0151411ead00c99f3991b4d32c332c1ce610c3030f265a9a53978bc95fa325",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "2eb4a2a6e66b3ed66e624947fec4545da3b7d6e0e8cc5e928093b6fa99bd7b4f",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "variant_id": "icu-capacity/removed-premise-1",
+ "witness": {
+  "removed_node": "@goal:elective-surgery-protection"
+ }
+}

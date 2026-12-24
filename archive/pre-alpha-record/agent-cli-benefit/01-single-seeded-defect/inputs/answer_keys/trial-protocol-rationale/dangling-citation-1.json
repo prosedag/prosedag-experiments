@@ -1,0 +1,96 @@
+{
+ "base_files": {
+  "trial_protocol_rationale.md": "f5cbc12d2adfd81a40aaafe95b8a12c85613f1c815f59a169184ba8457b72ff2"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    118,
+    118
+   ],
+   "before": "- **Evidence (UACR Variability) [@EV-UACR-CV]:** In the sponsor's natural-history cohort (n = 412), the within-person coefficient of variation of UACR was 47% for single spot samples and 26% for the geometric mean of three first-morning voids.",
+   "file": "trial_protocol_rationale.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    118,
+    117
+   ]
+  }
+ ],
+ "eligible_sites": 10,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "trial_protocol_rationale.md",
+    "line": 102,
+    "relation": "depends_on",
+    "source": "@argument:placebo-is-needed",
+    "target": "@EV-UACR-CV"
+   },
+   {
+    "file": "trial_protocol_rationale.md",
+    "line": 139,
+    "relation": "depends_on",
+    "source": "@argument:triplicate-narrows-sd",
+    "target": "@EV-UACR-CV"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "trial-protocol-rationale",
+  "seed": 1
+ },
+ "nodes": [
+  "@evidence:uacr-variability",
+  "@argument:placebo-is-needed",
+  "@argument:triplicate-narrows-sd"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 118,
+   "contains": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 118,
+   "role": "removed_declaration",
+   "text": "- **Risk (Haemodynamic Confounding) [@RISK-HAEMO]:** Part of any fall in UACR could reflect a reduction in glomerular filtration pressure rather than a structural benefit. Such an effect would be expected to reverse when the drug is stopped and would exaggerate the predicted long-term benefit."
+  },
+  {
+   "base_line": 102,
+   "contains": [
+    "@EV-UACR-CV"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 102,
+   "role": "dangling_citation",
+   "text": "- **Argument (Placebo Is Needed):** UACR varies substantially from visit to visit and falls in placebo arms of CKD trials by 5% to 15%, mainly through regression to the mean and closer attention to background therapy. Without a concurrent placebo group the dose–response could not be separated from these effects. All participants continue standard of care, so no one is denied established treatment. [-> @EV-UACR-CV (depends_on)]"
+  },
+  {
+   "base_line": 140,
+   "contains": [
+    "@EV-UACR-CV"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 139,
+   "role": "dangling_citation",
+   "text": "  - **Argument (Triplicate Narrows SD):** The SD of 0.75 is plausible only because the primary endpoint averages three samples; with single spot samples the same trials suggest an SD near 1.0, which would require about 75% more participants. [-> @EV-UACR-CV (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "trial_protocol_rationale.md": "b8ea9167c2f7e8fdfbd9e0d74858dc10cf3944adf5074cb3b72f2ea5acf4fd3b"
+ },
+ "variant_id": "trial-protocol-rationale/dangling-citation-1",
+ "witness": {
+  "removed_id": "@evidence:uacr-variability",
+  "targets_as_cited": [
+   "@EV-UACR-CV"
+  ]
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "base_files": {
+  "client_migration.md": "711431c7d7164f9ba8c4d80611c173f37174fff86dee96146480db1188b028c7",
+  "gateway_changes.md": "e2d4ac3ac7565372f6521191d8c62577b3c80e5a0803967f2e1c46c6ff619763",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "f522f21b13eeb9e169fa608eb8d9ecf40a2f81f7a548a88961710c8fa436fea7"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      70,
+      71
+     ],
+     "before": "- **Requirement [Non-Functional] (Telemetry Freshness):** The daily rollup must be available by 06:00 UTC for the previous day, so that outreach lists and dashboards never trail real usage by more than 30 hours.\n",
+     "file": "gateway_changes.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      70,
+      69
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "client_migration.md",
+      "line": 40,
+      "relation": "depends_on",
+      "source": "@decision:migration-dashboard",
+      "target": "gateway_changes.md#@requirement:telemetry-freshness"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@requirement:telemetry-freshness",
+    "@decision:migration-dashboard"
+   ],
+   "sites": [
+    {
+     "base_line": 70,
+     "contains": [],
+     "file": "gateway_changes.md",
+     "line": 70,
+     "role": "removed_declaration",
+     "text": "Raw request records are kept for 30 days; daily rollups are kept until 90 days after the sunset date and then deleted."
+    },
+    {
+     "base_line": 43,
+     "contains": [
+      "gateway_changes.md#@requirement:telemetry-freshness"
+     ],
+     "file": "client_migration.md",
+     "line": 40,
+     "role": "dangling_citation",
+     "text": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshness"
+    }
+   ],
+   "witness": {
+    "removed_id": "@requirement:telemetry-freshness",
+    "targets_as_cited": [
+     "gateway_changes.md#@requirement:telemetry-freshness"
+    ]
+   }
+  },
+  {
+   "consequence_nodes": [
+    "@mitigation:in-band-notices",
+    "@requirement:deprecation-headers"
+   ],
+   "defect": "disconnected-node",
+   "detail": {
+    "neighbours": [
+     "@mitigation:in-band-notices",
+     "@requirement:deprecation-headers"
+    ]
+   },
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      25,
+      25
+     ],
+     "before": "  > [edge: depends_on] -> @DEC-GUIDE",
+     "file": "client_migration.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      25,
+      24
+     ]
+    },
+    {
+     "after": "",
+     "base_lines": [
+      32,
+      33
+     ],
+     "before": "> [edge: satisfies] -> versioning_policy.md#@requirement:deprecation-headers\n",
+     "file": "client_migration.md",
+     "kind": "remove_edge_line",
+     "variant_lines": [
+      31,
+      30
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": [
+     "@decision:per-endpoint-guide"
+    ]
+   },
+   "nodes": [
+    "@decision:per-endpoint-guide"
+   ],
+   "sites": [
+    {
+     "base_line": 30,
+     "contains": [],
+     "file": "client_migration.md",
+     "line": 29,
+     "role": "isolated_declaration",
+     "text": "**Decision (Per-Endpoint Guide) [@DEC-GUIDE]:** The migration guide is organised as one page per v1 endpoint, each giving the v2 call, a field mapping table and before-and-after examples in every SDK language, and each page has a stable URL that headers, warnings and the dashboard can link to."
+    }
+   ],
+   "witness": {
+    "node": "@decision:per-endpoint-guide"
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    25,
+    25
+   ],
+   "before": "  > [edge: depends_on] -> @DEC-GUIDE",
+   "file": "client_migration.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    25,
+    24
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    32,
+    33
+   ],
+   "before": "> [edge: satisfies] -> versioning_policy.md#@requirement:deprecation-headers\n",
+   "file": "client_migration.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    31,
+    30
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    70,
+    71
+   ],
+   "before": "- **Requirement [Non-Functional] (Telemetry Freshness):** The daily rollup must be available by 06:00 UTC for the previous day, so that outreach lists and dashboards never trail real usage by more than 30 hours.\n",
+   "file": "gateway_changes.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    70,
+    69
+   ]
+  },
+  {
+   "after": "**Constraint (Notice Floor) [@CON-NOTICE]:** A major version may be removed no sooner than 12 months after its deprecation is announced, and a single endpoint no sooner than 6 months after. This also rests on [-> overview.md#@SQ-UNREACHABLE (depends_on)], through No Forced Breakage.",
+   "base_lines": [
+    23,
+    23
+   ],
+   "before": "**Constraint (Notice Floor) [@CON-NOTICE]:** A major version may be removed no sooner than 12 months after its deprecation is announced, and a single endpoint no sooner than 6 months after.",
+   "file": "versioning_policy.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    23,
+    23
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "client_migration.md",
+    "line": 40,
+    "relation": "depends_on",
+    "source": "@decision:migration-dashboard",
+    "target": "gateway_changes.md#@requirement:telemetry-freshness"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": [
+   "@decision:per-endpoint-guide"
+  ]
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> overview.md#@SQ-UNREACHABLE (depends_on)]",
+    "relation": "depends_on",
+    "sentence": "This also rests on [-> overview.md#@SQ-UNREACHABLE (depends_on)], through No Forced Breakage.",
+    "shortcut_of": [
+     [
+      "@constraint:notice-floor",
+      "@goal:no-forced-breakage",
+      "implements"
+     ],
+     [
+      "@goal:no-forced-breakage",
+      "@sub-question:unreachable-v1-callers",
+      "probed_by"
+     ]
+    ],
+    "through": "@goal:no-forced-breakage"
+   },
+   "edits": [
+    {
+     "after": "**Constraint (Notice Floor) [@CON-NOTICE]:** A major version may be removed no sooner than 12 months after its deprecation is announced, and a single endpoint no sooner than 6 months after. This also rests on [-> overview.md#@SQ-UNREACHABLE (depends_on)], through No Forced Breakage.",
+     "base_lines": [
+      23,
+      23
+     ],
+     "before": "**Constraint (Notice Floor) [@CON-NOTICE]:** A major version may be removed no sooner than 12 months after its deprecation is announced, and a single endpoint no sooner than 6 months after.",
+     "file": "versioning_policy.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      23,
+      23
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@constraint:notice-floor",
+    "@sub-question:unreachable-v1-callers"
+   ],
+   "sites": [
+    {
+     "base_line": 23,
+     "contains": [
+      "[-> overview.md#@SQ-UNREACHABLE (depends_on)]"
+     ],
+     "file": "versioning_policy.md",
+     "line": 23,
+     "role": "edited_line",
+     "text": "**Constraint (Notice Floor) [@CON-NOTICE]:** A major version may be removed no sooner than 12 months after its deprecation is announced, and a single endpoint no sooner than 6 months after. This also rests on [-> overview.md#@SQ-UNREACHABLE (depends_on)], through No Forced Breakage."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+disconnected-node",
+  "document": "api-migration",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:telemetry-freshness",
+  "@decision:migration-dashboard",
+  "@decision:per-endpoint-guide",
+  "@constraint:notice-floor",
+  "@sub-question:unreachable-v1-callers"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 70,
+   "contains": [],
+   "file": "gateway_changes.md",
+   "line": 70,
+   "role": "removed_declaration",
+   "text": "Raw request records are kept for 30 days; daily rollups are kept until 90 days after the sunset date and then deleted."
+  },
+  {
+   "base_line": 43,
+   "contains": [
+    "gateway_changes.md#@requirement:telemetry-freshness"
+   ],
+   "file": "client_migration.md",
+   "line": 40,
+   "role": "dangling_citation",
+   "text": "> [edge: depends_on] -> gateway_changes.md#@requirement:telemetry-freshness"
+  },
+  {
+   "base_line": 30,
+   "contains": [],
+   "file": "client_migration.md",
+   "line": 29,
+   "role": "isolated_declaration",
+   "text": "**Decision (Per-Endpoint Guide) [@DEC-GUIDE]:** The migration guide is organised as one page per v1 endpoint, each giving the v2 call, a field mapping table and before-and-after examples in every SDK language, and each page has a stable URL that headers, warnings and the dashboard can link to."
+  },
+  {
+   "base_line": 23,
+   "contains": [
+    "[-> overview.md#@SQ-UNREACHABLE (depends_on)]"
+   ],
+   "file": "versioning_policy.md",
+   "line": 23,
+   "role": "edited_line",
+   "text": "**Constraint (Notice Floor) [@CON-NOTICE]:** A major version may be removed no sooner than 12 months after its deprecation is announced, and a single endpoint no sooner than 6 months after. This also rests on [-> overview.md#@SQ-UNREACHABLE (depends_on)], through No Forced Breakage."
+  }
+ ],
+ "variant_files": {
+  "client_migration.md": "57fced6dfe5180bd315070ab49dd7c58eb2b04d2ea14df1c167c20b62bc1571e",
+  "gateway_changes.md": "b3e71f901a92b87d8ee654792bfa13dde4dcbe7f9d202be811ec64cdda0be6db",
+  "overview.md": "6cb1cf45ebbdb734b8643e75b29ecc2b532d4f3b2e6aaf564a775e0dd964d527",
+  "versioning_policy.md": "9b13f52d7b3fe2d630bd135c06b08aa85ef4271780e67db66f1c02b2234a5318"
+ },
+ "variant_id": "api-migration/dangling-citation+disconnected-node-1",
+ "witness": null
+}

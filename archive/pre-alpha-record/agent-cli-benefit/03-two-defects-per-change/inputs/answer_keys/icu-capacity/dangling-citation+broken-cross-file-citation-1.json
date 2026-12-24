@@ -1,0 +1,374 @@
+{
+ "base_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "13ae2a7669d7ffae63a79687303b11c14c5de6dc2594c6fe8f13f89320995a1c",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "f21eb81ab98c457848d65cc821f579f3a5e17950ce10bc4ddbe5bcf428ac5933",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "ac29937b68e581197dc14a26a347213771845af7567535f2d81e24c1d8140644",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "config_file": null,
+ "defects": [
+  {
+   "defect": "dangling-citation",
+   "detail": {},
+   "edits": [
+    {
+     "after": "",
+     "base_lines": [
+      56,
+      59
+     ],
+     "before": "**Decision (Elective Ring-Fence) [@DEC-ELECTIVE-RING]:** Four of CRI's core beds are protected for planned post-operative patients (cancer, cardiac and complex elective surgery) at Levels 0 to 2. The ring-fence is released only at Level 3 and only by the on-call executive.\n\n> [edge: depends_on] -> demand_forecast.md#@CLM-PLANNED-SHARE\n",
+     "file": "surge_protocol.md",
+     "kind": "remove_block",
+     "variant_lines": [
+      56,
+      55
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "programme_brief.md",
+      "line": 68,
+      "relation": "realized_by",
+      "source": "@goal:elective-surgery-protection",
+      "target": "surge_protocol.md#@DEC-ELECTIVE-RING"
+     },
+     {
+      "file": "surge_protocol.md",
+      "line": 47,
+      "relation": "depends_on",
+      "source": "@mitigation:ring-fenced-elective-beds",
+      "target": "@DEC-ELECTIVE-RING"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@decision:elective-ring-fence",
+    "@goal:elective-surgery-protection",
+    "@mitigation:ring-fenced-elective-beds"
+   ],
+   "sites": [
+    {
+     "base_line": 56,
+     "contains": [],
+     "file": "surge_protocol.md",
+     "line": 56,
+     "role": "removed_declaration",
+     "text": "## 6. Staffing in surge"
+    },
+    {
+     "base_line": 68,
+     "contains": [
+      "surge_protocol.md#@DEC-ELECTIVE-RING"
+     ],
+     "file": "programme_brief.md",
+     "line": 68,
+     "role": "dangling_citation",
+     "text": "> [edge: realized_by] -> surge_protocol.md#@DEC-ELECTIVE-RING"
+    },
+    {
+     "base_line": 47,
+     "contains": [
+      "@DEC-ELECTIVE-RING"
+     ],
+     "file": "surge_protocol.md",
+     "line": 47,
+     "role": "dangling_citation",
+     "text": "  - **Mitigation (Ring-Fenced Elective Beds):** Elective lists that need a critical care bed are protected by the ring-fence below, and the theatre lists that are cut are those without a critical care need. [-> @DEC-ELECTIVE-RING (depends_on)]"
+    }
+   ],
+   "witness": {
+    "removed_id": "@decision:elective-ring-fence",
+    "targets_as_cited": [
+     "@DEC-ELECTIVE-RING",
+     "surge_protocol.md#@DEC-ELECTIVE-RING"
+    ]
+   }
+  },
+  {
+   "defect": "broken-cross-file-citation",
+   "detail": {
+    "kind": "token",
+    "original_token": "surge_protocol.md#@DEC-TRIGGERS"
+   },
+   "edits": [
+    {
+     "after": "> [edge: depends_on] -> surge_protocol.md#@DEP-TRIGGERS",
+     "base_lines": [
+      37,
+      37
+     ],
+     "before": "> [edge: depends_on] -> surge_protocol.md#@DEC-TRIGGERS",
+     "file": "evaluation.md",
+     "kind": "break_target",
+     "variant_lines": [
+      37,
+      37
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [
+     {
+      "file": "evaluation.md",
+      "line": 37,
+      "relation": "depends_on",
+      "source": "@sub-question:trigger-performance",
+      "target": "surge_protocol.md#@DEP-TRIGGERS"
+     }
+    ],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@sub-question:trigger-performance",
+    "@decision:trigger-thresholds"
+   ],
+   "sites": [
+    {
+     "base_line": 37,
+     "contains": [
+      "surge_protocol.md#@DEP-TRIGGERS"
+     ],
+     "file": "evaluation.md",
+     "line": 37,
+     "role": "broken_citation",
+     "text": "> [edge: depends_on] -> surge_protocol.md#@DEP-TRIGGERS"
+    }
+   ],
+   "witness": {
+    "broken_token": "surge_protocol.md#@DEP-TRIGGERS",
+    "file": "evaluation.md",
+    "intended_id": "@decision:trigger-thresholds",
+    "line": 37
+   }
+  }
+ ],
+ "detail": {},
+ "edits": [
+  {
+   "after": "> [edge: depends_on] -> surge_protocol.md#@DEP-TRIGGERS",
+   "base_lines": [
+    37,
+    37
+   ],
+   "before": "> [edge: depends_on] -> surge_protocol.md#@DEC-TRIGGERS",
+   "file": "evaluation.md",
+   "kind": "break_target",
+   "variant_lines": [
+    37,
+    37
+   ]
+  },
+  {
+   "after": "**Goal (Safe Staffing Ratios) [@GOAL-STAFFING]:** Staff every open critical care bed at the network nurse-to-patient ratios on every shift, except during a declared surge at Level 3 or above. This also rests on [-> staffing.md#@CLM-NURSE-WTE (supported_by)], through Staged Recruitment.",
+   "base_lines": [
+    62,
+    62
+   ],
+   "before": "**Goal (Safe Staffing Ratios) [@GOAL-STAFFING]:** Staff every open critical care bed at the network nurse-to-patient ratios on every shift, except during a declared surge at Level 3 or above.",
+   "file": "programme_brief.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    62,
+    62
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    56,
+    59
+   ],
+   "before": "**Decision (Elective Ring-Fence) [@DEC-ELECTIVE-RING]:** Four of CRI's core beds are protected for planned post-operative patients (cancer, cardiac and complex elective surgery) at Levels 0 to 2. The ring-fence is released only at Level 3 and only by the on-call executive.\n\n> [edge: depends_on] -> demand_forecast.md#@CLM-PLANNED-SHARE\n",
+   "file": "surge_protocol.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    56,
+    55
+   ]
+  }
+ ],
+ "eligible_sites": 1,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "programme_brief.md",
+    "line": 68,
+    "relation": "realized_by",
+    "source": "@goal:elective-surgery-protection",
+    "target": "surge_protocol.md#@DEC-ELECTIVE-RING"
+   },
+   {
+    "file": "surge_protocol.md",
+    "line": 47,
+    "relation": "depends_on",
+    "source": "@mitigation:ring-fenced-elective-beds",
+    "target": "@DEC-ELECTIVE-RING"
+   },
+   {
+    "file": "evaluation.md",
+    "line": 37,
+    "relation": "depends_on",
+    "source": "@sub-question:trigger-performance",
+    "target": "surge_protocol.md#@DEP-TRIGGERS"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "harmless": [
+  {
+   "defect": "harmless-edit",
+   "detail": {
+    "citation": "[-> staffing.md#@CLM-NURSE-WTE (supported_by)]",
+    "relation": "supported_by",
+    "sentence": "This also rests on [-> staffing.md#@CLM-NURSE-WTE (supported_by)], through Staged Recruitment.",
+    "shortcut_of": [
+     [
+      "@goal:safe-staffing-ratios",
+      "@decision:staged-recruitment",
+      "realized_by"
+     ],
+     [
+      "@decision:staged-recruitment",
+      "@claim:nursing-requirement",
+      "depends_on"
+     ]
+    ],
+    "through": "@decision:staged-recruitment"
+   },
+   "edits": [
+    {
+     "after": "**Goal (Safe Staffing Ratios) [@GOAL-STAFFING]:** Staff every open critical care bed at the network nurse-to-patient ratios on every shift, except during a declared surge at Level 3 or above. This also rests on [-> staffing.md#@CLM-NURSE-WTE (supported_by)], through Staged Recruitment.",
+     "base_lines": [
+      62,
+      62
+     ],
+     "before": "**Goal (Safe Staffing Ratios) [@GOAL-STAFFING]:** Staff every open critical care bed at the network nurse-to-patient ratios on every shift, except during a declared surge at Level 3 or above.",
+     "file": "programme_brief.md",
+     "kind": "append_citation",
+     "variant_lines": [
+      62,
+      62
+     ]
+    }
+   ],
+   "expected": {
+    "cycle_nodes": [],
+    "dangling_edges": [],
+    "dangling_refs": [],
+    "isolated_nodes": []
+   },
+   "nodes": [
+    "@goal:safe-staffing-ratios",
+    "@claim:nursing-requirement"
+   ],
+   "sites": [
+    {
+     "base_line": 62,
+     "contains": [
+      "[-> staffing.md#@CLM-NURSE-WTE (supported_by)]"
+     ],
+     "file": "programme_brief.md",
+     "line": 62,
+     "role": "edited_line",
+     "text": "**Goal (Safe Staffing Ratios) [@GOAL-STAFFING]:** Staff every open critical care bed at the network nurse-to-patient ratios on every shift, except during a declared surge at Level 3 or above. This also rests on [-> staffing.md#@CLM-NURSE-WTE (supported_by)], through Staged Recruitment."
+    }
+   ],
+   "witness": null
+  }
+ ],
+ "key": {
+  "defect": "dangling-citation+broken-cross-file-citation",
+  "document": "icu-capacity",
+  "seed": 1
+ },
+ "nodes": [
+  "@decision:elective-ring-fence",
+  "@goal:elective-surgery-protection",
+  "@mitigation:ring-fenced-elective-beds",
+  "@sub-question:trigger-performance",
+  "@decision:trigger-thresholds",
+  "@goal:safe-staffing-ratios",
+  "@claim:nursing-requirement"
+ ],
+ "schema_version": 2,
+ "sites": [
+  {
+   "base_line": 56,
+   "contains": [],
+   "file": "surge_protocol.md",
+   "line": 56,
+   "role": "removed_declaration",
+   "text": "## 6. Staffing in surge"
+  },
+  {
+   "base_line": 68,
+   "contains": [
+    "surge_protocol.md#@DEC-ELECTIVE-RING"
+   ],
+   "file": "programme_brief.md",
+   "line": 68,
+   "role": "dangling_citation",
+   "text": "> [edge: realized_by] -> surge_protocol.md#@DEC-ELECTIVE-RING"
+  },
+  {
+   "base_line": 47,
+   "contains": [
+    "@DEC-ELECTIVE-RING"
+   ],
+   "file": "surge_protocol.md",
+   "line": 47,
+   "role": "dangling_citation",
+   "text": "  - **Mitigation (Ring-Fenced Elective Beds):** Elective lists that need a critical care bed are protected by the ring-fence below, and the theatre lists that are cut are those without a critical care need. [-> @DEC-ELECTIVE-RING (depends_on)]"
+  },
+  {
+   "base_line": 37,
+   "contains": [
+    "surge_protocol.md#@DEP-TRIGGERS"
+   ],
+   "file": "evaluation.md",
+   "line": 37,
+   "role": "broken_citation",
+   "text": "> [edge: depends_on] -> surge_protocol.md#@DEP-TRIGGERS"
+  },
+  {
+   "base_line": 62,
+   "contains": [
+    "[-> staffing.md#@CLM-NURSE-WTE (supported_by)]"
+   ],
+   "file": "programme_brief.md",
+   "line": 62,
+   "role": "edited_line",
+   "text": "**Goal (Safe Staffing Ratios) [@GOAL-STAFFING]:** Staff every open critical care bed at the network nurse-to-patient ratios on every shift, except during a declared surge at Level 3 or above. This also rests on [-> staffing.md#@CLM-NURSE-WTE (supported_by)], through Staged Recruitment."
+  }
+ ],
+ "variant_files": {
+  "bed_model.md": "33f65a75f01240c9a5ef8986b83a48014349f739e80f8c59cbea9c4e7b5079ae",
+  "demand_forecast.md": "0a7159304dcef9ff7eacf385e49ed9d06d3cc97e9a3a5e46e23e5f3db2360084",
+  "equipment.md": "a70060b17174679055d5fd9e99f19c3589d7a0dda4683bd11d440a08ab0cc5f1",
+  "evaluation.md": "5fb9d2897a2a6862eaf6cdd6b9888fe5066c550d951910d0d64bbb0d47cdda94",
+  "finance.md": "6cc861bf8751d02873ed8fb3921af54d0a1e135eec0d32f30aa2c2b7d1318a79",
+  "governance.md": "d92488c8917317e361a6c95506a527403b45fa04c4f191ad8da3927f48846a3d",
+  "programme_brief.md": "0c1b8c8de4fbbd67e1d832e13ab38f4b371f2fadb4c96f9b6a4b2f6a417c9b8b",
+  "staffing.md": "e404b0311cf720c32ff4c4d905cd481c7970d2ad3d024ce705d85f4ef74dd1c7",
+  "surge_protocol.md": "84f1e95aa550b65e8aa6ef10c8ddf3841766665803effa7201f53028270b3abc",
+  "transfer_network.md": "173238dec1033fa58f3ce6f28c796d15014a843af2192ab46104d24bf8cc5e1d"
+ },
+ "variant_id": "icu-capacity/dangling-citation+broken-cross-file-citation-1",
+ "witness": null
+}

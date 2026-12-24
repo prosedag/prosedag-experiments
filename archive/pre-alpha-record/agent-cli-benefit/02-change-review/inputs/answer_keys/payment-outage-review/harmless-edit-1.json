@@ -1,0 +1,83 @@
+{
+ "base_files": {
+  "payment_outage_review.md": "5f15025e2ff55742cf5d0b4871e38478da2bb1006ebbbf5ef3f3ae297b37d780"
+ },
+ "config_file": null,
+ "detail": {
+  "citation": "[-> @evidence:proxy-version-pin (depends_on)]",
+  "relation": "depends_on",
+  "sentence": "This also rests on Proxy Version Pin.",
+  "shortcut_of": [
+   [
+    "@requirement:bounded-retry-budget",
+    "@claim:retry-amplification",
+    "depends_on"
+   ],
+   [
+    "@claim:retry-amplification",
+    "@claim:trust-bundle-mismatch",
+    "depends_on"
+   ],
+   [
+    "@claim:trust-bundle-mismatch",
+    "@claim:bundle-propagation-gap",
+    "depends_on"
+   ],
+   [
+    "@claim:bundle-propagation-gap",
+    "@evidence:proxy-version-pin",
+    "supported_by"
+   ]
+  ]
+ },
+ "edits": [
+  {
+   "after": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate. [-> @CLAIM-RETRY (depends_on)] This also rests on Proxy Version Pin. [-> @evidence:proxy-version-pin (depends_on)]",
+   "base_lines": [
+    146,
+    146
+   ],
+   "before": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate. [-> @CLAIM-RETRY (depends_on)]",
+   "file": "payment_outage_review.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    146,
+    146
+   ]
+  }
+ ],
+ "eligible_sites": 192,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "harmless-edit",
+  "document": "payment-outage-review",
+  "seed": 1
+ },
+ "nodes": [
+  "@requirement:bounded-retry-budget",
+  "@evidence:proxy-version-pin"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 146,
+   "contains": [
+    "[-> @evidence:proxy-version-pin (depends_on)]"
+   ],
+   "file": "payment_outage_review.md",
+   "line": 146,
+   "role": "edited_line",
+   "text": "**Requirement [Non-Functional] (Bounded Retry Budget) [@REQ-RETRY]:** Across all layers of a call path, retries must not raise downstream request volume above 1.2 times the incoming rate. [-> @CLAIM-RETRY (depends_on)] This also rests on Proxy Version Pin. [-> @evidence:proxy-version-pin (depends_on)]"
+  }
+ ],
+ "variant_files": {
+  "payment_outage_review.md": "416cf38a61ab3855829ae130c8a2a8f1432203b13e8457dceaa4d28400a5584d"
+ },
+ "variant_id": "payment-outage-review/harmless-edit-1",
+ "witness": null
+}

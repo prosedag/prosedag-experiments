@@ -1,0 +1,95 @@
+{
+ "base_files": {
+  "auth_service.md": "bd300e0b7386dac039ffb8bae71e2eb94b3c1b9a1cf641787e2e49df1ecc7fda",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "config_file": "config.json",
+ "detail": {
+  "citation": "[→ billing_service.md#@mitigation:webhook-invalidation (relies_on)]",
+  "relation": "relies_on",
+  "sentence": "This should be read with webhook-invalidation in mind."
+ },
+ "edits": [
+  {
+   "after": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema] This should be read with webhook-invalidation in mind. [→ billing_service.md#@mitigation:webhook-invalidation (relies_on)]",
+   "base_lines": [
+    13,
+    13
+   ],
+   "before": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema]",
+   "file": "auth_service.md",
+   "kind": "append_citation",
+   "variant_lines": [
+    13,
+    13
+   ]
+  }
+ ],
+ "eligible_sites": 2,
+ "expected": {
+  "cycle_nodes": [
+   "@decision:local-jwks-cache",
+   "@mitigation:webhook-invalidation",
+   "@requirement:key-rotation",
+   "@risk:stale-keys"
+  ],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "cycle",
+  "document": "workspace",
+  "seed": 2
+ },
+ "nodes": [
+  "@requirement:key-rotation",
+  "@mitigation:webhook-invalidation",
+  "@risk:stale-keys",
+  "@decision:local-jwks-cache"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 13,
+   "contains": [
+    "[→ billing_service.md#@mitigation:webhook-invalidation (relies_on)]"
+   ],
+   "file": "auth_service.md",
+   "line": 13,
+   "role": "edited_line",
+   "text": "- **Requirement (key-rotation):** Signing keys must rotate every 30 days with a 48-hour overlap window. [→ @invariant:jwt-schema] This should be read with webhook-invalidation in mind. [→ billing_service.md#@mitigation:webhook-invalidation (relies_on)]"
+  }
+ ],
+ "variant_files": {
+  "auth_service.md": "6bcc783e7721b0a88a947018e5f50c782d12fbe8d3b3767017efef6f518ee6bf",
+  "billing_service.md": "d536a762a21d1b541500ec421f10d6ccab48fe81a7fe19762b21bb157509b8ec",
+  "config.json": "a71b6c7c11e47769032db04c9914716cb0abc351c755e8ac0a65f0856881cdc9"
+ },
+ "variant_id": "workspace/cycle-2",
+ "witness": {
+  "edges": [
+   [
+    "@requirement:key-rotation",
+    "@mitigation:webhook-invalidation",
+    "relies_on"
+   ],
+   [
+    "@mitigation:webhook-invalidation",
+    "@risk:stale-keys",
+    "mitigates"
+   ],
+   [
+    "@risk:stale-keys",
+    "@decision:local-jwks-cache",
+    "threatens"
+   ],
+   [
+    "@decision:local-jwks-cache",
+    "@requirement:key-rotation",
+    "relies_on"
+   ]
+  ]
+ }
+}

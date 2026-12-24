@@ -1,0 +1,87 @@
+{
+ "base_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "afdcec208b122ac5a80e2dec7baa71732b8c87363b42fcee4b6ba14498dc715d"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    15,
+    15
+   ],
+   "before": "> [edge: depends_on] -> @DEC-SCAMQUEUE",
+   "file": "support_readiness.md",
+   "kind": "remove_edge_line",
+   "variant_lines": [
+    15,
+    14
+   ]
+  },
+  {
+   "after": "",
+   "base_lines": [
+    47,
+    48
+   ],
+   "before": "**Decision (Dedicated Scam Queue) [@DEC-SCAMQUEUE]:** Scam reports about Pay-Anyone go to a dedicated Fraud Operations queue staffed seven days a week, with a warm transfer from front-line agents rather than a callback. [-> @REQ-SCAMPATH (satisfies)]\n",
+   "file": "support_readiness.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    46,
+    45
+   ]
+  }
+ ],
+ "eligible_sites": 18,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "removed-premise",
+  "document": "transfer-launch",
+  "seed": 2
+ },
+ "nodes": [
+  "@decision:dedicated-scam-queue",
+  "@claim:support-ready"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 47,
+   "contains": [],
+   "file": "support_readiness.md",
+   "line": 46,
+   "role": "removed_declaration",
+   "text": "## 5. Measures during rollout"
+  },
+  {
+   "base_line": 15,
+   "contains": [],
+   "file": "support_readiness.md",
+   "line": 15,
+   "role": "lost_citation",
+   "text": ""
+  }
+ ],
+ "variant_files": {
+  "fraud_controls.md": "c087f69594dac6d08fe4604e1c051573ecc29a6d6c30a041851700a159956276",
+  "launch_decision.md": "5feec5f320d6b8320a45d12e5430b9796141f615d40f1d9079438cd805cab60d",
+  "regulatory_review.md": "4a64a90120354e426e881951c9a2176e4fdeb27ba1740ddffa028ae31f520e10",
+  "security_review.md": "8f67ba5524065a0f2f2b0e4a053354286b65ac847c617c1120c00829b549e397",
+  "support_readiness.md": "fd409fd53fb6951c92e6699bbed03d515ad83809dffe84e33cbb9625f28d3229"
+ },
+ "variant_id": "transfer-launch/removed-premise-2",
+ "witness": {
+  "removed_node": "@decision:dedicated-scam-queue"
+ }
+}

@@ -1,0 +1,1205 @@
+{
+ "containment_edges": [
+  [
+   "@claim:assumed-treatment-effect",
+   "@argument:triplicate-narrows-sd"
+  ],
+  [
+   "@claim:assumed-treatment-effect",
+   "@evidence:comparable-agent-trials"
+  ],
+  [
+   "@claim:engagement-plateau",
+   "@evidence:exposure-engagement-model"
+  ],
+  [
+   "@claim:exposure-rises-with-ckd",
+   "@evidence:cyp3a4-interaction-study"
+  ],
+  [
+   "@claim:exposure-rises-with-ckd",
+   "@evidence:renal-impairment-pk-study"
+  ],
+  [
+   "@claim:hepatic-exposure-threshold",
+   "@evidence:mad-liver-findings"
+  ],
+  [
+   "@claim:rtk-4-inhibition-benefit",
+   "@evidence:phase-i-biomarker-signal"
+  ],
+  [
+   "@claim:rtk-4-inhibition-benefit",
+   "@evidence:rat-nephrectomy-model"
+  ],
+  [
+   "@claim:uacr-as-surrogate",
+   "@evidence:surrogate-meta-analysis"
+  ],
+  [
+   "@decision:252-participants",
+   "@argument:power-calculation"
+  ],
+  [
+   "@decision:252-participants",
+   "@claim:assumed-treatment-effect"
+  ],
+  [
+   "@decision:252-participants",
+   "@constraint:recruitment-capacity"
+  ],
+  [
+   "@decision:252-participants",
+   "@risk:higher-dropout"
+  ],
+  [
+   "@decision:double-blind-placebo-control",
+   "@argument:placebo-is-needed"
+  ],
+  [
+   "@decision:double-blind-placebo-control",
+   "@requirement:emergency-unblinding"
+  ],
+  [
+   "@decision:double-blind-placebo-control",
+   "@risk:unblinding-by-renal-labs"
+  ],
+  [
+   "@decision:independent-dmc",
+   "@closure:no-efficacy-stopping"
+  ],
+  [
+   "@decision:independent-dmc",
+   "@decision:arm-level-stopping-rule"
+  ],
+  [
+   "@decision:independent-dmc",
+   "@risk:information-leak-from-dmc"
+  ],
+  [
+   "@decision:mcp-mod-analysis",
+   "@argument:model-based-over-pairwise"
+  ],
+  [
+   "@decision:secondary-endpoints",
+   "@scope:egfr-slope-exploratory"
+  ],
+  [
+   "@decision:stratified-randomisation",
+   "@argument:prognostic-strata"
+  ],
+  [
+   "@decision:stratified-randomisation",
+   "@risk:incomplete-blocks"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@argument:spanning-the-emax-curve"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@constraint:hepatic-safety-margin"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@risk:top-dose-liver-injury"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@sub-question:dosing-by-egfr-band"
+  ],
+  [
+   "@decision:uacr-primary-endpoint",
+   "@evidence:uacr-variability"
+  ],
+  [
+   "@decision:uacr-primary-endpoint",
+   "@risk:haemodynamic-confounding"
+  ],
+  [
+   "@goal:phase-iii-dose-selection",
+   "@claim:uacr-as-surrogate"
+  ],
+  [
+   "@goal:phase-iii-dose-selection",
+   "@scope:moderate-ckd-only"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:contraception"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:egfr-30-to-59"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:no-active-glomerulonephritis"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:no-strong-cyp3a4-drugs"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:normal-liver-tests"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:potassium-at-entry"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:stable-background-therapy"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:uacr-200-to-3000"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@requirement:hepatic-stopping-rule"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@requirement:lab-turnaround"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@requirement:potassium-stopping-rule"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@requirement:renal-stopping-rule"
+  ],
+  [
+   "@risk:haemodynamic-confounding",
+   "@mitigation:off-treatment-reading"
+  ],
+  [
+   "@risk:higher-dropout",
+   "@mitigation:dropout-allowance"
+  ],
+  [
+   "@risk:incomplete-blocks",
+   "@mitigation:central-blocks-of-eight"
+  ],
+  [
+   "@risk:information-leak-from-dmc",
+   "@mitigation:firewalled-statistician"
+  ],
+  [
+   "@risk:top-dose-liver-injury",
+   "@mitigation:liver-test-schedule"
+  ],
+  [
+   "@risk:top-dose-liver-injury",
+   "@mitigation:masked-up-titration"
+  ],
+  [
+   "@risk:unblinding-by-renal-labs",
+   "@mitigation:masked-central-results"
+  ]
+ ],
+ "document": "trial-protocol-rationale",
+ "edges": [
+  [
+   "@argument:design-answers-the-goal",
+   "@decision:independent-dmc"
+  ],
+  [
+   "@argument:design-answers-the-goal",
+   "@decision:mcp-mod-analysis"
+  ],
+  [
+   "@argument:design-answers-the-goal",
+   "@decision:three-active-doses"
+  ],
+  [
+   "@argument:design-answers-the-goal",
+   "@goal:phase-iii-dose-selection"
+  ],
+  [
+   "@argument:model-based-over-pairwise",
+   "@goal:phase-iii-dose-selection"
+  ],
+  [
+   "@argument:placebo-is-needed",
+   "@evidence:uacr-variability"
+  ],
+  [
+   "@argument:power-calculation",
+   "@claim:assumed-treatment-effect"
+  ],
+  [
+   "@argument:prognostic-strata",
+   "@claim:exposure-rises-with-ckd"
+  ],
+  [
+   "@argument:spanning-the-emax-curve",
+   "@claim:engagement-plateau"
+  ],
+  [
+   "@argument:triplicate-narrows-sd",
+   "@evidence:uacr-variability"
+  ],
+  [
+   "@claim:assumed-treatment-effect",
+   "@argument:triplicate-narrows-sd"
+  ],
+  [
+   "@claim:assumed-treatment-effect",
+   "@evidence:comparable-agent-trials"
+  ],
+  [
+   "@claim:engagement-plateau",
+   "@evidence:exposure-engagement-model"
+  ],
+  [
+   "@claim:exposure-rises-with-ckd",
+   "@evidence:cyp3a4-interaction-study"
+  ],
+  [
+   "@claim:exposure-rises-with-ckd",
+   "@evidence:renal-impairment-pk-study"
+  ],
+  [
+   "@claim:hepatic-exposure-threshold",
+   "@evidence:mad-liver-findings"
+  ],
+  [
+   "@claim:rtk-4-inhibition-benefit",
+   "@evidence:phase-i-biomarker-signal"
+  ],
+  [
+   "@claim:rtk-4-inhibition-benefit",
+   "@evidence:rat-nephrectomy-model"
+  ],
+  [
+   "@claim:uacr-as-surrogate",
+   "@evidence:surrogate-meta-analysis"
+  ],
+  [
+   "@closure:no-efficacy-stopping",
+   "@decision:mcp-mod-analysis"
+  ],
+  [
+   "@constraint:hepatic-safety-margin",
+   "@claim:exposure-rises-with-ckd"
+  ],
+  [
+   "@constraint:hepatic-safety-margin",
+   "@claim:hepatic-exposure-threshold"
+  ],
+  [
+   "@decision:252-participants",
+   "@argument:power-calculation"
+  ],
+  [
+   "@decision:252-participants",
+   "@claim:assumed-treatment-effect"
+  ],
+  [
+   "@decision:252-participants",
+   "@constraint:recruitment-capacity"
+  ],
+  [
+   "@decision:252-participants",
+   "@goal:phase-iii-dose-selection"
+  ],
+  [
+   "@decision:252-participants",
+   "@risk:higher-dropout"
+  ],
+  [
+   "@decision:arm-level-stopping-rule",
+   "@requirement:hepatic-stopping-rule"
+  ],
+  [
+   "@decision:double-blind-placebo-control",
+   "@argument:placebo-is-needed"
+  ],
+  [
+   "@decision:double-blind-placebo-control",
+   "@goal:phase-iii-dose-selection"
+  ],
+  [
+   "@decision:double-blind-placebo-control",
+   "@requirement:emergency-unblinding"
+  ],
+  [
+   "@decision:double-blind-placebo-control",
+   "@risk:unblinding-by-renal-labs"
+  ],
+  [
+   "@decision:independent-dmc",
+   "@closure:no-efficacy-stopping"
+  ],
+  [
+   "@decision:independent-dmc",
+   "@decision:arm-level-stopping-rule"
+  ],
+  [
+   "@decision:independent-dmc",
+   "@requirement:participant-safety"
+  ],
+  [
+   "@decision:independent-dmc",
+   "@risk:information-leak-from-dmc"
+  ],
+  [
+   "@decision:mcp-mod-analysis",
+   "@argument:model-based-over-pairwise"
+  ],
+  [
+   "@decision:mcp-mod-analysis",
+   "@decision:three-active-doses"
+  ],
+  [
+   "@decision:secondary-endpoints",
+   "@risk:haemodynamic-confounding"
+  ],
+  [
+   "@decision:secondary-endpoints",
+   "@scope:egfr-slope-exploratory"
+  ],
+  [
+   "@decision:stratified-randomisation",
+   "@argument:prognostic-strata"
+  ],
+  [
+   "@decision:stratified-randomisation",
+   "@goal:phase-iii-dose-selection"
+  ],
+  [
+   "@decision:stratified-randomisation",
+   "@risk:incomplete-blocks"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@argument:spanning-the-emax-curve"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@claim:engagement-plateau"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@claim:rtk-4-inhibition-benefit"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@constraint:hepatic-safety-margin"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@goal:phase-iii-dose-selection"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@risk:top-dose-liver-injury"
+  ],
+  [
+   "@decision:three-active-doses",
+   "@sub-question:dosing-by-egfr-band"
+  ],
+  [
+   "@decision:uacr-primary-endpoint",
+   "@claim:uacr-as-surrogate"
+  ],
+  [
+   "@decision:uacr-primary-endpoint",
+   "@evidence:uacr-variability"
+  ],
+  [
+   "@decision:uacr-primary-endpoint",
+   "@goal:phase-iii-dose-selection"
+  ],
+  [
+   "@decision:uacr-primary-endpoint",
+   "@risk:haemodynamic-confounding"
+  ],
+  [
+   "@goal:phase-iii-dose-selection",
+   "@claim:uacr-as-surrogate"
+  ],
+  [
+   "@goal:phase-iii-dose-selection",
+   "@scope:moderate-ckd-only"
+  ],
+  [
+   "@invariant:sponsor-stays-blinded",
+   "@decision:double-blind-placebo-control"
+  ],
+  [
+   "@mitigation:firewalled-statistician",
+   "@invariant:sponsor-stays-blinded"
+  ],
+  [
+   "@mitigation:liver-test-schedule",
+   "@requirement:hepatic-stopping-rule"
+  ],
+  [
+   "@mitigation:masked-central-results",
+   "@requirement:lab-turnaround"
+  ],
+  [
+   "@mitigation:safety-visit-schedule",
+   "@constraint:low-renal-reserve"
+  ],
+  [
+   "@mitigation:safety-visit-schedule",
+   "@requirement:potassium-stopping-rule"
+  ],
+  [
+   "@mitigation:safety-visit-schedule",
+   "@requirement:renal-stopping-rule"
+  ],
+  [
+   "@mitigation:sick-day-guidance",
+   "@constraint:low-renal-reserve"
+  ],
+  [
+   "@requirement:egfr-30-to-59",
+   "@constraint:hepatic-safety-margin"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:contraception"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:egfr-30-to-59"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:no-active-glomerulonephritis"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:no-strong-cyp3a4-drugs"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:normal-liver-tests"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:potassium-at-entry"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:stable-background-therapy"
+  ],
+  [
+   "@requirement:eligibility",
+   "@requirement:uacr-200-to-3000"
+  ],
+  [
+   "@requirement:eligibility",
+   "@scope:moderate-ckd-only"
+  ],
+  [
+   "@requirement:emergency-unblinding",
+   "@requirement:participant-safety"
+  ],
+  [
+   "@requirement:hepatic-stopping-rule",
+   "@claim:hepatic-exposure-threshold"
+  ],
+  [
+   "@requirement:no-strong-cyp3a4-drugs",
+   "@risk:top-dose-liver-injury"
+  ],
+  [
+   "@requirement:normal-liver-tests",
+   "@risk:top-dose-liver-injury"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@constraint:low-renal-reserve"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@requirement:hepatic-stopping-rule"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@requirement:lab-turnaround"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@requirement:potassium-stopping-rule"
+  ],
+  [
+   "@requirement:participant-safety",
+   "@requirement:renal-stopping-rule"
+  ],
+  [
+   "@requirement:potassium-at-entry",
+   "@claim:potassium-signal"
+  ],
+  [
+   "@requirement:potassium-stopping-rule",
+   "@claim:potassium-signal"
+  ],
+  [
+   "@requirement:stable-background-therapy",
+   "@claim:rtk-4-inhibition-benefit"
+  ],
+  [
+   "@requirement:uacr-200-to-3000",
+   "@decision:uacr-primary-endpoint"
+  ],
+  [
+   "@risk:haemodynamic-confounding",
+   "@mitigation:off-treatment-reading"
+  ],
+  [
+   "@risk:higher-dropout",
+   "@mitigation:dropout-allowance"
+  ],
+  [
+   "@risk:incomplete-blocks",
+   "@mitigation:central-blocks-of-eight"
+  ],
+  [
+   "@risk:information-leak-from-dmc",
+   "@mitigation:firewalled-statistician"
+  ],
+  [
+   "@risk:top-dose-liver-injury",
+   "@mitigation:liver-test-schedule"
+  ],
+  [
+   "@risk:top-dose-liver-injury",
+   "@mitigation:masked-up-titration"
+  ],
+  [
+   "@risk:unblinding-by-renal-labs",
+   "@mitigation:masked-central-results"
+  ],
+  [
+   "@sub-question:burden-of-triplicate-urine",
+   "@decision:252-participants"
+  ],
+  [
+   "@sub-question:burden-of-triplicate-urine",
+   "@decision:uacr-primary-endpoint"
+  ],
+  [
+   "@sub-question:dosing-by-egfr-band",
+   "@claim:exposure-rises-with-ckd"
+  ],
+  [
+   "@sub-question:four-week-washout-sufficient",
+   "@risk:haemodynamic-confounding"
+  ],
+  [
+   "@sub-question:placebo-on-standard-care",
+   "@decision:double-blind-placebo-control"
+  ],
+  [
+   "@sub-question:upper-age-limit",
+   "@scope:moderate-ckd-only"
+  ]
+ ],
+ "nodes": {
+  "@argument:design-answers-the-goal": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 236,
+   "topic": "Design Answers The Goal",
+   "type": "Argument"
+  },
+  "@argument:model-based-over-pairwise": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 150,
+   "topic": "Model-Based Over Pairwise",
+   "type": "Argument"
+  },
+  "@argument:placebo-is-needed": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 102,
+   "topic": "Placebo Is Needed",
+   "type": "Argument"
+  },
+  "@argument:power-calculation": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 141,
+   "topic": "Power Calculation",
+   "type": "Argument"
+  },
+  "@argument:prognostic-strata": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 88,
+   "topic": "Prognostic Strata",
+   "type": "Argument"
+  },
+  "@argument:spanning-the-emax-curve": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 71,
+   "topic": "Spanning The Emax Curve",
+   "type": "Argument"
+  },
+  "@argument:triplicate-narrows-sd": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 140,
+   "topic": "Triplicate Narrows SD",
+   "type": "Argument"
+  },
+  "@claim:assumed-treatment-effect": {
+   "aliases": [
+    "@CLM-EFFECT"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 138,
+   "topic": "Assumed Treatment Effect",
+   "type": "Claim"
+  },
+  "@claim:engagement-plateau": {
+   "aliases": [
+    "@CLM-PLATEAU"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 47,
+   "topic": "Engagement Plateau",
+   "type": "Claim"
+  },
+  "@claim:exposure-rises-with-ckd": {
+   "aliases": [
+    "@CLM-PK"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 42,
+   "topic": "Exposure Rises With CKD",
+   "type": "Claim"
+  },
+  "@claim:hepatic-exposure-threshold": {
+   "aliases": [
+    "@CLM-HEPATIC"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 53,
+   "topic": "Hepatic Exposure Threshold",
+   "type": "Claim"
+  },
+  "@claim:potassium-signal": {
+   "aliases": [
+    "@CLM-K"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 59,
+   "topic": "Potassium Signal",
+   "type": "Claim"
+  },
+  "@claim:rtk-4-inhibition-benefit": {
+   "aliases": [
+    "@CLM-MOA"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 31,
+   "topic": "RTK-4 Inhibition Benefit",
+   "type": "Claim"
+  },
+  "@claim:uacr-as-surrogate": {
+   "aliases": [
+    "@CLM-UACR"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 20,
+   "topic": "UACR As Surrogate",
+   "type": "Claim"
+  },
+  "@closure:no-efficacy-stopping": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 182,
+   "topic": "No Efficacy Stopping",
+   "type": "Closure"
+  },
+  "@constraint:hepatic-safety-margin": {
+   "aliases": [
+    "@CON-MARGIN"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 72,
+   "topic": "Hepatic Safety Margin",
+   "type": "Constraint"
+  },
+  "@constraint:low-renal-reserve": {
+   "aliases": [
+    "@CON-RESERVE"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 158,
+   "topic": "Low Renal Reserve",
+   "type": "Constraint"
+  },
+  "@constraint:recruitment-capacity": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 142,
+   "topic": "Recruitment Capacity",
+   "type": "Constraint"
+  },
+  "@decision:252-participants": {
+   "aliases": [
+    "@DEC-N"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 134,
+   "topic": "252 Participants",
+   "type": "Decision"
+  },
+  "@decision:arm-level-stopping-rule": {
+   "aliases": [
+    "@DEC-ARM-STOP"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 181,
+   "topic": "Arm-Level Stopping Rule",
+   "type": "Decision"
+  },
+  "@decision:double-blind-placebo-control": {
+   "aliases": [
+    "@DEC-BLIND"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 98,
+   "topic": "Double-Blind Placebo Control",
+   "type": "Decision"
+  },
+  "@decision:independent-dmc": {
+   "aliases": [
+    "@DEC-DMC"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 177,
+   "topic": "Independent DMC",
+   "type": "Decision"
+  },
+  "@decision:mcp-mod-analysis": {
+   "aliases": [
+    "@DEC-MCPMOD"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 146,
+   "topic": "MCP-Mod Analysis",
+   "type": "Decision"
+  },
+  "@decision:secondary-endpoints": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 122,
+   "topic": "Secondary Endpoints",
+   "type": "Decision"
+  },
+  "@decision:stratified-randomisation": {
+   "aliases": [
+    "@DEC-RAND"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 84,
+   "topic": "Stratified Randomisation",
+   "type": "Decision"
+  },
+  "@decision:three-active-doses": {
+   "aliases": [
+    "@DEC-DOSE"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 65,
+   "topic": "Three Active Doses",
+   "type": "Decision"
+  },
+  "@decision:uacr-primary-endpoint": {
+   "aliases": [
+    "@DEC-PRIMARY"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 113,
+   "topic": "UACR Primary Endpoint",
+   "type": "Decision"
+  },
+  "@evidence:comparable-agent-trials": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 139,
+   "topic": "Comparable Agent Trials",
+   "type": "Evidence"
+  },
+  "@evidence:cyp3a4-interaction-study": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 45,
+   "topic": "CYP3A4 Interaction Study",
+   "type": "Evidence"
+  },
+  "@evidence:exposure-engagement-model": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 49,
+   "topic": "Exposure–Engagement Model",
+   "type": "Evidence"
+  },
+  "@evidence:mad-liver-findings": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 55,
+   "topic": "MAD Liver Findings",
+   "type": "Evidence"
+  },
+  "@evidence:phase-i-biomarker-signal": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 34,
+   "topic": "Phase I Biomarker Signal",
+   "type": "Evidence"
+  },
+  "@evidence:rat-nephrectomy-model": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 33,
+   "topic": "Rat Nephrectomy Model",
+   "type": "Evidence"
+  },
+  "@evidence:renal-impairment-pk-study": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 44,
+   "topic": "Renal Impairment PK Study",
+   "type": "Evidence"
+  },
+  "@evidence:surrogate-meta-analysis": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 21,
+   "topic": "Surrogate Meta-Analysis",
+   "type": "Evidence"
+  },
+  "@evidence:uacr-variability": {
+   "aliases": [
+    "@EV-UACR-CV"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 118,
+   "topic": "UACR Variability",
+   "type": "Evidence"
+  },
+  "@goal:phase-iii-dose-selection": {
+   "aliases": [
+    "@GOAL"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 17,
+   "topic": "Phase III Dose Selection",
+   "type": "Goal"
+  },
+  "@invariant:sponsor-stays-blinded": {
+   "aliases": [
+    "@INV-BLIND"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 186,
+   "topic": "Sponsor Stays Blinded",
+   "type": "Invariant"
+  },
+  "@mitigation:central-blocks-of-eight": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 90,
+   "topic": "Central Blocks Of Eight",
+   "type": "Mitigation"
+  },
+  "@mitigation:dropout-allowance": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 144,
+   "topic": "Dropout Allowance",
+   "type": "Mitigation"
+  },
+  "@mitigation:firewalled-statistician": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 184,
+   "topic": "Firewalled Statistician",
+   "type": "Mitigation"
+  },
+  "@mitigation:liver-test-schedule": {
+   "aliases": [
+    "@MIT-LFT"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 74,
+   "topic": "Liver Test Schedule",
+   "type": "Mitigation"
+  },
+  "@mitigation:masked-central-results": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 104,
+   "topic": "Masked Central Results",
+   "type": "Mitigation"
+  },
+  "@mitigation:masked-up-titration": {
+   "aliases": [
+    "@MIT-TITRATE"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 75,
+   "topic": "Masked Up-Titration",
+   "type": "Mitigation"
+  },
+  "@mitigation:off-treatment-reading": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 120,
+   "topic": "Off-Treatment Reading",
+   "type": "Mitigation"
+  },
+  "@mitigation:safety-visit-schedule": {
+   "aliases": [
+    "@MIT-VISITS"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 169,
+   "topic": "Safety Visit Schedule",
+   "type": "Mitigation"
+  },
+  "@mitigation:sick-day-guidance": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 175,
+   "topic": "Sick-Day Guidance",
+   "type": "Mitigation"
+  },
+  "@requirement:contraception": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 207,
+   "topic": "Contraception",
+   "type": "Requirement"
+  },
+  "@requirement:egfr-30-to-59": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 200,
+   "topic": "eGFR 30 To 59",
+   "type": "Requirement"
+  },
+  "@requirement:eligibility": {
+   "aliases": [
+    "@REQ-ELIG"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 196,
+   "topic": "Eligibility",
+   "type": "Requirement"
+  },
+  "@requirement:emergency-unblinding": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 107,
+   "topic": "Emergency Unblinding",
+   "type": "Requirement"
+  },
+  "@requirement:hepatic-stopping-rule": {
+   "aliases": [
+    "@REQ-HEP-STOP"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 162,
+   "topic": "Hepatic Stopping Rule",
+   "type": "Requirement"
+  },
+  "@requirement:lab-turnaround": {
+   "aliases": [
+    "@REQ-TAT"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 165,
+   "topic": "Lab Turnaround",
+   "type": "Requirement"
+  },
+  "@requirement:no-active-glomerulonephritis": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 206,
+   "topic": "No Active Glomerulonephritis",
+   "type": "Requirement"
+  },
+  "@requirement:no-strong-cyp3a4-drugs": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 205,
+   "topic": "No Strong CYP3A4 Drugs",
+   "type": "Requirement"
+  },
+  "@requirement:normal-liver-tests": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 203,
+   "topic": "Normal Liver Tests",
+   "type": "Requirement"
+  },
+  "@requirement:participant-safety": {
+   "aliases": [
+    "@REQ-SAFETY"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 160,
+   "topic": "Participant Safety",
+   "type": "Requirement"
+  },
+  "@requirement:potassium-at-entry": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 204,
+   "topic": "Potassium At Entry",
+   "type": "Requirement"
+  },
+  "@requirement:potassium-stopping-rule": {
+   "aliases": [
+    "@REQ-K-STOP"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 164,
+   "topic": "Potassium Stopping Rule",
+   "type": "Requirement"
+  },
+  "@requirement:renal-stopping-rule": {
+   "aliases": [
+    "@REQ-RENAL-STOP"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 163,
+   "topic": "Renal Stopping Rule",
+   "type": "Requirement"
+  },
+  "@requirement:stable-background-therapy": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 202,
+   "topic": "Stable Background Therapy",
+   "type": "Requirement"
+  },
+  "@requirement:uacr-200-to-3000": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 201,
+   "topic": "UACR 200 To 3000",
+   "type": "Requirement"
+  },
+  "@risk:haemodynamic-confounding": {
+   "aliases": [
+    "@RISK-HAEMO"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 119,
+   "topic": "Haemodynamic Confounding",
+   "type": "Risk"
+  },
+  "@risk:higher-dropout": {
+   "aliases": [
+    "@RISK-DROP"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 143,
+   "topic": "Higher Dropout",
+   "type": "Risk"
+  },
+  "@risk:incomplete-blocks": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 89,
+   "topic": "Incomplete Blocks",
+   "type": "Risk"
+  },
+  "@risk:information-leak-from-dmc": {
+   "aliases": [
+    "@RISK-LEAK"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 183,
+   "topic": "Information Leak From DMC",
+   "type": "Risk"
+  },
+  "@risk:top-dose-liver-injury": {
+   "aliases": [
+    "@RISK-LIVER"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 73,
+   "topic": "Top-Dose Liver Injury",
+   "type": "Risk"
+  },
+  "@risk:unblinding-by-renal-labs": {
+   "aliases": [
+    "@RISK-UNBLIND"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 103,
+   "topic": "Unblinding By Renal Labs",
+   "type": "Risk"
+  },
+  "@scope:egfr-slope-exploratory": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 126,
+   "topic": "eGFR Slope Exploratory",
+   "type": "Scope"
+  },
+  "@scope:moderate-ckd-only": {
+   "aliases": [
+    "@SCOPE-POP"
+   ],
+   "file": "trial_protocol_rationale.md",
+   "line": 19,
+   "topic": "Moderate CKD Only",
+   "type": "Scope"
+  },
+  "@sub-question:burden-of-triplicate-urine": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 227,
+   "topic": "Burden Of Triplicate Urine",
+   "type": "Sub-question"
+  },
+  "@sub-question:dosing-by-egfr-band": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 76,
+   "topic": "Dosing By eGFR Band",
+   "type": "Sub-question"
+  },
+  "@sub-question:four-week-washout-sufficient": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 219,
+   "topic": "Four-Week Washout Sufficient",
+   "type": "Sub-question"
+  },
+  "@sub-question:placebo-on-standard-care": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 215,
+   "topic": "Placebo On Standard Care",
+   "type": "Sub-question"
+  },
+  "@sub-question:upper-age-limit": {
+   "aliases": [],
+   "file": "trial_protocol_rationale.md",
+   "line": 223,
+   "topic": "Upper Age Limit",
+   "type": "Sub-question"
+  }
+ },
+ "schema_version": 3
+}

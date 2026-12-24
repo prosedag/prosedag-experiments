@@ -1,0 +1,80 @@
+{
+ "base_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "3910262550889672b660b6c47407d507e5309d50e8f56827f377c26abb84e405"
+ },
+ "config_file": "config.json",
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    44,
+    45
+   ],
+   "before": "* **Risk (Replication Lag):** Peak write traffic can introduce replication lag during CDC backfill.\n",
+   "file": "db_migration.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    44,
+    43
+   ]
+  }
+ ],
+ "eligible_sites": 5,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "db_migration.md",
+    "line": 45,
+    "relation": "mitigates",
+    "source": "@mitigation:throttled-batching",
+    "target": "@risk:replication-lag"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "db-migration",
+  "seed": 2
+ },
+ "nodes": [
+  "@risk:replication-lag",
+  "@mitigation:throttled-batching"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 44,
+   "contains": [],
+   "file": "db_migration.md",
+   "line": 44,
+   "role": "removed_declaration",
+   "text": "* **Mitigation (Throttled Batching):** Throttle CDC chunking to 500 rows/sec when master CPU exceeds 65%."
+  },
+  {
+   "base_line": 47,
+   "contains": [
+    "@risk:replication-lag"
+   ],
+   "file": "db_migration.md",
+   "line": 45,
+   "role": "dangling_citation",
+   "text": "  [-> @risk:replication-lag (mitigates)]"
+  }
+ ],
+ "variant_files": {
+  "config.json": "766d231881d2ffcdc758815ac80eabb395876945911639ac30bc089954113e5e",
+  "db_migration.md": "d531c918cb52d0487d307ccfe415afd1d5184fa287a28a62f25faa9ba453f61f"
+ },
+ "variant_id": "db-migration/dangling-citation-2",
+ "witness": {
+  "removed_id": "@risk:replication-lag",
+  "targets_as_cited": [
+   "@risk:replication-lag"
+  ]
+ }
+}

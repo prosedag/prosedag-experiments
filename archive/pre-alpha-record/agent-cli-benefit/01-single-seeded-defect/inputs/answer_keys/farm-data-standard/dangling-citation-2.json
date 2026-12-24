@@ -1,0 +1,147 @@
+{
+ "base_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "15f55314f0aad9c3ca59fda9a6a1d181be974f6378f2215d80275a2d4666cca8",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "config_file": null,
+ "detail": {},
+ "edits": [
+  {
+   "after": "",
+   "base_lines": [
+    26,
+    29
+   ],
+   "before": "**Requirement [Functional] (Lossless Core Fields) [@REQ-LOSSLESS]:** Every field defined by the specification survives a producer-to-consumer round trip with no loss of value, unit or precision beyond what the producer declared. [-> @EV-SURVEY (depends_on)]\n\n> [edge: supports] -> charter.md#@G-INTEROP\n",
+   "file": "requirements.md",
+   "kind": "remove_block",
+   "variant_lines": [
+    26,
+    25
+   ]
+  }
+ ],
+ "eligible_sites": 41,
+ "expected": {
+  "cycle_nodes": [],
+  "dangling_edges": [
+   {
+    "file": "data_model.md",
+    "line": 67,
+    "relation": "satisfies",
+    "source": "@mitigation:declared-resolution",
+    "target": "requirements.md#@REQ-LOSSLESS"
+   },
+   {
+    "file": "encoding.md",
+    "line": 49,
+    "relation": "satisfies",
+    "source": "@decision:scaled-integer-columns",
+    "target": "requirements.md#@REQ-LOSSLESS"
+   },
+   {
+    "file": "requirements.md",
+    "line": 26,
+    "relation": "supports",
+    "source": "@requirement:unambiguous-units",
+    "target": "@REQ-LOSSLESS"
+   },
+   {
+    "file": "requirements.md",
+    "line": 28,
+    "relation": "supports",
+    "source": "@requirement:positional-quality",
+    "target": "@REQ-LOSSLESS"
+   }
+  ],
+  "dangling_refs": [],
+  "isolated_nodes": []
+ },
+ "key": {
+  "defect": "dangling-citation",
+  "document": "farm-data-standard",
+  "seed": 2
+ },
+ "nodes": [
+  "@requirement:lossless-core-fields",
+  "@mitigation:declared-resolution",
+  "@decision:scaled-integer-columns",
+  "@requirement:unambiguous-units",
+  "@requirement:positional-quality"
+ ],
+ "schema_version": 1,
+ "sites": [
+  {
+   "base_line": 26,
+   "contains": [],
+   "file": "requirements.md",
+   "line": 26,
+   "role": "removed_declaration",
+   "text": "**Requirement [Functional] (Unambiguous Units) [@REQ-UNITS]:** A consumer must be able to determine the physical quantity and unit of every numeric value without out-of-band knowledge of the producer. Workshop participants described rate values silently interpreted as l/ha when the machine had logged US gal/ac. [-> @REQ-LOSSLESS (supports)]"
+  },
+  {
+   "base_line": 67,
+   "contains": [
+    "requirements.md#@REQ-LOSSLESS"
+   ],
+   "file": "data_model.md",
+   "line": 67,
+   "role": "dangling_citation",
+   "text": "    > [edge: satisfies] -> requirements.md#@REQ-LOSSLESS"
+  },
+  {
+   "base_line": 49,
+   "contains": [
+    "requirements.md#@REQ-LOSSLESS"
+   ],
+   "file": "encoding.md",
+   "line": 49,
+   "role": "dangling_citation",
+   "text": "> [edge: satisfies] -> requirements.md#@REQ-LOSSLESS"
+  },
+  {
+   "base_line": 30,
+   "contains": [
+    "@REQ-LOSSLESS"
+   ],
+   "file": "requirements.md",
+   "line": 26,
+   "role": "dangling_citation",
+   "text": "**Requirement [Functional] (Unambiguous Units) [@REQ-UNITS]:** A consumer must be able to determine the physical quantity and unit of every numeric value without out-of-band knowledge of the producer. Workshop participants described rate values silently interpreted as l/ha when the machine had logged US gal/ac. [-> @REQ-LOSSLESS (supports)]"
+  },
+  {
+   "base_line": 32,
+   "contains": [
+    "@REQ-LOSSLESS"
+   ],
+   "file": "requirements.md",
+   "line": 28,
+   "role": "dangling_citation",
+   "text": "**Requirement [Functional] (Positional Quality) [@REQ-POSITION]:** Each position carries its fix quality (autonomous, differential, RTK float, RTK fixed) and, where available, an estimated horizontal accuracy, because yield and coverage analysis must be able to discard degraded positions. [-> @REQ-LOSSLESS (supports)]"
+  }
+ ],
+ "variant_files": {
+  "charter.md": "8c93eacff074b0a8dc06b31dcff172320fdd56d7bf3cba02f4a9638e06de7e48",
+  "conformance.md": "830ad06ccd0f9c3dc990d1be5f542e3e86e52012bb59b974c58612d68b6e273b",
+  "data_model.md": "369e22f90af3c25ca202fe18e02f7dd79e04264ecd00b02b3fcdfadda43742e7",
+  "encoding.md": "810723536c6d2d8e4f63747af9640097a68ee546b11c1d12b4864165eecd20a5",
+  "extensibility.md": "d9b6f6008a7760df66ff2fd5ec8eb8f0d4879e8673673ee6591389feb776231b",
+  "requirements.md": "4bbc53429935231fcebd5f678ec4b07c54d8eb3a5a03cd9bbcc9e2f9c179575b",
+  "security.md": "dcadeceb35640cee609472f16428bdd2df37b86a707ce68dbbc91f6022be2762",
+  "transport.md": "b5d09b8da62343e3dc2de2a486159b117de18f684ea968890755054e07042ec9"
+ },
+ "variant_id": "farm-data-standard/dangling-citation-2",
+ "witness": {
+  "removed_id": "@requirement:lossless-core-fields",
+  "targets_as_cited": [
+   "@REQ-LOSSLESS",
+   "requirements.md#@REQ-LOSSLESS"
+  ]
+ }
+}
