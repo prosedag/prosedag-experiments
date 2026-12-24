@@ -1,6 +1,6 @@
 # Can an agent annotate real rules faithfully?
 
-Status: planned, not run. This plan replaces the first one, which issue [#1](https://github.com/prosedag/prosedag-experiments/issues/1) describes.
+Status: run on 2026-12-25. Verdict: `FALSIFIED`. Later studies cannot use the copy as it is. See [Result](#result). The plan replaces the first one, which issue [#1](https://github.com/prosedag/prosedag-experiments/issues/1) describes.
 
 [proseDAG](https://github.com/prosedag/prosedag) reads marked-up Markdown as a graph. Rules, definitions and exceptions are nodes. Links say what depends on what (`depends_on`) or what limits what (`qualifies`).
 
@@ -42,15 +42,15 @@ The docstring of [run_study.py](run_study.py) says what to install and which arg
 
 If a step stops, remove the cause and call it again.
 
-1. [ ] Run the three `test_*.py` files in [tests/](tests/).
-2. [ ] Do the dry run: `run_study.py check`. It calls no model.
-3. [ ] Commit the plan. Freeze it with `ledger.py freeze`. Commit `manifest.lock.json`, then push both.
-4. [ ] Annotate: `run_study.py sessions`.
-5. [ ] Let the readers list what the paragraphs depend on: `run_study.py read`.
-6. [ ] Judge the links: `run_study.py judge`. Push nothing before this step is done, because the readers and the judge have internet access.
-7. [ ] Score: `ledger.py verify`. It writes `outputs/RESULTS.md`.
+1. [x] Run the three `test_*.py` files in [tests/](tests/).
+2. [x] Do the dry run: `run_study.py check`. It calls no model.
+3. [x] Commit the plan. Freeze it with `ledger.py freeze`. Commit `manifest.lock.json`, then push both.
+4. [x] Annotate: `run_study.py sessions`.
+5. [x] Let the readers list what the paragraphs depend on: `run_study.py read`.
+6. [x] Judge the links: `run_study.py judge`. Push nothing before this step is done, because the readers and the judge have internet access.
+7. [x] Score: `ledger.py verify`. It writes `outputs/RESULTS.md`.
 8. [ ] Publish: delete [.gitignore](.gitignore). Commit the files it held back and `outputs/`, then push.
-9. [ ] Write the result below, whatever it shows.
+9. [x] Write the result below, whatever it shows.
 10. [ ] After a `PASS`, pack the copy as one archive and list it in `topic.json`.
 
 ## Design
@@ -175,4 +175,53 @@ If the second attempt does not count either, the verdict is `INCONCLUSIVE`. A se
 
 ## Result
 
-None yet.
+`FALSIFIED`: later studies cannot use the copy as it is. It keeps every word and works in the tool, but it lacks too many links. Two pass marks are missed. The scores are in [outputs/RESULTS.md](outputs/RESULTS.md) and [outputs/score.json](outputs/score.json).
+
+| Measure | Result | Pass mark | |
+|---|---|---|---|
+| Needed links | 43.6 % (126 of 289) | 80 % | missed |
+| Written links | 79.9 % | 90 % | missed |
+| Supported links | 93 of 100 | 90 % | met |
+| Words | 0 changed, 0 leftover | 0 | met |
+| Working copy | builds, passes `prosedag check`, no link points nowhere | yes | met |
+| Check: the readers agree | 90.4 % of the places are named by both | 50 % | met |
+| Check: the judge rejects planted links | 17 of 20 | 17 | met |
+
+Two more needed links are left out of the 289, because a circle blocks them. In the readers' sample, needed links that the text writes out are found no more often than the others: 42.5 % against 43.8 %. The written links below have a higher share because they are counted in another way. The readers often name a finer place than the text does, and a link to the wider place does not count for that.
+
+The graph has 993 nodes and 2,278 links that can count. All 5 sessions counted at the first attempt. They took 22 minutes together, 13 of them for the agent. Their list price is 7.33 US dollars.
+
+### What is missing
+
+These groups come from reading the 163 misses against the source and from the [agent's log](outputs/logs/session_1_attempt_1.jsonl). They are not part of the score.
+
+| Misses | What they are |
+|---|---|
+| 71 | Definitions of common terms: "individual" (22), "disclosure" (14), "ALJ" and "use" (7 each), "person" (6), "standard" and "implementation specification" (5 each), "health care" (4), "modification" (1) |
+| 33 | Other definitions, most often "covered entity" (11) |
+| 51 | Other rules. In 17 cases the graph has a link to a paragraph above the right one, and in 6 a link in the other direction |
+| 8 | Both places are in one node, so no link is possible |
+
+The first two groups have one source. The agent linked terms with a script and a list of words. The terms of the first group are not on the list, so 71 of 73 needed links to them are missing. No link in the whole graph points to the definition of "individual". The script also left out a term if a rule that the paragraph depends on had the link already. That explains most of the second group. The agent said both in its last message.
+
+The skill says nothing about defined terms. The readers were told to count them, also the common ones. So the main gap is between what the skill asks for and what the later studies need.
+
+### Written links
+
+The pilot found 100 % of them, and this session 79.9 %. Two choices of the agent explain a part. Where two rules name each other, it linked only one way. In other places it used `[ref: ]`, which is no link. Many others have no link at all. § 164.520(b)(1)(ii)(D), for example, names (A) and (B) and has no link to anything.
+
+### How far to trust this
+
+- **The scorer.** The 8 misses inside one node are a weakness of the scoring rule. Without them, the share of needed links is 44.8 %. If links over one other node, links in the other direction and these 8 all counted, it would be 64 %. For written links, the most generous count gives 88.7 %. Both stay below their marks, so the verdict does not depend on these rules.
+- **The readers.** No miss is clearly a mistake of the readers. A few are weak, such as the definition of "person" for "another person" in § 164.524(a)(3)(i). In § 164.512(f)(2)(ii), the direction of the link can be argued.
+- **The judge, rejected links.** It did not accept 7 links. For 4 the text gives no support. One is open to argument (`L085`). The other two (`L115`, `L120`) join two nodes in one paragraph, and the sheet showed the judge the same passage twice. That is a mistake of the sheet, and it can only have lowered the share.
+- **The judge, planted links.** The 17 rejections are exactly the pass mark. The 3 accepted links are near misses that the text does support: two lead to the exclusions from "business associate", and one to the right to a notice that § 164.520(b)(1) carries out. They show no judge that says yes too easily.
+- **One session.** Another session could choose another list of terms. How often this happens is not known.
+
+### What follows
+
+The table above asks for a rule about common terms in the skill, and a new study. That alone would not be enough. With all 71 links of the first group, the share would be 68 %. With the second group too, it would be 80 %, right at the mark. A new version of the skill should therefore say three things:
+
+1. Link each defined term that a rule uses, also the common ones, and also if another rule nearby has the link.
+2. Use a link and not `[ref: ]` if the rule relies on the text that it names.
+3. When two rules name each other, say which direction to choose, and keep the other one findable.

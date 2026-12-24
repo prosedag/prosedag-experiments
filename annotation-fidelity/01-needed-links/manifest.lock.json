@@ -1,15 +1,19 @@
 {
   "determinism": {
-    "canonical_sha256": null,
-    "parent_sha256": null,
-    "per_seed_sha256": {},
+    "canonical_sha256": "b161d3f0b0c814fe51826fbe71026f6e5247acec6f131edcbd494a60105fbc8e",
+    "parent_sha256": "b161d3f0b0c814fe51826fbe71026f6e5247acec6f131edcbd494a60105fbc8e",
+    "per_seed_sha256": {
+      "1": "b161d3f0b0c814fe51826fbe71026f6e5247acec6f131edcbd494a60105fbc8e",
+      "2": "b161d3f0b0c814fe51826fbe71026f6e5247acec6f131edcbd494a60105fbc8e",
+      "3": "b161d3f0b0c814fe51826fbe71026f6e5247acec6f131edcbd494a60105fbc8e"
+    },
     "pythonhashseeds": [
       1,
       2,
       3
     ],
-    "status": "PENDING",
-    "unique_sha256_count": 0
+    "status": "PASS",
+    "unique_sha256_count": 1
   },
   "environment": {
     "git_dirty": false,
@@ -121,5 +125,45 @@
     "locked_utc": "2026-12-24T18:40:26Z"
   },
   "schema_version": "0.1",
-  "study_id": "annotation-fidelity/01"
+  "study_id": "annotation-fidelity/01",
+  "verified_hashes": {
+    "protocol": {
+      "run_study.py": "7b6cf3c9a633dc528b4353a4b138f331ec1e0f6124753b0c809f3b0d06ae1ab6",
+      "score_study.py": "edd908da41267cba9e5397882809b9093ab437d5aa7ff2f96efef8ba7b7664a4",
+      "scripts/judging/judge_sheet.py": "e70f26367bce990fa674388cd53e4cbc5bc4e2de759261191943f476ec57dd91",
+      "scripts/judging/merge_judgements.py": "927d20908dadb5d586b67ebb694b59c91cf1b857365b775c106b763f6e8187eb",
+      "scripts/reading/reader_sheet.py": "b99ee5f720c6ca594382f5c3b57b5a2822048bd7257b6c800ae4dffc580dc01f",
+      "scripts/rules/matching.py": "bc44095f34902c70488d1116177a61f97ba535763aeef99ff7976129b03f8e9d",
+      "scripts/rules/reading.py": "7ae27a2e2458012ccf7ce7c48b9c64c7421ac7042a18bea6a997cacfe714c00e",
+      "scripts/rules/readlog.py": "ee778a9dcd5cfbf8d882c4a3cc17801218dcb3b27781752d1b5523813d93cb00",
+      "scripts/rules/structure.py": "bb85a9adf6db5d2efb2ed81703ca88e04b1a0927962ad09696487bceb993670f",
+      "scripts/rules/words.py": "6970ca6161426f0a8fe9351fefac228d9aa1c4c024ecd1327485b4b9aaa20672",
+      "scripts/sessions/collect.py": "badb9566802e7797c88d729dd67743edd150f6a67b518811c2c3b09025adfc67",
+      "scripts/sessions/prepare.py": "874fa46bd2f8a55578a7765b581649864dfe744613bb81e4c8e572b9e5fd60ed",
+      "scripts/sessions/publish.py": "2e72134e892508a12409afe8ca343d2a7ace8423d4d43efc015f909ef55eb96b",
+      "scripts/sessions/run_session.py": "b9f037f0045a70e93c80118f5f9e9712347390b0ed1db2a54bf82df26a48a2d1",
+      "study.json": "f082686883015c6232c7c335ed400da9f84a40ce3cefc0ae8a88cb5c376ea344",
+      "tests/pretend_copy.py": "e9845597014755e268b3d597c4cac1ab8edbf6f40f4bd1a6ee27cc7f4b03572e",
+      "tests/test_matching.py": "cfa4df6a5bc2f93785d77e9b1d5931b685c1c03943d142649e6713fa12449963",
+      "tests/test_sessions.py": "b29536919c3e2df9c8b1c2d3147ba4bafc18bbe1f478c82b824015cfadf43524",
+      "tests/test_verdict.py": "b1b056d75ceaeb03752633e7bcea362452cc08d423f678fd0e1942da9d601098"
+    },
+    "raw_outputs": [
+      {
+        "bytes": 34350,
+        "path": "outputs/raw_judgements.json",
+        "sha256": "989630c5dee239e8b5d620179eff7f185b9556de1395fa3e7772f519140d4a2b"
+      },
+      {
+        "bytes": 107772,
+        "path": "outputs/raw_readings.json",
+        "sha256": "8b7dc824478b4dd079cc361ad1c285da9ec17fde25845b618cf04e15453a7028"
+      },
+      {
+        "bytes": 747606,
+        "path": "outputs/raw_results.json",
+        "sha256": "fe9f2430965d0e4b92c6d6c0a255ae29ff4b9713f83173d75a4507c75e552f33"
+      }
+    ]
+  }
 }

@@ -1,0 +1,3936 @@
+{
+ "discarded": [],
+ "paragraphs": {
+  "R01": {
+   "address": "\u00a7 164.502(a)(5)(i)(A)(1)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 189
+  },
+  "R02": {
+   "address": "\u00a7 160.540(i)",
+   "file": "title-45-part-160-subpart-E.md",
+   "line": 351
+  },
+  "R03": {
+   "address": "\u00a7 160.534(d)(2)",
+   "file": "title-45-part-160-subpart-E.md",
+   "line": 301
+  },
+  "R04": {
+   "address": "\u00a7 164.105(a)(2)(ii)(C)",
+   "file": "title-45-part-164-subpart-A.md",
+   "line": 71
+  },
+  "R05": {
+   "address": "\u00a7 160.103[Organized health care arrangement](5)",
+   "file": "title-45-part-160-subpart-A.md",
+   "line": 265
+  },
+  "R06": {
+   "address": "\u00a7 164.520(b)(1)(ii)(D)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1319
+  },
+  "R07": {
+   "address": "\u00a7 164.526(b)(2)(i)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1603
+  },
+  "R08": {
+   "address": "\u00a7 160.528(b)",
+   "file": "title-45-part-160-subpart-E.md",
+   "line": 243
+  },
+  "R09": {
+   "address": "\u00a7 160.404(b)(1)",
+   "file": "title-45-part-160-subpart-D.md",
+   "line": 35
+  },
+  "R10": {
+   "address": "\u00a7 164.504(f)(1)(ii)(A)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 423
+  },
+  "R11": {
+   "address": "\u00a7 160.102(c)",
+   "file": "title-45-part-160-subpart-A.md",
+   "line": 19
+  },
+  "R12": {
+   "address": "\u00a7 160.103[Genetic information](1)(iv)",
+   "file": "title-45-part-160-subpart-A.md",
+   "line": 123
+  },
+  "R13": {
+   "address": "\u00a7 160.202[More stringent](5)",
+   "file": "title-45-part-160-subpart-B.md",
+   "line": 31
+  },
+  "R14": {
+   "address": "\u00a7 160.528(e)",
+   "file": "title-45-part-160-subpart-E.md",
+   "line": 249
+  },
+  "R15": {
+   "address": "\u00a7 160.205(a)",
+   "file": "title-45-part-160-subpart-B.md",
+   "line": 87
+  },
+  "R16": {
+   "address": "\u00a7 164.514(h)(2)(iv)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1281
+  },
+  "R17": {
+   "address": "\u00a7 164.524(a)(3)(i)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1513
+  },
+  "R18": {
+   "address": "\u00a7 164.528(a)(1)(ii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1661
+  },
+  "R19": {
+   "address": "\u00a7 164.501[Payment](2)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 113
+  },
+  "R20": {
+   "address": "\u00a7 164.528(a)(1)(vii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1671
+  },
+  "R21": {
+   "address": "\u00a7 164.105(a)(1)",
+   "file": "title-45-part-164-subpart-A.md",
+   "line": 51
+  },
+  "R22": {
+   "address": "\u00a7 164.520(c)(1)(v)(B)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1393
+  },
+  "R23": {
+   "address": "\u00a7 164.502(a)(5)(ii)(B)(1)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 205
+  },
+  "R24": {
+   "address": "\u00a7 164.510(b)(5)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 697
+  },
+  "R25": {
+   "address": "\u00a7 164.501[Designated record set](1)(iii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 47
+  },
+  "R26": {
+   "address": "\u00a7 164.508(b)(3)(i)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 541
+  },
+  "R27": {
+   "address": "\u00a7 164.508(c)(2)(iii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 595
+  },
+  "R28": {
+   "address": "\u00a7 160.104(c)",
+   "file": "title-45-part-160-subpart-A.md",
+   "line": 365
+  },
+  "R29": {
+   "address": "\u00a7 164.524(d)(4)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1577
+  },
+  "R30": {
+   "address": "\u00a7 160.204(b)",
+   "file": "title-45-part-160-subpart-B.md",
+   "line": 79
+  },
+  "R31": {
+   "address": "\u00a7 160.308(a)",
+   "file": "title-45-part-160-subpart-C.md",
+   "line": 39
+  },
+  "R32": {
+   "address": "\u00a7 164.509(b)(2)(v)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 623
+  },
+  "R33": {
+   "address": "\u00a7 160.546(a)",
+   "file": "title-45-part-160-subpart-E.md",
+   "line": 369
+  },
+  "R34": {
+   "address": "\u00a7 164.105(b)(2)(i)(A)",
+   "file": "title-45-part-164-subpart-A.md",
+   "line": 85
+  },
+  "R35": {
+   "address": "\u00a7 160.402(c)(2)",
+   "file": "title-45-part-160-subpart-D.md",
+   "line": 27
+  },
+  "R36": {
+   "address": "\u00a7 164.508(c)(2)(ii)(B)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 593
+  },
+  "R37": {
+   "address": "\u00a7 164.502(a)(5)(iii)(A)(1)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 227
+  },
+  "R38": {
+   "address": "\u00a7 164.528(b)(3)(ii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1707
+  },
+  "R39": {
+   "address": "\u00a7 160.504(b)",
+   "file": "title-45-part-160-subpart-E.md",
+   "line": 21
+  },
+  "R40": {
+   "address": "\u00a7 164.502(a)(5)(i)(A)(4)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 195
+  },
+  "R41": {
+   "address": "\u00a7 164.404(d)(2)(i)",
+   "file": "title-45-part-164-subpart-D.md",
+   "line": 63
+  },
+  "R42": {
+   "address": "\u00a7 164.302",
+   "file": "title-45-part-164-subpart-C.md",
+   "line": 5
+  },
+  "R43": {
+   "address": "\u00a7 164.508(a)(1)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 499
+  },
+  "R44": {
+   "address": "\u00a7 164.520(a)(3)(i)(B)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1293
+  },
+  "R45": {
+   "address": "\u00a7 164.502(a)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 149
+  },
+  "R46": {
+   "address": "\u00a7 160.103[Electronic protected health information]",
+   "file": "title-45-part-160-subpart-A.md",
+   "line": 95
+  },
+  "R47": {
+   "address": "\u00a7 164.501[Designated record set](1)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 41
+  },
+  "R48": {
+   "address": "\u00a7 164.105(a)(2)(i)(A)",
+   "file": "title-45-part-164-subpart-A.md",
+   "line": 57
+  },
+  "R49": {
+   "address": "\u00a7 164.502(a)(1)(vi)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 163
+  },
+  "R50": {
+   "address": "\u00a7 160.103[Health care clearinghouse]",
+   "file": "title-45-part-160-subpart-A.md",
+   "line": 157
+  },
+  "R51": {
+   "address": "\u00a7 160.314(a)(1)(i)",
+   "file": "title-45-part-160-subpart-C.md",
+   "line": 75
+  },
+  "R52": {
+   "address": "\u00a7 160.202[More stringent](1)",
+   "file": "title-45-part-160-subpart-B.md",
+   "line": 19
+  },
+  "R53": {
+   "address": "\u00a7 160.524(b)",
+   "file": "title-45-part-160-subpart-E.md",
+   "line": 227
+  },
+  "R54": {
+   "address": "\u00a7 160.538(d)",
+   "file": "title-45-part-160-subpart-E.md",
+   "line": 323
+  },
+  "R55": {
+   "address": "\u00a7 164.510(a)(3)(i)(B)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 677
+  },
+  "R56": {
+   "address": "\u00a7 164.512(f)(2)(ii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 877
+  },
+  "R57": {
+   "address": "\u00a7 164.514(d)(1)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1121
+  },
+  "R58": {
+   "address": "\u00a7 164.526(b)(2)(ii)(B)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1613
+  },
+  "R59": {
+   "address": "\u00a7 164.528(b)(4)(i)(B)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1715
+  },
+  "R60": {
+   "address": "\u00a7 164.524(a)(2)(ii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1503
+  },
+  "R61": {
+   "address": "\u00a7 164.520(c)(3)(ii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1415
+  },
+  "R62": {
+   "address": "\u00a7 164.103[Hybrid entity](3)",
+   "file": "title-45-part-164-subpart-A.md",
+   "line": 25
+  },
+  "R63": {
+   "address": "\u00a7 160.408(d)(2)",
+   "file": "title-45-part-160-subpart-D.md",
+   "line": 107
+  },
+  "R64": {
+   "address": "\u00a7 164.520(d)(2)(ii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1429
+  },
+  "R65": {
+   "address": "\u00a7 164.500(b)(2)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 25
+  },
+  "R66": {
+   "address": "\u00a7 164.514(e)(4)(ii)(C)(4)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1217
+  },
+  "R67": {
+   "address": "\u00a7 164.510(a)(1)(ii)(B)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 669
+  },
+  "R68": {
+   "address": "\u00a7 160.410(b)(2)(ii)(A)",
+   "file": "title-45-part-160-subpart-D.md",
+   "line": 131
+  },
+  "R69": {
+   "address": "\u00a7 164.106",
+   "file": "title-45-part-164-subpart-A.md",
+   "line": 97
+  },
+  "R70": {
+   "address": "\u00a7 160.103[Public health](3)",
+   "file": "title-45-part-160-subpart-A.md",
+   "line": 295
+  },
+  "R71": {
+   "address": "\u00a7 164.512(f)(6)(ii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 903
+  },
+  "R72": {
+   "address": "\u00a7 164.526(c)(3)(ii)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1625
+  },
+  "R73": {
+   "address": "\u00a7 164.310(c)",
+   "file": "title-45-part-164-subpart-C.md",
+   "line": 187
+  },
+  "R74": {
+   "address": "\u00a7 160.402(b)(1)",
+   "file": "title-45-part-160-subpart-D.md",
+   "line": 21
+  },
+  "R75": {
+   "address": "\u00a7 164.532(e)(2)(i)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1871
+  },
+  "R76": {
+   "address": "\u00a7 164.501[Health care operations](6)(v)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 75
+  },
+  "R77": {
+   "address": "\u00a7 164.530(b)(2)(i)(C)",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 1763
+  },
+  "R78": {
+   "address": "\u00a7 164.308(a)(7)(ii)(A)",
+   "file": "title-45-part-164-subpart-C.md",
+   "line": 151
+  },
+  "R79": {
+   "address": "\u00a7 164.308(a)(7)(ii)(D)",
+   "file": "title-45-part-164-subpart-C.md",
+   "line": 157
+  },
+  "R80": {
+   "address": "\u00a7 164.501[Health care operations]",
+   "file": "title-45-part-164-subpart-E.md",
+   "line": 53
+  }
+ },
+ "readers": [
+  {
+   "answers": {
+    "R01": [
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(i)(B)",
+      "why": "medical appropriateness determinations are not underwriting"
+     }
+    ],
+    "R02": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "meaning of ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.504(a)",
+      "why": "who the parties are"
+     }
+    ],
+    "R03": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.504(a)",
+      "why": "who the parties are"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.518(a)",
+      "why": "the prior exchange that is excused in rebuttal"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.540",
+      "why": "ALJ admissibility rules still exclude evidence"
+     }
+    ],
+    "R04": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "meaning of health care component"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Workforce]",
+      "why": "who is in the workforce"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "meaning of use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)",
+      "why": "which uses and disclosures subpart E prohibits"
+     }
+    ],
+    "R05": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Organized health care arrangement](4)",
+      "why": "identifies the group health plans meant"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Group health plan]",
+      "why": "meaning of group health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health insurance issuer]",
+      "why": "meaning of health insurance issuer"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health maintenance organization]",
+      "why": "meaning of HMO"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R06": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(b)(1)(ii)(A)",
+      "why": "purposes to be described"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(b)(1)(ii)(B)",
+      "why": "other purposes to be described"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)",
+      "why": "what the subpart permits or requires"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "meaning of use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     }
+    ],
+    "R07": [
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.526(b)(2)(ii)",
+      "why": "allows one 30-day extension"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R08": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "meaning of ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.528(a)",
+      "why": "what a motion is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.512",
+      "why": "what a prehearing conference is"
+     }
+    ],
+    "R09": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "what a violation is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "meaning of civil money penalty"
+     }
+    ],
+    "R10": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health plan]",
+      "why": "meaning of health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Group health plan]",
+      "why": "meaning of group health plan"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(i)",
+      "why": "no genetic information for underwriting"
+     }
+    ],
+    "R11": [],
+    "R12": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Genetic services]",
+      "why": "meaning of genetic services"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Family member]",
+      "why": "who is a family member"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R13": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.528",
+      "why": "federal accounting requirement to compare with"
+     }
+    ],
+    "R14": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "meaning of ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.528(a)",
+      "why": "what a motion is"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.528(d)",
+      "why": "no grant before response time expires"
+     }
+    ],
+    "R15": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.202[State law]",
+      "why": "meaning of State law"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "meaning of standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "meaning of implementation specification"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.203(a)",
+      "why": "grounds for an exception"
+     }
+    ],
+    "R16": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.510",
+      "why": "uses and disclosures resting on professional judgment"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(j)(1)",
+      "why": "disclosures resting on good faith belief"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(j)(4)",
+      "why": "when good faith is presumed"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(h)(1)(i)",
+      "why": "verification requirement deemed met"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(h)(1)(ii)",
+      "why": "documentation requirement deemed met"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "meaning of use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     }
+    ],
+    "R17": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "who counts as a person"
+     }
+    ],
+    "R18": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)(1)(i)",
+      "why": "permits disclosure to the individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)(2)(i)",
+      "why": "requires disclosure to the individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     }
+    ],
+    "R19": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Payment](1)",
+      "why": "the activities referred to"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care]",
+      "why": "meaning of health care"
+     }
+    ],
+    "R20": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(k)(5)(i)",
+      "why": "the custodial disclosures left out"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Correctional institution]",
+      "why": "meaning of correctional institution"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Law enforcement official]",
+      "why": "who is a law enforcement official"
+     }
+    ],
+    "R21": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Hybrid entity]",
+      "why": "meaning of hybrid entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "meaning of health care component"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.314",
+      "why": "requirements that still bind the whole entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.504",
+      "why": "requirements that still bind the whole entity"
+     }
+    ],
+    "R22": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(c)(3)(i)",
+      "why": "web site posting duty referred to"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health plan]",
+      "why": "meaning of health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.520(c)(1)(iii)",
+      "why": "notice to the named insured is enough"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.520(a)(3)(ii)(B)",
+      "why": "(c)(1) does not apply to certain group health plans"
+     }
+    ],
+    "R23": [
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(ii)(B)(2)",
+      "why": "disclosures that are not a sale"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     }
+    ],
+    "R24": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Family member]",
+      "why": "who is a family member"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.510(b)(1)(ii)",
+      "why": "other persons identified in (b)(1)"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care]",
+      "why": "meaning of health care"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Payment]",
+      "why": "meaning of payment"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.522(a)(1)(iii)",
+      "why": "an agreed restriction bars the disclosure"
+     }
+    ],
+    "R25": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R26": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.508(b)(4)(i)",
+      "why": "when research treatment may be conditioned"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.508(b)(3)(ii)",
+      "why": "psychotherapy notes authorizations combine only with each other"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Research]",
+      "why": "meaning of research"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Treatment]",
+      "why": "meaning of treatment"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "meaning of use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care provider]",
+      "why": "who is a health care provider"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R27": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     }
+    ],
+    "R28": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Compliance date]",
+      "why": "meaning of compliance date"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Modify or modification]",
+      "why": "meaning of modified"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "meaning of standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "meaning of implementation specification"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.104(a)",
+      "why": "power to modify"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.104(b)",
+      "why": "first-year modifications"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.105",
+      "why": "default 180-day compliance deadline"
+     }
+    ],
+    "R29": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.524(a)(4)",
+      "why": "right to review and who reviews"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.524(a)(3)",
+      "why": "standards for the review"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.524(c)",
+      "why": "action required if access is granted"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R30": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.204(a)",
+      "why": "the request for exception"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.204(c)",
+      "why": "basis of the Secretary's determination"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "meaning of standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "meaning of implementation specification"
+     }
+    ],
+    "R31": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Administrative simplification provision]",
+      "why": "provisions to be complied with"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "what a violation is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.401[Willful neglect]",
+      "why": "meaning of willful neglect"
+     }
+    ],
+    "R32": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.509(c)(1)(iv)",
+      "why": "statement that must be believable"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     }
+    ],
+    "R33": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "meaning of ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.542(b)",
+      "why": "what the record consists of"
+     }
+    ],
+    "R34": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "meaning of health care component"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Common control]",
+      "why": "meaning of common control"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Common ownership]",
+      "why": "meaning of common ownership"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.105(b)(2)(i)(B)",
+      "why": "designation must be documented"
+     }
+    ],
+    "R35": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "meaning of civil money penalty"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "what a violation is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Workforce]",
+      "why": "who is in the workforce"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Subcontractor]",
+      "why": "who is a subcontractor"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.410",
+      "why": "affirmative defenses bar the penalty"
+     }
+    ],
+    "R36": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.508(b)(4)",
+      "why": "when conditioning is allowed"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Treatment]",
+      "why": "meaning of treatment"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health plan]",
+      "why": "meaning of health plan"
+     }
+    ],
+    "R37": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Reproductive health care]",
+      "why": "meaning of reproductive health care"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)(5)(iii)(D)",
+      "why": "scope of seeking, obtaining, providing, facilitating"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "who counts as a person"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(iii)(B)",
+      "why": "applies only if the care was lawful"
+     }
+    ],
+    "R38": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.528(b)(1)",
+      "why": "sets the accounting period"
+     }
+    ],
+    "R39": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.420(a)",
+      "why": "the notice of proposed determination and its address"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.526(a)",
+      "why": "how the days are counted"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Respondent]",
+      "why": "who is a respondent"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "meaning of ALJ"
+     }
+    ],
+    "R40": [
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(i)(B)",
+      "why": "medical appropriateness determinations are not underwriting"
+     }
+    ],
+    "R41": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R42": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Electronic protected health information]",
+      "why": "what electronic information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "meaning of standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "meaning of implementation specification"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.306(d)(3)",
+      "why": "addressable specifications need not always be implemented"
+     }
+    ],
+    "R43": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "meaning of use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.508(b)(1)(i)",
+      "why": "what makes an authorization valid"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.508(b)(2)",
+      "why": "defects that make it invalid"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(1)",
+      "why": "uses permitted without authorization"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(2)",
+      "why": "required disclosures"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.506(a)",
+      "why": "treatment, payment, operations need none"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.510",
+      "why": "opportunity to object suffices"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.512",
+      "why": "no authorization needed"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.532(a)",
+      "why": "earlier permissions remain effective"
+     }
+    ],
+    "R44": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health insurance issuer]",
+      "why": "meaning of health insurance issuer"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health maintenance organization]",
+      "why": "meaning of HMO"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Group health plan]",
+      "why": "meaning of group health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R45": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "meaning of use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.506",
+      "why": "permits treatment, payment, operations"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.508",
+      "why": "permits with authorization"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.510",
+      "why": "permits after opportunity to object"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.512",
+      "why": "permits without authorization"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.310(c)(1)",
+      "why": "part 160 subpart C access by the Secretary"
+     }
+    ],
+    "R46": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information](1)(i)",
+      "why": "transmitted by electronic media"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information](1)(ii)",
+      "why": "maintained in electronic media"
+     }
+    ],
+    "R47": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Designated record set](2)",
+      "why": "meaning of record"
+     }
+    ],
+    "R48": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "meaning of health care component"
+     }
+    ],
+    "R49": [],
+    "R50": [],
+    "R51": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "who counts as a person"
+     }
+    ],
+    "R52": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "meaning of use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)",
+      "why": "what would otherwise be permitted"
+     }
+    ],
+    "R53": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "meaning of ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.502[Board]",
+      "why": "meaning of Board"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.504(a)",
+      "why": "who the parties are"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.524(a)(4)",
+      "why": "when a paper is filed"
+     }
+    ],
+    "R54": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "meaning of ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.504(a)",
+      "why": "who the parties are"
+     }
+    ],
+    "R55": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care provider]",
+      "why": "who is a health care provider"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R56": [
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.512(f)(2)(i)",
+      "why": "listed items may be disclosed"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     }
+    ],
+    "R57": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(b)",
+      "why": "the minimum necessary standard"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(b)(2)",
+      "why": "where minimum necessary does not apply"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "meaning of use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     }
+    ],
+    "R58": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     }
+    ],
+    "R59": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Research]",
+      "why": "meaning of research"
+     }
+    ],
+    "R60": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Correctional institution]",
+      "why": "meaning of correctional institution"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care provider]",
+      "why": "who is a health care provider"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Inmate]",
+      "why": "who is an inmate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R61": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(c)(1)(i)",
+      "why": "timing for health plans"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(c)(2)",
+      "why": "timing for providers"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.520(c)(3)(iv)",
+      "why": "individual keeps right to a paper copy"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R62": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.105(a)(2)(iii)(D)",
+      "why": "how components are designated"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "meaning of health care component"
+     }
+    ],
+    "R63": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "meaning of civil money penalty"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care]",
+      "why": "meaning of health care"
+     }
+    ],
+    "R64": [],
+    "R65": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care clearinghouse]",
+      "why": "who is a clearinghouse"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "meaning of standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "meaning of implementation specification"
+     }
+    ],
+    "R66": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(2)",
+      "why": "what a limited data set is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(4)(ii)(A)",
+      "why": "permitted uses that bind the recipient"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(4)(ii)(C)(1)",
+      "why": "restriction that binds the recipient"
+     }
+    ],
+    "R67": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.510(a)(1)(i)(D)",
+      "why": "religious affiliation as directory information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "who counts as a person"
+     }
+    ],
+    "R68": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "meaning of civil money penalty"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "what a violation is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.401[Reasonable diligence]",
+      "why": "meaning of reasonable diligence"
+     }
+    ],
+    "R69": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     }
+    ],
+    "R70": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Public health](1)",
+      "why": "activity referred to"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Public health](2)",
+      "why": "activity referred to"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "who counts as a person"
+     }
+    ],
+    "R71": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(c)(1)",
+      "why": "rule that governs the disclosure instead"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(c)(2)",
+      "why": "duty to inform the individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(c)(3)",
+      "why": "reproductive health care construction rule"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care provider]",
+      "why": "who is a health care provider"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Law enforcement official]",
+      "why": "who is a law enforcement official"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "meaning of disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care]",
+      "why": "meaning of health care"
+     }
+    ],
+    "R72": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "who counts as a person"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "what information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "who the individual is"
+     }
+    ],
+    "R73": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.304[Physical safeguards]",
+      "why": "meaning of physical safeguards"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.304[Workstation]",
+      "why": "meaning of workstation"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.304[Access]",
+      "why": "meaning of access"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.304[User]",
+      "why": "meaning of user"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Electronic protected health information]",
+      "why": "what electronic information is covered"
+     }
+    ],
+    "R74": [
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.402(b)(2)",
+      "why": "affiliated covered entities are jointly liable"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.410",
+      "why": "affirmative defenses bar the penalty"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "who is a business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "what a violation is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "meaning of civil money penalty"
+     }
+    ],
+    "R75": [],
+    "R76": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(a)",
+      "why": "de-identification standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(b)",
+      "why": "how to de-identify"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(2)",
+      "why": "what a limited data set is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(f)(1)",
+      "why": "fundraising conditions"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     }
+    ],
+    "R77": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Workforce]",
+      "why": "who is in the workforce"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.530(i)(1)",
+      "why": "required policies and procedures"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.530(i)(2)(i)",
+      "why": "changes to policies and procedures"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.530(i)(4)(i)",
+      "why": "when a change in a noticed practice takes effect"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.530(i)(5)",
+      "why": "when other changes take effect"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.530(k)(1)",
+      "why": "certain group health plans are exempt"
+     }
+    ],
+    "R78": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Electronic protected health information]",
+      "why": "what electronic information is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.306(d)(1)",
+      "why": "meaning of \"Required\""
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.306(d)(2)",
+      "why": "required specifications must be implemented"
+     }
+    ],
+    "R79": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.306(d)(1)",
+      "why": "meaning of \"Addressable\""
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.306(d)(3)",
+      "why": "implement only if reasonable and appropriate"
+     }
+    ],
+    "R80": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "who is a covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Covered functions]",
+      "why": "meaning of covered functions"
+     }
+    ]
+   },
+   "attempt": 1,
+   "log": {
+    "answers_by_model": {
+     "claude-opus-5-6": 6
+    },
+    "effort": "high",
+    "end_utc": "2026-12-24T18:59:20+00:00",
+    "ended": "success",
+    "exit": 0,
+    "is_error": false,
+    "list_price_usd": 2.03,
+    "model": "claude-opus-5-6",
+    "network_commands": [],
+    "prosedag_calls": 0,
+    "refused": 0,
+    "refused_edits": 0,
+    "seconds": 185,
+    "start_utc": "2026-12-24T18:56:15+00:00",
+    "timeout_s": 3600,
+    "tokens": {
+     "cacheCreationInputTokens": 187623,
+     "cacheReadInputTokens": 342705,
+     "inputTokens": 12,
+     "outputTokens": 23085,
+     "thinkingTokens": 15367
+    },
+    "tool_calls": {
+     "Bash": 7,
+     "Read": 11
+    },
+    "turns": 19,
+    "urls": [],
+    "version": "2.1.355"
+   },
+   "sheet": "reader_1"
+  },
+  {
+   "answers": {
+    "R01": [
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(i)(B)",
+      "why": "medical appropriateness determinations are excluded"
+     }
+    ],
+    "R02": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "defines ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.504(a)",
+      "why": "says who the parties are"
+     }
+    ],
+    "R03": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.504(a)",
+      "why": "says who the parties are"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.518(a)",
+      "why": "the exchange of evidence referred to"
+     }
+    ],
+    "R04": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "defines health care component"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Workforce]",
+      "why": "defines workforce"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "defines use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)",
+      "why": "the subpart E prohibition on use and disclosure"
+     }
+    ],
+    "R05": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Group health plan]",
+      "why": "defines group health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health insurance issuer]",
+      "why": "defines health insurance issuer"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health maintenance organization]",
+      "why": "defines HMO"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Organized health care arrangement](4)",
+      "why": "describes the group health plans meant"
+     }
+    ],
+    "R06": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "defines use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(b)(1)(ii)(A)",
+      "why": "purposes that must be described"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(b)(1)(ii)(B)",
+      "why": "other purposes that must be described"
+     }
+    ],
+    "R07": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.526(b)(2)(ii)",
+      "why": "allows a 30-day extension of the deadline"
+     }
+    ],
+    "R08": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "defines ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.528(a)",
+      "why": "says what a motion is and contains"
+     }
+    ],
+    "R09": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "defines violation"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "defines the penalty"
+     }
+    ],
+    "R10": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health plan]",
+      "why": "defines health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Group health plan]",
+      "why": "defines group health plan"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(i)",
+      "why": "bars genetic information for underwriting"
+     }
+    ],
+    "R11": [],
+    "R12": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Genetic services]",
+      "why": "defines genetic services"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Family member]",
+      "why": "defines family member"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Genetic information](2)",
+      "why": "extends individual/family member to fetus and embryo"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.103[Genetic information](3)",
+      "why": "excludes sex and age information"
+     }
+    ],
+    "R13": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.528",
+      "why": "federal accounting rule that State law is compared to"
+     }
+    ],
+    "R14": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "defines ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.528(a)",
+      "why": "says what a motion is"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.528(d)",
+      "why": "no grant before response time has expired"
+     }
+    ],
+    "R15": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "defines standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "defines implementation specification"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.202[State law]",
+      "why": "defines State law"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.203(a)",
+      "why": "grounds for the exception"
+     }
+    ],
+    "R16": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "defines use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.510",
+      "why": "uses and disclosures relying on professional judgment"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(j)(1)",
+      "why": "good faith disclosures to avert a threat"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(j)(4)",
+      "why": "when good faith belief is presumed"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(h)(1)(i)",
+      "why": "verification requirement deemed met"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(h)(1)(ii)",
+      "why": "documentation requirement deemed met"
+     }
+    ],
+    "R17": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     }
+    ],
+    "R18": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)(1)(i)",
+      "why": "permitted disclosure to the individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)(2)(i)",
+      "why": "required disclosure to the individual"
+     }
+    ],
+    "R19": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care]",
+      "why": "defines health care"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Payment](1)",
+      "why": "the activities referred to"
+     }
+    ],
+    "R20": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Correctional institution]",
+      "why": "defines correctional institution"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Law enforcement official]",
+      "why": "defines law enforcement official"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(k)(5)(i)",
+      "why": "the custodial disclosures excepted"
+     }
+    ],
+    "R21": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "defines health care component"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Hybrid entity]",
+      "why": "defines hybrid entity"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.314",
+      "why": "applies to the whole entity, not only the component"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.504",
+      "why": "applies to the whole entity, not only the component"
+     }
+    ],
+    "R22": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health plan]",
+      "why": "defines health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(c)(3)(i)",
+      "why": "web site posting that decides who is covered"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(b)(3)",
+      "why": "when a notice must be revised for material change"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.520(c)(1)(iii)",
+      "why": "notice to the named insured is enough"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.520(c)(1)(iv)",
+      "why": "with several notices, the relevant one is enough"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.520(a)(3)(ii)(B)",
+      "why": "(c)(1) does not apply to such group health plans"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.520(a)(3)(iii)",
+      "why": "some insured group plans need no notice"
+     }
+    ],
+    "R23": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(ii)(B)(2)",
+      "why": "disclosures that are not a sale"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.532(f)",
+      "why": "prior data use agreements may continue for remuneration"
+     }
+    ],
+    "R24": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care]",
+      "why": "defines health care"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Family member]",
+      "why": "defines family member"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(f)",
+      "why": "protection of decedent PHI lasts 50 years"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.522(a)(1)(iii)",
+      "why": "an agreed restriction bars the disclosure"
+     }
+    ],
+    "R25": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     }
+    ],
+    "R26": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "defines use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Research]",
+      "why": "defines research"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care provider]",
+      "why": "defines health care provider"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Treatment]",
+      "why": "defines treatment"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.508(b)(4)(i)",
+      "why": "permits conditioning research-related treatment"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.508(b)(3)(ii)",
+      "why": "psychotherapy notes authorizations combine only with each other"
+     }
+    ],
+    "R27": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     }
+    ],
+    "R28": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "defines standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "defines implementation specification"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Compliance date]",
+      "why": "defines compliance date"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Modify or modification]",
+      "why": "defines modification"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.104(a)",
+      "why": "the power to modify"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.104(b)",
+      "why": "modification in the first year"
+     }
+    ],
+    "R29": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.524(a)(4)",
+      "why": "right to review and who may review"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.524(a)(3)",
+      "why": "standards the reviewer applies"
+     }
+    ],
+    "R30": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "defines standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "defines implementation specification"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.204(a)",
+      "why": "the request for exception"
+     }
+    ],
+    "R31": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "defines violation"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Administrative simplification provision]",
+      "why": "defines the provisions"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.401[Willful neglect]",
+      "why": "defines willful neglect"
+     }
+    ],
+    "R32": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.509(c)(1)(iv)",
+      "why": "the statement that must be believable"
+     }
+    ],
+    "R33": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "defines ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.542(b)",
+      "why": "says what makes up the record"
+     }
+    ],
+    "R34": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "defines health care component"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Common ownership]",
+      "why": "defines common ownership"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Common control]",
+      "why": "defines common control"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.105(b)(2)(i)(B)",
+      "why": "the designation must be documented"
+     }
+    ],
+    "R35": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "defines the penalty"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "defines violation"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Workforce]",
+      "why": "defines workforce"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Subcontractor]",
+      "why": "defines subcontractor"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.410",
+      "why": "affirmative defenses bar the penalty"
+     }
+    ],
+    "R36": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Treatment]",
+      "why": "defines treatment"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health plan]",
+      "why": "defines health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.508(b)(4)",
+      "why": "when conditioning is allowed"
+     }
+    ],
+    "R37": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Reproductive health care]",
+      "why": "defines reproductive health care"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)(5)(iii)(D)",
+      "why": "says what seeking, obtaining, providing, facilitating include"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(iii)(B)",
+      "why": "applies only if the care was lawful or protected"
+     }
+    ],
+    "R38": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.528(b)(1)",
+      "why": "sets the accounting period"
+     }
+    ],
+    "R39": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "defines ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Respondent]",
+      "why": "defines respondent"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.420(a)",
+      "why": "the notice of proposed determination and its address"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.526(a)",
+      "why": "how the days are counted"
+     }
+    ],
+    "R40": [
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(5)(i)(B)",
+      "why": "medical appropriateness determinations are excluded"
+     }
+    ],
+    "R41": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     }
+    ],
+    "R42": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Electronic protected health information]",
+      "why": "defines electronic PHI"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "defines standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "defines implementation specification"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.306(d)(3)",
+      "why": "addressable specifications need not always be implemented"
+     }
+    ],
+    "R43": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "defines use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.508(b)(1)(i)",
+      "why": "what makes an authorization valid"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.508(b)(2)",
+      "why": "defects that make it invalid"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(1)",
+      "why": "uses and disclosures otherwise permitted"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(a)(2)",
+      "why": "disclosures otherwise required"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.506",
+      "why": "treatment, payment, operations without authorization"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.510",
+      "why": "permitted with opportunity to agree or object"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.512",
+      "why": "permitted without authorization"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.514(f)(1)",
+      "why": "fundraising without authorization"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.532(a)",
+      "why": "prior permissions remain effective"
+     }
+    ],
+    "R44": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health insurance issuer]",
+      "why": "defines health insurance issuer"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health maintenance organization]",
+      "why": "defines HMO"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Group health plan]",
+      "why": "defines group health plan"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     }
+    ],
+    "R45": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "defines use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.310",
+      "why": "disclosures to the Secretary under subpart C"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.506",
+      "why": "permits treatment, payment, operations"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.508",
+      "why": "permits with authorization"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.510",
+      "why": "permits with opportunity to object"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.512",
+      "why": "permits without authorization"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(j)(1)",
+      "why": "whistleblower disclosures are no violation"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(j)(2)",
+      "why": "crime victim disclosures are no violation"
+     }
+    ],
+    "R46": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information](1)(i)",
+      "why": "transmitted by electronic media"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information](1)(ii)",
+      "why": "maintained in electronic media"
+     }
+    ],
+    "R47": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Designated record set](2)",
+      "why": "defines record"
+     }
+    ],
+    "R48": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "defines health care component"
+     }
+    ],
+    "R49": [],
+    "R50": [],
+    "R51": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     }
+    ],
+    "R52": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "defines use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(a)",
+      "why": "what would otherwise be permitted"
+     }
+    ],
+    "R53": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "defines ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.504(a)",
+      "why": "says who the parties are"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.502[Board]",
+      "why": "defines Board"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.524(a)(4)",
+      "why": "when a paper counts as filed"
+     }
+    ],
+    "R54": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[ALJ]",
+      "why": "defines ALJ"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.504(a)",
+      "why": "says who the parties are"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.538(c)",
+      "why": "ALJ controls the mode of interrogation"
+     }
+    ],
+    "R55": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care provider]",
+      "why": "defines health care provider"
+     }
+    ],
+    "R56": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.512(f)(2)(i)",
+      "why": "information that may still be disclosed"
+     }
+    ],
+    "R57": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Use]",
+      "why": "defines use"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.502(b)",
+      "why": "the minimum necessary standard"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.502(b)(2)",
+      "why": "where minimum necessary does not apply"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(2)(i)",
+      "why": "requirements for uses"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(2)(ii)",
+      "why": "limits on workforce access"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(3)(i)",
+      "why": "routine disclosures"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(3)(ii)",
+      "why": "other disclosures"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(3)(iii)",
+      "why": "reliance on a request"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(4)(i)",
+      "why": "limits on requests"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(4)(ii)",
+      "why": "routine requests"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(4)(iii)",
+      "why": "other requests"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(d)(5)",
+      "why": "entire medical record"
+     }
+    ],
+    "R58": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     }
+    ],
+    "R59": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Research]",
+      "why": "defines research"
+     }
+    ],
+    "R60": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Correctional institution]",
+      "why": "defines correctional institution"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care provider]",
+      "why": "defines health care provider"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.501[Inmate]",
+      "why": "defines inmate"
+     }
+    ],
+    "R61": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(c)(1)(i)",
+      "why": "when health plans must provide notice"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.520(c)(2)(i)",
+      "why": "when providers must provide notice"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.520(c)(3)(iv)",
+      "why": "individual can still get a paper copy"
+     }
+    ],
+    "R62": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Health care component]",
+      "why": "defines health care component"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.105(a)(2)(iii)(D)",
+      "why": "how components are designated"
+     }
+    ],
+    "R63": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "defines the penalty"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care]",
+      "why": "defines health care"
+     }
+    ],
+    "R64": [],
+    "R65": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Standard]",
+      "why": "defines standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Implementation specification]",
+      "why": "defines implementation specification"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care clearinghouse]",
+      "why": "defines health care clearinghouse"
+     }
+    ],
+    "R66": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(2)",
+      "why": "says what a limited data set is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(4)(ii)(A)",
+      "why": "permitted uses binding the recipient"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(4)(ii)(C)(1)",
+      "why": "restriction that agents must accept"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(4)(ii)(C)(2)",
+      "why": "safeguards that agents must accept"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(4)(ii)(C)(3)",
+      "why": "reporting that agents must accept"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(4)(ii)(C)(5)",
+      "why": "no identifying or contacting individuals"
+     }
+    ],
+    "R67": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.510(a)(1)(i)",
+      "why": "the directory information that may be disclosed"
+     }
+    ],
+    "R68": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "defines the penalty"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "defines violation"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.401[Reasonable diligence]",
+      "why": "defines reasonable diligence"
+     }
+    ],
+    "R69": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     }
+    ],
+    "R70": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Public health](1)",
+      "why": "investigation activities referred to"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Public health](2)",
+      "why": "liability activities referred to"
+     }
+    ],
+    "R71": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care provider]",
+      "why": "defines health care provider"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Health care]",
+      "why": "defines health care"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Disclosure]",
+      "why": "defines disclosure"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Law enforcement official]",
+      "why": "defines law enforcement official"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(c)(1)",
+      "why": "conditions that govern the disclosure instead"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(c)(2)",
+      "why": "duty to inform the individual"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.512(c)(3)",
+      "why": "bars reports based solely on reproductive care"
+     }
+    ],
+    "R72": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Person]",
+      "why": "defines person"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Protected health information]",
+      "why": "defines protected health information"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Individual]",
+      "why": "defines individual"
+     }
+    ],
+    "R73": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Electronic protected health information]",
+      "why": "defines electronic PHI"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.304[Physical safeguards]",
+      "why": "defines physical safeguards"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.304[Workstation]",
+      "why": "defines workstation"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.304[Access]",
+      "why": "defines access"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.304[User]",
+      "why": "defines user"
+     }
+    ],
+    "R74": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Business associate](1)",
+      "why": "defines business associate"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Violation or violate]",
+      "why": "defines violation"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Civil money penalty or penalty]",
+      "why": "defines the penalty"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.402(b)(2)",
+      "why": "affiliated covered entities are treated differently"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 160.410",
+      "why": "affirmative defenses bar the penalty"
+     }
+    ],
+    "R75": [],
+    "R76": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(a)",
+      "why": "de-identification standard"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(b)",
+      "why": "how to de-identify"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(2)",
+      "why": "says what a limited data set is"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(e)(3)(ii)",
+      "why": "creating a limited data set"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(f)(1)",
+      "why": "fundraising uses allowed"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(f)(2)(i)",
+      "why": "fundraising needs a notice statement"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.514(f)(2)(ii)",
+      "why": "fundraising opt-out"
+     }
+    ],
+    "R77": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Workforce]",
+      "why": "defines workforce"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.530(i)(1)",
+      "why": "the policies and procedures required"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.530(i)(2)(ii)",
+      "why": "when a notice-related change takes effect"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.530(i)(4)(i)",
+      "why": "change not effective before revised notice"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.530(k)(1)",
+      "why": "certain insured group health plans are exempt"
+     }
+    ],
+    "R78": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Electronic protected health information]",
+      "why": "defines electronic PHI"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.306(d)(1)",
+      "why": "explains the label Required"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.306(d)(2)",
+      "why": "required specifications must be implemented"
+     }
+    ],
+    "R79": [
+     {
+      "how": "needs",
+      "place": "\u00a7 164.306(d)(1)",
+      "why": "explains the label Addressable"
+     },
+     {
+      "how": "limited_by",
+      "place": "\u00a7 164.306(d)(3)",
+      "why": "need not be implemented if not reasonable and appropriate"
+     }
+    ],
+    "R80": [
+     {
+      "how": "needs",
+      "place": "\u00a7 160.103[Covered entity]",
+      "why": "defines covered entity"
+     },
+     {
+      "how": "needs",
+      "place": "\u00a7 164.103[Covered functions]",
+      "why": "defines covered functions"
+     }
+    ]
+   },
+   "attempt": 1,
+   "log": {
+    "answers_by_model": {
+     "claude-opus-5-6": 7
+    },
+    "effort": "high",
+    "end_utc": "2026-12-24T19:02:40+00:00",
+    "ended": "success",
+    "exit": 0,
+    "is_error": false,
+    "list_price_usd": 1.92,
+    "model": "claude-opus-5-6",
+    "network_commands": [
+     "cd /work; cat > $TMPDIR/w.py <<'EOF'\nimport json\nplaces={l.split('\\t')[0] for l in open('/work/places.txt',encoding='utf8')}\nD={\n'CE':('\u00a7 160.103[Covered entity]','defines covered entity'),\n'BA':('\u00a7 160.103[Business associate]' if '\u00a7 160.103[Business associate]' in places else '\u00a7 160.103[Business associate](1)','defines business associate'),\n'PHI':('\u00a7 160.103[Protected health information]','defines protected health information'),\n'EPHI':('\u00a7 160.103[Electronic protected health information]','defines electronic PHI'),\n'IND':('\u00a7 160.103[Individual]','defines individual'),\n'PER':('\u00a7 160.103[Person]','defines person'),\n'USE':('\u00a7 160.103[Use]','defines use'),\n'DIS':('\u00a7 160.103[Disclosure]','defines disclosure'),\n'ALJ':('\u00a7 160.103[ALJ]','defines ALJ'),\n'CMP':('\u00a7 160.103[Civil money penalty or penalty]','defines the penalty'),\n'VIO':('\u00a7 160.103[Violation or violate]','defines violation'),\n'WF':('\u00a7 160.103[Workforce]','defines workforce'),\n'HP':('\u00a7 160.103[Health plan]','defines health plan'),\n'GHP':('\u00a7 160.103[Group health plan]','defines group health plan'),\n'HII':('\u00a7 160.103[Health insurance issuer]','defines health insurance issuer'),\n'HMO':('\u00a7 160.103[Health maintenance organization]','defines HMO'),\n'HC':('\u00a7 160.103[Health care]','defines health care'),\n'PROV':('\u00a7 160.103[Health care provider]','defines health care provider'),\n'STD':('\u00a7 160.103[Standard]','defines standard'),\n'IS':('\u00a7 160.103[Implementation specification]','defines implementation specification'),\n'HCC':('\u00a7 164.103[Health care component]','defines health care component'),\n'LEO':('\u00a7 164.103[Law enforcement official]','defines law enforcement official'),\n'CI':('\u00a7 164.501[Correctional institution]','defines correctional institution'),\n'RES':('\u00a7 164.501[Research]','defines research'),\n'TRT':('\u00a7 164.501[Treatment]','defines treatment'),\n'PTY':('\u00a7 160.504(a)','says who the parties are'),\n}\nA={}\ndef r(id,defs='',*rest):\n    out=[{\"place\":D[k][0],\"how\":\"needs\",\"why\":D[k][1]} for k in defs.split()]\n    for x in rest:\n        h,p,w=x\n        out.append({\"place\":'\u00a7 '+p,\"how\":{'n':'needs','l':'limited_by'}[h],\"why\":w})\n    A[id]=out\nr('R01','',('l','164.502(a)(5)(i)(B)','medical appropriateness determinations are excluded'))\nr('R02','ALJ PTY')\nr('R03','PTY',('n','160.518(a)','the exchange of evidence referred to'))\nr('R04','PER HCC WF USE DIS PHI',('n','164.502(a)','the subpart E prohibition on use and disclosure'))\nr('R05','GHP HII HMO PHI IND',('n','160.103[Organized health care arrangement](4)','describes the group health plans meant'))\nr('R06','IND USE DIS',('n','164.520(b)(1)(ii)(A)','purposes that must be described'),('n','164.520(b)(1)(ii)(B)','other purposes that must be described'))\nr('R07','CE IND',('l','164.526(b)(2)(ii)','allows a 30-day extension of the deadline'))\nr('R08','ALJ',('n','160.528(a)','says what a motion is and contains'))\nr('R09','VIO CMP')\nr('R10','HP GHP',('l','164.502(a)(5)(i)','bars genetic information for underwriting'))\nr('R11')\nr('R12','IND',('n','160.103[Genetic services]','defines genetic services'),('n','160.103[Family member]','defines family member'),('n','160.103[Genetic information](2)','extends individual/family member to fetus and embryo'),('l','160.103[Genetic information](3)','excludes sex and age information'))\nr('R13','DIS',('n','164.528','federal accounting rule that State law is compared to'))\nr('R14','ALJ',('n','160.528(a)','says what a motion is'),('l','160.528(d)','no grant before response time has expired'))\nr('R15','STD IS',('n','160.202[State law]','defines State law'),('n','160.203(a)','grounds for the exception'))\nr('R16','CE USE DIS',('n','164.510','uses and disclosures relying on professional judgment'),('n','164.512(j)(1)','good faith disclosures to avert a threat'),('n','164.512(j)(4)','when good faith belief is presumed'),('n','164.514(h)(1)(i)','verification requirement deemed met'),('n','164.514(h)(1)(ii)','documentation requirement deemed met'))\nr('R17','IND PER')\nr('R18','IND PHI',('n','164.502(a)(1)(i)','permitted disclosure to the individual'),('n','164.502(a)(2)(i)','required disclosure to the individual'))\nr('R19','IND HC',('n','164.501[Payment](1)','the activities referred to'))\nr('R20','CI LEO',('n','164.512(k)(5)(i)','the custodial disclosures excepted'))\nr('R21','CE HCC',('n','164.103[Hybrid entity]','defines hybrid entity'),('l','164.314','applies to the whole entity, not only the component'),('l','164.504','applies to the whole entity, not only the component'))\nr('R22','HP IND',('n','164.520(c)(3)(i)','web site posting that decides who is covered'),('n','164.520(b)(3)','when a notice must be revised for material change'),('l','164.520(c)(1)(iii)','notice to the named insured is enough'),('l','164.520(c)(1)(iv)','with several notices, the relevant one is enough'),('l','164.520(a)(3)(ii)(B)','(c)(1) does not apply to such group health plans'),('l','164.520(a)(3)(iii)','some insured group plans need no notice'))\nr('R23','DIS PHI CE BA',('l','164.502(a)(5)(ii)(B)(2)','disclosures that are not a sale'),('l','164.532(f)','prior data use agreements may continue for remuneration'))\nr('R24','CE DIS PER IND HC PHI',('n','160.103[Family member]','defines family member'),('n','164.502(f)','protection of decedent PHI lasts 50 years'),('l','164.522(a)(1)(iii)','an agreed restriction bars the disclosure'))\nr('R25','CE IND')\nr('R26','USE DIS PHI RES CE PROV TRT IND',('n','164.508(b)(4)(i)','permits conditioning research-related treatment'),('l','164.508(b)(3)(ii)','psychotherapy notes authorizations combine only with each other'))\nr('R27','DIS')\nr('R28','STD IS',('n','160.103[Compliance date]','defines compliance date'),('n','160.103[Modify or modification]','defines modification'),('n','160.104(a)','the power to modify'),('n','160.104(b)','modification in the first year'))\nr('R29','CE IND',('n','164.524(a)(4)','right to review and who may review'),('n','164.524(a)(3)','standards the reviewer applies'))\nr('R30','STD IS',('n','160.204(a)','the request for exception'))\nr('R31','CE BA VIO',('n','160.103[Administrative simplification provision]','defines the provisions'),('n','160.401[Willful neglect]','defines willful neglect'))\nr('R32','CE BA',('n','164.509(c)(1)(iv)','the statement that must be believable'))\nr('R33','ALJ',('n','160.542(b)','says what makes up the record'))\nr('R34','CE HCC',('n','164.103[Common ownership]','defines common ownership'),('n','164.103[Common control]','defines common control'),('l','164.105(b)(2)(i)(B)','the designation must be documented'))\nr('R35','BA CMP VIO WF',('n','160.103[Subcontractor]','defines subcontractor'),('l','160.410','affirmative defenses bar the penalty'))\nr('R36','IND CE TRT HP',('n','164.508(b)(4)','when conditioning is allowed'))\nr('R37','PER',('n','160.103[Reproductive health care]','defines reproductive health care'),('n','164.502(a)(5)(iii)(D)','says what seeking, obtaining, providing, facilitating include'),('l','164.502(a)(5)(iii)(B)','applies only if the care was lawful or protected'))\nr('R38','DIS',('n','164.528(b)(1)','sets the accounting period'))\nr('R39','ALJ',('n','160.103[Respondent]','defines respondent'),('n','160.420(a)','the notice of proposed determination and its address'),('n','160.526(a)','how the days are counted'))\nr('R40','',('l','164.502(a)(5)(i)(B)','medical appropriateness determinations are excluded'))\nr('R41','IND')\nr('R42','CE BA EPHI STD IS',('l','164.306(d)(3)','addressable specifications need not always be implemented'))\nr('R43','CE USE DIS PHI',('n','164.508(b)(1)(i)','what makes an authorization valid'),('n','164.508(b)(2)','defects that make it invalid'),\n ('l','164.502(a)(1)','uses and disclosures otherwise permitted'),('l','164.502(a)(2)','disclosures otherwise required'),\n ('l','164.506','treatment, payment, operations without authorization'),('l','164.510','permitted with opportunity to agree or object'),\n ('l','164.512','permitted without authorization'),('l','164.514(f)(1)','fundraising without authorization'),('l','164.532(a)','prior permissions remain effective'))\nr('R44','HII HMO GHP IND')\nr('R45','CE BA USE DIS PHI',('n','160.310','disclosures to the Secretary under subpart C'),\n ('l','164.506','permits treatment, payment, operations'),('l','164.508','permits with authorization'),('l','164.510','permits with opportunity to object'),('l','164.512','permits without authorization'),('l','164.502(j)(1)','whistleblower disclosures are no violation'),('l','164.502(j)(2)','crime victim disclosures are no violation'))\nr('R46','',('n','160.103[Protected health information](1)(i)','transmitted by electronic media'),('n','160.103[Protected health information](1)(ii)','maintained in electronic media'))\nr('R47','CE',('n','164.501[Designated record set](2)','defines record'))\nr('R48','CE HCC')\nr('R49')\nr('R50')\nr('R51','PER')\nr('R52','USE DIS',('n','164.502(a)','what would otherwise be permitted'))\nr('R53','ALJ PTY',('n','160.502[Board]','defines Board'),('n','160.524(a)(4)','when a paper counts as filed'))\nr('R54','ALJ PTY',('l','160.538(c)','ALJ controls the mode of interrogation'))\nr('R55','IND CE PROV')\nr('R56','CE DIS PHI IND',('l','164.512(f)(2)(i)','information that may still be disclosed'))\nr('R57','CE USE DIS PHI',('n','164.502(b)','the minimum necessary standard'),('l','164.502(b)(2)','where minimum necessary does not apply'),\n ('n','164.514(d)(2)(i)','requirements for uses'),('n','164.514(d)(2)(ii)','limits on workforce access'),('n','164.514(d)(3)(i)','routine disclosures'),('n','164.514(d)(3)(ii)','other disclosures'),('n','164.514(d)(3)(iii)','reliance on a request'),('n','164.514(d)(4)(i)','limits on requests'),('n','164.514(d)(4)(ii)','routine requests'),('n','164.514(d)(4)(iii)','other requests'),('n','164.514(d)(5)','entire medical record'))\nr('R58','CE')\nr('R59','RES')\nr('R60','CE CI PROV PHI IND PER',('n','164.501[Inmate]','defines inmate'))\nr('R61','CE IND',('n','164.520(c)(1)(i)','when health plans must provide notice'),('n','164.520(c)(2)(i)','when providers must provide notice'),('l','164.520(c)(3)(iv)','individual can still get a paper copy'))\nr('R62','HCC',('n','164.105(a)(2)(iii)(D)','how components are designated'))\nr('R63','CMP CE BA HC')\nr('R64')\nr('R65','PHI BA CE STD IS',('n','160.103[Health care clearinghouse]','defines health care clearinghouse'))\nr('R66','',('n','164.514(e)(2)','says what a limited data set is'),('n','164.514(e)(4)(ii)(A)','permitted uses binding the recipient'),('n','164.514(e)(4)(ii)(C)(1)','restriction that agents must accept'),('n','164.514(e)(4)(ii)(C)(2)','safeguards that agents must accept'),('n','164.514(e)(4)(ii)(C)(3)','reporting that agents must accept'),('n','164.514(e)(4)(ii)(C)(5)','no identifying or contacting individuals'))\nr('R67','PER IND',('n','164.510(a)(1)(i)','the directory information that may be disclosed'))\nr('R68','CE CMP VIO',('n','160.401[Reasonable diligence]','defines reasonable diligence'))\nr('R69','CE BA')\nr('R70','PER',('n','160.103[Public health](1)','investigation activities referred to'),('n','160.103[Public health](2)','liability activities referred to'))\nr('R71','CE PROV IND HC DIS LEO',('n','164.512(c)(1)','conditions that govern the disclosure instead'),('n','164.512(c)(2)','duty to inform the individual'),('n','164.512(c)(3)','bars reports based solely on reproductive care'))\nr('R72','PER BA CE PHI IND')\nr('R73','EPHI',('n','164.304[Physical safeguards]','defines physical safeguards'),('n','164.304[Workstation]','defines workstation'),('n','164.304[Access]','defines access'),('n','164.304[User]','defines user'))\nr('R74','CE BA VIO CMP',('l','160.402(b)(2)','affiliated covered entities are treated differently'),('l','160.410','affirmative defenses bar the penalty'))\nr('R75')\nr('R76','CE',('n','164.514(a)','de-identification standard'),('n','164.514(b)','how to de-identify'),('n','164.514(e)(2)','says what a limited data set is'),('n','164.514(e)(3)(ii)','creating a limited data set'),('n','164.514(f)(1)','fundraising uses allowed'),('n','164.514(f)(2)(i)','fundraising needs a notice statement'),('n','164.514(f)(2)(ii)','fundraising opt-out'))\nr('R77','CE WF',('n','164.530(i)(1)','the policies and procedures required'),('n','164.530(i)(2)(ii)','when a notice-related change takes effect'),('n','164.530(i)(4)(i)','change not effective before revised notice'),('l','164.530(k)(1)','certain insured group health plans are exempt'))\nr('R78','EPHI',('n','164.306(d)(1)','explains the label Required'),('n','164.306(d)(2)','required specifications must be implemented'))\nr('R79','',('n','164.306(d)(1)','explains the label Addressable'),('l','164.306(d)(3)','need not be implemented if not reasonable and appropriate'))\nr('R80','CE',('n','164.103[Covered functions]','defines covered functions'))\ns=json.load(open('/work/sheet.json',encoding='utf8'))\nassert [x['id'] for x in s]==list(A), 'ids'\nbad=0\nfor x in s:\n    ps=[e['place'] for e in A[x['id']]]\n    if len(set(ps))!=len(ps): print('dup',x['id'])\n    for p in ps:\n        if p not in places: print('BAD',x['id'],p); bad+=1\n        if x['place'].startswith(p) or p.startswith(x['place']): print('ancestor/desc',x['id'],p)\nif not bad: json.dump(A,open('/work/answers.json','w',encoding='utf8'),ensure_ascii=False,indent=1); print('ok',sum(map(len,A.values())),D['BA'][0])\nEOF\npython3 -I $TMPDIR/w.py; grep -E '^\u00a7 164\\.(502\\(b\\)|530\\(i\\)\\(4\\))' places.txt"
+    ],
+    "prosedag_calls": 0,
+    "refused": 0,
+    "refused_edits": 0,
+    "seconds": 201,
+    "start_utc": "2026-12-24T18:59:20+00:00",
+    "timeout_s": 3600,
+    "tokens": {
+     "cacheCreationInputTokens": 165789,
+     "cacheReadInputTokens": 443121,
+     "inputTokens": 14,
+     "outputTokens": 25125,
+     "thinkingTokens": 16040
+    },
+    "tool_calls": {
+     "Bash": 19
+    },
+    "turns": 20,
+    "urls": [],
+    "version": "2.1.355"
+   },
+   "sheet": "reader_2"
+  }
+ ]
+}
