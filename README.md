@@ -24,6 +24,8 @@ These come from the [proseDAG roadmap](https://github.com/prosedag/prosedag/blob
 
 The archived studies are older than these rules and do not meet all of them.
 
+[PARAMETERS.md](PARAMETERS.md) lists what a study can vary, with definitions and examples. A study picks the ones it needs.
+
 [prosedag-datasets](https://github.com/prosedag/prosedag-datasets) holds real, freely licensed documents for new studies.
 
 Two open issues prepare the next studies: [#5](https://github.com/prosedag/prosedag-experiments/issues/5) (right answers from real edits) and [#6](https://github.com/prosedag/prosedag-experiments/issues/6) (scripts that seed known defects).
