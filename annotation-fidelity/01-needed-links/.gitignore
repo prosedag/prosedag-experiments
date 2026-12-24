@@ -1,0 +1,6 @@
+# The answer key and what it was made from. A public key can be found by the agents under test, so these
+# files stay out of git until the run is over. Then delete this file and commit them.
+/inputs/answer_key.json
+/inputs/key_making/*
+!/inputs/key_making/KEY_RULES.md
+!/inputs/key_making/README.md

@@ -1,0 +1,50 @@
+{
+ "what": "Two trials of the readers' instructions before the plan was fixed. In each, two claude-opus-5-6 readers got the same paragraphs of the pilot's documents (21 CFR 50 and 56). Their lists were compared with the graphs of the pilot. The raw files are not published.",
+ "trial_1": {
+  "paragraphs": 10,
+  "readers": {
+   "both_name": 23,
+   "one_names": 2,
+   "addresses_that_do_not_exist": 0
+  },
+  "needed_links_found": {
+   "as first scored": {
+    "full_skill": "13 of 22",
+    "syntax_only": "14 of 22"
+   },
+   "after the change in matching.py": {
+    "full_skill": "15 of 22",
+    "syntax_only": "16 of 22"
+   },
+   "also without the four places that the changed instructions leave out": {
+    "full_skill": "14 of 18",
+    "syntax_only": "15 of 18"
+   }
+  },
+  "changes": {
+   "scripts/rules/matching.py": "An exception that the graph links to a paragraph also counts for what stands below that paragraph. Two misses were of this kind.",
+   "inputs/prompts/reader.md": "Places that only say what a whole part covers or exempts, or how its citations are read, are left out. The skill does not ask an agent to link them to each rule."
+  },
+  "note": "The last row is an estimate: the places were taken out of the lists by hand, and the readers did not run again. One more link was left out of each count, because a circle blocks it."
+ },
+ "trial_2": {
+  "paragraphs": 20,
+  "instructions": "with the changes of trial 1, on other paragraphs",
+  "readers": {
+   "both_name": 53,
+   "one_names": 1,
+   "addresses_that_do_not_exist": 0
+  },
+  "needed_links_found": {
+   "full_skill": "45 of 53",
+   "syntax_only": "48 of 53"
+  },
+  "written_out": {
+   "full_skill": "8 of 8",
+   "syntax_only": "8 of 8"
+  },
+  "changes": "none in the rules. The sample of the study went from 40 to 80 paragraphs, because the result is close to the pass mark.",
+  "most_missed": "the definitions of IRB approval and of clinical investigation, which the text calls research"
+ },
+ "surprise": "In both trials the graph made with the bare syntax reference had at least as many needed links as the one made with the full skill. Each graph is from one session, so this can be chance."
+}

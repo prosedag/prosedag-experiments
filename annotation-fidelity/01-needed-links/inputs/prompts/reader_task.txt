@@ -1,0 +1,1 @@
+Read `reader.md` and follow it. Work through every paragraph of `sheet.json`. Write your answers to `answers.json` in this folder: one JSON object that maps each paragraph's `id` to a list of `{"place": "<address from places.txt>", "how": "needs" | "limited_by", "why": "<a few words>"}`. Leave no paragraph out.
