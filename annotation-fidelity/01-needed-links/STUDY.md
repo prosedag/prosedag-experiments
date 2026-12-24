@@ -204,7 +204,7 @@ These groups come from reading the 163 misses against the source and from the [a
 
 The first two groups have one source. The agent linked terms with a script and a list of words. The terms of the first group are not on the list, so 71 of 73 needed links to them are missing. No link in the whole graph points to the definition of "individual". The script also left out a term if a rule that the paragraph depends on had the link already. That explains most of the second group. The agent said both in its last message.
 
-The skill says nothing about defined terms. The readers were told to count them, also the common ones. So the main gap is between what the skill asks for and what the later studies need.
+The skill says nothing about defined terms. The readers were told to count them, also the common ones. So this part of the gap is between what the skill asks for and what this study counts. See [below](#which-links-are-worth-having) for whether these links are worth having.
 
 ### Written links
 
@@ -218,10 +218,34 @@ The pilot found 100 % of them, and this session 79.9 %. Two choices of the agent
 - **The judge, planted links.** The 17 rejections are exactly the pass mark. The 3 accepted links are near misses that the text does support: two lead to the exclusions from "business associate", and one to the right to a notice that § 164.520(b)(1) carries out. They show no judge that says yes too easily.
 - **One session.** Another session could choose another list of terms. How often this happens is not known.
 
+### Which links are worth having
+
+This section was added after the result. Its numbers are not part of the score.
+
+The needed links are of three kinds. The share of 43.6 % counts them all the same, and two thirds of them are definitions.
+
+| Kind | Found | Can a text search find the place? |
+|---|---|---|
+| The text names the place | 17 of 40 | Yes, by the section number |
+| A definition of a term, not named | 90 of 195 | Yes, by the word |
+| Another rule, not named in the paragraph | 19 of 54 | Often, see below |
+
+The last kind is where a graph could add the most, but few of these places are really hidden:
+
+- For 22 of the 54, the place is in the same section, so a reader of the section sees it.
+- For 21, the number of one section stands somewhere in the other, so a search for it can lead there.
+- For 11, neither is the case. The graph has 4 of them. For example, § 160.202 compares State law on the "accounting of disclosures" with the federal rule, which is § 164.528. Neither section names the other, and the graph has no link.
+
+So it is open whether a graph finds more than a reader with a search.
+
+Links to definitions have a cost. In this graph, 1,280 of the 2,278 links lead to definitions, and 801 of the 993 nodes have a path to "covered entity". A rule leads to 25 nodes in the median, and to 3 without the links to definitions. As a trial, a script linked eight of the common terms wherever the word occurs. That gave 3,484 links, and 71 % of them led to definitions. The script counts some words that are not used as the term, so the real number is lower.
+
 ### What follows
 
-The table above asks for a rule about common terms in the skill, and a new study. That alone would not be enough. With all 71 links of the first group, the share would be 68 %. With the second group too, it would be 80 %, right at the mark. A new version of the skill should therefore say three things:
+The plan says to propose a rule for common terms in the skill. The first version of this section did so and asked for a link to each defined term. That advice is withdrawn. It would raise the score of this study and add links that a text search can replace.
 
-1. Link each defined term that a rule uses, also the common ones, and also if another rule nearby has the link.
-2. Use a link and not `[ref: ]` if the rule relies on the text that it names.
-3. When two rules name each other, say which direction to choose, and keep the other one findable.
+1. **Test the use first.** Take questions that depend on rules which the text does not name. Write the answers without seeing a graph. Compare the plain text with search, the graph, and the same graph without links to definitions. If the graph is not better there, more annotation is not worth its cost.
+2. **If it is better, change the skill.** Ask for links to rules that apply without being named, above all exceptions and conditions. Link a term only if its meaning is unusual or decides the case. Use a link and not `[ref: ]` if the rule relies on the text that it names. Say what to do when two rules name each other.
+3. **Then annotate again.** Score the three kinds of links apart, with a pass mark for the rules that are not named.
+
+The verdict does not change. All three kinds are far below 80 %.
