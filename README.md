@@ -24,6 +24,8 @@ These come from the [proseDAG roadmap](https://github.com/prosedag/prosedag/blob
 
 The archived studies are older than these rules and do not meet all of them.
 
+[prosedag-datasets](https://github.com/prosedag/prosedag-datasets) holds real, freely licensed documents for new studies.
+
 Two open issues prepare the next studies: [#243](https://github.com/prosedag/prosedag/issues/243) (right answers from real edits) and [#245](https://github.com/prosedag/prosedag/issues/245) (scripts that seed known defects).
 
 ## Licence
