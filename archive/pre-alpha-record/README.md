@@ -23,10 +23,10 @@ The folders use a layout for frozen studies. In a frozen study, the files are lo
 
 A new study should start fresh: real documents, a released version, a recorded effort level, saved logs, and a rule fixed first. It can name a result here as its reason, but should not build on the numbers.
 
-Two open issues in the proseDAG repository prepare such studies:
+Two open issues in this repository prepare such studies:
 
-- [Issue #243](https://github.com/prosedag/prosedag/issues/243): right answers taken from real edits to real documents.
-- [Issue #245](https://github.com/prosedag/prosedag/issues/245): scripts that seed known defects into real documents.
+- [Issue #5](https://github.com/prosedag/prosedag-experiments/issues/5): right answers taken from real edits to real documents.
+- [Issue #6](https://github.com/prosedag/prosedag-experiments/issues/6): scripts that seed known defects into real documents.
 
 ## Checking the record
 
