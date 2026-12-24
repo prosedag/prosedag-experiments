@@ -1,0 +1,1543 @@
+{
+ "discarded": [],
+ "judges": [
+  {
+   "attempt": 1,
+   "log": {
+    "answers_by_model": {
+     "claude-opus-5-6": 3
+    },
+    "effort": "high",
+    "end_utc": "2026-12-24T19:04:44+00:00",
+    "ended": "success",
+    "exit": 0,
+    "is_error": false,
+    "list_price_usd": 0.41,
+    "model": "claude-opus-5-6",
+    "network_commands": [],
+    "prosedag_calls": 0,
+    "refused": 0,
+    "refused_edits": 0,
+    "seconds": 118,
+    "start_utc": "2026-12-24T19:02:46+00:00",
+    "timeout_s": 3600,
+    "tokens": {
+     "cacheCreationInputTokens": 34846,
+     "cacheReadInputTokens": 70580,
+     "inputTokens": 8,
+     "outputTokens": 5653,
+     "thinkingTokens": 1965
+    },
+    "tool_calls": {
+     "Read": 2,
+     "Write": 1
+    },
+    "turns": 4,
+    "urls": [],
+    "version": "2.1.355"
+   },
+   "sheet": "batch_1"
+  },
+  {
+   "attempt": 1,
+   "log": {
+    "answers_by_model": {
+     "claude-opus-5-6": 3
+    },
+    "effort": "high",
+    "end_utc": "2026-12-24T19:05:19+00:00",
+    "ended": "success",
+    "exit": 0,
+    "is_error": false,
+    "list_price_usd": 0.37,
+    "model": "claude-opus-5-6",
+    "network_commands": [],
+    "prosedag_calls": 0,
+    "refused": 0,
+    "refused_edits": 0,
+    "seconds": 35,
+    "start_utc": "2026-12-24T19:04:44+00:00",
+    "timeout_s": 3600,
+    "tokens": {
+     "cacheCreationInputTokens": 34653,
+     "cacheReadInputTokens": 41742,
+     "inputTokens": 6,
+     "outputTokens": 4454,
+     "thinkingTokens": 1506
+    },
+    "tool_calls": {
+     "Read": 2,
+     "Write": 1
+    },
+    "turns": 4,
+    "urls": [],
+    "version": "2.1.355"
+   },
+   "sheet": "batch_2"
+  }
+ ],
+ "links": [
+  {
+   "arm": "full_skill",
+   "id": "L001",
+   "judge": "yes",
+   "link": [
+    "@rule:no-intimidation-or-retaliation",
+    "@rule:general-disclosure-rule",
+    "depends_on"
+   ],
+   "reason": "(c) turns on disclosures violating subpart E, whose core rule is SECOND",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L002",
+   "judge": "yes",
+   "link": [
+    "@rule:unemancipated-minors",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who is bound",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L003",
+   "judge": "yes",
+   "link": [
+    "@exception:prior-authorizations-honored",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who is permitted",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L004",
+   "judge": "yes",
+   "link": [
+    "@rule:restrict-to-plan-functions",
+    "@definition:plan-administration-functions",
+    "depends_on"
+   ],
+   "reason": "access limited to the defined plan administration functions",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L005",
+   "judge": "yes",
+   "link": [
+    "@rule:multiple-covered-functions",
+    "@definition:health-plan",
+    "depends_on"
+   ],
+   "reason": "health plan status decides which rules apply",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L006",
+   "judge": "no",
+   "link": [
+    "@rule:hearing-transcription",
+    "@rule:hearing-on-the-record",
+    "depends_on"
+   ],
+   "reason": "transcript and cost rule stands without SECOND",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L007",
+   "judge": "yes",
+   "link": [
+    "@exception:insured-plan-exemption",
+    "@definition:health-insurance-issuer",
+    "depends_on"
+   ],
+   "reason": "exemption turns on contract with defined issuer",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L008",
+   "judge": "yes",
+   "link": [
+    "@rule:agreed-restriction-binds",
+    "@definition:health-care-provider",
+    "depends_on"
+   ],
+   "reason": "defined term sets who may receive emergency disclosure",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L010",
+   "judge": "yes",
+   "link": [
+    "@exception:pre-2011-criminal-bar",
+    "@definition:business-associate",
+    "depends_on"
+   ],
+   "reason": "defined term sets who is shielded from penalty",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L012",
+   "judge": "yes",
+   "link": [
+    "@rule:computing-time-periods",
+    "@rule:hearing-subpart-scope",
+    "depends_on"
+   ],
+   "reason": "'under this subpart' scope is set by SECOND",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L013",
+   "judge": "yes",
+   "link": [
+    "@rule:determination-basis",
+    "@rule:exception-request-process",
+    "depends_on"
+   ],
+   "reason": "'information provided' is that required by SECOND",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L014",
+   "judge": "yes",
+   "link": [
+    "@exception:bar-on-later-evidence",
+    "@rule:later-arising-evidence",
+    "qualifies"
+   ],
+   "reason": "(i) and (ii) condition the permission to introduce new items",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L017",
+   "judge": "yes",
+   "link": [
+    "@rule:sponsor-access-support",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "defined term sets what must be made available",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L018",
+   "judge": "yes",
+   "link": [
+    "@rule:prohibition-applicability",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "applies to requests for the defined information",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L019",
+   "judge": "yes",
+   "link": [
+    "@rule:law-bars-parent-access",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who is bound",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L020",
+   "judge": "yes",
+   "link": [
+    "@exception:prior-associate-contracts",
+    "@definition:subcontractor-defined",
+    "depends_on"
+   ],
+   "reason": "defined term sets when a business associate is covered",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L021",
+   "judge": "yes",
+   "link": [
+    "@definition:underwriting-purposes",
+    "@definition:health-plan",
+    "depends_on"
+   ],
+   "reason": "prohibition falls on defined health plans",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L023",
+   "judge": "yes",
+   "link": [
+    "@rule:inform-others-of-amendment",
+    "@definition:business-associate",
+    "depends_on"
+   ],
+   "reason": "defined term among persons to be informed",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L024",
+   "judge": "yes",
+   "link": [
+    "@exception:contract-limit-on-512-uses",
+    "@definition:business-associate",
+    "depends_on"
+   ],
+   "reason": "applies to clearinghouse acting as business associate",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L025",
+   "judge": "yes",
+   "link": [
+    "@rule:group-plan-disclosure-rule",
+    "@definition:plan-sponsor-defined",
+    "depends_on"
+   ],
+   "reason": "defined term sets whose disclosures are restricted",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L026",
+   "judge": "yes",
+   "link": [
+    "@definition:genetic-information",
+    "@definition:family-member",
+    "depends_on"
+   ],
+   "reason": "family member definition sets scope of genetic information",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L027",
+   "judge": "yes",
+   "link": [
+    "@rule:access-authorization",
+    "@definition:workstation-defined",
+    "depends_on"
+   ],
+   "reason": "uses defined term workstation, though only as an example",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L028",
+   "judge": "yes",
+   "link": [
+    "@rule:modification-frequency",
+    "@definition:standard-defined",
+    "depends_on"
+   ],
+   "reason": "defined term sets what the 12-month limit covers",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L029",
+   "judge": "yes",
+   "link": [
+    "@exception:reviewable-denial-grounds",
+    "@definition:health-care-provider",
+    "depends_on"
+   ],
+   "reason": "ground (ii) excludes defined health care providers",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L030",
+   "judge": "yes",
+   "link": [
+    "@exception:nominal-gift-marketing",
+    "@rule:marketing-authorization",
+    "qualifies"
+   ],
+   "reason": "nominal gift is an exception to marketing authorization",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L031",
+   "judge": "yes",
+   "link": [
+    "@exception:plan-sponsor-exclusion",
+    "@definition:health-insurance-issuer",
+    "depends_on"
+   ],
+   "reason": "exclusion covers disclosures by defined issuer",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L032",
+   "judge": "yes",
+   "link": [
+    "@rule:criticality-analysis",
+    "@rule:contingency-plan-standard",
+    "depends_on"
+   ],
+   "reason": "analysis supports the contingency plan SECOND requires",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L033",
+   "judge": "no",
+   "link": [
+    "@definition:cms-abbreviation",
+    "@definition:hhs-abbreviation",
+    "depends_on"
+   ],
+   "reason": "department named in full; HHS abbreviation not needed",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L034",
+   "judge": "yes",
+   "link": [
+    "@rule:treatment-payment-operations",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who is permitted",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L037",
+   "judge": "yes",
+   "link": [
+    "@rule:limit-workforce-access",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who is bound",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L038",
+   "judge": "yes",
+   "link": [
+    "@exception:plan-sponsor-exclusion",
+    "@definition:group-health-plan",
+    "depends_on"
+   ],
+   "reason": "exclusion covers disclosures by defined group health plan",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L039",
+   "judge": "yes",
+   "link": [
+    "@exception:prior-associate-contracts",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who is permitted",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L040",
+   "judge": "yes",
+   "link": [
+    "@rule:document-sanctions",
+    "@rule:workforce-sanctions",
+    "depends_on"
+   ],
+   "reason": "sanctions to document are those SECOND requires",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L041",
+   "judge": "yes",
+   "link": [
+    "@exception:plan-audit-reporting-law",
+    "@definition:health-plan",
+    "depends_on"
+   ],
+   "reason": "exception covers State laws on defined health plans",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L042",
+   "judge": "yes",
+   "link": [
+    "@rule:exception-request-process",
+    "@definition:health-care-provider",
+    "depends_on"
+   ],
+   "reason": "request must address effect on defined providers",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L043",
+   "judge": "yes",
+   "link": [
+    "@rule:hybrid-provision-references",
+    "@rule:hybrid-entity-scope",
+    "depends_on"
+   ],
+   "reason": "implements SECOND's hybrid entity rule",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L044",
+   "judge": "yes",
+   "link": [
+    "@rule:correctional-entity-use",
+    "@rule:custodial-disclosures",
+    "depends_on"
+   ],
+   "reason": "permitted uses mirror disclosures allowed in SECOND",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L045",
+   "judge": "yes",
+   "link": [
+    "@rule:witness-and-exhibit-exchange",
+    "@definition:respondent-defined",
+    "depends_on"
+   ],
+   "reason": "defined respondent bears the 30-day expert report duty",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L046",
+   "judge": "yes",
+   "link": [
+    "@exception:individual-disclosure-carve-out",
+    "@definition:stricter-use-limits",
+    "qualifies"
+   ],
+   "reason": "disclosure to the individual is an exception to SECOND",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L047",
+   "judge": "yes",
+   "link": [
+    "@rule:public-health-authority-use",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who is permitted",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L048",
+   "judge": "yes",
+   "link": [
+    "@rule:corrected-neglect-tier",
+    "@definition:violation-defined",
+    "depends_on"
+   ],
+   "reason": "penalty limits apply per defined violation",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L049",
+   "judge": "yes",
+   "link": [
+    "@rule:mandatory-compliance-review",
+    "@definition:simplification-provision",
+    "depends_on"
+   ],
+   "reason": "defined term sets what compliance is reviewed",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L050",
+   "judge": "yes",
+   "link": [
+    "@exception:research-combination-allowed",
+    "@exception:other-combinations",
+    "qualifies"
+   ],
+   "reason": "same passage; it contains exceptions to its own rule",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L051",
+   "judge": "yes",
+   "link": [
+    "@rule:privacy-safeguards-standard",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who is bound",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L052",
+   "judge": "yes",
+   "link": [
+    "@rule:data-use-agreement",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "defined term sets what the assurance covers",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L053",
+   "judge": "no",
+   "link": [
+    "@rule:investigation-phi-limits",
+    "@rule:secretary-access-to-records",
+    "depends_on"
+   ],
+   "reason": "covers information from any investigation; not tied to access rule",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L054",
+   "judge": "yes",
+   "link": [
+    "@rule:lawful-care-presumption",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "(2) turns on a request for the defined information",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L055",
+   "judge": "yes",
+   "link": [
+    "@rule:notice-required-elements",
+    "@rule:right-to-privacy-notice",
+    "depends_on"
+   ],
+   "reason": "FIRST gives content of the notice SECOND requires",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L056",
+   "judge": "yes",
+   "link": [
+    "@exception:third-party-care-condition",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "uses defined term; sets who may condition care",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L057",
+   "judge": "yes",
+   "link": [
+    "@rule:benefit-eligibility-sharing",
+    "@rule:no-authorization-needed",
+    "depends_on"
+   ],
+   "reason": "SECOND sets the terms for all permissions in the section",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L058",
+   "judge": "yes",
+   "link": [
+    "@rule:group-plan-permissions",
+    "@rule:group-plan-disclosure-rule",
+    "depends_on"
+   ],
+   "reason": "implements SECOND, whose condition governs disclosures to sponsor",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L059",
+   "judge": "yes",
+   "link": [
+    "@exception:no-direct-sub-assurances",
+    "@rule:assurances-from-associates",
+    "qualifies"
+   ],
+   "reason": "same passage; last sentence exempts subcontractors from its rule",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L060",
+   "judge": "yes",
+   "link": [
+    "@rule:disaster-relief-disclosures",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "defined term sets what may be disclosed",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L061",
+   "judge": "yes",
+   "link": [
+    "@exception:state-law-minor-access",
+    "@rule:unemancipated-minors",
+    "qualifies"
+   ],
+   "reason": "'Notwithstanding (g)(3)(i)' overrides the minors rule",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L062",
+   "judge": "no",
+   "link": [
+    "@rule:prior-non-research-permission",
+    "@exception:prior-authorizations-honored",
+    "depends_on"
+   ],
+   "reason": "(b) states its own full permission; (a) points to (b), not the reverse",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L063",
+   "judge": "yes",
+   "link": [
+    "@rule:sponsor-agent-assurances",
+    "@definition:security-measures-defined",
+    "depends_on"
+   ],
+   "reason": "uses defined term 'security measures'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L066",
+   "judge": "yes",
+   "link": [
+    "@rule:multiple-covered-functions",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "defined term 'covered entity' sets who is covered",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L068",
+   "judge": "yes",
+   "link": [
+    "@rule:revising-the-notice",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "defined term 'covered entity' sets who must revise notice",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L069",
+   "judge": "yes",
+   "link": [
+    "@rule:associate-permitted-uses",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "defined term 'protected health information' sets scope",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L071",
+   "judge": "yes",
+   "link": [
+    "@definition:health-care-operations",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "proviso in (6)(ii) uses defined term PHI",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L074",
+   "judge": "yes",
+   "link": [
+    "@exception:duties-not-altered",
+    "@rule:right-to-amend",
+    "depends_on"
+   ],
+   "reason": "preserves duty to comply with \u00a7 164.526, which SECOND states",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L075",
+   "judge": "yes",
+   "link": [
+    "@rule:fundraising-notice-needed",
+    "@rule:separate-activity-statements",
+    "depends_on"
+   ],
+   "reason": "requires the statement called for by \u00a7 164.520(b)(1)(iii)",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L076",
+   "judge": "yes",
+   "link": [
+    "@rule:court-and-agency-process",
+    "@definition:required-by-law",
+    "depends_on"
+   ],
+   "reason": "uses defined term 'required by law'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L077",
+   "judge": "yes",
+   "link": [
+    "@exception:treatment-payment-non-sale",
+    "@definition:treatment-defined",
+    "depends_on"
+   ],
+   "reason": "exclusion turns on defined term 'treatment'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L078",
+   "judge": "yes",
+   "link": [
+    "@exception:defective-attestations",
+    "@definition:business-associate",
+    "depends_on"
+   ],
+   "reason": "uses defined term 'business associate' for knowledge and belief tests",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L080",
+   "judge": "yes",
+   "link": [
+    "@exception:other-combinations",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "exception turns on conditioning by a 'covered entity', a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L081",
+   "judge": "yes",
+   "link": [
+    "@exception:minimum-necessary-carve-outs",
+    "@definition:health-care-provider",
+    "depends_on"
+   ],
+   "reason": "exemption (i) uses defined term 'health care provider'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L082",
+   "judge": "yes",
+   "link": [
+    "@exception:treatment-message-exclusion",
+    "@definition:health-care-operations",
+    "depends_on"
+   ],
+   "reason": "exclusion covers 'health care operations' purposes, a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L085",
+   "judge": "unclear",
+   "link": [
+    "@rule:implement-changed-law",
+    "@rule:changes-for-new-law",
+    "depends_on"
+   ],
+   "reason": "implements the duty to change policies in (2)(i), but restates its own trigger and duty",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L086",
+   "judge": "yes",
+   "link": [
+    "@exception:treating-provider-exclusion",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "exclusion covers disclosures by a 'covered entity', a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L087",
+   "judge": "yes",
+   "link": [
+    "@definition:more-stringent-law",
+    "@definition:state-law-defined",
+    "depends_on"
+   ],
+   "reason": "uses defined term 'State law'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L088",
+   "judge": "yes",
+   "link": [
+    "@definition:treatment-defined",
+    "@definition:health-care-provider",
+    "depends_on"
+   ],
+   "reason": "treatment defined through 'health care provider'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L089",
+   "judge": "yes",
+   "link": [
+    "@rule:unemancipated-minors",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "representative's scope set by defined term PHI",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L090",
+   "judge": "yes",
+   "link": [
+    "@rule:provide-requested-access",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "defined term 'covered entity' sets who must give access",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L091",
+   "judge": "yes",
+   "link": [
+    "@rule:incidental-uses",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "condition falls on 'covered entity', a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L092",
+   "judge": "yes",
+   "link": [
+    "@rule:prejudice-determination",
+    "@rule:exclusion-of-late-evidence",
+    "depends_on"
+   ],
+   "reason": "follows on the extraordinary circumstances finding in (b)(2)",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L093",
+   "judge": "yes",
+   "link": [
+    "@definition:health-care-operations",
+    "@definition:health-plan",
+    "depends_on"
+   ],
+   "reason": "uses defined term 'health plan' in listed activities",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L094",
+   "judge": "yes",
+   "link": [
+    "@exception:prior-associate-contracts",
+    "@definition:business-associate",
+    "depends_on"
+   ],
+   "reason": "defined term 'business associate' sets who may receive PHI",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L095",
+   "judge": "yes",
+   "link": [
+    "@rule:implement-changed-law",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "defined term 'covered entity' sets who must act",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L097",
+   "judge": "yes",
+   "link": [
+    "@rule:cooperate-with-inquiries",
+    "@definition:business-associate",
+    "depends_on"
+   ],
+   "reason": "defined term 'business associate' sets who must cooperate",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L098",
+   "judge": "yes",
+   "link": [
+    "@rule:compliance-duty-for-hybrid",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "responsibility falls on 'covered entity', a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L099",
+   "judge": "yes",
+   "link": [
+    "@rule:individual-not-present",
+    "@rule:notification-of-family",
+    "depends_on"
+   ],
+   "reason": "'notification purposes' are those described in (b)(1)(ii)",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L101",
+   "judge": "yes",
+   "link": [
+    "@rule:provider-notice-delivery",
+    "@definition:direct-treatment-relationship",
+    "depends_on"
+   ],
+   "reason": "applies only with a 'direct treatment relationship', a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L102",
+   "judge": "yes",
+   "link": [
+    "@exception:no-sub-assurances-needed",
+    "@definition:subcontractor-defined",
+    "depends_on"
+   ],
+   "reason": "last sentence turns on defined term 'subcontractor'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L103",
+   "judge": "yes",
+   "link": [
+    "@rule:inform-others-of-amendment",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "persons to inform identified by holding PHI, a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L104",
+   "judge": "yes",
+   "link": [
+    "@rule:clearinghouse-as-associate",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "applies when clearinghouse creates or receives PHI, a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L105",
+   "judge": "yes",
+   "link": [
+    "@definition:identifiable-health-info",
+    "@definition:health-information",
+    "depends_on"
+   ],
+   "reason": "defined as a subset of 'health information'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L106",
+   "judge": "yes",
+   "link": [
+    "@rule:describe-care-operations",
+    "@definition:payment-defined",
+    "depends_on"
+   ],
+   "reason": "notice must describe uses for 'payment', a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L107",
+   "judge": "yes",
+   "link": [
+    "@rule:multidistrict-notification",
+    "@rule:petition-copy-to-hhs",
+    "depends_on"
+   ],
+   "reason": "petitions received are the copies sent under (k)(2)",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L108",
+   "judge": "yes",
+   "link": [
+    "@exception:inadvertent-internal-disclosure",
+    "@definition:business-associate",
+    "depends_on"
+   ],
+   "reason": "exclusion uses defined term 'business associate'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L109",
+   "judge": "yes",
+   "link": [
+    "@exception:confidential-source",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "denial ground turns on PHI, a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L110",
+   "judge": "yes",
+   "link": [
+    "@rule:notice-documentation",
+    "@definition:covered-entity",
+    "depends_on"
+   ],
+   "reason": "defined term 'covered entity' sets who must document",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L111",
+   "judge": "yes",
+   "link": [
+    "@rule:necessity-grounds",
+    "@definition:health-plan",
+    "depends_on"
+   ],
+   "reason": "ground (ii) uses defined term 'health plan'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L112",
+   "judge": "yes",
+   "link": [
+    "@exception:reasonable-cause-defense",
+    "@definition:violation-defined",
+    "depends_on"
+   ],
+   "reason": "defense turns on defined term 'violation'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L113",
+   "judge": "yes",
+   "link": [
+    "@rule:uncorrected-neglect-tier",
+    "@definition:reasonable-diligence",
+    "depends_on"
+   ],
+   "reason": "30-day period uses defined term 'reasonable diligence'",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L115",
+   "judge": "no",
+   "link": [
+    "@rule:presumed-receipt-date",
+    "@rule:hearing-request-filing",
+    "qualifies"
+   ],
+   "reason": "same passage; it does not limit itself",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L116",
+   "judge": "yes",
+   "link": [
+    "@rule:prehearing-topics",
+    "@definition:identifiable-health-info",
+    "depends_on"
+   ],
+   "reason": "item (11) uses the defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L117",
+   "judge": "yes",
+   "link": [
+    "@rule:right-to-amend",
+    "@definition:protected-health-information",
+    "depends_on"
+   ],
+   "reason": "right to amend covers PHI, a defined term",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L119",
+   "judge": "yes",
+   "link": [
+    "@definition:breach-defined",
+    "@rule:general-disclosure-rule",
+    "depends_on"
+   ],
+   "reason": "'not permitted under subpart E' turns on the \u00a7 164.502(a) rule",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L120",
+   "judge": "no",
+   "link": [
+    "@rule:associate-bound-like-entity",
+    "@rule:associate-permitted-uses",
+    "depends_on"
+   ],
+   "reason": "same passage; no dependence on another rule",
+   "session": "1"
+  }
+ ],
+ "planted": [
+  {
+   "arm": "full_skill",
+   "id": "L009",
+   "judge": "no",
+   "kind": "reversed",
+   "link": [
+    "@definition:covered-entity",
+    "@rule:law-bars-parent-access",
+    "depends_on"
+   ],
+   "reason": "definition does not need the minors rule; reverse direction only",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L011",
+   "judge": "yes",
+   "kind": "sibling",
+   "link": [
+    "@rule:notice-required-elements",
+    "title-45-part-164-subpart-E.md|1287",
+    "depends_on"
+   ],
+   "reason": "SECOND sets the Part 2 records notice that FIRST implements",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L015",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@rule:sponsor-access-support",
+    "@rule:filing-copies",
+    "depends_on"
+   ],
+   "reason": "ALJ filing copies unrelated to access to information",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L016",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@rule:lawful-care-presumption",
+    "@rule:computing-time-periods",
+    "depends_on"
+   ],
+   "reason": "time computation unrelated to presumption",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L022",
+   "judge": "no",
+   "kind": "reversed",
+   "link": [
+    "@definition:plan-administration-functions",
+    "@rule:restrict-to-plan-functions",
+    "depends_on"
+   ],
+   "reason": "definition does not need the rule using it; reverse only",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L035",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@rule:provider-notice-delivery",
+    "@rule:right-to-amend",
+    "depends_on"
+   ],
+   "reason": "notice provision does not turn on right to amend",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L036",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@rule:computing-time-periods",
+    "@rule:penalty-amount-method",
+    "depends_on"
+   ],
+   "reason": "time computation unrelated to penalty amount",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L064",
+   "judge": "no",
+   "kind": "sibling",
+   "link": [
+    "@rule:no-intimidation-or-retaliation",
+    "title-45-part-164-subpart-E.md|319",
+    "depends_on"
+   ],
+   "reason": "retaliation ban does not turn on confidential communications rule",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L065",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@rule:mandatory-compliance-review",
+    "@rule:termination-authority",
+    "depends_on"
+   ],
+   "reason": "compliance review trigger unrelated to contract termination clause",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L067",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@rule:notice-documentation",
+    "@rule:associate-permitted-uses",
+    "depends_on"
+   ],
+   "reason": "notice documentation unrelated to business associate uses",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L070",
+   "judge": "yes",
+   "kind": "sibling",
+   "link": [
+    "@exception:prior-associate-contracts",
+    "title-45-part-160-subpart-A.md|57",
+    "depends_on"
+   ],
+   "reason": "exclusions fix who is a 'business associate' in FIRST",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L072",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@rule:describe-care-operations",
+    "@definition:sale-of-phi-defined",
+    "depends_on"
+   ],
+   "reason": "notice description of treatment, payment, operations does not use sale definition",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L073",
+   "judge": "no",
+   "kind": "reversed",
+   "link": [
+    "@definition:health-care-provider",
+    "@exception:reviewable-denial-grounds",
+    "depends_on"
+   ],
+   "reason": "provider definition does not rely on access denial grounds",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L079",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@exception:prior-associate-contracts",
+    "@rule:public-health-disclosures",
+    "depends_on"
+   ],
+   "reason": "prior contracts rule unrelated to public health disclosures",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L083",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@exception:reasonable-cause-defense",
+    "@rule:hearing-request-filing",
+    "depends_on"
+   ],
+   "reason": "affirmative defense does not rely on hearing request procedure",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L084",
+   "judge": "no",
+   "kind": "reversed",
+   "link": [
+    "@definition:health-care-provider",
+    "@exception:minimum-necessary-carve-outs",
+    "depends_on"
+   ],
+   "reason": "only the other direction: SECOND uses the term FIRST defines",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L096",
+   "judge": "no",
+   "kind": "far",
+   "link": [
+    "@rule:cooperate-with-inquiries",
+    "@rule:de-identification-methods",
+    "depends_on"
+   ],
+   "reason": "duty to cooperate unrelated to de-identification",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L100",
+   "judge": "yes",
+   "kind": "sibling",
+   "link": [
+    "@exception:pre-2011-criminal-bar",
+    "title-45-part-160-subpart-A.md|57",
+    "depends_on"
+   ],
+   "reason": "exclusions fix who is a 'business associate' in FIRST",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L114",
+   "judge": "no",
+   "kind": "sibling",
+   "link": [
+    "@rule:implement-changed-law",
+    "title-45-part-164-subpart-E.md|1795",
+    "depends_on"
+   ],
+   "reason": "law-driven changes do not rely on reserved-right rule in (2)(ii)",
+   "session": "1"
+  },
+  {
+   "arm": "full_skill",
+   "id": "L118",
+   "judge": "no",
+   "kind": "reversed",
+   "link": [
+    "@definition:health-plan",
+    "@rule:necessity-grounds",
+    "depends_on"
+   ],
+   "reason": "only the other direction: SECOND uses the term FIRST defines",
+   "session": "1"
+  }
+ ]
+}

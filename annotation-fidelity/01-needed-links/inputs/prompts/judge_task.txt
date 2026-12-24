@@ -1,0 +1,1 @@
+Read `judge.md` and follow it. Judge every item of `sheet.json`. Write your answers to `answers.json` in this folder: one JSON object that maps each item's `id` to `{"answer": "yes" | "no" | "unclear", "reason": "<a few words>"}`. Leave no item out.

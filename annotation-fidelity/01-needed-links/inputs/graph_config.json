@@ -1,0 +1,6 @@
+{
+  "types": ["Definition", "Rule", "Exception"],
+  "qualifiers": {},
+  "relations": ["depends_on", "qualifies", "contains"],
+  "relation_classes": {"contains": "flow"}
+}

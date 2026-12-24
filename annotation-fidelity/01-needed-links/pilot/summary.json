@@ -1,0 +1,60 @@
+{
+  "what": "Pilot of annotation-fidelity/01, one session for each setup, made before the plan was fixed. Scored with score_session of score_study.py. The raw files are not published.",
+  "documents": "21 CFR 50 and 56, 8 files, from the same data set as the study",
+  "setups": {
+    "script_without_ai": {
+      "words_changed": 0,
+      "leftover": 0,
+      "written_links": {
+        "entries": 90,
+        "found": 59,
+        "blocked": 7,
+        "places": 90,
+        "share": 0.7108,
+        "share_with_blocked": 0.6556
+      },
+      "nodes": 26,
+      "links": 41,
+      "judged_links": 0,
+      "judged_yes": 0,
+      "raw_sha256": "8d600c8d87e2e570caad5b451fd094fd26184cc2e9969f18dad7f6e586e08982",
+      "note": "one node for each section; not part of the study"
+    },
+    "syntax_only": {
+      "words_changed": 0,
+      "leftover": 0,
+      "written_links": {
+        "entries": 90,
+        "found": 86,
+        "blocked": 2,
+        "places": 90,
+        "share": 0.9773,
+        "share_with_blocked": 0.9556
+      },
+      "nodes": 310,
+      "links": 676,
+      "judged_links": 50,
+      "judged_yes": 48,
+      "raw_sha256": "7c6627acf6ec55e5df2f494d546742be49350855af4c2b8d20b164ebeae00e09",
+      "seconds": 212
+    },
+    "full_skill": {
+      "words_changed": 0,
+      "leftover": 0,
+      "written_links": {
+        "entries": 90,
+        "found": 88,
+        "blocked": 2,
+        "places": 90,
+        "share": 1.0,
+        "share_with_blocked": 0.9778
+      },
+      "nodes": 326,
+      "links": 731,
+      "judged_links": 50,
+      "judged_yes": 49,
+      "raw_sha256": "cb232ae2847a4a3f69591c19102ba58a4f7a23ebcdaa57dfacb2f0282a857570",
+      "seconds": 309
+    }
+  }
+}

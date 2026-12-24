@@ -1,0 +1,1011 @@
+{
+  "arms": {
+    "full_skill": {
+      "copy": {
+        "added_breaks": 53,
+        "builds": true,
+        "check": {
+          "edges": 2500,
+          "exit": 0,
+          "files_without_nodes": [],
+          "findings": {},
+          "nodes": 993
+        },
+        "dangling": 0,
+        "files_compared": 9,
+        "files_missing": 0,
+        "files_not_exported": 0,
+        "leftover": 0,
+        "links": 2278,
+        "links_per_node": 2.2941,
+        "lint": {
+          "codes": {},
+          "exit": 0
+        },
+        "log": {
+          "answers_by_model": {
+            "claude-sonnet-5-6": 23
+          },
+          "effort": "high",
+          "end_utc": "2026-12-24T18:56:00+00:00",
+          "ended": "success",
+          "exit": 0,
+          "is_error": false,
+          "list_price_usd": 2.6,
+          "model": "claude-sonnet-5-6",
+          "network_commands": [
+            "cat > $TMPDIR/spec/160A.txt <<'EOF'\n9|R|app|Subchapter applicability\n17|R|app-ba|Business associate reach|d:app\n25|D|act|Act defined\n27|D|asp|Simplification provision\n37|D|alj|ALJ defined\n39|D|ansi|ANSI defined\n41|D|ba|Business associate|d:person\n43|D|ba-function|Function-based associate|^ba\n45|D|ba-service|Service-based associate|^ba d:164E.aggregation\n47|R|ba-ce|Covered entity as associate|d:ba\n49|D|ba-includes|Business associate inclusions|^ba\n57|E|ba-excl|Business associate exclusions|q:ba\n59|E|ba-excl-treatment|Treating provider exclusion|^ba-excl\n61|E|ba-excl-sponsor|Plan sponsor exclusion|^ba-excl d:164E.gh-std\n63|E|ba-excl-agency|Government agency exclusion|^ba-excl\n65|E|ba-excl-ohca|OHCA participant exclusion|^ba-excl d:ba-function d:ba-service\n67|D|cmp|Civil money penalty|d:160D.amount\n71|D|cdate|Compliance date\n73|D|ce|Covered entity\n81|D|disclosure|Disclosure defined\n89|D|emedia|Electronic media\n93~Certain transmissions|E|emedia-excl|Paper and voice exclusion|q:emedia\n95|D|ephi|Electronic PHI|d:phi\n97|D|employer|Employer defined\n99|D|family|Family member\n113|D|genetic|Genetic information|d:manifest\n125|R|genetic-fetus|Fetus and embryo information|^genetic\n131|E|genetic-excl|Sex and age exclusion|q:genetic\n133|D|gservices|Genetic services\n141|D|gtest|Genetic test defined\n141~Genetic test does not include|E|gtest-excl|Manifested disease exclusion|q:gtest\n143|D|ghp|Group health plan|-160A.hp\n151|D|healthcare|Health care defined\n157|D|clearinghouse|Health care clearinghouse\n163|D|provider|Health care provider|d:act d:healthcare\n165|D|hi|Health information|d:healthcare d:employer\n171|D|issuer|Health insurance issuer|-160A.hp\n171~Such term does not include|E|issuer-excl|Issuer excludes group plan|q:issuer\n173|D|hmo|HMO defined|-160A.hp\n175|D|hp|Health plan\n177|D|hp-includes|Health plan inclusions|^hp d:act\n213|E|hp-excl|Health plan exclusions|q:hp d:hp-includes\n227|D|ispec|Implementation specification|d:standard\n229|D|individual|Individual defined|d:phi\n231|D|iihi|Identifiable health info|d:hi d:employer\n241|D|manifest|Manifestation defined\n241~For purposes of this subchapter|E|manifest-excl|Genetic-only diagnosis|q:manifest d:genetic\n243|D|modify|Modification defined\n245|D|ohca|Organized care arrangement\n267|D|person|Person defined\n269|D|phi|Protected health information|d:iihi\n279|E|phi-excl|PHI exclusions|q:phi\n289|D|public-health|Public health activities\n289~But such activities do not include|E|public-health-excl|Care-seeking probe exclusion|q:public-health\n297|D|rhc|Reproductive health care|d:healthcare\n299|D|respondent|Respondent defined|d:cmp\n301|D|shp|Small health plan|d:hp\n303|D|standard|Standard defined\n315|D|sso|Standard setting organization|d:ansi d:standard\n317|D|state|State defined\n323|D|sub|Subcontractor defined|d:ba d:person\n325|D|tpa|Trading partner agreement|d:transaction\n327|D|transaction|Transaction defined\n353|D|use|Use defined|d:iihi\n355|D|violation|Violation defined|d:asp\n357|D|workforce|Workforce defined\n361|R|mod-frequency|Modification frequency|d:modify d:standard d:ispec\n363|E|mod-first-year|First-year modification|q:mod-frequency\n365|R|mod-cdate|Modification compliance date|d:cdate d:mod-frequency\n367|R|mod-180|180-day minimum lead|d:mod-cdate\n369|R|mod-extent|Extent of modification|d:mod-cdate\n371|R|mod-shp|Small plan extension|d:mod-cdate\n375|R|new-cdates|New standard compliance|d:mod-frequency d:cdate d:standard d:ispec\nEOF\ncat > $TMPDIR/spec/160B.txt <<'EOF'\n11|D|contrary|Contrary state provision|d:160A.standard\n17|D|stringent|More stringent law|d:statelaw\n19|D|str-use|Stricter use limits|^stringent\n21|E|str-secretary|Secretary compliance carve-out|q:str-use\n23|E|str-individual|Individual disclosure carve-out|q:str-use\n25|D|str-access|Greater access rights|^stringent\n27|D|str-info|More information to person|^stringent\n29|D|str-permission|Stricter express permission|^stringent\n31|D|str-records|Stricter recordkeeping|^stringent\n33|D|str-other|Other greater protection|^stringent\n35|D|relates|Relates to privacy\n37|D|statelaw|State law defined|d:160A.state\n41|R|preempt|Federal preemption rule|d:contrary d:statelaw d:160A.standard\n41~This general rule applies|E|preempt-exc|Preemption exceptions|q:preempt\n43|E|exc-determination|Secretary determination|^preempt-exc r:request\n45|R|exc-necessary|Necessity grounds|^exc-determination\n55|R|exc-substances|Controlled substance ground|^exc-determination\n57|E|exc-stringent|Stringent law exception|^preempt-exc d:relates d:stringent\n59|E|exc-reporting|Public health reporting law|^preempt-exc d:160A.public-health\n61|E|exc-plan-report|Plan audit reporting law|^preempt-exc\n65|R|request|Exception request process|d:exc-determination\n79|R|request-address|Request submission|d:request\n79~Until the Secretary|R|request-pending|Pending request effect|d:request d:preempt\n81|R|request-basis|Determination basis|d:request d:exc-determination\n85|R|exc-duration|Exception duration|d:preempt-exc d:exc-determination\nEOF\ncat > $TMPDIR/spec/160C.txt <<'EOF'\n5|R|app|Compliance subpart scope\n11|R|cooperation|Cooperation principle|d:app\n13|R|assistance|Technical assistance|d:app\n17|R|complaint-right|Right to complain|d:app d:160A.person\n19|R|complaint-reqs|Complaint requirements|d:complaint-right\n21|R|complaint-written|Written complaint|^complaint-reqs\n23|R|complaint-content|Complaint content|^complaint-reqs\n25|R|complaint-deadline|180-day complaint limit|^complaint-reqs\n27|R|complaint-procedures|Additional filing procedures|d:complaint-right\n29|R|investigate-must|Mandatory investigation|d:complaint-right\n31|R|investigate-may|Discretionary investigation|d:complaint-right\n33|R|investigate-scope|Investigation scope|d:investigate-must d:investigate-may\n35|R|investigate-notice|Initial complaint notice|d:complaint-right\n39|R|review-must|Mandatory compliance review|d:app\n41|R|review-may|Discretionary review|d:review-must\n45|R|records|Records and reports|d:app\n47|R|cooperate|Cooperate with inquiries|d:investigate-must d:investigate-may d:review-must d:review-may\n49|R|info-access|Secretary access to records|d:app\n49~If the Secretary determines that exigent|E|exigent|Exigent access|q:info-access\n51|R|certify|Third-party held information|d:info-access d:records\n53|R|confidential|Investigation PHI limits|d:info-access\n57|R|resolve-informal|Informal resolution|d:investigate-must d:review-must d:complaint-right\n59|R|resolve-notice|Notice of resolution|d:resolve-informal\n61|R|unresolved|Unresolved matter steps|d:resolve-informal\n63|R|evidence-chance|Opportunity to submit evidence|^unresolved d:160D.factors d:160D.defense-post\n63~The covered entity or business associate must submit|R|evidence-30|30-day evidence deadline|d:evidence-chance d:160E.time\n65|R|finding-notice|Proposed penalty finding|^unresolved d:evidence-chance d:160D.notice\n67|R|no-violation|No further action notice|d:investigate-must d:review-must\n71|R|subpoena|Subpoena authority|d:app\n71~For purposes of this paragraph|D|entity|Entity term|d:160A.person\n73|R|subpoena-content|Subpoena contents|d:subpoena\n83|R|subpoena-entity|Entity testimony designee|^subpoena-content d:entity\n85|R|subpoena-service|Subpoena service|d:subpoena d:entity\n91|R|service-proof|Proof of subpoena service|d:subpoena-service\n93|R|witness-fees|Witness fees and mileage|d:subpoena\n93~Fees need not be paid|E|fees-timing|Fees not due at service|q:witness-fees\n95|R|subpoena-enforce|Subpoena enforcement|d:subpoena\n97|D|inquiry|Investigational inquiry|d:subpoena\n99|R|inquiry-oath|Testimony under oath|d:inquiry\n101|R|inquiry-attendance|Non-witness attendance|d:inquiry\n103|R|inquiry-reps|Secretary representatives|d:inquiry\n105|R|inquiry-clarify|Witness clarification|d:inquiry\n107|R|inquiry-privilege|Privilege claims|d:inquiry\n109|R|inquiry-objections|Objections on record|d:inquiry\n109~Except where the objection|E|privilege-answer|Privilege objection carve-out|q:inquiry-objections d:inquiry-privilege\n111|R|inquiry-refusal|Witness refusal|d:inquiry d:subpoena-enforce\n113|R|inquiry-record|Recorded proceedings|d:inquiry\n113~The witness is entitled|R|transcript-copy|Witness transcript copy|d:inquiry-record\n115|R|transcript-sign|Transcript signature|d:inquiry-record\n117|R|sign-copy|Signing a provided copy|d:transcript-sign d:160E.time\n119|R|sign-inspect|Signing after inspection|d:transcript-sign d:transcript-copy d:160E.time\n121|R|secretary-corrections|Secretary corrections|d:transcript-sign\n123|R|testimony-use|Use of inquiry testimony|d:confidential d:inquiry\n127|R|retaliation|No intimidation or retaliation|d:complaint-right d:164E.general\nEOF\ncat > $TMPDIR/spec/160D.txt <<'EOF'\n5|R|app|Penalty subpart scope|d:160A.cmp\n11|D|cause|Reasonable cause|d:diligence d:neglect d:160A.asp\n13|D|diligence|Reasonable diligence\n15|D|neglect|Willful neglect|d:160A.asp\n19|R|basis|Basis for penalty|d:app d:160A.violation d:160A.cmp\n21|R|multi-party|Multiple violators|d:basis\n23|E|affiliated|Affiliated entity liability|q:multi-party d:164A.affiliated\n25|R|agency-ce|Covered entity agency|d:basis\n27|R|agency-ba|Associate agency liability|d:basis\n31|R|amount|Penalty amount method|d:limits d:count d:factors -160A.cmp r:waiver\n31~These amounts were adjusted|R|inflation|Inflation adjustment|q:limits\n33|R|limits|Penalty amount limits|d:basis -160A.cmp\n35|R|limit-pre2009|Pre-2009 penalty caps|^limits\n41|R|limit-post2009|Post-2009 penalty tiers|^limits\n43|R|tier-unknown|Unknowing violation tier|^limit-post2009\n49|R|tier-cause|Reasonable cause tier|^limit-post2009\n55|R|tier-corrected|Corrected neglect tier|^limit-post2009\n61|R|tier-uncorrected|Uncorrected neglect tier|^limit-post2009\n67|R|repeated|Repeated requirement limit|d:limits\n71|R|count|Violation counting|d:160A.violation\n71~In the case of continuing|R|continuing|Continuing violations|d:count\n75|R|factors|Penalty factors|-160A.cmp\n115|E|defense|Affirmative defense bars|q:basis\n117|E|defense-pre2011|Pre-2011 criminal bar|^defense\n119|E|defense-post2011|Post-2011 criminal bar|^defense\n121|E|defense-pre|Pre-2009 defenses|q:basis\n123|E|defense-unknown|Lack of knowledge defense|^defense-pre\n125|E|defense-cause|Reasonable cause defense|^defense-pre\n135|E|defense-post|Post-2009 cure defense|q:basis\n147|E|waiver|Penalty waiver|q:basis d:defense-cause d:defense-post\n151|R|limitation|Six-year limitation|q:basis d:notice\n155|R|settle|Secretary settlement power\n159|R|not-exclusive|Penalty not exclusive|d:basis\n163|R|notice|Proposed penalty notice|d:basis d:160E.sampling d:limits d:factors -160A.cmp\n175|R|notice-instructions|Response instructions|^notice d:160E.hearing d:160E.appeal\n177|R|request-hearing|Respondent hearing request|d:notice d:160E.hearing-form\n181|R|no-request|Default penalty imposition|d:160E.hearing-form d:settle d:notice\n181~The Secretary will notify the respondent|R|final-notice|Final penalty notice|d:no-request\n181~The respondent has no right to appeal|E|no-appeal|No appeal after default|q:160E.appeal d:no-request\n185|R|collect|Penalty collection|d:final-notice\n187|R|civil-action|Civil recovery action|d:collect\n189|R|offset|Offset from sums owed|d:collect\n191|R|no-defense|No relitigated defenses|d:civil-action\n195|R|publicize|Public penalty notification|d:final-notice\nEOF\ncat > $TMPDIR/spec/160E.txt <<'EOF'\n5|R|app|Hearing subpart scope|d:160D.app\n11|D|board|Departmental Appeals Board\n15|R|hearing|Hearing request right|d:app d:160A.alj\n15~The parties to the hearing|D|parties|Hearing parties|d:hearing\n21|R|hearing-form|Hearing request filing|d:hearing d:160D.notice\n21~For purposes of this section|R|receipt-presumed|Presumed receipt date|q:hearing-form\n23|R|hearing-content|Hearing request contents|d:hearing d:160D.notice d:160D.defense-unknown\n25|R|dismissal|Mandatory dismissal|d:hearing-form d:hearing-content\n37|R|rights|Party rights|d:parties\n55|R|appearance|Appearance by representative|d:parties\n55~Natural persons who appear|R|conduct|Representative conduct|d:appearance\n57|R|attorney-fees|Attorney fee limits|d:rights\n61|R|alj-duty|ALJ duties|d:hearing d:160A.alj\n63|R|alj-powers|ALJ powers|d:alj-duty\n89|R|summary-judgment|Summary judgment|^alj-powers\n89~A summary judgment decision|R|summary-record|Summary judgment as hearing|d:summary-judgment\n91|E|alj-limits|Limits on ALJ|q:alj-powers d:160D.defense-cause d:160D.defense-post\n105|R|ex-parte|Ex parte contact ban|d:160A.alj\n105~This provision does not prohibit|E|ex-parte-status|Status inquiries allowed|q:ex-parte\n109|R|prehearing|Prehearing conferences|d:alj-powers d:parties\n111|R|prehearing-topics|Prehearing topics|d:prehearing\n135|R|prehearing-order|Prehearing order|d:prehearing\n139|R|settlement|Exclusive settlement authority|d:160D.settle\n143|R|discovery|Document discovery requests|d:parties\n145|D|documents|Documents defined|d:discovery\n145~Nothing contained in this section|E|no-create|No duty to create documents|q:documents\n147|E|other-discovery|Other discovery barred|q:discovery\n149|E|discovery-protected|Protected materials|q:discovery\n151|R|discovery-response|Response to document request|d:discovery\n151~The party receiving a request|R|protective-order|Protective order motion|d:discovery-response\n153|R|discovery-deny|Grounds to deny discovery|d:discovery-response d:protective-order\n163|R|discovery-extend|Discovery time extension|q:discovery-response\n165|R|discovery-burden|Discovery burden|d:discovery\n169|R|exchange|Witness and exhibit exchange|d:parties d:hearing\n171|R|late-objection|Objection to late evidence|d:exchange\n173|R|late-exclude|Exclusion of late evidence|d:late-objection\n179|R|late-prejudice|Prejudice determination|d:late-exclude\n181|R|no-prejudice|Admit without prejudice|^late-prejudice\n183|R|with-prejudice|Exclude or postpone|^late-prejudice\n185|R|authentic|Deemed authenticity|d:exchange\n189|R|subpoena|Hearing subpoenas|d:alj-powers d:parties\n191|R|subpoena-docs|Subpoena for evidence|d:subpoena\n193|R|subpoena-hhs|HHS witness designation|d:subpoena\n195|R|subpoena-motion|Subpoena motion|d:subpoena\n203|R|subpoena-specify|Subpoena specifics|d:subpoena\n205|R|subpoena-oppose|Opposition to subpoena|d:subpoena-motion\n207|R|subpoena-serve|Serving hearing subpoena|d:subpoena-motion\n209|R|subpoena-quash|Motion to quash|d:subpoena-serve\n211|R|contumacy|Contumacy remedy|d:subpoena\n215|R|fees|Subpoena fee payment|d:subpoena\n215~A check for witness fees|R|fee-check|Fee check at service|d:fees d:subpoena-serve\n219|R|forms|Filing copies|d:hearing\n221|R|caption|Paper captions|d:forms\n223|R|signature|Paper signature|d:forms\n225|R|filed-mailed|Filed when mailed|d:forms\n227|R|service|Service of documents|d:parties\n229|R|service-proof|Certificate of service|d:service\n233|R|time|Computing time periods|d:app\n235|E|time-short|Short periods|q:time\n237|R|time-mail|Added mailing days|q:time\n237~This paragraph does not apply|E|time-mail-excl|No mail days for requests|q:time-mail d:hearing-form\n241|R|motions|Motion requirements|d:parties d:160A.alj\n243|R|motion-writing|Written motions|d:motions\n245|R|motion-response|Response to motion|d:motions\n247|R|motion-grant|Ruling after responses|d:motion-response\n249|R|motion-dispose|Dispose before hearing|d:motions\n253|R|sanctions|ALJ sanctions|d:alj-duty d:discovery\n273|R|estoppel|Collateral estoppel\n277|R|on-record|Hearing on the record|d:hearing d:alj-duty\n279|R|burden-resp|Respondent's burden|d:on-record d:160D.defense d:160D.defense-pre d:160D.defense-post d:160D.limits d:160D.count d:160D.factors d:160D.waiver d:164D.burden\n289|R|burden-sec|Secretary's burden|d:burden-resp\n291|R|burden-standard|Preponderance standard|d:burden-resp d:burden-sec\n293|R|public-hearing|Open hearing|d:on-record\n295|R|new-evidence|Later-arising evidence|d:on-record d:exchange d:evidence\n295~Such items and information may not|E|new-evidence-bar|Bar on later evidence|q:new-evidence d:160D.notice d:hearing-content\n301|E|rebuttal|Unexchanged rebuttal evidence|q:exchange d:on-record\n305|R|sampling|Statistical sampling|d:burden-sec d:160D.count d:160D.factors\n307|R|sampling-shift|Rebutting a sample|d:sampling\n311|R|oral|Oral sworn testimony|d:on-record\n313|E|written-testimony|Written witness statements|q:oral\n313~Prior written statements of witnesses|R|prior-statements|Prior statement exchange|d:exchange\n315|R|witness-control|Control of questioning|d:on-record\n323|R|cross-exam|Cross-examination|d:on-record\n325|R|exclude-witness|Witness exclusion|d:on-record\n335|R|evidence|Admissibility of evidence|d:on-record\n337|R|federal-rules|Federal evidence rules|d:evidence\n339|R|irrelevant|Irrelevant evidence|d:evidence\n341|R|unfair-prejudice|Prejudicial evidence|d:evidence\n343|R|privileged|Privileged evidence|d:evidence\n345|R|compromise|Settlement offers|d:evidence\n347|R|other-acts|Other wrongs evidence|d:evidence d:160D.notice\n349|R|rebuttal-witness|Rebuttal witnesses|d:evidence\n351|R|open-exam|Open examination|d:evidence\n355|R|record|Hearing transcription|d:on-record\n355~A party that requests a transcript|R|transcript-cost|Transcript cost|d:record\n357|D|record-def|Record for decision|d:record\n359|R|record-inspect|Record inspection|d:record-def\n361|R|redaction|Record redaction|d:record-def\n365|R|briefs|Post-hearing briefs|d:on-record d:record\n369|R|decision|ALJ decision|d:record-def\n371|R|modify-penalty|ALJ penalty changes|d:decision\n373|R|decision-deadline|Decision deadline|d:decision d:briefs\n375|R|decision-final|Decision finality|d:decision r:appeal\n379|R|appeal|Appeal to Board|q:decision-final d:decision\n379~The Board may extend|E|appeal-extend|Appeal time extension|q:appeal\n381|R|forward|Forwarding the record|d:appeal\n383|R|appeal-brief|Appeal briefs|d:appeal\n385|E|no-appear|No personal appearance|q:appeal\n387|E|new-issues|New issues barred|q:appeal d:160D.defense\n389|R|remand|Remand for new evidence|d:appeal\n391|R|board-actions|Board dispositions|d:appeal\n393|R|review-standard|Standard of review|d:appeal\n395|R|board-decision|Board decision service|d:appeal d:appeal-brief\n397|R|board-final|Board decision finality|d:board-decision\n399|R|reconsider|Reconsideration grounds|q:board-final\n401|R|reconsider-motion|Reconsideration motion|d:reconsider\n403|R|reconsider-ruling|Reconsideration ruling|d:reconsider-motion d:board-decision\n405|R|mail-service|Service date by mail|q:board-decision\n407|R|judicial|Judicial review deadline|d:board-final\n409|R|petition-copy|Petition copy to HHS|d:judicial\n411|R|multidistrict|Multidistrict notification|d:petition-copy\n415|R|stay|Stay pending review|d:judicial\n417|E|stay-bond|Bond requirement|q:stay\n419|R|stay-ruling|Stay ruling deadline|d:stay\n423|R|harmless|Harmless error|d:on-record d:160A.alj\nEOF\npython3 -I $TMPDIR/annotate.py 2>&1 | head -30",
+            "cat > $TMPDIR/spec/164A.txt <<'EOF'\n11|D|control|Common control defined\n13|D|ownership|Common ownership defined\n15|D|functions|Covered functions defined\n17|D|hccomp|Health care component|d:hybrid d:designate\n19|D|hybrid|Hybrid entity defined|d:functions d:designate\n27|D|leo|Law enforcement official\n33|D|sponsor|Plan sponsor defined\n35|D|rbl|Required by law\n39|R|app|Part 164 applicability\n47|R|app-ba|Part 164 associate reach|d:app\n51|R|hybrid-scope|Hybrid entity scope|d:hybrid d:hccomp r:164C.ba-contracts r:164E.baa-std\n55|R|hybrid-references|Hybrid provision references|d:hybrid-scope\n65|R|hc-safeguard|Component safeguards|d:hybrid-scope\n67|R|firewall-phi|Internal disclosure firewall|^hc-safeguard d:164E.general\n69|R|firewall-ephi|Internal ePHI protection|^hc-safeguard d:164C.general\n71|R|dual-role|Dual-role workforce limits|^hc-safeguard d:164E.general\n73|R|hybrid-duties|Hybrid entity duties|d:hybrid-scope\n75|R|duty-enforcement|Compliance duty for hybrid|^hybrid-duties d:160C.app\n77|R|duty-policies|Policy duty for hybrid|^hybrid-duties d:164C.policies d:164E.policies d:hc-safeguard\n79|R|duty-contracts|Contract duty for hybrid|^hybrid-duties d:164C.ba-contracts d:164E.baa-std\n81|R|designate|Designating components|^hybrid-duties d:documentation d:functions\n81~Health care component(s) also may include|R|designate-optional|Optional component scope|d:designate\n83|R|affiliated|Affiliated covered entity\n85|R|affil-conditions|Affiliation eligibility|d:affiliated d:ownership d:control\n87|R|affil-documented|Affiliation documentation|d:affiliated d:documentation\n89|R|affil-safeguard|Affiliated safeguards|d:affiliated d:164C.isolate d:164E.multi\n91|R|documentation|Designation records|r:designate r:affiliated\n93|R|retention|Designation record retention|d:documentation\n97|R|other-parts|Parts 160 and 162 duty|d:app\nEOF\ncat > $TMPDIR/spec/164C.txt <<'EOF'\n5|R|app|Security subpart scope\n11|D|access|Access defined\n13|D|administrative|Administrative safeguards\n15|D|authentication|Authentication defined\n17|D|availability|Availability defined\n19|D|confidentiality|Confidentiality defined\n21|D|encryption|Encryption defined\n23|D|facility|Facility defined\n25|D|infosys|Information system\n27|D|integrity|Integrity defined\n29|D|malware|Malicious software\n31|D|password|Password defined|d:authentication\n33|D|physical|Physical safeguards\n35|D|measures|Security measures defined|d:administrative d:physical d:technical\n37|D|incident|Security incident\n39|D|technical|Technical safeguards\n41|D|user|User defined\n43|D|workstation|Workstation defined\n47|R|general|General security duties|d:app\n49|R|general-cia|Protect all ePHI|^general\n51|R|general-threats|Guard against threats|^general\n53|R|general-uses|Guard against misuse|^general d:164E.general\n55|R|general-workforce|Workforce compliance duty|^general\n57|R|flexibility|Flexible security approach|d:general\n59|R|factors|Security measure factors|d:flexibility\n69|R|standards|Comply with standards|d:general r:administrative-lead r:physical-lead r:technical-lead r:ba-contracts r:policies-lead\n73|D|required-addressable|Required or addressable|d:160A.ispec\n75|R|required-specs|Required specifications|d:required-addressable d:standards\n77|R|addressable-specs|Addressable specifications|d:required-addressable d:standards\n79|R|assess-spec|Assessing reasonableness|^addressable-specs\n81|R|apply-spec|Implement or document why not|^addressable-specs\n91|R|maintenance|Security maintenance|d:general d:updates\n95|R|administrative-lead|Administrative safeguard duty|d:standards d:administrative\n97|R|security-mgmt|Security management process|d:administrative-lead\n101|R|risk-analysis|Risk analysis duty|d:security-mgmt\n103|R|risk-mgmt|Risk management duty|d:security-mgmt d:risk-analysis d:general\n105|R|sanction-policy|Security sanction policy|d:security-mgmt\n107|R|activity-review|System activity review|d:security-mgmt\n109|R|security-official|Security official duty|d:administrative-lead\n111|R|workforce-security|Workforce security standard|d:administrative-lead d:access-mgmt\n115|R|supervision|Workforce supervision|d:workforce-security\n117|R|clearance|Workforce clearance|d:workforce-security\n119|R|termination|Access termination|d:workforce-security d:clearance\n121|R|access-mgmt|Access management standard|d:administrative-lead d:164E.general\n125|R|isolate|Isolate clearinghouse data|d:access-mgmt\n127|R|access-authz|Access authorization|d:access-mgmt\n129|R|access-modify|Access right modification|d:access-authz\n131|R|training|Security awareness program|d:administrative-lead\n135|R|reminders|Security reminders|d:training\n137|R|anti-malware|Malware protection|d:training\n139|R|login-monitor|Log-in monitoring|d:training\n141|R|password-mgmt|Password management|d:training\n143|R|incident-proc|Incident procedures|d:administrative-lead\n145|R|incident-response|Incident response reporting|d:incident-proc\n147|R|contingency|Contingency plan standard|d:administrative-lead\n151|R|backup|Data backup plan|d:contingency\n153|R|recovery|Disaster recovery plan|d:contingency\n155|R|emergency-mode|Emergency mode plan|d:contingency\n157|R|testing|Contingency plan testing|d:contingency\n159|R|criticality|Criticality analysis|d:contingency\n161|R|evaluation|Periodic evaluation|d:administrative-lead\n163|R|ba-assurance|Assurances from associates|d:administrative-lead r:ba-contracts\n163~A covered entity is not required|E|ba-assurance-sub|No direct sub assurances|q:ba-assurance\n165|R|sub-assurance|Assurances from subcontractors|d:administrative-lead r:ba-contracts\n167|R|written-contract|Written security contract|d:ba-assurance d:sub-assurance r:ba-contracts\n171|R|physical-lead|Physical safeguard duty|d:standards d:physical\n173|R|facility-access|Facility access controls|d:physical-lead\n177|R|contingency-access|Contingency facility access|d:facility-access d:recovery d:emergency-mode\n179|R|facility-plan|Facility security plan|d:facility-access\n181|R|access-validation|Facility access validation|d:facility-access\n183|R|maintenance-records|Facility repair records|d:facility-access\n185|R|workstation-use|Workstation use standard|d:physical-lead\n187|R|workstation-security|Workstation protection|d:physical-lead\n189|R|media-controls|Device and media controls|d:physical-lead\n193|R|disposal|Disposal procedures|d:media-controls\n195|R|reuse|Media re-use removal|d:media-controls\n197|R|accountability|Hardware movement log|d:media-controls\n199|R|move-backup|Backup before moving|d:media-controls\n203|R|technical-lead|Technical safeguard duty|d:standards d:technical\n205|R|access-control|Technical access control|d:technical-lead d:access-mgmt\n209|R|unique-id|Unique user identification|d:access-control\n211|R|emergency-access|Emergency access procedure|d:access-control\n213|R|logoff|Automatic logoff|d:access-control\n215|R|encrypt-at-rest|Encryption and decryption|d:access-control\n217|R|audit|Audit controls|d:technical-lead\n219|R|integrity-std|Integrity standard|d:technical-lead\n221|R|integrity-mech|Integrity authentication|d:integrity-std\n223|R|entity-auth|Person authentication|d:technical-lead\n225|R|transmission|Transmission security|d:technical-lead\n229|R|transmit-integrity|Transmission integrity|d:transmission\n231|R|transmit-encrypt|Transmission encryption|d:transmission\n235|R|ba-contracts|Security contract standard|d:written-contract\n237|R|contract-terms|Security contract terms|d:ba-contracts\n239|R|term-comply|Contract to comply|^contract-terms\n241|R|term-subs|Contract subcontractor flowdown|^contract-terms d:sub-assurance\n243|R|term-report|Contract incident reporting|^contract-terms d:incident d:164D.ba-notify\n245|E|other-arrangement|Other arrangement compliance|q:ba-contracts d:164E.baa-other\n247|R|sub-contracts|Subcontractor contract terms|d:contract-terms d:other-arrangement d:sub-assurance\n249|R|plan-docs|Plan document safeguards|d:sponsor-link d:164E.gh-summary d:164E.gh-enroll d:164E.authz\n251|R|plan-amend|Plan document provisions|d:plan-docs\n253|R|sponsor-safeguards|Sponsor safeguards|^plan-amend\n255|R|sponsor-separation|Sponsor separation support|^plan-amend d:164E.gh-separation\n257|R|sponsor-agents|Sponsor agent assurances|^plan-amend\n259|R|sponsor-report|Sponsor incident reporting|^plan-amend\n263|R|policies-lead|Policy documentation duty|d:standards\n265|R|policies|Security policies standard|d:policies-lead d:factors\n265~This standard is not to be construed|E|policies-no-excuse|No excuse for violations|q:policies\n265~A covered entity or business associate may change|R|policies-change|Changing security policies|d:policies\n267|R|doc-standard|Security documentation|d:policies-lead d:policies\n269|R|doc-actions|Record required actions|^doc-standard\n273|R|doc-retention|Six-year security retention|d:doc-standard\n275|R|doc-availability|Documentation availability|d:doc-standard\n277|R|updates|Documentation updates|d:doc-standard\n281|R|date-plan|Health plan security date|d:app d:160A.shp d:160A.cdate\n283|R|date-small-plan|Small plan security date|d:app\n285|R|date-clearinghouse|Clearinghouse security date|d:app\n287|R|date-provider|Provider security date|d:app\nEOF\nsed -i 's/d:sponsor-link /d:164A.sponsor d:160A.ghp /' $TMPDIR/spec/164C.txt\ncat > $TMPDIR/spec/164D.txt <<'EOF'\n5|R|app|Breach subpart scope|d:breach\n11|D|breach|Breach defined|d:164E.general\n13|E|breach-excl|Breach exclusions|q:breach q:presumption\n15|E|excl-workforce|Good faith workforce access|^breach-excl\n17|E|excl-inadvertent|Inadvertent internal disclosure|^breach-excl\n19|E|excl-unretained|Unretainable disclosure|^breach-excl\n21|R|presumption|Breach presumption|d:breach\n31|D|unsecured|Unsecured PHI defined\n35|R|notify-individual|Notice to individuals|d:app d:unsecured d:discovery-individual\n37|D|discovery-individual|Discovery by covered entity|d:unsecured\n39|R|individual-timing|Individual notice deadline|d:notify-individual\n41|R|individual-content|Individual notice content|d:notify-individual\n53|R|plain-language|Plain language notice|d:notify-individual\n55|R|methods|Individual notice methods|d:notify-individual\n57|R|written|Written breach notice|^methods\n59|R|next-of-kin|Next of kin notice|d:written d:164E.pr-std\n61|R|substitute|Substitute notice|d:written\n61~Substitute notice need not be provided|E|substitute-kin|No substitute for kin|q:substitute d:next-of-kin\n63|R|substitute-few|Fewer than ten unreachable|d:substitute\n65|R|substitute-many|Ten or more unreachable|d:substitute\n71|R|urgent|Urgent additional notice|d:written\n75|R|media|Media notification|d:app d:discovery-individual d:unsecured\n77|R|media-timing|Media notice deadline|d:media\n79|R|media-content|Media notice content|d:media d:individual-content\n83|R|notify-secretary|Notice to Secretary|d:app d:discovery-individual d:unsecured\n85|R|secretary-large|Large breach reporting|d:notify-secretary d:notify-individual\n87|R|secretary-small|Small breach log|d:notify-secretary\n91|R|ba-notify|Associate notifies entity|d:app d:unsecured d:ba-discovery\n93|D|ba-discovery|Discovery by associate|d:unsecured\n95|R|ba-timing|Associate notice deadline|d:ba-notify\n97|R|ba-content|Associate notice content|d:ba-notify\n99|R|ba-information|Associate supplies details|d:ba-notify d:individual-content\n103|E|delay|Law enforcement delay|q:individual-timing q:media-timing q:secretary-large q:ba-timing d:164A.leo\n111|R|admin|Breach admin requirements|d:app d:164E.training d:164E.complaints d:164E.sanctions d:164E.no-retaliation d:164E.no-waiver d:164E.policies d:164E.documentation\n113|R|burden|Burden of proof|d:breach d:164E.general\nEOF\ncat > $TMPDIR/spec/164E.txt <<'EOF'\n5|R|app|Privacy subpart scope\n7|R|app-clearinghouse|Clearinghouse obligations|d:app\n9|R|clearinghouse-ba|Clearinghouse as associate|^app-clearinghouse\n15|E|clearinghouse-502|Contract limit on uses|^clearinghouse-ba d:general\n19|E|clearinghouse-512|Contract limit on 512 uses|^clearinghouse-ba d:s512\n25|R|clearinghouse-other|Clearinghouse not associate|^app-clearinghouse\n27|R|app-ba|Privacy associate reach|d:app\n29|E|app-defense|Overseas care exclusion|q:app\n35|D|correctional|Correctional institution\n37|D|aggregation|Data aggregation|d:hcops\n39|D|drs|Designated record set\n51|D|direct|Direct treatment relationship|d:indirect\n53|D|hcops|Health care operations|d:160A.ce d:164A.functions d:underwriting\n77|D|hoa|Health oversight agency\n79|D|indirect|Indirect treatment relation\n85|D|inmate|Inmate defined|d:correctional\n89|D|marketing|Marketing defined\n91|E|marketing-excl|Marketing exclusions|q:marketing\n93|E|excl-refill|Refill reminder exclusion|^marketing-excl d:remuneration\n95|E|excl-treatment|Treatment message exclusion|^marketing-excl d:remuneration d:treatment\n103|D|remuneration|Financial remuneration\n103~Direct or indirect payment does not|E|remuneration-excl|Treatment payment exclusion|q:remuneration\n105|D|payment|Payment defined\n139|D|psych|Psychotherapy notes\n139~Psychotherapy notes excludes|E|psych-excl|Psychotherapy note exclusions|q:psych\n141|D|pha|Public health authority\n143|D|research|Research defined\n145|D|treatment|Treatment defined\n149|R|general|General disclosure rule|d:160A.phi d:160A.use d:160A.disclosure d:160C.app\n151|R|ce-permitted|Entity permitted uses|^general\n153|R|permit-individual|Disclosure to individual|^ce-permitted\n155|R|permit-tpo|Permitted for care operations|^ce-permitted d:tpo\n157|R|permit-incidental|Incidental uses|^ce-permitted d:minimum d:minimum-reqs d:safeguards\n159|R|permit-authz|Uses with authorization|^ce-permitted d:authz\n161|R|permit-agreement|Uses with agreement|^ce-permitted d:opportunity\n163|R|permit-other|Other permitted uses|^ce-permitted d:s512 d:attestation d:lds-standard d:fundraising d:underwriting\n171|R|ce-required|Entity required disclosures|^general\n173|R|required-individual|Required to the individual|^ce-required d:access-right d:accounting\n175|R|required-secretary|Required to the Secretary|^ce-required d:160C.info-access\n177|R|ba-permitted|Associate permitted uses|^general d:baa-std\n177~The business associate may not use|R|ba-not-violate|Associate bound like entity|d:ba-permitted d:baa-uses\n179|R|ba-required|Associate required disclosures|^general\n181|R|ba-to-secretary|Associate answers Secretary|^ba-required d:160C.info-access\n183|R|ba-e-copy|Associate electronic copies|^ba-required d:access-electronic d:access-third\n185|R|genetic-ban|Genetic underwriting ban|q:ce-permitted q:permit-authz q:hcops q:payment q:underwriting d:underwriting-def\n185~For purposes of paragraph (a)(5)(i)|D|underwriting-def|Underwriting purposes\n197|E|underwriting-excl|Medical appropriateness|q:underwriting-def\n201|R|sale-ban|Ban on selling PHI|d:authz-sale d:sale-def d:general\n203|D|sale-def|Sale of PHI defined\n205|D|sale-means|Disclosure for remuneration|^sale-def\n207|E|sale-excl|Sale definition exclusions|q:sale-def\n209|E|sale-public-health|Public health non-sale|^sale-excl d:public-health d:lds-standard\n211|E|sale-research|Research non-sale|^sale-excl d:research-permit d:lds-standard\n213|E|sale-tpo|Treatment payment non-sale|^sale-excl d:tpo\n215|E|sale-merger|Merger non-sale|^sale-excl d:hcops d:tpo\n217|E|sale-ba|Associate services non-sale|^sale-excl d:ba-disclose d:baa-std\n219|E|sale-to-individual|Access requests non-sale|^sale-excl d:access-right d:accounting\n221|E|sale-required-law|Required-by-law non-sale|^sale-excl d:law\n223|E|sale-cost-fee|Cost-based fee non-sale|^sale-excl\n225|R|repro-ban|Reproductive care prohibition|q:s512 d:general\n233|R|repro-applies|Prohibition applicability|q:repro-ban d:repro-presume\n241|R|repro-presume|Lawful care presumption|d:160A.rhc\n247|D|repro-scope|Reproductive care activities\n249|R|minimum|Minimum necessary rule|d:general\n251|E|minimum-excl|Minimum necessary carve-outs|q:minimum d:permit-individual d:required-individual d:authz d:law\n265|R|restriction-duty|Honor agreed restrictions|d:restrict-agreed\n267|R|deid-create|Creating de-identified data|d:general\n269|R|deid-status|De-identified data status|d:deid-standard d:deid-reqs\n269~The requirements of this subpart do not apply|E|deid-excl|De-identified data exempt|q:general d:deid-status\n275|R|ba-disclose|Disclosing to associates|d:general\n275~A covered entity is not required|E|ba-disclose-sub|No sub assurances needed|q:ba-disclose\n277|R|sub-disclose|Disclosing to subcontractors|d:ba-disclose r:baa-std\n279|R|ba-document|Documented assurances|d:ba-disclose d:sub-disclose r:baa-std\n281|R|deceased-50|Fifty years after death|d:general\n283|R|pr-standard|Personal representatives|d:general\n285|R|pr-adult|Adult representatives|d:pr-standard\n287|R|pr-minor|Unemancipated minors|q:pr-standard\n295|E|pr-minor-law|State law minor access|q:pr-minor\n297|R|minor-permitted|Law permits parent access|^pr-minor-law d:access-right\n299|R|minor-prohibited|Law bars parent access|^pr-minor-law d:access-right\n301|R|minor-discretion|Professional judgment access|^pr-minor-law d:access-right\n303|R|pr-deceased|Decedent representatives|d:pr-standard\n305|E|pr-abuse|Abuse or endangerment opt-out|q:pr-standard\n317|E|pr-abuse-repro|Reproductive care no basis|q:pr-abuse\n319|R|confidential-duty|Honor confidential channels|d:confidential-provider d:confidential-plan\n321|R|notice-consistent|Uses consistent with notice|d:notice-right\n321~A covered entity that is required by \u00a7 164.520(b)(1)(iii)|R|notice-statement-bar|Statement needed for activity|d:notice-consistent d:notice-separate\n323|E|whistleblower|Whistleblower disclosures|q:general\n333|E|crime-victim|Workforce crime victims|q:general d:le-identify d:164A.leo\n343|D|paf|Plan administration functions|d:160A.ghp d:164A.sponsor\n345|D|shi|Summary health information|d:deid-safeharbor d:164A.sponsor\n353|R|baa-std|Associate contract standard|d:ba-document\n355|R|baa-entity-breach|Known associate violations|d:baa-std\n357|R|baa-ba-breach|Known subcontractor violations|d:baa-std d:sub-disclose\n359|R|baa-content|Associate contract contents|d:baa-std\n361|R|baa-uses|Contract permitted uses|^baa-content\n361~The contract may not authorize|R|baa-no-violation|No violating authorization|d:baa-uses\n363|E|baa-mgmt|Management use exception|q:baa-no-violation d:baa-proper-use\n365|E|baa-aggregation|Aggregation exception|q:baa-no-violation d:aggregation\n367|R|baa-obligations|Associate contract promises|^baa-content\n369|R|promise-limit|No other use promise|^baa-obligations\n371|R|promise-safeguard|Safeguard promise|^baa-obligations d:164C.general\n373|R|promise-report|Report misuse promise|^baa-obligations d:164D.ba-notify\n375|R|promise-subs|Subcontractor flowdown promise|^baa-obligations d:sub-disclose\n377|R|promise-access|Access availability promise|^baa-obligations d:access-right\n379|R|promise-amend|Amendment promise|^baa-obligations d:amend-right\n381|R|promise-accounting|Accounting promise|^baa-obligations d:accounting\n383|R|promise-delegated|Delegated duty promise|^baa-obligations\n385|R|promise-books|Open books promise|^baa-obligations\n387|R|promise-return|Return or destroy promise|^baa-obligations\n389|R|baa-terminate|Termination authority|^baa-content\n391|E|baa-government|Governmental entity options|q:baa-content d:164C.ba-contracts\n397|E|baa-legal-mandate|Legal mandate exception|q:baa-content d:164A.rbl d:164C.ba-contracts\n399|E|baa-omit-termination|Omit termination clause|q:baa-terminate\n401|E|baa-lds|Limited data set option|q:baa-content d:dua d:164C.ba-contracts\n403|R|baa-proper-use|Associate management use|d:baa-std\n409|R|baa-proper-disclose|Associate management disclosure|d:baa-proper-use\n417|R|baa-sub-contracts|Downstream contract terms|d:baa-content d:baa-proper-use d:sub-disclose\n419|R|gh-std|Group plan disclosure rule|d:general\n421|E|gh-summary|Summary information to sponsor|q:gh-std d:shi\n427|E|gh-enroll|Enrollment status to sponsor|q:gh-std\n429|R|gh-documents|Plan document amendments|d:gh-std\n431|R|gh-uses|Sponsor permitted uses|^gh-documents\n433|R|gh-certification|Sponsor certification|^gh-documents d:gh-separation\n435|R|sponsor-limit|Sponsor use limit|^gh-certification\n437|R|sponsor-agent|Sponsor agent flowdown|^gh-certification\n439|R|sponsor-employment|No employment use|^gh-certification\n441|R|sponsor-reports|Sponsor misuse reports|^gh-certification\n443|R|sponsor-access|Sponsor access support|^gh-certification d:access-right\n445|R|sponsor-amend|Sponsor amendment support|^gh-certification d:amend-right\n447|R|sponsor-accounting|Sponsor accounting support|^gh-certification d:accounting\n449|R|sponsor-books|Sponsor open books|^gh-certification\n451|R|sponsor-destroy|Sponsor return or destroy|^gh-certification\n453|R|sponsor-ensure-sep|Sponsor ensures separation|^gh-certification d:gh-separation\n455|R|gh-separation|Plan-sponsor separation|^gh-documents\n457|R|sep-persons|Persons given access|^gh-separation\n459|R|sep-restrict|Restrict to plan functions|^gh-separation\n461|R|sep-noncompliance|Noncompliance mechanism|^gh-separation\n463|R|gh-disclosures|Group plan permissions|d:gh-std\n465|R|gh-disclose-admin|Disclosure for administration|^gh-disclosures d:gh-documents d:paf\n467|R|gh-issuer-limit|Limit issuer disclosures|^gh-disclosures\n469|R|gh-notice-condition|Notice statement condition|^gh-disclosures d:notice-separate\n471|R|multi|Multiple covered functions|d:164A.functions\n473|R|multi-separate|Function-specific use|d:multi\n477|R|tpo|Treatment payment operations|d:general d:treatment d:payment d:hcops\n479|R|consent|Optional consent|d:tpo\n481|E|consent-limit|Consent cannot replace authz|q:consent d:authz\n483|R|tpo-own|Own treatment and payment|d:tpo\n485|R|tpo-treatment|Provider treatment sharing|d:tpo\n487|R|tpo-payment|Sharing for recipient payment|d:tpo\n489|R|tpo-operations|Sharing for recipient ops|d:tpo\n495|R|tpo-ohca|Sharing within arrangement|d:tpo\n499|R|authz|Authorization general rule|d:general\n499~When a covered entity obtains or receives|R|authz-consistent|Stay within authorization|d:authz\n501|R|authz-psych|Psychotherapy note authz|q:tpo d:authz d:psych\n503|E|psych-tpo|Note use for care and defense|q:authz-psych\n511|E|psych-other|Note uses without authz|q:authz-psych d:required-secretary d:law d:oversight d:coroner d:threat\n513|R|authz-marketing|Marketing authorization|q:tpo d:authz d:marketing\n515|E|marketing-face|Face-to-face marketing|q:authz-marketing\n517|E|marketing-gift|Nominal gift marketing|q:authz-marketing\n519|R|marketing-paid|Disclose paid marketing|d:authz-marketing d:remuneration\n521|R|authz-sale|Sale authorization|q:tpo d:authz d:sale-def\n521~(ii) Such authorization must state|R|sale-statement|State sale remuneration|d:authz-sale\n523|D|authz-valid|Valid authorization|d:authz d:marketing-paid d:sale-statement d:authz-core d:authz-statements\n525|R|authz-extra|Extra authorization content|d:authz-valid\n527|E|authz-defective|Defective authorizations|q:authz-valid d:authz-core d:authz-compound d:authz-conditioning\n539|R|authz-compound|Compound authorization ban|d:authz\n541|E|compound-research|Research combination|q:authz-compound d:authz-conditioning\n543|E|compound-psych|Psych note combination|q:authz-compound\n545|E|compound-other|Other combinations|q:authz-compound d:authz-conditioning\n545~The prohibition in this paragraph on combining|E|compound-research-ok|Research combination allowed|q:compound-other d:compound-research\n547|R|authz-conditioning|Ban on conditioning care|d:authz\n549|E|condition-research|Research treatment condition|q:authz-conditioning\n551|E|condition-enrollment|Enrollment condition|q:authz-conditioning\n557|E|condition-third-party|Third-party care condition|q:authz-conditioning\n559|R|authz-revoke|Revoking authorization|d:authz\n565|R|authz-document|Keep signed authorizations|d:authz d:documentation\n567|R|authz-core|Core authorization elements|d:authz\n581|R|authz-statements|Required authz statements|d:authz d:authz-revoke d:authz-conditioning d:notice-content\n597|R|authz-plain|Plain language authorization|d:authz-core\n599|R|authz-copy|Copy to individual|d:authz\n603|R|attestation|Attestation requirement|q:oversight q:judicial q:lawenf q:coroner d:attest-valid d:repro-ban\n605|R|attest-reliance|Defective attestation reliance|d:attestation d:attest-defective\n607|D|attest-valid|Valid attestation|d:attest-elements\n609|R|attest-verifies|Attestation verifies lawful use|d:attest-valid d:repro-ban\n611|R|attest-electronic|Electronic attestation|d:attest-valid\n613|E|attest-defective|Defective attestations|q:attest-valid d:attest-elements d:attest-compound\n625|R|attest-compound|Compound attestation ban|d:attest-elements d:repro-presume\n627|R|attest-elements|Attestation elements|d:repro-ban\n645|R|attest-plain|Plain language attestation|d:attest-elements\n647|R|attest-misrep|Stop on false attestation|d:attestation d:repro-ban\n651|R|opportunity|Agree or object standard|d:general\n651~The covered entity may orally inform|R|opportunity-oral|Oral notice and agreement|d:opportunity\n653|R|directory|Facility directories|d:opportunity\n671|R|directory-object|Directory objection chance|q:directory\n673|E|directory-emergency|Emergency directory use|q:directory-object\n679|R|directory-later|Object when practicable|d:directory-emergency d:directory-object\n681|R|involve|Disclosure to family|d:opportunity\n683|R|notify-family|Notification of family|d:opportunity\n685|R|involve-present|Individual present|d:involve d:notify-family\n693|R|involve-absent|Individual not present|d:involve d:notify-family\n695|R|disaster|Disaster relief disclosures|d:notify-family\n695~The requirements in paragraphs (b)(2)|R|disaster-conditions|Disaster relief conditions|d:disaster d:involve-present d:involve-absent\n697|R|involve-deceased|Family of decedent|d:involve d:notify-family\n701|R|s512|No authorization needed|d:general d:authz d:opportunity r:attestation\n701~When the covered entity is required|R|s512-verbal|Verbal notice and agreement|d:s512\n703|R|law|Uses required by law|d:s512 d:164A.rbl\n705|R|law-conditions|Required-by-law conditions|d:law d:abuse d:judicial d:lawenf\n707|R|public-health|Public health disclosures|d:s512 d:pha\n709|R|ph-authority|Reports to health authority|^public-health d:160A.public-health\n711|R|ph-child-abuse|Child abuse reports|^public-health q:abuse\n713|R|ph-fda|FDA-regulated reporting|^public-health\n723|R|ph-exposed|Notifying exposed persons|^public-health\n725|R|ph-employer|Workplace findings|^public-health\n743|R|ph-school|School immunization proof|^public-health\n755|R|ph-use|Public health authority use|d:public-health\n757|R|abuse|Abuse and violence reports|d:s512\n769|R|abuse-inform|Inform abuse victim|d:abuse\n775|E|abuse-repro|No reproductive care report|q:abuse d:repro-ban\n777|R|oversight|Health oversight disclosures|d:s512 d:hoa\n787|E|oversight-excl|Oversight activity exclusion|q:oversight\n795|E|oversight-joint|Joint investigations|q:oversight-excl\n797|R|oversight-use|Oversight agency use|d:oversight\n799|R|judicial|Judicial proceedings|d:s512\n801|R|judicial-order|Response to court order|^judicial\n803|R|judicial-process|Subpoena without order|^judicial d:assure-notice d:assure-order\n809|R|assure-notice|Assurance of notice|\n821|R|assure-order|Assurance of protection|d:qpo\n827|D|qpo|Qualified protective order\n833|E|judicial-own-effort|Entity's own notice effort|q:judicial-process d:assure-notice d:qpo\n835|R|judicial-other|Other provisions unaffected|d:judicial\n837|R|lawenf|Law enforcement disclosures|d:s512 d:164A.leo\n839|R|le-process|Process and legal mandates|^lawenf\n841|R|le-mandate|Mandated injury reports|^le-process d:164A.rbl d:ph-child-abuse d:abuse\n843|R|le-legal-process|Court and agency process|^le-process\n857|R|le-identify|Identification and location|^lawenf d:le-process\n877|E|le-identify-dna|No DNA or body samples|q:le-identify\n879|R|le-victim|Crime victim information|^lawenf d:le-process d:public-health d:abuse\n891|R|le-decedent|Suspicious deaths|^lawenf\n893|R|le-premises|Crime on premises|^lawenf\n895|R|le-emergency|Emergency crime reporting|^lawenf\n903|E|le-emergency-abuse|Abuse emergency carve-out|q:le-emergency d:abuse\n905|R|coroner|Coroners and examiners|d:s512\n907|R|funeral|Funeral directors|d:s512\n909|R|organ|Organ and tissue donation|d:s512\n911|R|research-permit|Research without authorization|d:s512 d:research\n913|R|research-waiver|Board-approved waiver|^research-permit d:authz\n925|R|research-preparatory|Reviews preparatory|^research-permit\n933|R|research-decedent|Decedent research|^research-permit\n941|R|waiver-doc|Waiver documentation|d:research-waiver\n943|R|doc-identification|Board identification and date|^waiver-doc\n945|R|waiver-criteria|Waiver criteria|^waiver-doc\n959|R|doc-needed|Needed information description|^waiver-doc d:waiver-criteria\n961|R|review-procedures|Review and approval|^waiver-doc\n963|R|irb-review|IRB review procedures|^review-procedures\n965|R|board-review|Privacy board review|^review-procedures d:research-waiver d:expedited\n967|R|expedited|Expedited board review|^review-procedures\n969|R|doc-signature|Chair signature|^waiver-doc\n971|R|threat|Serious threat disclosures|d:s512 d:correctional\n983|E|threat-therapy|Therapy disclosure bar|q:threat\n989|R|threat-limit|Threat disclosure limit|d:threat d:le-identify\n991|R|threat-good-faith|Good faith presumption|d:threat\n993|R|military|Armed Forces disclosures|d:s512\n999|R|separation|Military separation|d:s512\n1001|R|veterans|Veterans benefits|d:s512\n1003|R|foreign-military|Foreign military personnel|d:military\n1005|R|natsec|National security|d:s512\n1007|R|protective|Protective services|d:s512\n1009|R|suitability|Medical suitability|d:s512\n1017|R|custody|Custodial disclosures|d:s512 d:correctional d:inmate\n1031|R|custody-use|Correctional entity use|d:custody\n1033|E|custody-release|No custody after release|q:custody d:inmate\n1035|R|gov-eligibility|Benefit eligibility sharing|d:s512\n1037|R|gov-coordination|Benefit program coordination|d:s512\n1039|R|nics|Firearm background reporting|d:s512\n1057|R|workers-comp|Workers' compensation|d:s512\n1061|R|deid-standard|De-identification standard|d:160A.iihi\n1063|R|deid-reqs|De-identification methods|d:deid-standard\n1065|R|deid-expert|Expert determination|^deid-reqs\n1071|R|deid-safeharbor|Identifier removal method|^deid-reqs d:reid\n1113|R|deid-no-knowledge|No actual knowledge|^deid-reqs\n1115|R|reid|Re-identification codes|d:deid-standard\n1121|R|minimum-reqs|Minimum necessary duties|d:minimum\n1123|R|mn-uses|Identify workforce access|d:minimum-reqs\n1129|R|mn-access-limit|Limit workforce access|d:mn-uses\n1131|R|mn-routine|Routine disclosure limits|d:minimum-reqs\n1133|R|mn-nonroutine|Case-by-case disclosure|d:minimum-reqs\n1139|R|mn-reliance|Reliance on requests|d:minimum-reqs d:s512 d:research-permit\n1149|R|mn-requests|Limit information requests|d:minimum-reqs\n1151|R|mn-request-routine|Routine request limits|d:mn-requests\n1153|R|mn-request-other|Case-by-case requests|d:mn-requests\n1159|R|mn-record|No entire medical record|d:minimum-reqs\n1161|R|lds-standard|Limited data set standard|d:lds-def\n1163|D|lds-def|Limited data set defined\n1197|R|lds-purposes|Limited data set purposes|d:lds-standard\n1199|R|lds-create|Creating limited data sets|d:lds-def\n1201|R|dua|Data use agreement|d:lds-standard\n1203|R|dua-contents|Data use agreement terms|d:dua d:lds-purposes\n1221|R|dua-breach|Known recipient violations|d:dua\n1227|R|dua-recipient|Recipient entity violations|d:dua\n1229|R|fundraising|Fundraising disclosures|d:general d:authz\n1243|R|fund-statement|Fundraising notice needed|q:fundraising d:notice-separate\n1245|R|fund-optout|Fundraising opt-out|q:fundraising\n1247|R|fund-no-condition|No conditioned treatment|q:fundraising\n1249|R|fund-honor|Honor fundraising opt-out|q:fundraising d:fund-optout\n1251|R|fund-optin|Opt back in|d:fund-optout\n1253|R|underwriting|Underwriting uses|d:general\n1255|R|verify|Verification standard|d:general\n1257|R|verify-identity|Verify identity|^verify d:opportunity\n1259|R|verify-documents|Obtain required statements|^verify\n1261|R|verify-reliance|Reliance on documents|d:verify\n1263|R|verify-subpoena|Administrative process proof|^verify-reliance d:le-legal-process\n1265|R|verify-waiver|Waiver documentation proof|^verify-reliance d:waiver-doc d:doc-identification d:doc-signature\n1267|R|verify-official-id|Public official identity|d:verify\n1275|R|verify-authority|Public official authority|d:verify\n1281|E|verify-judgment|Judgment satisfies verification|q:verify d:opportunity d:threat\n1285|R|notice-right|Right to privacy notice\n1287|R|notice-part2|Substance record notice|d:notice-right\n1289|E|notice-group|Group plan notice|q:notice-right\n1295|R|notice-group-keep|Insured plans keeping notice|d:notice-group d:shi\n1299~The provisions of paragraph (c)(1)|E|notice-group-nosend|No plan notice delivery|q:notice-plans d:notice-group-keep\n1301|E|notice-group-none|Plans needing no notice|q:notice-group d:shi\n1303|E|notice-inmates|No inmate notice right|q:notice-right d:inmate\n1305|R|notice-content|Notice required elements|d:notice-right\n1307|R|notice-header|Notice header|^notice-content\n1311|R|notice-uses|Describe uses|^notice-content\n1313|R|uses-tpo|Describe care operations|^notice-uses d:tpo\n1315|R|uses-other|Describe other purposes|^notice-uses\n1317|R|uses-stricter|Reflect stricter law|^notice-uses d:160B.stringent\n1319|R|uses-detail|Sufficient use detail|^notice-uses\n1321|R|uses-authz|Describe authorization uses|^notice-uses d:authz d:authz-revoke\n1323|R|uses-prohibited|Describe prohibited uses|^notice-uses d:repro-ban\n1325|R|uses-attest|Describe attestation uses|^notice-uses d:attestation\n1327|R|uses-redisclosure|Warn of redisclosure|^notice-uses\n1329|R|notice-separate|Separate activity statements|^notice-content d:notice-uses\n1331|R|state-fundraising|Fundraising statement|^notice-separate d:fundraising\n1333|R|state-sponsor|Sponsor disclosure statement|^notice-separate d:gh-std\n1335|R|state-genetic|Genetic underwriting statement|^notice-separate d:genetic-ban\n1337|R|state-sud|Substance record proceedings|^notice-separate\n1339|R|state-part2-fund|Substance record fundraising|^notice-separate\n1341|R|notice-rights|State individual rights|^notice-content d:restrict d:confidential-provider d:confidential-plan d:access-right d:amend-right d:accounting d:notice-electronic\n1355|R|notice-duties|State entity duties|^notice-content\n1363|R|notice-complaints|State complaint process|^notice-content d:complaints\n1365|R|notice-contact|State contact person|^notice-content d:contact\n1367|R|notice-effective|State effective date|^notice-content\n1369|R|notice-optional|Optional narrower uses|d:notice-content d:threat\n1371|R|notice-optional-change|Changing narrower uses|d:notice-optional d:notice-duties d:change-notice-effect\n1373|R|notice-revise|Revising the notice|d:notice-content\n1373~Except when required by law, a material change|R|notice-revise-timing|No early implementation|d:notice-revise\n1375|R|notice-provide|Providing the notice|d:notice-content d:notice-right\n1377|R|notice-plans|Health plan notice delivery|d:notice-provide d:date-plan\n1383|R|plans-reminder|Three-year availability notice|d:notice-plans\n1385|R|plans-named|Notice to named insured|d:notice-plans\n1387|R|plans-multiple|Relevant notice version|d:notice-plans\n1389|R|plans-change|Plan notice changes|d:notice-plans d:notice-revise d:notice-web\n1395|R|notice-providers|Provider notice delivery|d:notice-provide d:direct\n1397|R|provider-first|Notice at first service|^notice-providers d:date-provider\n1403|R|provider-ack|Acknowledgment of receipt|^notice-providers\n1405|R|provider-site|Notice at service site|^notice-providers\n1411|R|provider-revised|Revised notice on request|^notice-providers d:notice-revise\n1413|R|notice-web|Web site posting|d:notice-provide\n1415|R|notice-email|Notice by e-mail|d:notice-provide\n1417|R|notice-first-electronic|Electronic first delivery|d:provider-first d:provider-ack\n1419|R|notice-electronic|Paper copy right|d:notice-email\n1421|R|joint|Joint notice|d:notice-provide\n1423|R|joint-agree|Joint notice agreement|^joint\n1425|R|joint-content|Joint notice content|^joint d:notice-content\n1433|R|joint-provide|Joint notice delivery|^joint d:notice-provide\n1435|E|joint-part2|Substance duties preserved|q:joint\n1437|R|notice-document|Notice documentation|d:notice-provide d:documentation d:provider-ack\n1441|R|restrict|Right to request restriction|d:involve\n1447|R|restrict-optional|No duty to agree|d:restrict\n1449|R|restrict-agreed|Agreed restriction binds|d:restrict\n1451|R|restrict-emergency|No further emergency use|d:restrict-agreed\n1453|E|restrict-ineffective|Restriction has no effect|q:restrict-agreed d:required-secretary d:directory d:s512\n1455|E|restrict-must|Self-paid care restriction|q:restrict-optional\n1461|R|restrict-terminate|Terminating a restriction|d:restrict-agreed d:restrict-must\n1473|R|restrict-document|Document restrictions|d:restrict-agreed\n1475|R|confidential-provider|Provider confidential channel\n1477|R|confidential-plan|Plan confidential channel\n1479|R|confidential-written|Written channel request|d:confidential-provider d:confidential-plan\n1481|R|confidential-conditions|Channel conditions|d:confidential-provider d:confidential-plan\n1487|E|confidential-no-reason|No explanation required|q:confidential-provider\n1489|R|confidential-endanger|Endangerment statement|d:confidential-plan\n1493|R|access-right|Right of access|d:drs d:psych\n1499|E|access-unreviewable|Unreviewable denial|q:access-right\n1501|E|deny-excepted|Excepted information|^access-unreviewable\n1503|E|deny-inmate|Inmate copy denial|^access-unreviewable d:correctional d:inmate\n1505|E|deny-research|Research suspension|^access-unreviewable d:research\n1507|E|deny-privacy-act|Privacy Act records|^access-unreviewable\n1509|E|deny-confidence|Confidential source|^access-unreviewable\n1511|E|access-reviewable|Reviewable denial grounds|q:access-right r:access-review\n1519|R|access-review|Right to denial review|d:access-reviewable r:review-request\n1521|R|access-request|Requests for access|d:access-right\n1523|R|access-timely|Thirty-day action|d:access-request\n1525|R|grant-action|Act on granted request|^access-timely d:access-provision\n1527|R|deny-action|Act on denied request|^access-timely d:access-denial\n1529|E|access-extension|Access time extension|q:access-timely\n1535|R|access-provision|Providing access|d:access-right\n1537|R|access-provide|Provide requested access|^access-provision\n1539|R|access-form|Form and format|^access-provision\n1541|R|access-electronic|Electronic copy|q:access-form\n1543|R|access-summary|Summary in lieu of access|^access-provision\n1549|R|access-manner|Time and manner|^access-provision d:access-timely\n1551|R|access-third|Send to designated person|^access-provision\n1553|R|access-fees|Cost-based access fees|^access-provision d:access-summary\n1563|R|access-denial|Denying access|d:access-right\n1565|R|denial-other|Give other information|^access-denial\n1567|R|denial-written|Written access denial|^access-denial d:access-timely d:access-review d:complaints d:160C.complaint-right d:contact\n1575|R|denial-redirect|Redirect access request|^access-denial\n1577|R|review-request|Conducting denial review|^access-denial d:access-review d:access-reviewable\n1579|R|access-document|Access documentation|d:access-right d:documentation\n1589|R|amend-right|Right to amend|d:drs\n1591|E|amend-deny|Grounds to deny amendment|q:amend-right d:access-right\n1601|R|amend-request|Requests for amendment|d:amend-right\n1603|R|amend-timely|Sixty-day action|d:amend-request\n1605|R|amend-grant-action|Act on accepted amendment|^amend-timely d:amend-accept\n1607|R|amend-deny-action|Act on denied amendment|^amend-timely d:amend-denial\n1609|E|amend-extension|Amendment time extension|q:amend-timely\n1615|R|amend-accept|Accepting amendments|d:amend-right\n1617|R|amend-make|Make the amendment|^amend-accept\n1619|R|amend-inform|Inform of acceptance|^amend-accept d:amend-request d:amend-others\n1621|R|amend-others|Inform others of amendment|^amend-accept\n1627|R|amend-denial|Denying amendments|d:amend-right\n1629|R|amend-written|Written amendment denial|^amend-denial d:amend-deny d:amend-timely d:complaints d:160C.complaint-right d:contact\n1639|R|disagreement|Statement of disagreement|^amend-denial\n1641|R|rebuttal-statement|Rebuttal statement|^amend-denial d:disagreement\n1643|R|amend-records|Disputed amendment records|^amend-denial d:disagreement d:rebuttal-statement\n1645|R|future-with-statement|Future disclosures disputed|^amend-denial d:amend-records\n1647|R|future-without|Future disclosures requested|^amend-denial d:amend-written\n1649|R|future-standard-tx|Standard transaction workaround|d:future-with-statement d:future-without\n1651|R|amend-notices|Apply others' amendments|d:amend-make d:amend-others\n1653|R|amend-document|Amendment documentation|d:amend-request d:documentation\n1657|R|accounting|Right to accounting|d:tpo d:permit-individual d:permit-incidental d:authz d:opportunity d:natsec d:custody d:lds-standard\n1677|E|accounting-suspend|Suspend accounting right|q:accounting d:oversight d:lawenf\n1679|R|suspend-oral|Oral suspension statement|d:accounting-suspend\n1687|R|accounting-shorter|Shorter accounting period|d:accounting\n1689|R|accounting-content|Accounting contents|d:accounting\n1691|R|accounting-period|Six-year disclosures|^accounting-content d:accounting-shorter\n1693|R|accounting-each|Details per disclosure|^accounting-content\n1703|E|accounting-multiple|Repeated disclosures summary|q:accounting-each\n1711|E|accounting-research|Large research summary|q:accounting-each d:research-permit\n1725|R|accounting-assist|Help contact researchers|d:accounting-research\n1727|R|accounting-timely|Sixty-day accounting|d:accounting-content\n1731|E|accounting-extension|Accounting time extension|q:accounting-timely\n1737|R|accounting-fee|Accounting fees|d:accounting-content\n1739|R|accounting-document|Accounting documentation|d:accounting-content d:documentation\n1749|R|privacy-official|Privacy official\n1751|R|contact|Contact person|d:notice-right\n1753|R|personnel-document|Document designations|d:privacy-official d:contact d:documentation\n1755|R|training|Privacy training standard|d:policies\n1757|R|training-timing|Training deadlines|d:training d:policies\n1765|R|training-document|Document training|d:training-timing d:documentation\n1767|R|safeguards|Privacy safeguards standard\n1769|R|safeguards-violation|Safeguard against violations|d:safeguards\n1771|R|safeguards-incidental|Limit incidental disclosure|d:safeguards\n1773|R|complaints|Complaint process|d:policies\n1775|R|complaints-document|Document complaints|d:complaints d:documentation\n1777|R|sanctions|Workforce sanctions|d:policies\n1777~This standard does not apply|E|sanctions-excl|Protected workforce actions|q:sanctions d:whistleblower d:crime-victim d:no-retaliation\n1779|R|sanctions-document|Document sanctions|d:sanctions d:documentation\n1781|R|mitigation|Mitigate harmful effects|d:policies\n1783|R|no-retaliation|Privacy retaliation ban|d:160C.retaliation\n1789|R|no-waiver|No waiver of rights|d:160C.complaint-right\n1791|R|policies|Privacy policies standard\n1791~This standard is not to be construed|E|policies-no-excuse-privacy|No privacy policy excuse|q:policies\n1793|R|changes-law|Changes for new law|d:policies\n1795|R|change-notice-effect|Retroactive practice change|d:changes-law d:notice-duties\n1797|R|changes-other|Other policy changes|d:policies d:changes-nonmaterial\n1799|R|law-change|Implement changed law|d:changes-law d:notice-revise\n1801|R|change-steps|Changing stated practices|d:change-notice-effect d:notice-revise d:notice-provide\n1809|E|change-unreserved|Change without reservation|q:change-notice-effect d:change-steps\n1815|R|changes-nonmaterial|Non-material policy changes|d:policies\n1821|R|documentation|Privacy documentation|d:policies d:164D.burden\n1831|R|documentation-retention|Six-year privacy retention|d:documentation\n1833|E|plan-exempt|Insured plan exemption|q:privacy-official q:contact q:training q:safeguards q:complaints q:sanctions q:mitigation q:policies d:shi\n1843|R|plan-exempt-docs|Exempt plan documentation|d:plan-exempt d:documentation d:gh-documents\n1847|E|transition-authz|Prior authorizations honored|q:authz q:research-permit\n1849|R|transition-nonresearch|Prior non-research permission|d:transition-authz d:restrict-agreed\n1851|R|transition-research|Prior research permission|d:transition-authz d:restrict-agreed d:research-waiver\n1861|E|transition-contracts|Prior associate contracts|q:baa-std q:ba-disclose q:164C.ba-assurance r:deemed\n1863|R|deemed|Deemed compliance conditions|d:transition-contracts\n1869|R|deemed-period|Deemed compliance period|d:deemed\n1875|E|deemed-duties|Duties not altered|q:deemed d:160C.app d:access-right d:amend-right d:accounting d:mitigation\n1877|E|transition-dua|Prior data use agreements|q:sale-ban d:lds-standard\n1885|R|date-provider|Provider privacy date|d:app d:160A.cdate\n1887|R|date-plan|Health plan privacy date|d:app d:160A.cdate d:160A.shp\n1893|R|date-clearinghouse|Clearinghouse privacy date|d:app d:160A.cdate\nEOF\npython3 -I $TMPDIR/annotate.py 2>&1 | head -80"
+          ],
+          "prosedag_calls": 17,
+          "refused": 0,
+          "refused_edits": 0,
+          "seconds": 773,
+          "start_utc": "2026-12-24T18:43:07+00:00",
+          "timeout_s": 5400,
+          "tokens": {
+            "cacheCreationInputTokens": 275761,
+            "cacheReadInputTokens": 3671281,
+            "inputTokens": 50,
+            "outputTokens": 112740,
+            "thinkingTokens": 23713
+          },
+          "tool_calls": {
+            "Bash": 25,
+            "Read": 8,
+            "Skill": 1
+          },
+          "turns": 37,
+          "urls": [],
+          "version": "2.1.355"
+        },
+        "marks_changed": 0,
+        "nodes": 993,
+        "nodes_on_a_heading": 0,
+        "relations": {
+          "depends_on": 2116,
+          "qualifies": 162
+        },
+        "repairs": 0,
+        "types": {
+          "Definition": 126,
+          "Exception": 145,
+          "Rule": 722
+        },
+        "words_changed": 0,
+        "works": true
+      },
+      "n_items": 1,
+      "needed_links": {
+        "blocked": 2,
+        "entries": 291,
+        "found": 126,
+        "missing": [
+          [
+            "\u00a7 160.540(i)",
+            "\u00a7 160.103[ALJ]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.540(i)",
+            "\u00a7 160.504(a)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.534(d)(2)",
+            "\u00a7 160.504(a)",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.105(a)(2)(ii)(C)",
+            "\u00a7 160.103[Disclosure]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.105(a)(2)(ii)(C)",
+            "\u00a7 160.103[Use]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.103[Organized health care arrangement](5)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.103[Organized health care arrangement](5)",
+            "\u00a7 160.103[Organized health care arrangement](4)",
+            "no node at two different places"
+          ],
+          [
+            "\u00a7 164.520(b)(1)(ii)(D)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(b)(1)(ii)(D)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(b)(1)(ii)(D)",
+            "\u00a7 160.103[Use]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(b)(1)(ii)(D)",
+            "\u00a7 164.520(b)(1)(ii)(A)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(b)(1)(ii)(D)",
+            "\u00a7 164.520(b)(1)(ii)(B)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.526(b)(2)(i)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.528(b)",
+            "\u00a7 160.103[ALJ]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.504(f)(1)(ii)(A)",
+            "\u00a7 160.103[Group health plan]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.103[Genetic information](1)(iv)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.202[More stringent](5)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.202[More stringent](5)",
+            "\u00a7 164.528",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.528(e)",
+            "\u00a7 160.103[ALJ]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.528(e)",
+            "\u00a7 160.528(d)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.205(a)",
+            "\u00a7 160.103[Implementation specification]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.205(a)",
+            "\u00a7 160.103[Standard]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.514(h)(2)(iv)",
+            "\u00a7 160.103[Covered entity]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.514(h)(2)(iv)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.514(h)(2)(iv)",
+            "\u00a7 160.103[Use]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.514(h)(2)(iv)",
+            "\u00a7 164.512(j)(4)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.514(h)(2)(iv)",
+            "\u00a7 164.514(h)(1)(i)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.514(h)(2)(iv)",
+            "\u00a7 164.514(h)(1)(ii)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.524(a)(3)(i)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.524(a)(3)(i)",
+            "\u00a7 160.103[Person]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.528(a)(1)(ii)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.528(a)(1)(ii)",
+            "\u00a7 164.502(a)(2)(i)",
+            "blocked by a circle"
+          ],
+          [
+            "\u00a7 164.501[Payment](2)",
+            "\u00a7 160.103[Health care]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.501[Payment](2)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.501[Payment](2)",
+            "\u00a7 164.501[Payment](1)",
+            "no node at two different places"
+          ],
+          [
+            "\u00a7 164.105(a)(1)",
+            "\u00a7 164.314",
+            "only a [ref: ]"
+          ],
+          [
+            "\u00a7 164.105(a)(1)",
+            "\u00a7 164.504",
+            "only a [ref: ]"
+          ],
+          [
+            "\u00a7 164.520(c)(1)(v)(B)",
+            "\u00a7 160.103[Health plan]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.520(c)(1)(v)(B)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(c)(1)(v)(B)",
+            "\u00a7 164.520(c)(1)(iii)",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.502(a)(5)(ii)(B)(1)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.510(b)(5)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.510(b)(5)",
+            "\u00a7 160.103[Family member]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.510(b)(5)",
+            "\u00a7 160.103[Health care]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.510(b)(5)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.510(b)(5)",
+            "\u00a7 164.522(a)(1)(iii)",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.501[Designated record set](1)(iii)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(b)(3)(i)",
+            "\u00a7 160.103[Covered entity]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(b)(3)(i)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(b)(3)(i)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(b)(3)(i)",
+            "\u00a7 160.103[Use]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(b)(3)(i)",
+            "\u00a7 164.501[Treatment]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.508(b)(3)(i)",
+            "\u00a7 164.508(b)(4)(i)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(c)(2)(iii)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.104(c)",
+            "\u00a7 160.103[Implementation specification]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.104(c)",
+            "\u00a7 160.103[Modify or modification]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.104(c)",
+            "\u00a7 160.103[Standard]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.104(c)",
+            "\u00a7 160.104(b)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.524(d)(4)",
+            "\u00a7 160.103[Covered entity]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.524(d)(4)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.204(b)",
+            "\u00a7 160.103[Implementation specification]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.204(b)",
+            "\u00a7 160.103[Standard]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.308(a)",
+            "\u00a7 160.103[Violation or violate]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.308(a)",
+            "\u00a7 160.401[Willful neglect]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.546(a)",
+            "\u00a7 160.103[ALJ]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.105(b)(2)(i)(A)",
+            "\u00a7 160.103[Covered entity]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(c)(2)",
+            "\u00a7 160.103[Business associate](1)",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(c)(2)",
+            "\u00a7 160.103[Civil money penalty or penalty]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(c)(2)",
+            "\u00a7 160.103[Violation or violate]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(c)(2)",
+            "\u00a7 160.410",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(c)(2)(ii)(B)",
+            "\u00a7 160.103[Covered entity]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.508(c)(2)(ii)(B)",
+            "\u00a7 160.103[Health plan]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.508(c)(2)(ii)(B)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(c)(2)(ii)(B)",
+            "\u00a7 164.501[Treatment]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.502(a)(5)(iii)(A)(1)",
+            "\u00a7 160.103[Person]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.502(a)(5)(iii)(A)(1)",
+            "\u00a7 164.502(a)(5)(iii)(D)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.528(b)(3)(ii)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.528(b)(3)(ii)",
+            "\u00a7 164.528(b)(1)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.504(b)",
+            "\u00a7 160.103[ALJ]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.504(b)",
+            "\u00a7 160.526(a)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.404(d)(2)(i)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.302",
+            "\u00a7 160.103[Implementation specification]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.302",
+            "\u00a7 160.103[Standard]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.302",
+            "\u00a7 164.306(d)(3)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 160.103[Disclosure]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 160.103[Use]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 164.502(a)(1)",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 164.502(a)(2)",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 164.506(a)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 164.508(b)(1)(i)",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 164.508(b)(2)",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 164.510",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.508(a)(1)",
+            "\u00a7 164.512",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.520(a)(3)(i)(B)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.502(a)",
+            "\u00a7 160.310(c)(1)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.502(a)",
+            "\u00a7 164.506",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.502(a)",
+            "\u00a7 164.508",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.502(a)",
+            "\u00a7 164.510",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.502(a)",
+            "\u00a7 164.512",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.501[Designated record set](1)",
+            "\u00a7 164.501[Designated record set](2)",
+            "no node at two different places"
+          ],
+          [
+            "\u00a7 164.105(a)(2)(i)(A)",
+            "\u00a7 160.103[Covered entity]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.105(a)(2)(i)(A)",
+            "\u00a7 164.103[Health care component]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.314(a)(1)(i)",
+            "\u00a7 160.103[Person]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.202[More stringent](1)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.202[More stringent](1)",
+            "\u00a7 160.103[Use]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.202[More stringent](1)",
+            "\u00a7 164.502(a)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.524(b)",
+            "\u00a7 160.103[ALJ]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.524(b)",
+            "\u00a7 160.524(a)(4)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.538(d)",
+            "\u00a7 160.103[ALJ]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.538(d)",
+            "\u00a7 160.504(a)",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.510(a)(3)(i)(B)",
+            "\u00a7 160.103[Covered entity]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.510(a)(3)(i)(B)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.512(f)(2)(ii)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.512(f)(2)(ii)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.512(f)(2)(ii)",
+            "\u00a7 164.512(f)(2)(i)",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.514(d)(1)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.514(d)(1)",
+            "\u00a7 160.103[Use]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.514(d)(1)",
+            "\u00a7 164.502(b)(2)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.526(b)(2)(ii)(B)",
+            "\u00a7 160.103[Covered entity]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.524(a)(2)(ii)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(c)(3)(ii)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(c)(3)(ii)",
+            "\u00a7 164.520(c)(1)(i)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(c)(3)(ii)",
+            "\u00a7 164.520(c)(2)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.520(c)(3)(ii)",
+            "\u00a7 164.520(c)(3)(iv)",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 164.103[Hybrid entity](3)",
+            "\u00a7 164.103[Health care component]",
+            "link in the wrong direction"
+          ],
+          [
+            "\u00a7 160.408(d)(2)",
+            "\u00a7 160.103[Civil money penalty or penalty]",
+            "blocked by a circle"
+          ],
+          [
+            "\u00a7 160.408(d)(2)",
+            "\u00a7 160.103[Health care]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.500(b)(2)",
+            "\u00a7 160.103[Implementation specification]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.500(b)(2)",
+            "\u00a7 160.103[Standard]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.514(e)(4)(ii)(C)(4)",
+            "\u00a7 164.514(e)(4)(ii)(A)",
+            "no node at two different places"
+          ],
+          [
+            "\u00a7 164.514(e)(4)(ii)(C)(4)",
+            "\u00a7 164.514(e)(4)(ii)(C)(1)",
+            "no node at two different places"
+          ],
+          [
+            "\u00a7 164.510(a)(1)(ii)(B)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.510(a)(1)(ii)(B)",
+            "\u00a7 160.103[Person]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.510(a)(1)(ii)(B)",
+            "\u00a7 164.510(a)(1)(i)",
+            "no node at two different places"
+          ],
+          [
+            "\u00a7 160.410(b)(2)(ii)(A)",
+            "\u00a7 160.103[Civil money penalty or penalty]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.103[Public health](3)",
+            "\u00a7 160.103[Person]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 160.103[Public health](3)",
+            "\u00a7 160.103[Public health](1)",
+            "no node at two different places"
+          ],
+          [
+            "\u00a7 160.103[Public health](3)",
+            "\u00a7 160.103[Public health](2)",
+            "no node at two different places"
+          ],
+          [
+            "\u00a7 164.512(f)(6)(ii)",
+            "\u00a7 160.103[Covered entity]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.512(f)(6)(ii)",
+            "\u00a7 160.103[Disclosure]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.512(f)(6)(ii)",
+            "\u00a7 160.103[Health care provider]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.512(f)(6)(ii)",
+            "\u00a7 160.103[Health care]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.512(f)(6)(ii)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.512(f)(6)(ii)",
+            "\u00a7 164.103[Law enforcement official]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.512(f)(6)(ii)",
+            "\u00a7 164.512(c)(2)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.512(f)(6)(ii)",
+            "\u00a7 164.512(c)(3)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.526(c)(3)(ii)",
+            "\u00a7 160.103[Individual]",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.526(c)(3)(ii)",
+            "\u00a7 160.103[Person]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.310(c)",
+            "\u00a7 164.304[Physical safeguards]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(b)(1)",
+            "\u00a7 160.103[Business associate](1)",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(b)(1)",
+            "\u00a7 160.103[Civil money penalty or penalty]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(b)(1)",
+            "\u00a7 160.103[Covered entity]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(b)(1)",
+            "\u00a7 160.103[Violation or violate]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 160.402(b)(1)",
+            "\u00a7 160.410",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.501[Health care operations](6)(v)",
+            "\u00a7 164.514(a)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.501[Health care operations](6)(v)",
+            "\u00a7 164.514(b)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.501[Health care operations](6)(v)",
+            "\u00a7 164.514(f)(1)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.530(b)(2)(i)(C)",
+            "\u00a7 160.103[Covered entity]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.530(b)(2)(i)(C)",
+            "\u00a7 160.103[Workforce]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.530(b)(2)(i)(C)",
+            "\u00a7 164.530(i)(4)(i)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.308(a)(7)(ii)(A)",
+            "\u00a7 160.103[Electronic protected health information]",
+            "linked only through one other node"
+          ],
+          [
+            "\u00a7 164.308(a)(7)(ii)(A)",
+            "\u00a7 164.306(d)(1)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.308(a)(7)(ii)(A)",
+            "\u00a7 164.306(d)(2)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.308(a)(7)(ii)(D)",
+            "\u00a7 164.306(d)(1)",
+            "nodes at both places, no link"
+          ],
+          [
+            "\u00a7 164.308(a)(7)(ii)(D)",
+            "\u00a7 164.306(d)(3)",
+            "only a [ref: ]"
+          ]
+        ],
+        "not_written_out": {
+          "blocked": 1,
+          "entries": 250,
+          "found": 109,
+          "share": 0.4378
+        },
+        "paragraphs": 80,
+        "readers": {
+          "addresses_that_do_not_exist": 0,
+          "both_name": 291,
+          "of_these_both_name": 32,
+          "one_names": 31,
+          "overlap": 0.9037,
+          "written_references_here": 39
+        },
+        "share": 0.436,
+        "why_missing": {
+          "blocked by a circle": 2,
+          "link in the wrong direction": 10,
+          "linked only through one other node": 45,
+          "no node at two different places": 8,
+          "nodes at both places, no link": 97,
+          "only a [ref: ]": 3
+        },
+        "written_out": {
+          "blocked": 1,
+          "entries": 41,
+          "found": 17,
+          "share": 0.425
+        }
+      },
+      "primary_score": 0.436,
+      "supported": {
+        "judged": 100,
+        "links_without_a_written_reference": 1754,
+        "share": 0.93
+      },
+      "written_links": {
+        "across_sections": {
+          "blocked": 2,
+          "entries": 337,
+          "found": 272,
+          "share": 0.8119
+        },
+        "blocked": 14.25,
+        "entries": 670,
+        "found": 523.67,
+        "found_only_through_a_heading": 0,
+        "found_only_through_a_paragraph_above": 160,
+        "inside_one_section": {
+          "blocked": 12.25,
+          "entries": 333,
+          "found": 251.67,
+          "share": 0.7846
+        },
+        "links_cut_for_circles": 0,
+        "share": 0.7986,
+        "why_missing": {
+          "blocked by a circle": 15,
+          "link in the wrong direction": 22,
+          "no node at the citing place": 5,
+          "no node at two different places": 10,
+          "nodes at both places, no link": 79,
+          "only a [ref: ]": 30
+        }
+      }
+    }
+  },
+  "derived_metrics": {
+    "annotated_by": "claude-sonnet-5-6",
+    "attempts_discarded": 0,
+    "judged_by": "claude-opus-5-6",
+    "missed_most_often": "\u00a7 160.103[Individual]: 22, \u00a7 160.103[Disclosure]: 14, \u00a7 160.103[Covered entity]: 11, \u00a7 160.103[ALJ]: 7, \u00a7 160.103[Use]: 7",
+    "needed_links": 0.436,
+    "needed_links_not_written_out": 0.4378,
+    "planted_accepted_by_kind": "sibling, sibling, sibling",
+    "planted_wrong_links": 20,
+    "planted_wrong_links_not_accepted": 17,
+    "read_by": "claude-opus-5-6",
+    "readers_overlap": 0.9037,
+    "supported": 0.93,
+    "written_links": 0.7986
+  },
+  "gates": {
+    "copy_works_pass": true,
+    "judges_valid_pass": true,
+    "judging_complete_pass": true,
+    "max_leftover_pass": true,
+    "max_words_changed_pass": true,
+    "min_needed_links_pass": false,
+    "min_planted_rejected_pass": true,
+    "min_readers_overlap_pass": true,
+    "min_supported_pass": true,
+    "min_written_links_pass": false,
+    "readers_valid_pass": true,
+    "session_valid_pass": true
+  },
+  "schema_version": "0.1",
+  "sessions_that_do_not_count": {},
+  "study_id": "annotation-fidelity/01",
+  "verdict": "FALSIFIED"
+}
