@@ -1,0 +1,125 @@
+{
+  "determinism": {
+    "canonical_sha256": null,
+    "parent_sha256": null,
+    "per_seed_sha256": {},
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ],
+    "status": "PENDING",
+    "unique_sha256_count": 0
+  },
+  "environment": {
+    "git_dirty": false,
+    "git_sha": "b438ea31d3bf8a969e3bc919bef32d630c1d8b89",
+    "platform": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "frozen_utc": "2026-12-24T18:40:26Z",
+  "inputs": [
+    {
+      "bytes": 615505,
+      "path": "inputs/answer_key.json",
+      "sha256": "85edcb5118feb87c3d3e70ea7bc21e24511d5a0f31edd5bd53b0c58b481a852f"
+    },
+    {
+      "bytes": 171,
+      "path": "inputs/graph_config.json",
+      "sha256": "f426f9e8be9317ccd381d1ab37229d7122adca5616ee3941d65301a9b4aba039"
+    },
+    {
+      "bytes": 3725,
+      "path": "inputs/key_making/KEY_RULES.md",
+      "sha256": "f838e355c4789df01aee2b687477f25060bc386ff664ce698c662e5bef5ea556"
+    },
+    {
+      "bytes": 861,
+      "path": "inputs/key_making/README.md",
+      "sha256": "a9e64c3da6f24ffb067126191e8613af7800aaf8046ec56121f0378a4a4fa2ed"
+    },
+    {
+      "bytes": 2753,
+      "path": "inputs/key_making/build_key.py",
+      "sha256": "e210fa457c6df5e9b6cf03ba51215df3a6dbbe169ddb2b8004d0f8e0a358e4c4"
+    },
+    {
+      "bytes": 17025,
+      "path": "inputs/key_making/find_refs.py",
+      "sha256": "8641c2db8395e6fa50234e4ac82086bc45fc8fc5fd882e6d552bcaa8c5b200b3"
+    },
+    {
+      "bytes": 305439,
+      "path": "inputs/key_making/refs.json",
+      "sha256": "4b5dfa2419254d587e0e4b10ce250c39c40a0cb3d09e3e6b0d69511df938c63a"
+    },
+    {
+      "bytes": 7857,
+      "path": "inputs/key_making/settled_by_third_reader.json",
+      "sha256": "c39051252bff7b22b9efaf5359665109133a4924242dd3e61729397a243427f0"
+    },
+    {
+      "bytes": 80791,
+      "path": "inputs/key_making/verdicts_reader_1.json",
+      "sha256": "d54ce5e2955a7964aa2c6ff352680e38743ac2c37225f8c5e70df66ca66b6b30"
+    },
+    {
+      "bytes": 91924,
+      "path": "inputs/key_making/verdicts_reader_2.json",
+      "sha256": "b316c601a3f4e9450a575c5b1b49ffc2fb39ad1bf0ea02b63122fbc7749298cd"
+    },
+    {
+      "bytes": 537,
+      "path": "inputs/prompts/full_skill.txt",
+      "sha256": "852926d0486471c3d9af458e4b558c32dc4277f57578d4789875bf5e37859265"
+    },
+    {
+      "bytes": 1329,
+      "path": "inputs/prompts/judge.md",
+      "sha256": "d7bad55800273c1460a1b47a57ed27f54192c32827f1c0b52e22b1430ff05bf5"
+    },
+    {
+      "bytes": 250,
+      "path": "inputs/prompts/judge_task.txt",
+      "sha256": "3d4b652251b28e02891329d01162a75ea9b99dc99fd0fe4ebf8ce825639b1830"
+    },
+    {
+      "bytes": 1938,
+      "path": "inputs/prompts/reader.md",
+      "sha256": "67a82e4656e8979c9732bc7b0b6838270ce1ba86bd3f44ba51221e6381eedb87"
+    },
+    {
+      "bytes": 313,
+      "path": "inputs/prompts/reader_task.txt",
+      "sha256": "85d4fd71b015a6c475ea842353e4a8e9e75516969544910f601c255380f637f0"
+    }
+  ],
+  "protocol_lock": {
+    "hashes": {
+      "run_study.py": "7b6cf3c9a633dc528b4353a4b138f331ec1e0f6124753b0c809f3b0d06ae1ab6",
+      "score_study.py": "edd908da41267cba9e5397882809b9093ab437d5aa7ff2f96efef8ba7b7664a4",
+      "scripts/judging/judge_sheet.py": "e70f26367bce990fa674388cd53e4cbc5bc4e2de759261191943f476ec57dd91",
+      "scripts/judging/merge_judgements.py": "927d20908dadb5d586b67ebb694b59c91cf1b857365b775c106b763f6e8187eb",
+      "scripts/reading/reader_sheet.py": "b99ee5f720c6ca594382f5c3b57b5a2822048bd7257b6c800ae4dffc580dc01f",
+      "scripts/rules/matching.py": "bc44095f34902c70488d1116177a61f97ba535763aeef99ff7976129b03f8e9d",
+      "scripts/rules/reading.py": "7ae27a2e2458012ccf7ce7c48b9c64c7421ac7042a18bea6a997cacfe714c00e",
+      "scripts/rules/readlog.py": "ee778a9dcd5cfbf8d882c4a3cc17801218dcb3b27781752d1b5523813d93cb00",
+      "scripts/rules/structure.py": "bb85a9adf6db5d2efb2ed81703ca88e04b1a0927962ad09696487bceb993670f",
+      "scripts/rules/words.py": "6970ca6161426f0a8fe9351fefac228d9aa1c4c024ecd1327485b4b9aaa20672",
+      "scripts/sessions/collect.py": "badb9566802e7797c88d729dd67743edd150f6a67b518811c2c3b09025adfc67",
+      "scripts/sessions/prepare.py": "874fa46bd2f8a55578a7765b581649864dfe744613bb81e4c8e572b9e5fd60ed",
+      "scripts/sessions/publish.py": "2e72134e892508a12409afe8ca343d2a7ace8423d4d43efc015f909ef55eb96b",
+      "scripts/sessions/run_session.py": "b9f037f0045a70e93c80118f5f9e9712347390b0ed1db2a54bf82df26a48a2d1",
+      "study.json": "f082686883015c6232c7c335ed400da9f84a40ce3cefc0ae8a88cb5c376ea344",
+      "tests/pretend_copy.py": "e9845597014755e268b3d597c4cac1ab8edbf6f40f4bd1a6ee27cc7f4b03572e",
+      "tests/test_matching.py": "cfa4df6a5bc2f93785d77e9b1d5931b685c1c03943d142649e6713fa12449963",
+      "tests/test_sessions.py": "b29536919c3e2df9c8b1c2d3147ba4bafc18bbe1f478c82b824015cfadf43524",
+      "tests/test_verdict.py": "b1b056d75ceaeb03752633e7bcea362452cc08d423f678fd0e1942da9d601098"
+    },
+    "locked_git_sha": "b438ea31d3bf8a969e3bc919bef32d630c1d8b89",
+    "locked_utc": "2026-12-24T18:40:26Z"
+  },
+  "schema_version": "0.1",
+  "study_id": "annotation-fidelity/01"
+}
