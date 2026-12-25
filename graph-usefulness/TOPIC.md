@@ -10,6 +10,7 @@
 - [04-blind-links](04-blind-links/STUDY.md): An agent annotates a specification before a change and does not know that one will follow. Do its links lead to the rule that everybody overlooked, in a short list? **`FALSIFIED`**: not in this one case. None of three graphs had a path to the rule. All three lacked the same link.
 - [05-place-or-reason](05-place-or-reason/STUDY.md): Does a model see the problem of hard 1 once a list names the place, or once a note says what the rule relies on? **`FALSIFIED`**: neither. But with the notes, both Sonnet sessions described the dependency, and then judged that the rule was fine.
 - [Trial: blind notes](trial-blind-notes/PLAN.md): Before a change, an agent writes 30 notes on what the rules of a file rely on. Is the assumption that later broke among them? **In two of three cases**, and one of the two may be memory. The links in both notes would not have led to them.
+- [Trial: plain agent](trial-plain-agent/PLAN.md): Five changes made a rule in plain prose wrong, and no simple script got from the change to that rule. Does an agent with plain tools find it? **Not run yet**.
 
 ## Takeaways
 
