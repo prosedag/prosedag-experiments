@@ -1,0 +1,6 @@
+# A copy of the documents, made by `run_study.py source`. manifest.lock.json has its hash.
+/inputs/source.json
+# The readers' lists are the answer key of a later study, whose agents have internet access. They stay out of git until
+# that study is over. manifest.lock.json has the hash of raw_readings.json. The logs hold the same lists.
+/outputs/raw_readings.json
+/outputs/logs/

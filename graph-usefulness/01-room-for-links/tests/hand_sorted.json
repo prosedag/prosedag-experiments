@@ -1,0 +1,307 @@
+{
+ "what": "Places in the real documents, sorted by reading the text before any reader had run. The orchestrating agent chose and sorted them. They are no part of the readers' lists. In 2 of the 50, the script and the first sorting differed, and the script followed the written rules; the reason says so. Each entry: paragraph, place, kind, reason.",
+ "common-paper": [
+  [
+   "PSA 5.3:d",
+   "PSA 4.2",
+   "written_out",
+   "says 'according to Section 4 (Payment & Taxes)'"
+  ],
+  [
+   "PSA 5.3:e",
+   "PSA 5.2:a",
+   "written_out",
+   "says 'pursuant to Section 5.2(a)'"
+  ],
+  [
+   "PSA 2.6",
+   "PSA 2.2",
+   "written_out",
+   "says 'Section 2.2 (Customer Materials)'"
+  ],
+  [
+   "CSA 8.3",
+   "CSA 8.2",
+   "written_out",
+   "says 'Sections 8.1 (Liability Cap) and 8.2'"
+  ],
+  [
+   "DPA 3.3:a",
+   "DPA 3.2:c.ii",
+   "written_out",
+   "says 'Section 3.2 of this DPA'"
+  ],
+  [
+   "SLA 3.2:a",
+   "SLA 4.3",
+   "definition",
+   "uses 'Excluded Minutes'"
+  ],
+  [
+   "Mutual-NDA 4",
+   "Mutual-NDA 1",
+   "definition",
+   "uses 'Receiving Party', which clause 1 defines in brackets"
+  ],
+  [
+   "PSA 1.5",
+   "PSA 13.19",
+   "definition",
+   "uses 'Subcontractors'"
+  ],
+  [
+   "CSA 1.5",
+   "CSA 13.10",
+   "definition",
+   "uses 'Customer Content'"
+  ],
+  [
+   "PSA 5.2:b",
+   "PSA 5.2:d",
+   "same_section",
+   "the reason has to be given for this way to end it too"
+  ],
+  [
+   "CSA 5.3:a",
+   "CSA 5.3:b",
+   "same_section",
+   "two ways to end the agreement"
+  ],
+  [
+   "PSA 2.1",
+   "PSA 2.6",
+   "named_nearby",
+   "2.6 names 2.1"
+  ],
+  [
+   "CSA 6.3",
+   "CSA 6.4",
+   "named_nearby",
+   "6.4 names 6.3"
+  ],
+  [
+   "CSA 5.5:c",
+   "CSA 5.6:b",
+   "named_nearby",
+   "5.6 names 5.5; it lets a party keep what 5.5 wants returned"
+  ],
+  [
+   "SLA 3.1",
+   "SLA 3.3",
+   "findable",
+   "both speak of Service Credits"
+  ],
+  [
+   "CSA 10.1",
+   "CSA 10.2",
+   "findable",
+   "both speak of Confidential Information"
+  ],
+  [
+   "CSA 12.12",
+   "CSA 5.4",
+   "findable",
+   "both speak of a Force Majeure Event"
+  ],
+  [
+   "CSA 8.1",
+   "CSA 8.4",
+   "findable",
+   "both speak of liability"
+  ],
+  [
+   "CSA 12.5",
+   "CSA 9.5",
+   "findable",
+   "both speak of an exclusive remedy"
+  ],
+  [
+   "CSA 12.8",
+   "CSA 10.1",
+   "hidden",
+   "the use of a logo tells others that the agreement exists, which is confidential; no word in common points there"
+  ],
+  [
+   "CSA 9.1:a",
+   "CSA 8.2",
+   "hidden",
+   "the waiver of damages limits what an indemnity pays; no word in common points there"
+  ],
+  [
+   "SLA 3.4",
+   "SLA 3.2",
+   "findable",
+   "both ask for notice within 7 days of the end of the month"
+  ],
+  [
+   "CSA 4.3",
+   "CSA 4.2",
+   "findable",
+   "both speak of fees and taxes"
+  ],
+  [
+   "Partnership-Agreement 5.1",
+   "Partnership-Agreement 12.4",
+   "named_nearby",
+   "12.4 names section 5"
+  ],
+  [
+   "DPA 10.1",
+   "DPA 7.2:a",
+   "findable",
+   "both speak of the end of the DPA"
+  ]
+ ],
+ "kubernetes-keps-auth": [
+  [
+   "KEP-127#example-without-idmap-mounts:4",
+   "KEP-127#dont-use-idmap-mounts-and-rely-chown-all-the-files-correctly:1",
+   "written_out",
+   "links to the heading"
+  ],
+  [
+   "KEP-127#proposal:3",
+   "KEP-127#motivation:4",
+   "written_out",
+   "says 'the motivation section'"
+  ],
+  [
+   "KEP-127#handling-of-volumes:1",
+   "KEP-127#support-for-pods:3",
+   "written_out",
+   "says 'see previous section'"
+  ],
+  [
+   "KEP-2799#legacyserviceaccounttokentracking:1",
+   "KEP-2799#legacyserviceaccounttokencleanup:1",
+   "written_out",
+   "has the title of the section as a code name"
+  ],
+  [
+   "KEP-127#support-for-pods:1",
+   "KEP-127#podspec-changes:2",
+   "definition",
+   "uses `pod.spec.hostUsers`"
+  ],
+  [
+   "KEP-127#handling-of-volumes:1",
+   "KEP-127#cri-changes:6",
+   "definition",
+   "uses `uid_mappings`, a field that the message declares"
+  ],
+  [
+   "KEP-127#pod-security-standards-pss-integration:5",
+   "KEP-127#podspec-changes:2",
+   "definition",
+   "uses `hostUsers`"
+  ],
+  [
+   "KEP-1205#safe-rollout-of-time-bound-token:4",
+   "KEP-1205#safe-rollout-of-time-bound-token:3",
+   "same_section",
+   "uses the period D"
+  ],
+  [
+   "KEP-1314#ownerreferences:4",
+   "KEP-1314#ownerreferences:3",
+   "same_section",
+   "counts releases from the one named there"
+  ],
+  [
+   "KEP-2799#risks-and-mitigations:2",
+   "KEP-2799#legacyserviceaccounttokencleanup:2",
+   "written_out",
+   "has the title of the section as a code name"
+  ],
+  [
+   "KEP-2799#legacyserviceaccounttokencleanup:4",
+   "KEP-2799#legacyserviceaccounttokentracking:2",
+   "named_nearby",
+   "sorted as findable at first: overlooked that the other section names this one"
+  ],
+  [
+   "KEP-1205#feature-enablement-and-rollback:2",
+   "KEP-1205#safe-rollout-of-time-bound-token:5",
+   "findable",
+   "both speak of tokens that last a year"
+  ],
+  [
+   "KEP-1314#breaking-services:7",
+   "KEP-1314#label-restrictions:3",
+   "findable",
+   "both have the key of the annotation"
+  ],
+  [
+   "KEP-1205#scalability:4",
+   "KEP-1205#api-change:4",
+   "findable",
+   "both speak of a configmap in each namespace"
+  ],
+  [
+   "KEP-1205#alternatives-considered:3",
+   "KEP-1205#file-permission:1",
+   "findable",
+   "both say world readable"
+  ],
+  [
+   "KEP-1314#graduation-criteria:1",
+   "KEP-1314#ownerreferences:4",
+   "findable",
+   "sorted as hidden at first: it is hit 18 of the search with the names"
+  ],
+  [
+   "KEP-4412#risks-and-mitigations:1",
+   "KEP-1205#object-binding:1",
+   "hidden",
+   "another proposal, and no name in common"
+  ],
+  [
+   "KEP-2799#integration-tests:1",
+   "KEP-2799#legacyserviceaccounttokencleanup:10",
+   "findable",
+   "both speak of the clean-up duration of auto-generated tokens"
+  ],
+  [
+   "KEP-1314#podstatus-restrictions:1",
+   "KEP-1314#background:1",
+   "findable",
+   "both speak of updates through pod/status"
+  ],
+  [
+   "KEP-1314#ownerreferences:3",
+   "KEP-1314#proposal:1",
+   "findable",
+   "both speak of the feature gate"
+  ],
+  [
+   "KEP-2535#summary:2",
+   "KEP-2535#goals:2",
+   "findable",
+   "both speak of a pull with credentials"
+  ],
+  [
+   "KEP-127#non-conformant-volume-types:1",
+   "KEP-127#handling-of-volumes:2",
+   "findable",
+   "both speak of idmap mounts and a failing pod"
+  ],
+  [
+   "KEP-127#integration-tests:6",
+   "KEP-127#support-for-pods:6",
+   "findable",
+   "both speak of the pod folder"
+  ],
+  [
+   "KEP-127#configuration-of-ranges:3",
+   "KEP-127#support-for-pods:2",
+   "findable",
+   "both have the number 65536"
+  ],
+  [
+   "KEP-1314#label-restrictions:9",
+   "KEP-1314#label-restrictions:4",
+   "same_section",
+   "the labels that kubeadm uses"
+  ]
+ ]
+}
