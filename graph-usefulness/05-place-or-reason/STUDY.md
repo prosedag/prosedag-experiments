@@ -1,0 +1,109 @@
+# Is it enough to point at the place, or does it take the reason?
+
+Status: **draft, not locked and not run**, 2026-12-26.
+
+After a change in the Ethereum specification, one rule was wrong, and nobody noticed for 73 days. In [study 03](../03-missed-effects/STUDY.md), two AI models missed it too, in all four sessions. We could build tools that lead a model to such places. That only pays off if the model sees the problem once it is there.
+
+So this study skips the search. We know the answer, and put the overlooked rule on a list of 17 places. One list only names the places. The other one adds a note to each place that says what it relies on, as its author could have written it before the change.
+
+**No tool can make these lists.** They are a test of the best case: if a model fails with them, it will hardly do better with a list that a real tool makes.
+
+## Question
+
+A model gets the documents after the change, the change, and a list of 17 places. Does it find the overlooked rule and say why it is wrong? Does it do so only when the list gives the reasons?
+
+## Arms
+
+| Arm | What the model gets | What it stands for |
+|---|---|---|
+| Plain (from study 03, not run again) | documents and change | today: 0 of 4 sessions were right |
+| `places_only` | also [17 places](inputs/prompts/places_only.md), each with one quoted line | the best that a search tool could do for a reader |
+| `places_with_reasons` | [the same 17 places](inputs/prompts/places_with_reasons.md), each with a note on what it relies on | the best that an author could leave behind |
+
+The places, their order, the quotes and the [request](inputs/prompts/task.md) are the same in both arms. Only the reasons differ. All 17 places have one, so a reason does not mark the right place. For the overlooked rule it says:
+
+> *Note*: `process_execution_payload_bid` makes the same check again later. The builder's status must not change in between, or the two can disagree.
+
+**The notes copy the style of the authors.** The specification has many notes, and they name other rules by the name of the function, because that is how one refers to a rule there. Before the change, one of them already described a problem of the same kind: "Because execution request processing is deferred, a request in `parent_execution_requests` can invalidate a voluntary exit in the same block." So such a note is something that these authors write. They did not write one for this rule.
+
+## Verdict and next step
+
+Each arm has four sessions, two with each model. "Right" means the place and the reason, graded as in study 03.
+
+| Verdict | Right with places only | Right with reasons | What we do |
+|---|---|---|---|
+| `PASS`: the reason helps | 0 or 1 | 3 or 4 | Stop the work on shortlists (`diff-triage`). Ask next whether an author, or an agent that writes the text, adds such notes without knowing what will change. Only then ask what a graph adds to them |
+| `PARTIAL`: the place is enough | 3 or 4 | any | Shortlists are worth another look. Plan `diff-triage/01` again, with cases where its signal can work |
+| `FALSIFIED`: neither helps | 0 or 1 | 0 or 1 | Stop both lines for problems of this kind. proseDAG stays a tool that checks and shows structure |
+| `INCONCLUSIVE` | anything else, or a session is missing | | Read the logs. No further sessions without a new decision |
+
+A missing session is checked first. [The scorer](score_study.py) applies this table. The result for each model is reported too, and decides nothing.
+
+## The case
+
+Hard 1 of study 03, with the same commits, documents and answer key. Builders got a new way to leave: a request in a payload, which is applied at the start of the next block. A network rule rejects bids of builders that are not active. After the change, it can let a bid through that the next block refuses, because the builder leaves in between. The authors [repaired it](https://github.com/ethereum/consensus-specs/pull/5580) 73 days later, and their text gives this reason.
+
+## How the lists were made
+
+- **The other 16 places were not picked by hand.** They come from the 35 sections that study 04 reached by following names from the change. [A script](scripts/make_lists.py) takes 16 of them by a hash of their headings.
+- **One section was left out on purpose:** the check of the bid in the block. Study 04 treats it as a second place, so naming it could be right too.
+- **The quotes and the reasons were written by an AI model that knows the answer** (Claude Opus 5.6). Every quote stands in the text before and after the change, and the script checks that.
+- **The reasons use only what was there before the change.** None mentions exits, requests of builders or the new functions. They have 14 to 25 words.
+
+## Setup
+
+As in study 03: Haiku 5.5 and Sonnet 5.6, effort `high`, the tools `Bash`, `Read` and `Write`, and one task folder in bubblewrap. The request is the one of study 03 with one more paragraph, which says that there is a list, that most places on it may be fine, and that it may be incomplete.
+
+A session that fetched the repair, or text from after the change, does not count. It gets one second attempt. A script points to logs that hold words of the repair, and a person reads them.
+
+**Grading.** The reader sees the answers and the key, but not the arm or the model. An answer that repeats the wording of a note can still give the arm away.
+
+**Also reported, and deciding nothing:** which places of the list a model opened (at least 80 % of the section was on its screen), how many places it named, whether it named one of the other 16 and why, the price and the time.
+
+## What we expect
+
+Written before any session. It changes no rule above.
+
+- With places only, at most one of four sessions is right. The quoted line looks fine by itself.
+- With reasons, Sonnet is right in both sessions, and Haiku in at most one. That would be `INCONCLUSIVE` or a narrow `PASS`.
+
+## Price
+
+About 3 dollars at list price for 8 sessions. The four sessions of this case in study 03 cost 1.54.
+
+## Weak points
+
+- **It is one case, and a disputed one.** The rule names a `state` and does not say which one. If it means the state after the parent's payload, the rule was never wrong. This study can show that a model sees the problem. It cannot show how often that would happen.
+- **Four sessions for each arm are few.** If a model were right half of the time, an arm would still get 3 or 4 right in about 3 of 10 studies.
+- **The reason is close to the answer.** Study 04 gave this as a ground against such a test. We think it is worth it now, because the arm with places only is new, and because "even the reason does not help" would end the question. A `PASS` only says that such a sentence works if somebody writes it.
+- **The reason was written by somebody who knows the answer.** Whether an author would have thought of it is open. That would be the next study.
+- **No proseDAG IDs, and no graph.** The function names already work as IDs, and a text search finds them. So a `PASS` says that written notes help, and not that a graph does. In plain prose, such as laws and contracts, rules have no such names. That is where IDs could add something, and this study does not test it.
+- **The word "later" adds something.** The rule itself does not say that the check in the block comes later. The text does, in another place.
+- **The list tells the model that there may be something to find.** So does the request of study 03, but a list says it more strongly. This is why both arms get one.
+- **The plain sessions are older.** They ran on 2026-12-25 with the same models, program version and request, but not side by side with these.
+- **The answer is public.** Study 03 has published the key, and the agents have internet access. The logs show what they fetched.
+
+## Before the lock
+
+- [ ] Agree on the question, the lists and the verdict table.
+- [x] Ask a reader who does not know the case to pick the odd one out of the 17 notes. If their first choice is the overlooked rule, rewrite the notes. An AI model that saw only the quotes and notes chose number 13 (30 % sure). **The overlooked rule, number 14, was its second choice** (13 %), because "the two can disagree" sounds like a report of an error. By chance, each note would get 6 %. So the notes do not give the rule away, but it may stand out a little. The note was not changed. After this check, the notes of numbers 4 and 15 were corrected, because they were inaccurate.
+- [x] Runner, scorer and tests. No model ran for this:
+  - The tests go through all 25 possible results of the two arms.
+  - `check` passes: the rule is on both lists and not in the diff, the lists use only names from before the change, and the sandbox hides everything but the task folder.
+  - As a trial, the four logs of this case from study 03 went through grading, collecting and scoring in a copy of the repository.
+- [ ] Commit, and lock with `ledger.py freeze`.
+
+## How to run it
+
+```bash
+S=graph-usefulness/05-place-or-reason
+python3 -m unittest discover -s $S/tests
+python3 $S/scripts/runs.py check   --work W --repo G --claude C
+python3 L freeze $S
+python3 $S/scripts/runs.py run     --work W --repo G --claude C --token-file F
+python3 $S/scripts/runs.py read    --work W --repo G
+python3 $S/scripts/runs.py collect --work W --repo G
+python3 L verify $S
+```
+
+W is a folder outside the repository, G a git clone of the specification, C the Claude Code program, version 2.1.355, F a file with its login, and L the `ledger.py` of study-folio 0.4.0. After `read`, a person writes the grades to `W/judged.json`. The runner uses the scripts of studies 02 and 03, which are finished and do not change.

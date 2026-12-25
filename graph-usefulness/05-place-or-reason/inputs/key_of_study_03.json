@@ -1,0 +1,40 @@
+{
+ "folder": "specs",
+ "tasks": [
+  {
+   "id": "t1",
+   "hard": true,
+   "cause": "bc8470b67",
+   "repair": "0c68a7e94",
+   "places": [
+    {"file": "specs/gloas/p2p-interface.md", "lines": [[357, 366], [370, 371]], "text": "`is_active_builder(state, bid.builder_index)` returns `True`."}
+   ],
+   "right": "It says that the check of a bid on the network can treat a builder as active although an exit request in the parent's payload is applied in the next block before the bid is checked there. It does not matter which fix it proposes, or whether it names the rule or the state that the rule uses.",
+   "place_only": "It names the rule on active builders in the bid topic for another reason, for example only that `state` is not defined."
+  },
+  {
+   "id": "t2",
+   "hard": true,
+   "cause": "43e716773",
+   "repair": "0524372ef",
+   "places": [
+    {"file": "specs/phase0/fork-choice.md", "lines": [[445, 450], [508, 509], [532, 532]], "text": "# Do not re-org on an epoch boundary where the proposer shuffling could change."},
+    {"file": "specs/bellatrix/fork-choice.md", "lines": [[123, 124], [157, 157]], "text": "# Shuffling stable."},
+    {"file": "specs/_features/eip7805/fork-choice.md", "lines": [[136, 137], [160, 160]], "text": "# Do not re-org on an epoch boundary where the proposer shuffling could change."}
+   ],
+   "right": "It says that the rule against a re-org at an epoch boundary has lost its reason, because the proposers of the next epoch are now fixed in advance. One of the places is enough. Naming the Fulu fork choice as the place where the new version is missing is right too.",
+   "place_only": "It names one of these places for another reason."
+  },
+  {
+   "id": "t3",
+   "hard": false,
+   "cause": "203cfd94e3",
+   "repair": "69fcacd30",
+   "places": [
+    {"file": "specs/gloas/beacon-chain.md", "lines": [[300, 301]], "text": "`execution_requests`) now exist in `ExecutionPayloadEnvelope`."}
+   ],
+   "right": "It says that the note is wrong about `blob_kzg_commitments`, because they are no longer in the envelope but in the bid.",
+   "place_only": "It names the note for another reason."
+  }
+ ]
+}
