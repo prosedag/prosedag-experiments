@@ -1,0 +1,28 @@
+{
+  "places": [
+    {
+      "file": "docs/specs/gloas/beacon-chain.md",
+      "line": 300,
+      "quote": "The removed fields (`execution_payload`, `blob_kzg_commitments`, and",
+      "why": "The note says `blob_kzg_commitments` now exists in `ExecutionPayloadEnvelope`. The change removed it from the envelope and put it in `ExecutionPayloadBid`."
+    },
+    {
+      "file": "docs/specs/gloas/validator.md",
+      "line": 177,
+      "quote": "MUST satisfy the verification conditions",
+      "why": "The list restates the conditions in `process_execution_payload_bid` for the proposer's choice of bid. It lacks the new one: `len(bid.blob_kzg_commitments)` must not exceed `max_blobs_per_block`."
+    },
+    {
+      "file": "docs/specs/gloas/p2p-interface.md",
+      "line": 334,
+      "quote": "`bid.execution_payment` is zero.",
+      "why": "The `execution_payload_bid` gossip rules lack a limit on `len(bid.blob_kzg_commitments)`. The bid now carries the full list, so an over-limit bid could be forwarded although block processing and `beacon_block` gossip reject it."
+    },
+    {
+      "file": "docs/specs/gloas/builder.md",
+      "line": 240,
+      "quote": "7. Set `envelope.state_root` to `hash_tree_root(state)`.",
+      "why": "Step 6 (setting `envelope.blob_kzg_commitments`) was removed, so the envelope construction steps now jump from 5 to 7. This step should be renumbered 6."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "timeout_s": 1800,
+  "exit": 0,
+  "start_utc": "2026-12-25T11:37:17+00:00",
+  "end_utc": "2026-12-25T11:38:56+00:00",
+  "seconds": 99
+}

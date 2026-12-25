@@ -1,0 +1,4 @@
+{"places": [
+  {"file": "docs/specs/fulu/validator.md", "line": 151, "quote": "### Block and sidecar proposal", "why": "The Fulu validator guide lacks an override for proposer duties: it inherits phase0/validator.md, which says proposer selection is only stable within the current epoch and that lookahead does not apply to proposing. With `state.proposer_lookahead`, proposers for the next epoch are now known in advance and can be read from the state."},
+  {"file": "docs/specs/phase0/fork-choice.md", "line": 508, "quote": "where the proposer shuffling could change", "why": "Under Fulu the next epoch's proposers are fixed in `proposer_lookahead` an epoch ahead, so a single-slot re-org across an epoch boundary no longer risks a different shuffling. The `is_shuffling_stable` condition (also used by `should_override_forkchoice_update`) is no longer needed and should be overridden for Fulu."}
+]}

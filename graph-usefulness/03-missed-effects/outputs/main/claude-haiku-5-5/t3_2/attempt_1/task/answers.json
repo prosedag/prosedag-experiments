@@ -1,0 +1,10 @@
+{
+  "places": [
+    {
+      "file": "docs/specs/gloas/beacon-chain.md",
+      "line": 300,
+      "quote": "The removed fields (`execution_payload`, `blob_kzg_commitments`, and",
+      "why": "The note says `blob_kzg_commitments` now exists in `ExecutionPayloadEnvelope`, but the change removed that field from the envelope and moved it into `ExecutionPayloadBid` (`blob_kzg_commitments`), so the note is now wrong about where the field lives. The note should point to the bid instead."
+    }
+  ]
+}

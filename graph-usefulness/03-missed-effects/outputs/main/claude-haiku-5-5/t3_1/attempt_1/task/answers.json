@@ -1,0 +1,10 @@
+{
+  "places": [
+    {
+      "file": "docs/specs/gloas/beacon-chain.md",
+      "line": 300,
+      "quote": "The removed fields (`execution_payload`, `blob_kzg_commitments`, and",
+      "why": "The note says the removed BeaconBlockBody fields, including `blob_kzg_commitments`, now exist in `ExecutionPayloadEnvelope`. The change moves `blob_kzg_commitments` into `ExecutionPayloadBid` and deletes it from `ExecutionPayloadEnvelope`, so the claim about that field is now false."
+    }
+  ]
+}
