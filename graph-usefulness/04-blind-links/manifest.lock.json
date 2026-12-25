@@ -1,0 +1,62 @@
+{
+  "determinism": {
+    "canonical_sha256": null,
+    "parent_sha256": null,
+    "per_seed_sha256": {},
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ],
+    "status": "PENDING",
+    "unique_sha256_count": 0
+  },
+  "environment": {
+    "git_dirty": false,
+    "git_sha": "c6a573fb0f816a5743ab6c679ddf1942a4e50b6f",
+    "platform": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "frozen_utc": "2026-12-25T12:41:47Z",
+  "inputs": [
+    {
+      "bytes": 74333,
+      "path": "inputs/case.json",
+      "sha256": "35b4abf4e098f081ed2ba8eac75f43799840a07541fbc3f64a9516041ae13323"
+    },
+    {
+      "bytes": 171,
+      "path": "inputs/graph_config.json",
+      "sha256": "f426f9e8be9317ccd381d1ab37229d7122adca5616ee3941d65301a9b4aba039"
+    },
+    {
+      "bytes": 547,
+      "path": "inputs/prompts/annotate.txt",
+      "sha256": "dc379956816b20b1938e51baeb72a0b0a7725746c4f6d10c52e89568a8ad7652"
+    },
+    {
+      "bytes": 2119,
+      "path": "inputs/prompts/judge.md",
+      "sha256": "cbcd65cdc077359d420872356ce5b55d0b82c58c6702bcbf4656283e3ef03669"
+    },
+    {
+      "bytes": 132,
+      "path": "inputs/prompts/judge_task.txt",
+      "sha256": "2e71adf3c1398cf4630ea2e9087046585bccfcd9b7193c326d61d56d7194be74"
+    }
+  ],
+  "protocol_lock": {
+    "hashes": {
+      "score_study.py": "736ec885a3aae5288f62836b5f4976c1cacf9c73243d51a4b59aa3375e1c69d6",
+      "scripts/collect.py": "cafda4d465c1c967b7b63baf1a6ff23048d739dce7f026ec651e77fc55b99d90",
+      "scripts/make_case.py": "4c3508cc926eb3f692f8f063eec226f0a7804885247658bb47c7264272b8dec9",
+      "scripts/study.py": "5ba8fbb86f93820b3782b04d962a18c11dc226f59a4f8476108562bad5df2f7d",
+      "study.json": "f8fbd7e45a8df884f79e73ef318ee948dc52272ed965e83d7191fe410896d88e",
+      "tests/test_study.py": "6a01bcf96ba36f89b4d5a3712b81c79c20c793f6654717948642415e6221de4f"
+    },
+    "locked_git_sha": "c6a573fb0f816a5743ab6c679ddf1942a4e50b6f",
+    "locked_utc": "2026-12-25T12:41:47Z"
+  },
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/04"
+}
