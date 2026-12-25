@@ -11,9 +11,10 @@ choose  Takes the tasks that a second reader confirmed (held_back/reading_20.jso
 run     An attempt that counts is never repeated, whatever its result. One that crashed is listed and not repeated by itself.
         `links` is refused until all sessions of `plain` are there, and if the better model found `enough` with plain tools.
 score   A named place that is not in the key goes to to_judge.json, without the setup and the model. For each one,
-        write {id: {"right": "yes" or "no", "same_rule": true or false}} into held_back/judged.json and score again. A right
+        write {id: {"right": "yes", "no" or "unsure", "same_rule": true or false}} into held_back/judged.json and score again. A right
         one joins the key of its task for every setup. If it states the same rule as the planned place, naming it counts
-        as finding that place.
+        as finding that place. "unsure" counts neither as right nor as wrong. This holds for harmless changes too: nobody can
+        be certain that nothing in a whole document conflicts with them.
 
 D is a git clone of prosedag-datasets, read at the commit of study 01. W is a folder outside the repository.
 """
@@ -196,7 +197,7 @@ def read_answer(folder: Path) -> list[dict] | None:
 def grade(source: Source, task: dict, named: list[str | None], judged: dict, ask: dict) -> dict:
     """Found, false alarm and the named places that are not in the key. `ask` gets those that nobody has judged yet."""
     hit = lambda t, k: bool(same(source, t, k)) or source.section(t) == source.section(k)
-    key, extra, open_, right, found = task["key"], [], 0, 0, False
+    key, extra, open_, right, unsure, found = task["key"], [], 0, 0, 0, False
     for t in dict.fromkeys(named):
         if t is None:
             extra.append(None)
@@ -209,13 +210,14 @@ def grade(source: Source, task: dict, named: list[str | None], judged: dict, ask
             verdict = judged.get(i, {}).get("right")
             right += verdict == "yes"
             found |= verdict == "yes" and bool(judged[i].get("same_rule"))
-            if verdict != "yes":
+            unsure += verdict == "unsure"
+            if verdict not in ("yes", "unsure"):
                 extra.append(t)
-            if verdict not in ("yes", "no"):
+            if verdict not in ("yes", "no", "unsure"):
                 open_ += 1
                 ask[i] = {"changed": {"address": task["paragraph"], "old": task["paragraph_text"], "new": task["changed"]},
                           "place": {"address": t, "text": source.at[t]["text"] if t in source.at else source.text(t)}}
-    return {"found": found if key else None, "named": right + len(extra), "right": right, "wrong_or_open": len(extra), "open": open_}
+    return {"found": found if key else None, "named": right + unsure + len(extra), "right": right, "unsure": unsure, "wrong_or_open": len(extra), "open": open_}
 
 
 def folder(work: Path, setup: str, model: str, i: str) -> Path:
@@ -258,8 +260,8 @@ def score(work: Path, datasets: Path, pilot: dict, judged: dict) -> tuple[dict, 
         mine = [r for r in rows if (r["setup"], r["model"]) == k and "does_not_count" not in r]
         con, harm = [r for r in mine if r["group"] == "hidden"], [r for r in mine if r["group"] == "harmless"]
         table[" / ".join(k)] = {
-            "found": sum(r["found"] for r in con), "of": len(con), "false_alarms": sum(r["named"] > 0 for r in harm), "of_harmless": len(harm),
-            "named": sum(r["named"] for r in mine), "right": sum(r["right"] for r in mine), "still_to_judge": sum(r["open"] for r in mine),
+            "found": sum(r["found"] for r in con), "of": len(con), "false_alarms": sum(r["wrong_or_open"] > 0 for r in harm), "of_harmless": len(harm),
+            "named": sum(r["named"] for r in mine), "right": sum(r["right"] for r in mine), "unsure": sum(r["unsure"] for r in mine), "still_to_judge": sum(r["open"] for r in mine),
             "usd_per_session": round(sum(r.get("usd", 0) for r in mine) / len(mine), 4) if mine else None,
             "seconds_per_session": round(sum(r.get("seconds", 0) for r in mine) / len(mine)) if mine else None,
             "ways": dict(Counter(r["way"] for r in mine if "way" in r)), "do_not_count": sum((r["setup"], r["model"]) == k for r in rows) - len(mine)}

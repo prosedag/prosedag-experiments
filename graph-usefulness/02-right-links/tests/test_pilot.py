@@ -125,6 +125,13 @@ class Answers(unittest.TestCase):
         self.assertEqual(grade(self.source, t, ["CSA 2.1", None], {}, {})["named"], 2)
         self.assertIsNone(grade(self.source, t, [], {}, {})["found"])
 
+    def test_a_harmless_change_can_conflict_after_all(self):
+        t, ask = self.task | {"key": []}, {}
+        self.assertEqual(grade(self.source, t, ["CSA 2.1"], {}, ask)["wrong_or_open"], 1)
+        for verdict, wrong, unsure in (("yes", 0, 0), ("unsure", 0, 1), ("no", 1, 0)):
+            got = grade(self.source, t, ["CSA 2.1"], {next(iter(ask)): {"right": verdict}}, {})
+            self.assertEqual((got["wrong_or_open"], got["unsure"], got["open"], got["named"]), (wrong, unsure, 0, 1))
+
 
 class Working(unittest.TestCase):
     f = "docs/CSA/CSA.md"
