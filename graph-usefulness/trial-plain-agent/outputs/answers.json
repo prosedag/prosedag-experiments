@@ -1,0 +1,415 @@
+[
+ {
+  "answers": [
+   {
+    "answer": {
+     "file": "docs/runtime-linux.md",
+     "line": 11,
+     "quote": "After the container has `/proc` mounted",
+     "why": "This takes it for granted that `/proc` will be mounted, which the old MUST guaranteed. Now `/proc` is only a SHOULD, so the text lacks what happens to these MUST-level `/dev` symlinks, whose sources are all under `/proc/self/fd`, when it is not mounted."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "runtime-linux.md",
+    "lines": [
+     11
+    ],
+    "quote_is_there": true
+   }
+  ],
+  "attempt": "attempt_1",
+  "case": "D",
+  "files": 18,
+  "files_read_whole": 11,
+  "had_the_rule_on_screen": true,
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 31,
+  "tokens": {
+   "cacheCreationInputTokens": 35522,
+   "cacheReadInputTokens": 92395,
+   "inputTokens": 12,
+   "outputTokens": 3834,
+   "thinkingTokens": 2718
+  },
+  "urls": [],
+  "usd": 0.18969149999999999
+ },
+ {
+  "answers": [
+   {
+    "answer": {
+     "file": "docs/specs/phase0/p2p-interface.md",
+     "line": 248,
+     "quote": "number of heartbeat intervals to retain message IDs): 550",
+     "why": "550 heartbeats was sized to one epoch, the longest an attestation could be valid on gossip. EIP-7045 lets attestations be gossiped through the end of the following epoch, up to about two epochs, so message IDs can expire while the message is still valid."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "specs/phase0/p2p-interface.md",
+    "lines": [
+     248
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specs/phase0/p2p-interface.md",
+     "line": 1284,
+     "quote": "Attestation gossip validity is bounded by an epoch",
+     "why": "This justification for `seen_ttl` no longer holds: from Deneb, attestations stay valid on gossip for the current and previous epoch, so one epoch is not a safe maximum bound."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "specs/phase0/p2p-interface.md",
+    "lines": [
+     1284
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specs/phase0/p2p-interface.md",
+     "line": 1310,
+     "quote": "Attestations can only be included on chain within an epoch's worth of slots",
+     "why": "Deneb's `process_attestation` removes the `SLOTS_PER_EPOCH` upper bound on inclusion and the gossip rules are widened to match. The stated natural cutoff, and the lack of use for attestations older than one epoch, are out of date."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "specs/phase0/p2p-interface.md",
+    "lines": [
+     1310
+    ],
+    "quote_is_there": true
+   }
+  ],
+  "attempt": "attempt_1",
+  "case": "A",
+  "files": 57,
+  "files_read_whole": 9,
+  "had_the_rule_on_screen": true,
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 80,
+  "tokens": {
+   "cacheCreationInputTokens": 78873,
+   "cacheReadInputTokens": 497189,
+   "inputTokens": 20,
+   "outputTokens": 11093,
+   "thinkingTokens": 8079
+  },
+  "urls": [],
+  "usd": 0.4761809
+ },
+ {
+  "answers": [
+   {
+    "answer": {
+     "file": "docs/specification/logs/overview.md",
+     "line": 146,
+     "quote": "become OpenTelemetry-compliant (link TBD)",
+     "why": "The guidance on making logging libraries OpenTelemetry-compliant, and the SDK that does it, are now specified in logging-library-sdk.md, but this passage still has 'link TBD' placeholders and does not link to it."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "specification/logs/overview.md",
+    "lines": [
+     146
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specification/library-layout.md",
+     "line": 109,
+     "quote": "### `/sdk/logs` (_In the future_)",
+     "why": "The logs SDK is now specified (LogEmitterProvider, LogEmitter, LogProcessor, LogExporter), so marking it as future with 'TODO: logs operations' is out of date."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "specification/library-layout.md",
+    "lines": [
+     109
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specification/resource/sdk.md",
+     "line": 25,
+     "quote": "Analogous to distributed tracing, when used with metrics",
+     "why": "The new spec says a LogEmitterProvider can be associated with a Resource, but the Resource SDK describes this association only for TracerProvider and MeterProvider."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "specification/resource/sdk.md",
+    "lines": [
+     25
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specification/resource/sdk.md",
+     "line": 35,
+     "quote": "This resource MUST be associated with a `TracerProvider` or `MeterProvider`",
+     "why": "The default SDK resource requirement leaves out LogEmitterProvider, which the new spec introduces as another provider that carries a Resource."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "specification/resource/sdk.md",
+    "lines": [
+     35
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specification/glossary.md",
+     "line": 172,
+     "quote": "[Tracer or Meter](#tracer-name--meter-name)",
+     "why": "An instrumentation scope is now also used to obtain a LogEmitter (LogEmitterProvider's Get LogEmitter), not only a Tracer or Meter."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "specification/glossary.md",
+    "lines": [
+     172
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specification/glossary.md",
+     "line": 177,
+     "quote": "creating a new `Tracer` or `Meter`",
+     "why": "The name and version arguments that identify an instrumentation scope are now also passed when getting a LogEmitter, which this definition leaves out."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "specification/glossary.md",
+    "lines": [
+     177
+    ],
+    "quote_is_there": true
+   }
+  ],
+  "attempt": "attempt_1",
+  "case": "B",
+  "files": 83,
+  "files_read_whole": 3,
+  "had_the_rule_on_screen": true,
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 47,
+  "tokens": {
+   "cacheCreationInputTokens": 40193,
+   "cacheReadInputTokens": 177373,
+   "inputTokens": 16,
+   "outputTokens": 6269,
+   "thinkingTokens": 3756
+  },
+  "urls": [],
+  "usd": 0.2412313
+ },
+ {
+  "answers": [
+   {
+    "answer": {
+     "file": "docs/specification/trace/sdk.md",
+     "line": 396,
+     "quote": "* `SpanKind` of the `Span` to be created.",
+     "why": "The required arguments of `ShouldSample` lack the span type. The change makes it a span-creation input that the SDK validates before calling `ShouldSample` and drops if invalid, so samplers should receive it."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "specification/trace/sdk.md",
+    "lines": [
+     396
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specification/versioning-and-stability.md",
+     "line": 226,
+     "quote": "- The span kind",
+     "why": "The list of span data that semantic conventions define, and keep stable, lacks the span type. The change says semantic conventions define span types to identify span structure, and anything not listed here is allowed to change."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "specification/versioning-and-stability.md",
+    "lines": [
+     226
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/specification/trace/data-model.md",
+     "line": 126,
+     "quote": "| `Name` and `Kind`",
+     "why": "The table of the main parts of a span, and the field descriptions that follow it, lack the span type, which the API now lists among the things a span encapsulates."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "specification/trace/data-model.md",
+    "lines": [
+     126
+    ],
+    "quote_is_there": true
+   }
+  ],
+  "attempt": "attempt_1",
+  "case": "C",
+  "files": 92,
+  "files_read_whole": 5,
+  "had_the_rule_on_screen": true,
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 39,
+  "tokens": {
+   "cacheCreationInputTokens": 49985,
+   "cacheReadInputTokens": 210023,
+   "inputTokens": 16,
+   "outputTokens": 4940,
+   "thinkingTokens": 2252
+  },
+  "urls": [],
+  "usd": 0.2703743
+ },
+ {
+  "answers": [
+   {
+    "answer": {
+     "file": "docs/spec.md",
+     "line": 273,
+     "quote": "the schemaURL",
+     "why": "The attribute was renamed to `schemaurl`, but the description of `data` still calls it `schemaURL`."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "spec.md",
+    "lines": [
+     273
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/extensions/sequence.md",
+     "line": 9,
+     "quote": "defined by the `sequenceType` attribute",
+     "why": "The extension attribute `sequenceType` contains an upper-case letter, which the new naming rule forbids for attribute names; it should be `sequencetype`."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "extensions/sequence.md",
+    "lines": [
+     9
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/extensions/sequence.md",
+     "line": 10,
+     "quote": "If the `sequenceType` is missing",
+     "why": "The extension attribute `sequenceType` contains an upper-case letter, which the new naming rule forbids for attribute names; it should be `sequencetype`."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "extensions/sequence.md",
+    "lines": [
+     10
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/extensions/sequence.md",
+     "line": 25,
+     "quote": "### sequenceType",
+     "why": "The extension attribute `sequenceType` contains an upper-case letter, which the new naming rule forbids for attribute names; it should be `sequencetype`."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "extensions/sequence.md",
+    "lines": [
+     25
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/extensions/sequence.md",
+     "line": 34,
+     "quote": "## SequenceType Values",
+     "why": "The section title is named after the attribute, which under the new naming rule becomes `sequencetype` (the link to this section on line 28 would follow)."
+    },
+    "at_a_place_of_the_key": false,
+    "file": "extensions/sequence.md",
+    "lines": [
+     34
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/extensions/sequence.md",
+     "line": 36,
+     "quote": "values for `sequenceType`",
+     "why": "The extension attribute `sequenceType` contains an upper-case letter, which the new naming rule forbids for attribute names; it should be `sequencetype`."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "extensions/sequence.md",
+    "lines": [
+     36
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/extensions/sequence.md",
+     "line": 40,
+     "quote": "If the `sequenceType` is set to `Integer`",
+     "why": "The extension attribute `sequenceType` contains an upper-case letter, which the new naming rule forbids for attribute names; it should be `sequencetype`."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "extensions/sequence.md",
+    "lines": [
+     40
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/extensions/distributed-tracing.md",
+     "line": 27,
+     "quote": "uses the key `distributedTracing`",
+     "why": "The extension's in-memory key is a camelCase attribute name, but all attribute names must now be lower-case letters and digits."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "extensions/distributed-tracing.md",
+    "lines": [
+     27
+    ],
+    "quote_is_there": true
+   },
+   {
+    "answer": {
+     "file": "docs/extensions/sampled-rate.md",
+     "line": 34,
+     "quote": "uses the key `sampledRate`",
+     "why": "The extension's in-memory key is a camelCase attribute name, but all attribute names must now be lower-case letters and digits (`sampledrate`)."
+    },
+    "at_a_place_of_the_key": true,
+    "file": "extensions/sampled-rate.md",
+    "lines": [
+     34
+    ],
+    "quote_is_there": true
+   }
+  ],
+  "attempt": "attempt_1",
+  "case": "E",
+  "files": 23,
+  "files_read_whole": 18,
+  "had_the_rule_on_screen": true,
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 52,
+  "tokens": {
+   "cacheCreationInputTokens": 84584,
+   "cacheReadInputTokens": 213524,
+   "inputTokens": 12,
+   "outputTokens": 7036,
+   "thinkingTokens": 4760
+  },
+  "urls": [],
+  "usd": 0.43007239999999997
+ }
+]
