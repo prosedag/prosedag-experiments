@@ -1,6 +1,6 @@
 # Do links help an agent to check a change?
 
-Status: draft, 2026-12-25. Not frozen, not run. Every number here can still change.
+Status: draft, 2026-12-25. The [pilot](#result-of-the-pilot) has run. The main run is not frozen and not run, and every number of it can still change.
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. This study gives a model links between passages as one more tool. It compares the model with the same model without links. Both can read, search and write their own scripts. The question comes up at the moment of an edit: I changed this rule, so what else breaks?
 
@@ -163,6 +163,43 @@ The pilot decides for each model separately.
 
 **Nothing of this changes after the first session.** The prompts, the scorer and these limits are committed before it, and the script refuses to run otherwise. The tasks are held back. Their hash is in [pilot.py](scripts/pilot.py), and each step compares it.
 
+## Result of the pilot
+
+2026-12-25, with the prompts, the scorer and the limits of commit `f7ef473`. All 32 sessions with plain tools count at the first attempt.
+
+**Both models found all 12 planned places. So neither gets sessions with links, and the main run goes to larger documents.** The pilot shows no room for links to find more on this task. It says nothing for or against links, because no session had any.
+
+| | Haiku | Sonnet |
+|---|---|---|
+| Planned places found | 12 of 12 | 12 of 12 |
+| Harmless changes with a false alarm | 2 of 4 | 0 of 4 |
+| Other places named | 12: 4 right, 2 unsure, 6 wrong | 6: 5 right, 1 unsure, none wrong |
+| List price per session | 0.011 dollars | 0.116 dollars |
+| Time per session | 55 seconds | 24 seconds |
+| Way of working | 11 mixed, 3 search and read, 2 read-through | 12 read-through, 4 mixed |
+
+Gemini judged the other places. No verdict of it could change the decision, so no person had to read them. An AI compared them with the texts and found one pair that does not fit together: two places describe the same problem, and one is "unsure", the other "no".
+
+**What we saw in the logs**
+
+- **They mostly read.** In 29 of the 32 sessions, the model read the whole document. Many searches came after that, as a second check.
+- **Search was enough in the other three.** In a document of 64 KB, Haiku read 18 to 44 % and found the place each time.
+- **"Hidden" is weaker than it sounds.** In one task, the change adds a word that stands in only one other line, and that line is the answer. The search script does not find the place, but a single `grep` does.
+- **The doubts are not in the answer file.** Both models often explain in their last message which places they were unsure about or left out. The form of the answer has no room for that, and the scorer does not read it.
+- **One change can break several places.** For one task, the models named five places besides the planned one. Four are right, and Haiku missed one of these.
+- **The reasoning is not in the logs.** They give the number of thinking tokens, but not the text.
+
+**For the main run**
+
+- Reading everything has to be too long or too expensive. Otherwise plain tools leave no room.
+- A place should also be hidden from the searches that a model would try, and not only from the script.
+- Changes that break several places separate the models better than changes that break one.
+
+**Faults of the scripts.** They change no result, and the scripts stay as they were in the run.
+
+- The count of own scripts is 0 for every session, but 26 of the 32 ran a few lines of Python, mostly to check their own answer. The pattern does not know `python3 -I -c`.
+- Two sessions are listed with network use. They fetched nothing: the pattern matched the word "requests" in a quoted clause.
+
 ## Main run on larger documents
 
 **Candidates** from [prosedag-datasets](https://github.com/prosedag/prosedag-datasets). The largest file matters, because an agent opens single files.
@@ -249,8 +286,8 @@ Written before the pilot, so that it can be wrong.
 | Step | Sessions | List price, a rough guess |
 |---|---|---|
 | Write and check the changes | 6 | 4.24 dollars for the writing, and some Gemini quota |
-| Pilot, plain tools | 32 | 3 to 6 dollars |
-| Pilot, links, for each model with a gap | 16 or 32 | 2 to 6 dollars |
+| Pilot, plain tools | 32 | 3 to 6 dollars. It was 2.04, and some Gemini quota for the judging |
+| Pilot, links, for each model with a gap | none, because no model has a gap | 0 |
 | Answer key for larger documents | open | open, priced after the set is chosen |
 | Trial on the candidates, about 10 rules each | open | priced from the pilot, with the larger size in mind |
 | Main run | open | priced from the trial |
@@ -260,8 +297,8 @@ Written before the pilot, so that it can be wrong.
 1. [x] Write the changes.
 2. [x] Check them with the Gemini model, and 20 of them once more with another AI. A person confirms the obvious conflicts among these.
 3. [x] Build the command, the request, the scorer, the judging step, the script that copies the links, the script that names the way of working, and their tests. Dry run without a model: [pilot.py](scripts/pilot.py) `check`.
-4. [ ] Pilot with plain tools. Judge the places that are not in the key. Then with links, for each model with a gap.
+4. [x] Pilot with plain tools. Judge the places that are not in the key. No model has a gap, so there are no sessions with links.
 5. [ ] Choose the documents of the main run, after a trial. Make the links, the tasks and the answer key, each apart from the others.
 6. [ ] Set the sizes and prices. Freeze and push the plan. The tasks and the answer key of the main run are held back, with their hash in the lock file.
 7. [ ] Main run, score, read the misses, write the result.
-8. [ ] Publish the held-back files of studies 01 and 02.
+8. [ ] Publish the held-back files of studies 01 and 02: the tasks and answer keys, the readers' lists that they were made from, and the logs, answers and judgements of all sessions.
