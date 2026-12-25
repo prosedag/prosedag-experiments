@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/01",
+  "question": "In contracts and in design proposals, are at least 10 % of the places that a paragraph depends on hidden from a text search?",
+  "lineage": {
+    "parent_studies": [],
+    "triggered_by": [{"study": "annotation-fidelity/01", "reason": "11 of its 289 needed places were hidden in this sense"}],
+    "consumed_artifacts": []
+  },
+  "determinism": {"pythonhashseeds": [1, 2, 3]},
+  "arms": ["common-paper", "kubernetes-keps-auth"],
+  "parameters": {
+    "names_from": "PARAMETERS.md",
+    "varied": {"Kind": "contracts, design proposals", "Written references": "7.6 and 0.7 per 10 KB, by a rough pattern search"},
+    "fixed": {
+      "Size": "250 KB and 457 KB, 12 files each. A reader can go through a set in full",
+      "Known to the model": "likely, both sets are public",
+      "Text searched": "the full text of each section, with the titles above it",
+      "Word matching": "whole words without a plural s, and the parts of code names",
+      "Results returned": "20",
+      "Tools": "plain"
+    }
+  },
+  "documents": {
+    "repository": "https://github.com/prosedag/prosedag-datasets",
+    "commit": "eb600f04ab8cd39ecbeb8d8d7898a9ac7a64d9fb",
+    "sets": {
+      "common-paper": {
+        "folder": "data/common-paper/docs",
+        "form": "contract",
+        "licence": "CC BY 4.0",
+        "files": {
+          "AI-Addendum": "AI-Addendum/AI-Addendum.md",
+          "BAA": "BAA/BAA.md",
+          "CSA": "CSA/CSA.md",
+          "DPA": "DPA/DPA.md",
+          "Design-Partner-Agreement": "Design-Partner-Agreement/design-partner-agreement.md",
+          "Mutual-NDA": "Mutual-NDA/Mutual-NDA.md",
+          "Mutual-NDA-coverpage": "Mutual-NDA/Mutual-NDA-coverpage.md",
+          "PSA": "PSA/psa.md",
+          "Partnership-Agreement": "Partnership-Agreement/Partnership-Agreement.md",
+          "Pilot-Agreement": "Pilot-Agreement/Pilot-Agreement.md",
+          "SLA": "SLA/sla.md",
+          "Software-License-Agreement": "Software-License-Agreement/Software-License-Agreement.md"
+        }
+      },
+      "kubernetes-keps-auth": {
+        "folder": "data/kubernetes-keps-auth/docs/keps",
+        "form": "proposal",
+        "licence": "Apache-2.0",
+        "files": {
+          "KEP-1205": "sig-auth/1205-bound-service-account-tokens/README.md",
+          "KEP-1314": "sig-auth/1314-node-restriction-pods/README.md",
+          "KEP-279": "sig-auth/279-limit-node-access/README.md",
+          "KEP-2799": "sig-auth/2799-reduction-of-secret-based-service-account-token/README.md",
+          "KEP-3221": "sig-auth/3221-structured-authorization-configuration/README.md",
+          "KEP-3331": "sig-auth/3331-structured-authentication-configuration/README.md",
+          "KEP-4193": "sig-auth/4193-bound-service-account-token-improvements/README.md",
+          "KEP-4412": "sig-auth/4412-projected-service-account-tokens-for-kubelet-image-credential-providers/README.md",
+          "KEP-127": "sig-node/127-user-namespaces/README.md",
+          "KEP-2133": "sig-node/2133-kubelet-credential-providers/README.md",
+          "KEP-2535": "sig-node/2535-ensure-secret-pulled-images/README.md",
+          "KEP-585": "sig-node/585-runtime-class/README.md"
+        }
+      }
+    }
+  },
+  "drawing": {"paragraphs": 60, "min_words": 8, "template_files": 3, "seed": 20261225},
+  "sorting": {"hits": 20},
+  "interval": {"draws": 10000, "seed": 20261226, "level": 0.95},
+  "reading": {
+    "client_version": "2.1.355",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "timeout_seconds": 3600,
+    "tools": "Bash,Read,Write",
+    "readers": 2,
+    "max_attempts": 2
+  },
+  "gates": {
+    "hidden_share_limit": 0.1,
+    "min_readers_overlap": 0.5,
+    "min_places": 100
+  },
+  "deviations": []
+}
