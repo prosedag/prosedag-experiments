@@ -1,6 +1,6 @@
 # Does a model see what experts missed?
 
-Status: **prepared, not locked yet**, 2026-12-25. Two sessions ran as a [pilot](#pilot). They are not part of the result.
+Status: **locked, running**, 2026-12-25. Two sessions ran as a [pilot](#pilot). They are not part of the result.
 
 Rules in a long document often depend on each other. A shop promises delivery within 3 days, and another page says that customers can complain from day 4. If the promise changes to 10 days, the second rule is wrong too, although nobody touched it. Such places are easy to overlook, above all when the second rule does not mention the first.
 
@@ -29,7 +29,7 @@ Three changes from the public history of one technical specification, with 81 to
 | Hard 2 | More than a year | The reason for an old rule went away. The change does not name that rule |
 | Control | Ten months | One search for a name from the change |
 
-The specification, the changes and the key are in `inputs/held_back/`. They stay out of git until the study is over, because the agents have internet access. The lock file `manifest.lock.json` will hold the hash of that file.
+The specification, the changes and the key are in `inputs/held_back/`. They stay out of git until the study is over, because the agents have internet access. The lock file [manifest.lock.json](manifest.lock.json) holds the hash of that file.
 
 **How they were found.** A script listed changes in which one edited section names another one, in three document sets. Then an AI model (Claude Opus 5.6) read about 55 changes of this set, many of them only in part. Changes that carry a new input from function to function were left out, because an ordinary code checker finds what they miss. These three were chosen from the later repairs. No model under test was asked before they were chosen.
 
