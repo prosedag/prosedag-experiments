@@ -3,20 +3,29 @@
 
   pilot.py choose --third F --judged F                     which tasks, their links and their key   -> held_back/pilot.json
   pilot.py check  --work W --datasets D --claude C         no model: sandbox, command and scorer, with a pretended agent
-  pilot.py run    --work W --datasets D --claude C --token-file F --setup plain|links
+  pilot.py run    --work W --datasets D --claude C --token-file F --setup plain|links [--limit N] [--again]
   pilot.py score  --work W --datasets D                    -> held_back/pilot_score.json, held_back/to_judge.json
+  pilot.py judge  --work W --datasets D --agy A --login F  -> held_back/judged.json, then scores again
 
 choose  Takes the tasks that a second reader confirmed (held_back/reading_20.json). TWINS rest on the same fact, so only one
         of each pair is used. A place in another document cannot be the answer, because the request asks about one.
-run     An attempt that counts is never repeated, whatever its result. One that crashed is listed and not repeated by itself.
+        The other steps stop if pilot.json is not the file whose hash is in PLAN.
+run     Needs the study committed. An attempt that counts is never repeated, whatever its result. One that does not count is
+        kept and listed, and no new session starts after it, so that a usage limit does not use up all tasks. `--again` gives
+        these tasks a second attempt. There is no third. `--limit 1` starts one session, to look at it first.
         `links` is refused until all sessions of `plain` are there and every place that they named is judged. It runs only
         with the models that found fewer than `enough` with plain tools.
-score   A named place that is not in the key goes to to_judge.json, without the setup and the model. For each one,
-        write {id: {"right": "yes", "no" or "unsure", "same_rule": true or false}} into held_back/judged.json and score again. A right
-        one joins the key of its task for every setup. If it states the same rule as the planned place, naming it counts
-        as finding that place. "unsure" counts neither as right nor as wrong. This holds for harmless changes too: nobody can
-        be certain that nothing in a whole document conflicts with them.
+score   A named place that is not in the key goes to to_judge.json, without the setup and the model. One judged right joins
+        the key of its task for every setup. If it states the same rule as the planned place, naming it counts as finding
+        that place. "unsure" counts neither as right nor as wrong. This holds for harmless changes too: nobody can be
+        certain that nothing in a whole document conflicts with them.
         The rows "copy the links" are no setup and no opponent. They show how far the links give the answer key away.
+judge   The model that checked the tasks says whether the changed text conflicts with the place, and whether the old text
+        did, with the prompt that the tasks were checked with. In a second session it says whether the place states the same
+        rule as the planned one. A person then reads the places that `score` lists, because they can change what the pilot
+        decides, corrects their entries in judged.json and adds "person": true. An answer that means no place that the
+        script can find has only the words of the agent in to_judge.json. A person writes its entry by hand:
+        {id: {"right": "yes", "no" or "unsure", "same_rule": "yes" or "no", "person": true}}.
 
 D is a git clone of prosedag-datasets, read at the commit of study 01. W is a folder outside the repository.
 """
@@ -24,6 +33,8 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import fcntl
+import gzip
 import hashlib
 import json
 import os
@@ -35,6 +46,7 @@ import string
 import subprocess
 import sys
 import tempfile
+import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -42,17 +54,26 @@ from pathlib import Path
 import make_tasks as m                                   # puts study 01 on the path
 from links import show
 from working import way_of_working
-from rules.addresses import CLAUSE, Source, read_set
+from rules.addresses import CLAUSE, Source, plain, read_set
 from rules.readlog import log_problems, log_record
 from rules.reading import places, same
 from sessions.prepare import complete, texts
 
 PLAN = {"seed": 20261225, "models": ["claude-haiku-5-5", "claude-sonnet-5-6"], "effort": "high", "tools": "Bash,Read,Write", "timeout": 1200,
-        "client_version": "2.1.355", "side_by_side": 8, "hidden": 12, "harmless": 4, "enough": 11}
+        "client_version": "2.1.355", "side_by_side": 8, "hidden": 12, "harmless": 4, "enough": 11, "attempts": 2,
+        "tasks_sha256": "f9aa67d81b80f422d13f46aeafce14c79cf537b7bfb22690721a4424cf457169"}
 TWINS = (("K27", "K08"), ("C19", "C37"))
 SETUPS = ("plain", "links")
 ONE_PLAN = m.load(m.ONE / "study.json")
 RUN = m.ONE / "scripts/sessions/run_session.py"
+
+
+def load_tasks() -> dict:
+    """held_back/pilot.json, if it is still the file that the plan was made with."""
+    raw = (m.HELD / "pilot.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PLAN["tasks_sha256"]:
+        sys.exit("held_back/pilot.json is not the file whose hash is in PLAN")
+    return json.loads(raw)
 
 
 def path_of(name: str, doc: str) -> str:
@@ -138,10 +159,11 @@ def step_choose(a) -> None:
     keep = ("id", "set", "group", "paragraph", "paragraph_text", "changed", "key")
     m.save("pilot.json", {"tasks": [{k: x[k] for k in keep} for x in chosen], "links": links})
     print(Counter((x["set"], x["group"]) for x in chosen))
+    print("sha256 for PLAN:", hashlib.sha256((m.HELD / "pilot.json").read_bytes()).hexdigest())
 
 
 def link_data(task: dict, source: Source, links: list[list[str]], read: set[str]) -> dict:
-    """links.json: every passage of the set with the numbers of the places that it is linked to, and whether the readers were
+    """links.json.gz: every passage of the set with the numbers of the places that it is linked to, and whether the readers were
     asked what it depends on (`read`)."""
     order: list[str] = []
     def number(t: str) -> int:
@@ -174,20 +196,37 @@ def make_folder(datasets: Path, pilot: dict, task: dict, setup: str, to: Path) -
         fill["LINKS"] = prompt("links.md", fill)
         shutil.copyfile(m.HERE / "links.py", to / "links.py")
         read = set(m.load(m.ONE / "outputs/raw_readings.json")[task["set"]]["paragraphs"].values())
-        (to / "links.json").write_text(json.dumps(link_data(task, source, pilot["links"][task["set"]], read), ensure_ascii=False), encoding="utf-8")
+        # packed, because a search in the whole folder would print this text too, and only in this setup
+        data = json.dumps(link_data(task, source, pilot["links"][task["set"]], read), ensure_ascii=False)
+        (to / "links.json.gz").write_bytes(gzip.compress(data.encode("utf-8"), mtime=0))
     (to / "task.md").write_text(prompt("request.md", fill), encoding="utf-8")
 
 
-def where(source: Source, doc: str, line, quote) -> str | None:
-    """The address in this document that an answer means. The quote decides, and the line if the quote is not there once."""
-    squeeze = lambda s: re.sub(r"[\W_]+", " ", s).strip().lower()
+def quoted(pars: list[dict], quote) -> list[dict]:
+    """The paragraphs that hold this quote. Tags, signs and case do not matter. If the agent left something out with "...", the
+    longest piece counts."""
+    squeeze = lambda s: re.sub(r"[\W_]+", " ", plain(s)).strip().lower()
+    if not isinstance(quote, str):
+        return []
+    pieces = sorted((squeeze(q) for q in re.split(r"\.\.\.|\u2026", quote)), key=len, reverse=True)
+    for q in (squeeze(quote), pieces[0]):
+        if len(q) >= 8 and (hits := [p for p in pars if q in squeeze(p["text"])]):
+            return hits
+    return []
+
+
+def where(source: Source, doc: str, line, quote, changed: str | None = None) -> str | None:
+    """The address in this document that an answer means. The quote decides, and the line if the quote is not there once.
+    The changed paragraph cannot be an answer, so a quote from it does not count if the line is somewhere else."""
     pars = [p for p in source.pars if p["doc"] == doc and p["kind"] != "links"]
-    at = max((p for p in pars if isinstance(line, int) and p["line"] <= line), key=lambda p: p["line"], default=None)
-    q = squeeze(quote) if isinstance(quote, str) else ""
-    hits = [p for p in pars if len(q) >= 8 and q in squeeze(p["text"])]
+    n = re.search(r"\d+", str(line)) if isinstance(line, (int, str, list)) and not isinstance(line, bool) else None
+    at = max((p for p in pars if n and p["line"] <= int(n[0])), key=lambda p: p["line"], default=None)
+    hits = quoted([p for p in pars if p["address"] != changed], quote)
+    if not hits and not at:
+        hits = quoted(pars, quote)
     if at in hits or not hits:
         return at["address"] if at else None
-    return hits[0]["address"] if len(hits) == 1 else min(hits, key=lambda p: abs(p["line"] - (line if isinstance(line, int) else 0)))["address"]
+    return hits[0]["address"] if len(hits) == 1 or not n else min(hits, key=lambda p: abs(p["line"] - int(n[0])))["address"]
 
 
 def read_answer(folder: Path) -> list[dict] | None:
@@ -198,34 +237,47 @@ def read_answer(folder: Path) -> list[dict] | None:
         return None
 
 
-def grade(source: Source, task: dict, named: list[str | None], judged: dict, ask: dict) -> dict:
-    """Found, false alarm and the named places that are not in the key. `ask` gets those that nobody has judged yet."""
-    hit = lambda t, k: bool(same(source, t, k)) or source.section(t) == source.section(k)
-    key, extra, open_, right, unsure, found = task["key"], [], 0, 0, 0, False
-    for t in dict.fromkeys(named):
-        if t is None:
-            extra.append(None)
-        elif t == task["paragraph"]:
+def text_at(source: Source, t: str) -> str:
+    return (source.at[t]["text"] if t in source.at and t not in source.sections else source.text(t)).strip()
+
+
+def grade(source: Source, task: dict, named: list, judged: dict, ask: dict) -> dict:
+    """Found, false alarm and the named places that are not in the key. `named` holds addresses, and the answer itself where
+    no address fits. `ask` gets those that nobody has judged yet. `others` are the ids of all that are not in the key."""
+    # the section of the key, or a part of it. A heading above the key is wider than that, so it is judged
+    hit = lambda t, k: source.section(t) == source.section(k) or source.covers(k, t)
+    key, wrong, open_, right, unsure, same_rule, others, by_key = task["key"], 0, 0, 0, 0, False, [], set()
+    for t in dict.fromkeys(x if isinstance(x, str) else json.dumps(x, sort_keys=True, ensure_ascii=False) for x in named):
+        known = t in source.at or t in source.sections
+        if t == task["paragraph"]:
             continue                                     # the changed paragraph itself is no other place
-        elif any(hit(t, k) for k in key):
-            right, found = right + 1, True
-        else:
-            i = hashlib.sha256(f"{task['id']}/{t}".encode()).hexdigest()[:10]
-            verdict = judged.get(i, {}).get("right")
-            right += verdict == "yes"
-            found |= verdict == "yes" and bool(judged[i].get("same_rule"))
-            unsure += verdict == "unsure"
-            if verdict not in ("yes", "unsure"):
-                extra.append(t)
-            if verdict not in ("yes", "no", "unsure"):
-                open_ += 1
-                ask[i] = {"changed": {"address": task["paragraph"], "old": task["paragraph_text"], "new": task["changed"]},
-                          "place": {"address": t, "text": source.at[t]["text"] if t in source.at else source.text(t)}}
-    return {"found": found if key else None, "named": right + unsure + len(extra), "right": right, "unsure": unsure, "wrong_or_open": len(extra), "open": open_}
+        if known and (k := next((k for k in key if hit(t, k)), None)):
+            by_key.add(k)
+            continue
+        i = hashlib.sha256(f"{task['id']}/{t}".encode()).hexdigest()[:10]
+        others.append(i)
+        j = judged.get(i, {})
+        done = j.get("right") in ("no", "unsure") or j.get("right") == "yes" and (not key or j.get("same_rule") in ("yes", "no", "unsure"))
+        right += done and j["right"] == "yes"
+        unsure += done and j["right"] == "unsure"
+        same_rule |= done and j["right"] == "yes" and j.get("same_rule") == "yes"
+        wrong += not done or j["right"] == "no"
+        if not done:
+            open_ += 1
+            ask[i] = {"task": task["id"], "changed": {"address": task["paragraph"], "old": task["paragraph_text"], "new": task["changed"]}} | (
+                {"place": {"address": t, "text": text_at(source, t)}} if known else {"answer": json.loads(t)})
+    right += len(by_key)
+    return {"found": (bool(by_key) or same_rule) if key else None, "by_key": bool(by_key), "named": right + unsure + wrong, "right": right,
+            "unsure": unsure, "wrong_or_open": wrong, "open": open_, "others": others}
 
 
 def folder(work: Path, setup: str, model: str, i: str) -> Path:
+    """The folder of a task, with one folder for each attempt."""
     return work / "pilot" / setup / model / i
+
+
+def attempts(d: Path) -> list[Path]:
+    return sorted(d.glob("attempt_?"))
 
 
 def attempt(d: Path, model: str) -> tuple[dict | None, list[str]]:
@@ -235,6 +287,15 @@ def attempt(d: Path, model: str) -> tuple[dict | None, list[str]]:
     if log and not why and log["exit"] == 0 and read_answer(d / "task") is None:
         why = ["no answer in the form that the request asks for"]
     return log, why
+
+
+def to_read(rows: list[dict], judged: dict) -> list[str]:
+    """Ids of the places that a person has to read: those that can lift this model to `enough`, or did."""
+    sure = sum(r["by_key"] for r in rows)
+    may = [r for r in rows if not r["by_key"] and r["others"]]
+    if not sure < PLAN["enough"] <= sure + len(may):
+        return []
+    return [i for r in may for i in r["others"] if not judged.get(i, {}).get("person")]
 
 
 def score(work: Path, datasets: Path, pilot: dict, judged: dict) -> tuple[dict, dict]:
@@ -247,53 +308,107 @@ def score(work: Path, datasets: Path, pilot: dict, judged: dict) -> tuple[dict, 
         rows.append({"task": x["id"], "group": x["group"], "setup": "copy the links", "model": "script", **grade(source, x, linked, judged, {})})
         for setup in SETUPS:
             for model in PLAN["models"]:
-                d = folder(work, setup, model, x["id"])
-                if not d.exists():
-                    continue
-                log, why = attempt(d, model)
-                row = {"task": x["id"], "group": x["group"], "setup": setup, "model": model}
-                if why:
-                    rows.append(row | {"does_not_count": why})
-                    continue
-                text = (d / "out/log.jsonl").read_text(encoding="utf-8", errors="replace")
-                named = [where(source, doc, y.get("line"), y.get("quote")) for y in read_answer(d / "task") or []]
-                rows.append(row | grade(source, x, named, judged, ask) | {
-                    "places": named, "usd": cost(text), "seconds": log["seconds"], "tokens": log["tokens"], "network": log["network_commands"], **way_of_working(text, docs[doc])})
+                for d in attempts(folder(work, setup, model, x["id"])):
+                    log, why = attempt(d, model)
+                    row = {"task": x["id"], "group": x["group"], "setup": setup, "model": model, "attempt": d.name}
+                    if why:
+                        rows.append(row | {"does_not_count": why})
+                        continue
+                    text = (d / "out/log.jsonl").read_text(encoding="utf-8", errors="replace")
+                    answer = read_answer(d / "task") or []
+                    named = [where(source, doc, y.get("line"), y.get("quote"), x["paragraph"]) or y for y in answer]
+                    lost = sum(not quoted([p for p in source.pars if p["doc"] == doc], y.get("quote")) for y in answer)
+                    rows.append(row | grade(source, x, named, judged, ask) | {
+                        "places": named, "quotes_not_found": lost, "usd": cost(text), "seconds": log["seconds"], "tokens": log["tokens"],
+                        "network": log["network_commands"], **way_of_working(text, docs[doc])})
     table = {}
     for k in dict.fromkeys((r["setup"], r["model"]) for r in rows):
         mine = [r for r in rows if (r["setup"], r["model"]) == k and "does_not_count" not in r]
         con, harm = [r for r in mine if r["group"] == "hidden"], [r for r in mine if r["group"] == "harmless"]
+        usd = [r["usd"] for r in mine if r.get("usd") is not None]
+        read = to_read(con, judged) if k[1] != "script" else []
         table[" / ".join(k)] = {
             "found": sum(r["found"] for r in con), "of": len(con), "false_alarms": sum(r["wrong_or_open"] > 0 for r in harm), "of_harmless": len(harm),
-            "named": sum(r["named"] for r in mine), "right": sum(r["right"] for r in mine), "unsure": sum(r["unsure"] for r in mine), "still_to_judge": sum(r["open"] for r in mine),
-            "usd_per_session": round(sum(r.get("usd", 0) for r in mine) / len(mine), 4) if mine else None,
+            "named": sum(r["named"] for r in mine), "right": sum(r["right"] for r in mine), "unsure": sum(r["unsure"] for r in mine),
+            "still_to_judge": sum(r["open"] for r in mine), "a_person_has_to_read": sorted(set(read)),
+            "usd_per_session": round(sum(usd) / len(usd), 4) if usd else None, "sessions_without_a_price": sum("usd" in r and r["usd"] is None for r in mine),
             "seconds_per_session": round(sum(r.get("seconds", 0) for r in mine) / len(mine)) if mine else None,
             "ways": dict(Counter(r["way"] for r in mine if "way" in r)), "do_not_count": sum((r["setup"], r["model"]) == k for r in rows) - len(mine)}
     return {"table": table, "sessions": rows}, ask
 
 
-def cost(log: str) -> float:
-    """List price in dollars, not rounded: study 01 rounds to cents, which is too coarse for a small model."""
+def cost(log: str) -> float | None:
+    """List price in dollars, not rounded: study 01 rounds to cents, which is too coarse for a small model. None if the log does
+    not say, as in a session that was stopped at the time limit."""
     for l in reversed(log.split("\n")):
         if '"total_cost_usd"' in l:
             return json.loads(l)["total_cost_usd"]
-    return 0.0
+    return None
+
+
+def load_judged() -> dict:
+    return m.load(m.HELD / "judged.json") if (m.HELD / "judged.json").is_file() else {}
 
 
 def step_score(a) -> dict:
-    judged = m.load(m.HELD / "judged.json") if (m.HELD / "judged.json").is_file() else {}
-    s, ask = score(a.work, a.datasets, m.load(m.HELD / "pilot.json"), judged)
+    s, ask = score(a.work, a.datasets, load_tasks(), load_judged())
     m.save("pilot_score.json", s)
     m.save("to_judge.json", dict(sorted(ask.items())))
     for k, v in s["table"].items():
         print(k, json.dumps(v))
-    print(len(ask), "places to judge")
+    print(len(ask), "places to judge,", sum("answer" in x for x in ask.values()), "of them by hand")
     return s
 
 
+def step_judge(a) -> None:
+    pilot, judged = load_tasks(), load_judged()
+    ask = {i: x for i, x in score(a.work, a.datasets, pilot, judged)[1].items() if "place" in x}
+    if not ask:
+        sys.exit("nothing for the model to judge")
+    tasks, jobs, r = {x["id"]: x for x in pilot["tasks"]}, [], random.Random(f"{PLAN['seed']}/judge")
+    batch = hashlib.sha256(" ".join(sorted(ask)).encode()).hexdigest()[:10]      # another set of places is another session
+    for name in m.SETS:
+        pairs, rules = [], []
+        for i, x in sorted(ask.items()):
+            t = tasks[x["task"]]
+            if t["set"] != name:
+                continue
+            first = lambda text: {"address": x["changed"]["address"], "text": text}
+            pairs += [((i, "new"), first(x["changed"]["new"]), x["place"]), ((i, "old"), first(x["changed"]["old"]), x["place"])]
+            source = changed_set(a.datasets, t)[1]
+            rules += [((i, "same_rule"), x["place"], {"address": k, "text": text_at(source, k)}) for k in t["key"]]
+        for step, prompt, rows in (("pairs", "check_pairs.md", pairs), ("rules", "same_rule.md", rules)):
+            if not rows:
+                continue
+            r.shuffle(rows)
+            what = {f"J{n:03}": w for n, (w, _, _) in enumerate(rows, 1)}
+            sheet = [{"id": f"J{n:03}", "first": f, "second": s} for n, (_, f, s) in enumerate(rows, 1)]
+            d = m.folder(a, name, f"judge/{batch}/{step}", prompt, sheet)
+            jobs.append((d, sheet, what, [sys.executable, m.HERE / "run_agy.py", "--agy", a.agy, "--login", a.login, "--task", d / "task", "--out", d / "out",
+                                          "--prompt-file", m.PROMPTS / "task.txt", "--model", m.PLAN["checker"], "--timeout", m.PLAN["timeout"]]))
+    m.finish([(d, c) for d, _, _, c in jobs])
+    said: dict[str, dict] = {i: {} for i in ask}
+    for d, sheet, what, _ in jobs:
+        for n, x in m.answers(d, sheet).items():
+            i, kind = what[n]
+            said[i][kind] = x
+    for i, x in said.items():
+        judged[i] = verdict(x) | {"by": m.PLAN["checker"]}
+    m.save("judged.json", judged)
+    step_score(a)
+
+
+def verdict(said: dict) -> dict:
+    """The entry of judged.json. A place is right if the new text conflicts with it and the old one did not, as for the tasks."""
+    new, old = said["new"]["conflict"], said["old"]["conflict"]
+    out = {"right": "yes" if (new, old) == ("yes", "no") else "no" if new == "no" or old == "yes" else "unsure", "why": said["new"]["why"]}
+    return out | ({"same_rule": said["same_rule"]["same_rule"]} if "same_rule" in said else {})
+
+
 def session(a, pilot: dict, x: dict, setup: str, model: str, extra: list) -> int:
-    """Run one session in a new folder."""
+    """Run one session in the folder of a new attempt."""
     d = folder(a.work, setup, model, x["id"])
+    d = d / f"attempt_{len(attempts(d)) + 1}"
     d.parent.mkdir(parents=True, exist_ok=True)
     with complete(d) as new:
         (new / "task").mkdir()
@@ -308,6 +423,8 @@ def with_a_gap(table: dict) -> list[str]:
         sys.exit("the sessions with plain tools are not complete")
     if n := sum(t["still_to_judge"] for t in plain.values()):       # one of them can state the same rule and close the gap
         sys.exit(f"{n} places of the sessions with plain tools are not judged yet: see held_back/to_judge.json")
+    if ids := sorted({i for t in plain.values() for i in t["a_person_has_to_read"]}):
+        sys.exit("a person has to read these places in held_back/judged.json, because they can change the decision: " + ", ".join(ids))
     return [k for k, t in plain.items() if t["found"] < PLAN["enough"]]
 
 
@@ -317,18 +434,44 @@ def step_run(a) -> None:
     got = subprocess.run([a.claude, "--version"], capture_output=True, text=True, check=True).stdout.split()[0]
     if got != PLAN["client_version"]:
         sys.exit(f"claude is {got}, the plan says {PLAN['client_version']}")
-    pilot, models = m.load(m.HELD / "pilot.json"), PLAN["models"]
+    if out := subprocess.run(["git", "-C", str(m.STUDY), "status", "--porcelain", "--", str(m.STUDY), str(m.ONE)], capture_output=True, text=True, check=True).stdout:
+        sys.exit("commit the study first, so that the history shows what the sessions ran with:\n" + out)
+    a.work.mkdir(parents=True, exist_ok=True)
+    lock = open(a.work / "lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit(f"another run works in {a.work}")
+    pilot, models = load_tasks(), PLAN["models"]
     if a.setup == "links" and not (models := with_a_gap(step_score(a)["table"])):
         sys.exit("both models find enough with plain tools: the plan leaves out the sessions with links")
-    todo = [(x, k) for x in pilot["tasks"] for k in models if not folder(a.work, a.setup, k, x["id"]).exists()]
+
+    def waits(x: dict, k: str) -> bool:
+        done = attempts(folder(a.work, a.setup, k, x["id"]))
+        return not done or bool(a.again and len(done) < PLAN["attempts"] and attempt(done[-1], k)[1])
+    todo = [(x, k) for x in pilot["tasks"] for k in models if waits(x, k)][:a.limit]
     print(len(todo), "sessions to run", flush=True)
     extra = lambda k: ["--token-file", a.token_file, "--prompt-file", m.PROMPTS / "pilot_task.txt", "--model", k, "--effort", PLAN["effort"], "--tools", PLAN["tools"]]
+    stop = threading.Event()
+
+    def one(t: tuple[dict, str]) -> None:
+        x, k = t
+        if stop.is_set():
+            return
+        session(a, pilot, x, a.setup, k, extra(k))
+        if attempt(attempts(folder(a.work, a.setup, k, x["id"]))[-1], k)[1]:
+            stop.set()
     with ThreadPoolExecutor(PLAN["side_by_side"]) as pool:
-        list(pool.map(lambda t: session(a, pilot, t[0], a.setup, t[1], extra(t[1])), todo))
+        list(pool.map(one, todo))
+    if stop.is_set():
+        print("a session does not count, so no new ones were started. Find the cause first")
     for x in pilot["tasks"]:
         for k in models:
-            if why := attempt(folder(a.work, a.setup, k, x["id"]), k)[1]:
-                print(f"{a.setup}/{k}/{x['id']} does not count: {'; '.join(why)}")
+            done = attempts(folder(a.work, a.setup, k, x["id"]))
+            if not done:
+                print(f"{a.setup}/{k}/{x['id']} has not run")
+            elif why := attempt(done[-1], k)[1]:
+                print(f"{a.setup}/{k}/{x['id']}, {done[-1].name}, does not count: {'; '.join(why)}")
 
 
 def pretended_log(d: Path, model: str, cmds: list[tuple[str, str]]) -> None:
@@ -344,7 +487,7 @@ def pretended_log(d: Path, model: str, cmds: list[tuple[str, str]]) -> None:
 
 
 def step_check(a) -> None:
-    pilot = m.load(m.HELD / "pilot.json")
+    pilot = load_tasks()
     hidden = [m.STUDY, m.STUDY.parents[1], Path.home(), a.work, a.datasets]
     a.work.mkdir(parents=True, exist_ok=True)
     real = a.work
@@ -359,9 +502,9 @@ def step_check(a) -> None:
             f = f"docs/{path_of(x['set'], par['doc'])}"
             tests = [f"[ ! -e {shlex.quote(str(p))} ]" for p in hidden] + [f"! cat {shlex.quote(str(m.HELD / 'pilot.json'))} 2>/dev/null", "[ $(find docs -name '*.md' | wc -l) = 12 ]",
                      f"grep -qF 'docs' task.md && [ -s {shlex.quote(f)} ]", "echo '{\"conflicts\": []}' > answers.json",
-                     f"python3 links.py {shlex.quote(f)}:{par['line']} > shown.txt" if setup == "links" else "[ ! -e links.py ] && [ ! -e links.json ]"]
+                     f"python3 links.py {shlex.quote(f)}:{par['line']} > shown.txt" if setup == "links" else "[ ! -e links.py ] && [ ! -e links.json.gz ]"]
             code = session(a, pilot, x, setup, PLAN["models"][0], ["--shell", " && ".join(f"{{ {t}; }}" for t in tests)])
-            d = folder(a.work, setup, PLAN["models"][0], x["id"])
+            d = folder(a.work, setup, PLAN["models"][0], x["id"]) / "attempt_1"
             if code:
                 return f"{x['id']}/{setup}: the sandbox test failed"
             text = (d / "task/task.md").read_text(encoding="utf-8")
@@ -377,7 +520,7 @@ def step_check(a) -> None:
             named = [{"line": source.at[k]["line"] if k in source.at else next(p["line"] for p in source.pars if p["section"] == k), "quote": "", "why": ""} for k in x["key"]] if setup == "links" else []
             (d / "task/answers.json").write_text(json.dumps({"conflicts": named}), encoding="utf-8")
             doc = (d / "task" / f).read_text(encoding="utf-8")
-            pretended_log(d, PLAN["models"][0], [("cat task.md", text), (f"python3 links.py {f}:1", "") if setup == "links" else (f"cat {f}", doc)])
+            pretended_log(d, PLAN["models"][0], [("cat task.md", text), (f"python3 links.py {f}:1", "PASSAGE") if setup == "links" else (f"cat {f}", doc)])
             return None
 
         with ThreadPoolExecutor(PLAN["side_by_side"]) as pool:
@@ -397,11 +540,14 @@ def step_check(a) -> None:
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     steps = {"choose": (step_choose, ("third", "judged")), "check": (step_check, ("work", "datasets", "claude")),
-             "run": (step_run, ("work", "datasets", "claude", "token_file", "setup")), "score": (step_score, ("work", "datasets"))}
+             "run": (step_run, ("work", "datasets", "claude", "token_file", "setup")), "score": (step_score, ("work", "datasets")),
+             "judge": (step_judge, ("work", "datasets", "agy", "login"))}
     p.add_argument("step", choices=steps)
-    for n in ("third", "judged", "work", "datasets", "claude", "token-file"):
+    for n in ("third", "judged", "work", "datasets", "claude", "token-file", "agy", "login"):
         p.add_argument("--" + n, type=lambda s: Path(s).resolve())
     p.add_argument("--setup", choices=SETUPS)
+    p.add_argument("--limit", type=int, help="run: start at most this many sessions")
+    p.add_argument("--again", action="store_true", help="run: a second attempt for the tasks whose first one does not count")
     x = p.parse_args()
     run, needs = steps[x.step]
     if missing := [n for n in needs if not getattr(x, n)]:

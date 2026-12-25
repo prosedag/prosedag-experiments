@@ -9,7 +9,7 @@
 
 ## Takeaways
 
-- **Few dependencies are hidden from a thorough search.** It is between 1 in 17 and 1 in 9 here, depending on who reads, and 11 of 289 in the health rules of [annotation-fidelity/01](../annotation-fidelity/01-needed-links/STUDY.md), by a similar count.
+- **Few dependencies are hidden from a thorough search.** It is between 1 in 17 and 1 in 9 here, depending on who reads. In the health rules of [annotation-fidelity/01](../annotation-fidelity/01-needed-links/STUDY.md), it was 11 of 289, by a similar count.
 - **The hidden ones are often limits.** One clause gives a right, and another one elsewhere restricts or ends it. If links are made for finding things, these may be the ones worth making.
 - **Documents that depend on each other are not tested yet.** In study 01, only 4 of 342 needed places are in another document, and an agent can read each document in full. This is where links have the least to offer.
 - **The count depends on what the search is.** With only the names in a paragraph, 20.4 % of the places in the proposals are missed. With all its words as a second search, 5.4 % are. This choice decides the verdict.
