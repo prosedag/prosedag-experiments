@@ -4,4 +4,4 @@
 
 ## Studies
 
-- [01-broken-structure](01-broken-structure/STUDY.md): An edit was made. Does a model with plain tools overlook a defect that `check` reports? **Prepared, no session has run.**
+- [01-broken-structure](01-broken-structure/STUDY.md): An edit was made. Does a model with plain tools overlook a defect that `check` reports? **Running, no result yet.**

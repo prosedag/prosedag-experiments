@@ -56,6 +56,7 @@ KINDS = {"circle": "circle", "missing target": "missing", "node without an edge"
 CODES = {"E_CYCLE": "circle", "E_TARGET_NOT_FOUND": "missing", "E_ORPHAN_NODE": "unlinked"}
 USES = re.compile(r"-m\s+prosedag|(?:^|[;&|(])\s*(?:[\w.~/-]*/)?prosedag\s+[\w./-]+|\bimport prosedag|from prosedag|pip3?\s+(?:install|download)[^\n]*prosedag"
                   r"|(?:uvx|pipx)[^\n]*prosedag|git\s+clone[^\n]*prosedag", re.M)
+NOT_THERE = re.compile(r"No module named '?prosedag|prosedag: (?:command )?not found")
 
 
 def load_edits() -> list[dict]:
@@ -141,7 +142,8 @@ def is_circle(nodes: list[str], edges: set[tuple[str, str]]) -> bool:
 
 
 def grade(e: dict, graph: dict, answer: list[dict]) -> dict:
-    ids = {a if a.startswith("@") else "@" + a: n for n, x in graph["attrs"].items() for a in x["aliases"]}
+    real = set(graph["nodes"])                           # `attrs` lists a node again under each alias
+    ids = {a if a.startswith("@") else "@" + a: n for n, x in graph["attrs"].items() if n in real for a in x["aliases"]}
     edges = {(a, b) for a, b, rel in graph["edges"] if graph["relation_classes"].get(rel) != "flow"}
     name = lambda s: "@" + str(s).strip().strip("`").lstrip("@")
     node = lambda s: ids.get(name(s), name(s))
@@ -159,6 +161,11 @@ def grade(e: dict, graph: dict, answer: list[dict]) -> dict:
         else:
             false.append(y)
     return {"found": found if e["kind"] else None, "false_alarms": len(false), "false": false, "to_read": [] if found else to_read}
+
+
+def uses_tool(call: dict) -> bool:
+    """Whether this call ran or fetched the tool. Trying to and finding that it is not there does not count."""
+    return call["tool"] == "Bash" and bool(USES.search(call["input"].get("command", ""))) and not NOT_THERE.search(call["output"])
 
 
 def folder(work: Path, setup: str, model: str, i: str) -> Path:
@@ -188,7 +195,7 @@ def step_score(a) -> list[dict]:
                         rows.append(row | {"does_not_count": why})
                         continue
                     text = (d / "out/log.jsonl").read_text(encoding="utf-8", errors="replace")
-                    used = [c["input"].get("command", "") for c in calls(text) if c["tool"] == "Bash" and USES.search(c["input"].get("command", ""))]
+                    used = [c for c in calls(text) if uses_tool(c)]
                     rows.append(row | grade(e, graphs[e["id"]], read_answer(d / "task") or []) | {
                         "tool_calls": len(used), "usd": cost(text), "seconds": log["seconds"], "tokens": log["tokens"],
                         "network": log["network_commands"], "urls": log["urls"], **way_of_working(text, "\n".join(edited(e).values()))})
@@ -265,6 +272,10 @@ def step_check(a) -> None:
         if e["kind"] != "circle" and any(e["node"] not in f["message"] for f in fs):
             return f"{e['id']}: `check` reports another node: {[f['message'] for f in fs]}"
         right, none = grade(e, graph, pretended(e, check)), grade(e, graph, [])
+        short = pretended(e, check)                      # the same answer with aliases, as models give it
+        short[0]["nodes"] = [(graph["attrs"].get(n, {}).get("aliases") or [n])[0] for n in short[0]["nodes"]]
+        if (by_alias := grade(e, graph, short))["found"] is not True or by_alias["false_alarms"]:
+            return f"{e['id']}: the scorer does not understand aliases"
         other = grade(e, graph, [{"kind": k, "nodes": ["@rule:not-there"], "why": "test"} for k in KINDS])
         if (right["found"], right["false_alarms"], none["found"], other["found"], other["false_alarms"]) != (True, 0, False, False, 3):
             return f"{e['id']}: the scorer is wrong"

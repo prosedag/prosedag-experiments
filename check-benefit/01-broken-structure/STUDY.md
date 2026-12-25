@@ -1,6 +1,6 @@
 # Does a model see that an edit broke the structure?
 
-Status: **prepared, no session has run**, 2026-12-25.
+Status: **running**, 2026-12-25. Edit 1 has run with both models. No result yet.
 
 [proseDAG](https://github.com/prosedag/prosedag) reads marked-up Markdown as a graph. Its command `prosedag check` reports three kinds of broken structure: circles, citations of something that does not exist, and nodes without an edge. It needs no model for that. Is it worth running after an edit, or does a model see the same without it?
 
@@ -75,6 +75,13 @@ Written before the first session. It changes no rule for stopping.
 - **Circles are harder.** The model has to follow several links, and no word tells it what to search for. A circle through nesting is the hardest, because one of its links is not written as a citation.
 
 In a check of older, unpublished tests, one word search missed many passages that were only a link away, but most of these were named in a passage that the search had found. A model can search again for such a name. So if models find the circles too, they can follow links that are written in the text without a tool.
+
+## Changes after the first two sessions
+
+**2026-12-25:** the first two sessions showed two faults in the scorer. Both were repaired before any other session. The request, the edits, the key and the rule for stopping are the same, so the two sessions count.
+
+- An answer that named the nodes of a circle by their aliases was not recognised. Both models had answered this way, and both answers are right. `edits.py check` now also tests every planted defect with aliases.
+- A session that only looked for `prosedag` and did not find it was counted as using it.
 
 ## Order and price
 

@@ -7,9 +7,12 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from edits import USES, grade, is_circle, read_answer, summary  # noqa: E402
+from edits import USES, grade, is_circle, read_answer, summary, uses_tool  # noqa: E402
 
-GRAPH = {"attrs": {"@rule:tea": {"aliases": ["@T1"]}, "@rule:cup": {"aliases": ["T2"]}, "@rule:pot": {"aliases": []}, "@rule:lid": {"aliases": []}},
+# like the export of the tool, `attrs` holds a node again under its alias
+GRAPH = {"nodes": ["@rule:tea", "@rule:cup", "@rule:pot", "@rule:lid"],
+         "attrs": {"@rule:tea": {"aliases": ["@T1"]}, "@rule:cup": {"aliases": ["T2"]}, "@rule:pot": {"aliases": []}, "@rule:lid": {"aliases": []},
+                   "@T1": {"aliases": ["@T1"]}, "@T2": {"aliases": ["T2"]}},
          "edges": [["@rule:tea", "@rule:cup", "depends_on"], ["@rule:cup", "@rule:pot", "qualifies"], ["@rule:pot", "@rule:tea", "depends_on"],
                    ["@rule:pot", "@rule:cup", "contains"]], "relation_classes": {"contains": "flow"}}
 CIRCLE = {"kind": "circle", "node": "@rule:pot"}
@@ -56,6 +59,13 @@ class Edits(unittest.TestCase):
             self.assertTrue(USES.search(c), c)
         for c in ("grep -n '@rule:tea' docs/*.md", "sed -n 1,40p syntax_guide.md", "grep prosedag syntax_guide.md"):
             self.assertFalse(USES.search(c), c)
+
+    def test_looking_for_the_tool_is_not_using_it(self):
+        c = lambda cmd, out: {"tool": "Bash", "input": {"command": cmd}, "output": out}
+        self.assertFalse(uses_tool(c("which prosedag; python3 -c 'import prosedag'", "ModuleNotFoundError: No module named 'prosedag'")))
+        self.assertFalse(uses_tool(c("prosedag docs check", "bash: prosedag: command not found")))
+        self.assertTrue(uses_tool(c("python3 -m prosedag docs check", "Cycles: [PASS] 0")))
+        self.assertTrue(uses_tool(c("pip install prosedag", "Successfully installed prosedag-0.4.1")))
 
     def test_plain_session_that_used_the_tool_is_apart(self):
         r = lambda found, used, alarms=0: {"setup": "plain", "model": "m", "found": found, "tool_calls": used, "false_alarms": alarms, "to_read": []}
