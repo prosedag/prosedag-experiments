@@ -1,0 +1,662 @@
+{
+ "notes": [
+  {
+   "case": "A",
+   "notes": 26,
+   "other_commits": 60,
+   "ways": {
+    "link": {
+     "real_change": [
+      2
+     ],
+     "right_note_is_there": null,
+     "other_commits_median": 0.0,
+     "other_commits_most": 8
+    },
+    "edited": {
+     "real_change": [
+      1,
+      3,
+      4,
+      5,
+      10,
+      11,
+      12,
+      18,
+      24,
+      25,
+      26
+     ],
+     "right_note_is_there": null,
+     "other_commits_median": 0.0,
+     "other_commits_most": 13
+    },
+    "edited or uses": {
+     "real_change": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      11,
+      12,
+      18,
+      24,
+      25,
+      26
+     ],
+     "right_note_is_there": null,
+     "other_commits_median": 2.0,
+     "other_commits_most": 21
+    }
+   }
+  },
+  {
+   "case": "B",
+   "notes": 26,
+   "other_commits": 35,
+   "ways": {
+    "link": {
+     "real_change": [
+      12,
+      14,
+      21
+     ],
+     "right_note_is_there": false,
+     "other_commits_median": 0,
+     "other_commits_most": 11
+    },
+    "edited": {
+     "real_change": [
+      3,
+      5,
+      11,
+      20,
+      23
+     ],
+     "right_note_is_there": false,
+     "other_commits_median": 0,
+     "other_commits_most": 25
+    },
+    "edited or uses": {
+     "real_change": [
+      3,
+      5,
+      11,
+      20,
+      23,
+      24
+     ],
+     "right_note_is_there": true,
+     "other_commits_median": 3,
+     "other_commits_most": 26
+    }
+   }
+  },
+  {
+   "case": "C",
+   "notes": 29,
+   "other_commits": 60,
+   "ways": {
+    "link": {
+     "real_change": [
+      5,
+      8,
+      20,
+      29
+     ],
+     "right_note_is_there": false,
+     "other_commits_median": 0.0,
+     "other_commits_most": 4
+    },
+    "edited": {
+     "real_change": [
+      2,
+      3,
+      7,
+      17,
+      24
+     ],
+     "right_note_is_there": true,
+     "other_commits_median": 0.0,
+     "other_commits_most": 6
+    },
+    "edited or uses": {
+     "real_change": [
+      2,
+      3,
+      7,
+      17,
+      24
+     ],
+     "right_note_is_there": true,
+     "other_commits_median": 0.0,
+     "other_commits_most": 6
+    }
+   }
+  }
+ ],
+ "reach": [
+  {
+   "case": "rows of bits",
+   "text": "code",
+   "how_clear": "clear",
+   "sections": 2102,
+   "rule": [
+    "specs/phase0/p2p-interface.md #### `is_non_strict_superset`"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 80
+    },
+    "used by": {
+     "reaches_the_rule": true,
+     "list": 193
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": false,
+     "list": 234
+    },
+    "names, both ways": {
+     "reaches_the_rule": true,
+     "list": 254
+    }
+   },
+   "terms_that_reach_it": []
+  },
+  {
+   "case": "committee",
+   "text": "code",
+   "how_clear": "clear",
+   "sections": 1683,
+   "rule": [
+    "specs/_features/eip7732/beacon-chain.md #### New `get_indexed_payload_attestation`",
+    "specs/_features/eip7732/beacon-chain.md #### New `get_payload_attesting_indices`",
+    "specs/_features/eip7732/beacon-chain.md #### New `is_valid_indexed_payload_attestation`"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": true,
+     "list": 49
+    },
+    "used by": {
+     "reaches_the_rule": true,
+     "list": 93
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": true,
+     "list": 460
+    },
+    "names, both ways": {
+     "reaches_the_rule": true,
+     "list": 135
+    }
+   },
+   "terms_that_reach_it": [
+    "DOMAIN_PTC_ATTESTER",
+    "ValidatorIndex",
+    "get_ptc",
+    "indices"
+   ]
+  },
+  {
+   "case": "check of a bid",
+   "text": "code",
+   "how_clear": "arguable",
+   "sections": 1800,
+   "rule": [
+    "specs/gloas/p2p-interface.md ###### New `execution_payload_bid`"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 38
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 95
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": true,
+     "list": 362
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 123
+    }
+   },
+   "terms_that_reach_it": [
+    "builder_index",
+    "is_active_builder"
+   ]
+  },
+  {
+   "case": "proposer head",
+   "text": "code",
+   "how_clear": "arguable",
+   "sections": 1637,
+   "rule": [
+    "specs/phase0/fork-choice.md ##### `get_proposer_head`"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 44
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 65
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": false,
+     "list": 361
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 108
+    }
+   },
+   "terms_that_reach_it": []
+  },
+  {
+   "case": "seen_ttl",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 1158,
+   "rule": [
+    "specs/phase0/p2p-interface.md ### The gossip domain: gossipsub"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 20
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 96
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": false,
+     "list": 249
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 113
+    }
+   },
+   "terms_that_reach_it": []
+  },
+  {
+   "case": "OnEnding",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 1028,
+   "rule": [
+    "specification/trace/sdk.md #### Shutdown()"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": true,
+     "list": 61
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 0
+    }
+   },
+   "terms_that_reach_it": [
+    "OnEnd",
+    "OnStart",
+    "SpanProcessor"
+   ]
+  },
+  {
+   "case": "synchronous gauge",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 1312,
+   "rule": [
+    "specification/metrics/sdk.md #### Sum Aggregation"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 15
+    },
+    "words": {
+     "reaches_the_rule": true,
+     "list": 59
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 0
+    }
+   },
+   "terms_that_reach_it": [
+    "Gauge"
+   ]
+  },
+  {
+   "case": "provider of logs",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 932,
+   "rule": [
+    "specification/resource/sdk.md # Resource SDK",
+    "specification/resource/sdk.md ## SDK-provided resource attributes",
+    "specification/resource/sdk.md ### Detecting resource information from the environment"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 1
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": false,
+     "list": 62
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 1
+    }
+   },
+   "terms_that_reach_it": []
+  },
+  {
+   "case": "identity of a scope",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 1036,
+   "rule": [
+    "specification/glossary.md ### Instrumentation Scope"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 2
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 30
+    },
+    "words": {
+     "reaches_the_rule": true,
+     "list": 110
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 2
+    }
+   },
+   "terms_that_reach_it": [
+    "Logger",
+    "Meter",
+    "Tracer",
+    "attributes",
+    "name"
+   ]
+  },
+  {
+   "case": "payload renamed",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 1018,
+   "rule": [
+    "specification/logs/event-sdk.md ### Emit Event"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 1
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 3
+    },
+    "words": {
+     "reaches_the_rule": true,
+     "list": 2
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 1
+    }
+   },
+   "terms_that_reach_it": [
+    "Payload"
+   ]
+  },
+  {
+   "case": "host name renamed",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 478,
+   "rule": [
+    "specification/logs/data-model.md ## Elastic Common Schema",
+    "specification/logs/data-model.md ### RFC5424 Syslog",
+    "specification/logs/data-model.md ### Splunk HEC",
+    "specification/logs/data-model.md ### Windows Event Log"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": true,
+     "list": 7
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 0
+    }
+   },
+   "terms_that_reach_it": [
+    "hostname"
+   ]
+  },
+  {
+   "case": "type of a span",
+   "text": "prose",
+   "how_clear": "arguable",
+   "sections": 1247,
+   "rule": [
+    "specification/trace/data-model.md ## Context propagation",
+    "specification/trace/data-model.md ## Span"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 10
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 13
+    },
+    "words": {
+     "reaches_the_rule": false,
+     "list": 9
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 10
+    }
+   },
+   "terms_that_reach_it": []
+  },
+  {
+   "case": "links to /proc",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 138,
+   "rule": [
+    "runtime-linux.md ## <a name=\"runtimeLinuxDevSymbolicLinks\" /> Dev symbolic links"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 0
+    }
+   },
+   "terms_that_reach_it": []
+  },
+  {
+   "case": "mediaType",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 95,
+   "rule": [
+    "manifest.md ## Example Image Manifest"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "words": {
+     "reaches_the_rule": true,
+     "list": 11
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 0
+    }
+   },
+   "terms_that_reach_it": [
+    "mediaType",
+    "mediatype"
+   ]
+  },
+  {
+   "case": "keys of extensions",
+   "text": "prose",
+   "how_clear": "clear",
+   "sections": 253,
+   "rule": [
+    "extensions/distributed-tracing.md ### In-memory formats",
+    "extensions/sampled-rate.md ### In-memory formats",
+    "extensions/sequence.md # Sequence",
+    "extensions/sequence.md ## SequenceType Values",
+    "extensions/sequence.md ### Integer",
+    "extensions/sequence.md ### sequenceType"
+   ],
+   "ways": {
+    "uses": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "used by": {
+     "reaches_the_rule": false,
+     "list": 0
+    },
+    "md link": {
+     "reaches_the_rule": false,
+     "list": 9
+    },
+    "words": {
+     "reaches_the_rule": false,
+     "list": 22
+    },
+    "names, both ways": {
+     "reaches_the_rule": false,
+     "list": 0
+    }
+   },
+   "terms_that_reach_it": []
+  }
+ ]
+}

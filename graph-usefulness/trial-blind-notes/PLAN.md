@@ -48,6 +48,36 @@ These points decide nothing. [A script](outputs/exploration/flagged.py) compares
 
 **An agent can write down the right assumption. That is not enough if nothing brings it up when the change arrives.** So the next study should not only ask whether the right note exists. It should ask whether the note comes up after the real change, and among how many others. It should also use changes that are too recent for the model to know, and leave later versions out of the folder.
 
+## Follow-up: do we need links to bring up a note?
+
+Added on 2026-12-26, after the trial. No model ran for it. [A script](outputs/exploration/bring_up.py) made the [numbers](outputs/exploration/bring_up.json). They decide nothing.
+
+**1. The notes of the trial.** When the real change arrives, which notes come up?
+
+| A note comes up if... | B | C | Other commits: median, most |
+|---|---|---|---|
+| its link points to a changed section | 3 of 26, without the right one | 4 of 29, without the right one | 0, 11 |
+| its rule was edited | 5 of 26, without the right one | 5 of 29, **with the right one** | 0, 25 |
+| its rule was edited, or uses the name of something that was | 6 of 26, **with the right one** | 5 of 29, **with the right one** | 0 to 3, 26 |
+
+The last column is about 155 other commits near the three changes, also those of case A. Most of them bring up few notes, and some bring up nearly all. Names that more than a tenth of the sections in a folder use are ignored. We took this limit from study 04 after a first run without it had brought up 23 of 26 notes in B.
+
+**2. More changes, without notes.** We collected 15 real changes that made a rule wrong in a section that they did not touch. Does a script get from the change to that rule?
+
+| The script follows... | Text like code (4 changes) | Plain prose (11 changes) |
+|---|---|---|
+| names of functions, constants and headings, in both directions | 2, in lists of 135 and 254 sections | **0** |
+| Markdown links | 0 | **0** |
+| terms from the changed lines, as in a text search | 2, in lists of 362 and 460 | 6, in lists of 2 to 110 |
+| none of these gets there | 1 | **5** |
+
+**What it suggests:**
+
+- **Where rules have names, links may add little.** In B, following names was enough.
+- **In plain prose, names lead nowhere, and a search for terms misses 5 of 11.** In these five, the change and the rule share no such term. For example, a change made `/proc` optional, and another file went on to require links into `/proc`. Another change added a provider for logs, and a rule went on to name only the providers for traces and metrics. If links help anywhere, it is here.
+
+**Weak points.** The cases come from messages in which the authors named the cause, so they do not show how often this happens. An AI model (Claude Opus 5.6) chose them, and it also judged that each rule was right before the change. Three of the 15 are arguable, one of them among the five. A list of sections is not what a model does: it can search in its own words, and it can read a short document in full. So the next question is whether a model with plain tools finds these five.
+
 Everything below was written before the sessions, except the note about the key.
 
 ## What we do with the answer
