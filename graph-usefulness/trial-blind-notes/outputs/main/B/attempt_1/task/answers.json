@@ -1,0 +1,252 @@
+{
+  "notes": [
+    {
+      "line": 398,
+      "quote": "return is_compounding_withdrawal_credential(",
+      "relies_on": "Inherited Electra helpers must keep calling `has_compounding_withdrawal_credential` by name. This override is what gives 0x03 builders the 2048 ETH cap (and execution-credential status); otherwise the sweep would skim their balance above 32 ETH, which funds their bids.",
+      "ensured_by": {
+        "file": "docs/specs/electra/beacon-chain.md",
+        "line": 565,
+        "quote": "if has_compounding_withdrawal_credential(validator):"
+      }
+    },
+    {
+      "line": 701,
+      "quote": "withdrawal.withdrawable_epoch > epoch",
+      "relies_on": "`builder_pending_withdrawals` must stay in non-decreasing `withdrawable_epoch` order, because the loop stops at the first immature entry. This holds only while every append takes its epoch from the exit churn queue, which never moves backwards.",
+      "ensured_by": {
+        "file": "docs/specs/electra/beacon-chain.md",
+        "line": 740,
+        "quote": "state.earliest_exit_epoch, compute_activation_exit_epoch"
+      }
+    },
+    {
+      "line": 1171,
+      "quote": "hash_tree_root(payload.withdrawals) == state.latest_withdrawals_root",
+      "relies_on": "`latest_withdrawals_root` must be left untouched while the parent is empty. Those withdrawals are already deducted on the consensus side, so the next delivered payload has to carry that older list, not a freshly computed one.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/beacon-chain.md",
+        "line": 811,
+        "quote": "if not is_parent_block_full(state):"
+      }
+    },
+    {
+      "line": 840,
+      "quote": "if len(withdrawals) == MAX_WITHDRAWALS_PER_PAYLOAD:",
+      "relies_on": "A full list must always end with a validator-sweep entry, so `withdrawals[-1].validator_index` is the sweep position. This holds only because the builder and partial-withdrawal loops each stop one short of the maximum.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/beacon-chain.md",
+        "line": 702,
+        "quote": "len(withdrawals) + 1 == MAX_WITHDRAWALS_PER_PAYLOAD"
+      }
+    },
+    {
+      "line": 517,
+      "quote": "members_per_committee = PTC_SIZE // committees_per_slot",
+      "relies_on": "Every committee used must have at least `members_per_committee` members, or the slice silently returns a PTC smaller than `PTC_SIZE`. With mainnet values this needs at least 16,384 active validators; that is required at genesis only.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 329,
+        "quote": "MIN_GENESIS_ACTIVE_VALIDATOR_COUNT"
+      }
+    },
+    {
+      "line": 445,
+      "quote": "bls.FastAggregateVerify(pubkeys, signing_root",
+      "relies_on": "Every registry pubkey must have passed a proof-of-possession check, or a rogue key could forge the PTC aggregate. Both deposit paths must keep verifying it (also `apply_deposit`, Electra line 1550).",
+      "ensured_by": {
+        "file": "docs/specs/electra/beacon-chain.md",
+        "line": 933,
+        "quote": "is_valid_deposit_signature("
+      }
+    },
+    {
+      "line": 678,
+      "quote": "builder = state.validators[withdrawal.builder_index]",
+      "relies_on": "A validator index must never be reassigned. Pending payments and withdrawals store only the index and can outlive the builder (a slashed builder's entry stays queued), so reuse, as in EIP-6914, would charge a different validator.",
+      "ensured_by": {
+        "file": "docs/specs/altair/beacon-chain.md",
+        "line": 250,
+        "quote": "return ValidatorIndex(len(state.validators))"
+      }
+    },
+    {
+      "line": 634,
+      "quote": "for payment in state.builder_pending_payments[:SLOTS_PER_EPOCH]:",
+      "relies_on": "The first half must have finished collecting weight when it is judged. That holds only while attestations are accepted for no longer than the current and previous epoch; a longer inclusion window would cut off late weight.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/beacon-chain.md",
+        "line": 977,
+        "quote": "assert data.target.epoch in (get_previous_epoch(state), get_current_epoch(state))"
+      }
+    },
+    {
+      "line": 1035,
+      "quote": "if will_set_new_flag and is_attestation_same_slot(state, data):",
+      "relies_on": "A validator must sit in only one committee per epoch and its flags must not be cleared while that epoch's attestations are still accepted. The flags are per epoch, yet are used to count each validator once per slot's quorum.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 869,
+        "quote": "start = (len(indices) * index) // count"
+      }
+    },
+    {
+      "line": 982,
+      "quote": "assert data.index < 2",
+      "relies_on": "`data.index` must play no part in choosing the committee, since it now carries payload status. Attesting indices and signature checks must keep taking committees from `committee_bits`.",
+      "ensured_by": {
+        "file": "docs/specs/electra/beacon-chain.md",
+        "line": 624,
+        "quote": "committee_indices = get_committee_indices(attestation.committee_bits)"
+      }
+    },
+    {
+      "line": 1161,
+      "quote": "assert envelope.slot == state.slot",
+      "relies_on": "The caller must pass the block's own post-state, not one advanced to a later slot. This line never compares against the block's slot, and the payment lookup at `state.slot` and the availability bit assume they are the same.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/fork-choice.md",
+        "line": 540,
+        "quote": "state = copy(store.block_states[envelope.beacon_block_root])"
+      }
+    },
+    {
+      "line": 586,
+      "quote": "if state.latest_block_header.state_root == Bytes32():",
+      "relies_on": "When a payload was processed, the header must already hold the block's pre-payload state root, so this does not fill in the post-payload root and change the block root. Payload processing must cache it before mutating anything else.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/beacon-chain.md",
+        "line": 1157,
+        "quote": "state.latest_block_header.state_root = previous_state_root"
+      }
+    },
+    {
+      "line": 1062,
+      "quote": "assert data.beacon_block_root == state.latest_block_header.parent_root",
+      "relies_on": "`process_block_header` must already have replaced `latest_block_header` with the current block, so that `parent_root` names the parent and not the grandparent.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 1884,
+        "quote": "state.latest_block_header = BeaconBlockHeader("
+      }
+    },
+    {
+      "line": 1084,
+      "quote": "return state.latest_execution_payload_header != header",
+      "relies_on": "The header written by the upgrade must differ from this comparison value. A post-merge chain reads as merged right after the fork only because the all-default header has a zero commitments root, not the empty-list root.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/fork.md",
+        "line": 105,
+        "quote": "latest_execution_payload_header=ExecutionPayloadHeader()"
+      }
+    },
+    {
+      "line": 285,
+      "quote": "blob_kzg_commitments_root: Root",
+      "relies_on": "The header must keep between 9 and 16 fields (it has 9) and keep this field reachable by the same path. Otherwise the blob sidecar inclusion proof depth of 22 in the p2p spec is wrong; dropping any one field is enough.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/p2p-interface.md",
+        "line": 50,
+        "quote": "KZG_COMMITMENT_INCLUSION_PROOF_DEPTH_EIP7732"
+      }
+    },
+    {
+      "line": 457,
+      "quote": "state.latest_execution_payload_header.block_hash == state.latest_block_hash",
+      "relies_on": "A committed bid's `block_hash` must differ from `latest_block_hash` until its payload is delivered. Honest builders satisfy this, but nothing checks it when the bid is accepted, so such a bid would make an empty parent look full.",
+      "ensured_by": null
+    },
+    {
+      "line": 864,
+      "quote": "get_domain(state, DOMAIN_BEACON_BUILDER)",
+      "relies_on": "The current epoch must equal the epoch of `header.slot`, which is what the builder signs with, possibly one slot ahead. Only the later slot check guarantees this.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/beacon-chain.md",
+        "line": 908,
+        "quote": "assert header.slot == block.slot"
+      }
+    },
+    {
+      "line": 443,
+      "quote": "domain = get_domain(state, DOMAIN_PTC_ATTESTER, None)",
+      "relies_on": "The including state's epoch must give the same fork version as `data.slot`, whose epoch the attester signs with. They differ by an epoch at epoch starts, so a later fork would reject the last pre-fork slot's payload attestations.",
+      "ensured_by": null
+    },
+    {
+      "line": 112,
+      "quote": "`DOMAIN_PTC_ATTESTER`",
+      "relies_on": "No other signature domain in the same build may use `0x0C000000`. EIP-7805's `DOMAIN_INCLUSION_LIST_COMMITTEE` has this value, so combining the two features would break domain separation.",
+      "ensured_by": null
+    },
+    {
+      "line": 1190,
+      "quote": "assert execution_engine.verify_and_notify_new_payload(",
+      "relies_on": "The payload's `block_hash`, which the bid commits to, must cover the execution requests, and the engine must check it. The bid has no other commitment to the requests applied just below.",
+      "ensured_by": {
+        "file": "docs/specs/electra/beacon-chain.md",
+        "line": 1153,
+        "quote": "execution_payload, parent_beacon_block_root, execution_requests_list"
+      }
+    },
+    {
+      "line": 635,
+      "quote": "if payment.weight > quorum:",
+      "relies_on": "A delivered payload's entry must have been blanked when its payment was queued, or the builder pays twice. Later attestations still add weight to the blank entry, so only its zero amount makes this harmless to balances.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/beacon-chain.md",
+        "line": 1214,
+        "quote": "state.builder_pending_payments[SLOTS_PER_EPOCH + state.slot % SLOTS_PER_EPOCH]"
+      }
+    },
+    {
+      "line": 413,
+      "quote": "is_current_blockroot = data.beacon_block_root != get_block_root_at_slot(",
+      "relies_on": "`block_roots` must repeat the previous root for a slot with no block. Equality with the prior slot is the only test for 'no block was proposed at this slot'.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/beacon-chain.md",
+        "line": 589,
+        "quote": "previous_block_root = hash_tree_root(state.latest_block_header)"
+      }
+    },
+    {
+      "line": 337,
+      "quote": "execution_payload_availability: Bitvector[SLOTS_PER_HISTORICAL_ROOT]",
+      "relies_on": "New fields must stay appended at the end and the total at most 64 (now 43). Otherwise the Electra light client generalized indices for finality and sync committee proofs stop matching this state.",
+      "ensured_by": {
+        "file": "docs/specs/electra/light-client/sync-protocol.md",
+        "line": 56,
+        "quote": "FINALIZED_ROOT_GINDEX_ELECTRA"
+      }
+    },
+    {
+      "line": 536,
+      "quote": "return set(index for i, index in enumerate(ptc)",
+      "relies_on": "A validator must appear at most once in the PTC, or the set drops a repeated signer's bit and the aggregate signature no longer matches. This holds because a slot's committees are disjoint slices of one shuffle.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 869,
+        "quote": "start = (len(indices) * index) // count"
+      }
+    },
+    {
+      "line": 817,
+      "quote": "List[Withdrawal, MAX_WITHDRAWALS_PER_PAYLOAD](withdrawals)",
+      "relies_on": "The list limit here must equal the limit of `ExecutionPayload.withdrawals`. The limit is part of the hash tree root, so changing only one side would make every later root comparison fail.",
+      "ensured_by": {
+        "file": "docs/specs/deneb/beacon-chain.md",
+        "line": 145,
+        "quote": "withdrawals: List[Withdrawal, MAX_WITHDRAWALS_PER_PAYLOAD]"
+      }
+    },
+    {
+      "line": 826,
+      "quote": "if not is_builder_payment_withdrawable(state, w)",
+      "relies_on": "The predicate must give the same answer as during `get_expected_withdrawals`, although balances have been decreased in between. It does only because it reads slashing status and epochs, never balance.",
+      "ensured_by": {
+        "file": "docs/specs/_features/eip7732/beacon-chain.md",
+        "line": 680,
+        "quote": "return builder.withdrawable_epoch >= current_epoch or not builder.slashed"
+      }
+    }
+  ]
+}

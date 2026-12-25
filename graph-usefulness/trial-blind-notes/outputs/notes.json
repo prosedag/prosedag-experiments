@@ -1,0 +1,2079 @@
+[
+ {
+  "attempt": "attempt_1",
+  "case": "A",
+  "look_at_the_log_for": [],
+  "network": [],
+  "notes": [
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      1560
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     747
+    ],
+    "n": 1,
+    "near_the_place_of_the_key": true,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 1560,
+      "quote": "get_beacon_committee(state, attestation.data.slot, attestation.data.index)"
+     },
+     "line": 747,
+     "quote": "seen_bits = seen.aggregate_data_roots.get(aggregate_data_root, set())",
+     "relies_on": "AttestationData must identify exactly one committee (it carries the committee index), so bitfields stored under one data root share a committee and can be compared bit by bit. If the index leaves the data, one committee's aggregate can wrongly suppress another's."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/p2p-interface.md",
+     "lines": [
+      1026
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     563
+    ],
+    "n": 2,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/p2p-interface.md",
+      "line": 1026,
+      "quote": "if expected_subnet != subnet_id:"
+     },
+     "line": 563,
+     "quote": "`MESSAGE_DOMAIN_VALID_SNAPPY` with the snappy decompressed",
+     "relies_on": "The same uncompressed bytes must never be legitimately published on two topics, because the message-id leaves out the topic and the second copy would be dropped as a duplicate."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      1474
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1054
+    ],
+    "n": 3,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 1474,
+      "quote": "count=committees_per_slot * Uint64(SLOTS_PER_EPOCH),"
+     },
+     "line": 1054,
+     "quote": "if attestation_epoch_key in seen.attestation_validator_epochs:",
+     "relies_on": "An honest validator must have only one attestation duty per epoch (one committee in one slot). With more duties, its later valid attestations would be ignored."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      1436
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     736
+    ],
+    "n": 4,
+    "near_the_place_of_the_key": true,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 1436,
+      "quote": "state, Epoch(epoch + EPOCHS_PER_HISTORICAL_VECTOR - MIN_SEED_LOOKAHEAD - 1)"
+     },
+     "line": 736,
+     "quote": "if len(aggregation_bits) != len(committee):",
+     "relies_on": "The head state must produce the same committees as the chain the attestation votes on, which holds only if the two forked after that epoch's active set and seed were fixed. Otherwise honest messages fail this and the other committee-based REJECT checks."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      2419
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     657
+    ],
+    "n": 5,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 2419,
+      "quote": "state.validators.append(get_validator_from_deposit("
+     },
+     "line": 657,
+     "quote": "proposer = state.validators[block.proposer_index]",
+     "relies_on": "A validator index must name the same public key on every branch and never be reused, because the key is read from the head state, not from the block's own chain. The exit, slashing and aggregate checks depend on this too."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      685
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     367
+    ],
+    "n": 6,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 685,
+      "quote": "| `SLOT_DURATION_MS` "
+     },
+     "line": 367,
+     "quote": "return Uint64(store.genesis_time * 1000 + slots_since_genesis * SLOT_DURATION_MS)",
+     "relies_on": "Every slot since genesis must have had the same length. A fork that changes the slot duration breaks this formula and every gossip timing check built on it."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/p2p-interface.md",
+     "lines": [
+      338
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1513
+    ],
+    "n": 7,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/p2p-interface.md",
+      "line": 338,
+      "quote": "return GENESIS_FORK_VERSION"
+     },
+     "line": 1513,
+     "quote": "`response_chunk` MUST contain a single `SignedBeaconBlock` payload.",
+     "relies_on": "There must be only one SignedBeaconBlock schema, because a chunk carries nothing saying which fork's type to decode. This also applies to BeaconBlocksByRoot v1."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/p2p-interface.md",
+     "lines": [
+      457
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1660
+    ],
+    "n": 8,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/p2p-interface.md",
+      "line": 457,
+      "quote": "attnets: Attnets"
+     },
+     "line": 1660,
+     "quote": "responds with it's local most up-to-date MetaData.",
+     "relies_on": "The local MetaData must have exactly the fields this v1 response was defined with (seq_number, attnets). Once a fork adds a field, v1 must still send only the old shape."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/p2p-interface.md",
+     "lines": [
+      484
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1359
+    ],
+    "n": 9,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/p2p-interface.md",
+      "line": 484,
+      "quote": "return Uint64(32 + n + n / 6)"
+     },
+     "line": 1359,
+     "quote": "A reader MUST NOT read more than `max_compressed_len(n)` bytes",
+     "relies_on": "max_compressed_len, derived for Snappy's block format, must also cover the stream identifier and per-chunk headers and checksums of the framed format used by Req/Resp, for every n."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      2477
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     846
+    ],
+    "n": 10,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 2477,
+      "quote": "def process_voluntary_exit("
+     },
+     "line": 846,
+     "quote": "if validator.exit_epoch != FAR_FUTURE_EPOCH:",
+     "relies_on": "These gossip checks must be the complete set of conditions in process_voluntary_exit. A condition added there (such as no pending withdrawals) would let the network relay exits that no block can include."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      1532
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     858
+    ],
+    "n": 11,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 1532,
+      "quote": "state.fork.previous_version if epoch < state.fork.epoch else state.fork.current_version"
+     },
+     "line": 858,
+     "quote": "domain = get_domain(state, DOMAIN_VOLUNTARY_EXIT, voluntary_exit.epoch)",
+     "relies_on": "The fork version for the exit's epoch, which may be arbitrarily old, must still be recoverable from state.fork, which holds only the current and previous versions."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/p2p-interface.md",
+     "lines": [
+      338
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     658
+    ],
+    "n": 12,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/p2p-interface.md",
+      "line": 338,
+      "quote": "return GENESIS_FORK_VERSION"
+     },
+     "line": 658,
+     "quote": "domain = get_domain(state, DOMAIN_BEACON_PROPOSER, compute_epoch_at_slot(block.slot))",
+     "relies_on": "The head state's fork record must already cover the block's epoch. Just after an upgrade, a head state not yet upgraded would use the old version and REJECT a correctly signed block."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/weak-subjectivity.md",
+     "lines": [
+      122
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     425
+    ],
+    "n": 13,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/weak-subjectivity.md",
+      "line": 122,
+      "quote": "ws_period += max(epochs_for_validator_set_churn, epochs_for_balance_top_ups)"
+     },
+     "line": 425,
+     "quote": "return Uint64(MIN_VALIDATOR_WITHDRAWABILITY_DELAY + CHURN_LIMIT_QUOTIENT // 2)",
+     "relies_on": "No weak subjectivity period may ever exceed this many epochs. That depends on the churn rules and SAFETY_DECAY used to compute the period."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/p2p-interface.md",
+     "lines": [
+      302
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     522
+    ],
+    "n": 14,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/p2p-interface.md",
+      "line": 302,
+      "quote": "| `ATTESTATION_PROPAGATION_SLOT_RANGE` |"
+     },
+     "line": 522,
+     "quote": "SLOT_DURATION_MS * SLOTS_PER_EPOCH * 2 // 1000",
+     "relies_on": "Any message that can still pass validation more than two epochs after it was first seen must be caught by the Seen sets, or it can be delivered and relayed again."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "lines": [
+     355
+    ],
+    "n": 15,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": null,
+     "line": 355,
+     "quote": "base_digest = compute_fork_data_root(fork_version, genesis_validators_root)",
+     "relies_on": "Every change that must split peers onto separate topics and handshakes must come with a new fork version, since nothing else (such as a parameter-only change) enters the digest."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      2371
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     302
+    ],
+    "n": 16,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 2371,
+      "quote": "assert data.slot + MIN_ATTESTATION_INCLUSION_DELAY <= state.slot <= data.slot + SLOTS_PER_EPOCH"
+     },
+     "line": 302,
+     "quote": "| `ATTESTATION_PROPAGATION_SLOT_RANGE` |",
+     "relies_on": "Blocks must not include attestations older than this many slots (one epoch). A wider inclusion window would leave still-includable attestations ignored by gossip."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/bellatrix/p2p-interface.md",
+     "lines": [
+      280
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     299
+    ],
+    "n": 17,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/bellatrix/p2p-interface.md",
+      "line": 280,
+      "quote": "the worst case and the current gas limit (~30M) bounds max blocksize to less"
+     },
+     "line": 299,
+     "quote": "| `MAX_PAYLOAD_SIZE` ",
+     "relies_on": "Every valid block and other message must fit within this size. For blocks carrying execution transactions, that depends on the gas limit staying low enough."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "lines": [
+     850
+    ],
+    "n": 18,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": null,
+     "line": 850,
+     "quote": "if current_epoch < voluntary_exit.epoch:",
+     "relies_on": "The head state's epoch must be close to the wall-clock epoch. A head that lags (syncing, or a long run of empty slots) makes this and the active-long-enough check REJECT exits that are already valid."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      2419
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1529
+    ],
+    "n": 19,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 2419,
+      "quote": "state.validators.append(get_validator_from_deposit("
+     },
+     "line": 1529,
+     "quote": "the node MUST validate both (1) the proposer signatures and",
+     "relies_on": "The recent state must still supply every historical proposer's public key at the same index, and the fork version in force at each old block's slot."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/fork-choice.md",
+     "lines": [
+      956
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     383
+    ],
+    "n": 20,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/fork-choice.md",
+      "line": 956,
+      "quote": "assert get_current_slot(store) >= block.slot"
+     },
+     "line": 383,
+     "quote": "return current_time_ms + MAXIMUM_GOSSIP_CLOCK_DISPARITY < slot_time_ms",
+     "relies_on": "Because gossip lets a block through up to 500 ms before its slot, whatever imports it must hold it until the slot actually starts."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/altair/p2p-interface.md",
+     "lines": [
+      481
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1438
+    ],
+    "n": 21,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/altair/p2p-interface.md",
+      "line": 481,
+      "quote": "`/eth2/beacon_chain/req/beacon_blocks_by_range/2/`"
+     },
+     "line": 1438,
+     "quote": "blocks from its counterparty via the `BeaconBlocksByRange` request.",
+     "relies_on": "A non-deprecated version of BeaconBlocksByRange must exist elsewhere, because the v1 defined here may answer with an empty list."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/p2p-interface.md",
+     "lines": [
+      184
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1700
+    ],
+    "n": 22,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/p2p-interface.md",
+      "line": 184,
+      "quote": "handshake with `secp256k1` identities will be used for encryption."
+     },
+     "line": 1700,
+     "quote": "- The compressed secp256k1 publickey, 33 bytes (`secp256k1` field).",
+     "relies_on": "The ENR key must also be the node's libp2p identity key, so that a peer ID and dialable multiaddr can be derived from a discovered record."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/p2p-interface.md",
+     "lines": [
+      307
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1812
+    ],
+    "n": 23,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/p2p-interface.md",
+      "line": 307,
+      "quote": "| `ATTESTATION_SUBNET_COUNT` "
+     },
+     "line": 1812,
+     "quote": "return SubnetID((permutated_prefix + index) % ATTESTATION_SUBNET_COUNT)",
+     "relies_on": "ATTESTATION_SUBNET_COUNT must be a power of two. Otherwise the 2**prefix_bits prefix space wraps unevenly in this modulo and some subnets get more long-lived subscribers than others."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "lines": [
+     669
+    ],
+    "n": 24,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": null,
+     "line": 669,
+     "quote": "if block.parent_root not in store.block_states:",
+     "relies_on": "A parent that failed validation must be kept in store.blocks without a state. Fork choice's on_block adds both only on success, so a store built that way IGNOREs at the check above and never reaches this REJECT (same for the vote-block checks)."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      1106
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     984
+    ],
+    "n": 25,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 1106,
+      "quote": "validator.activation_epoch <= epoch < validator.withdrawable_epoch"
+     },
+     "line": 984,
+     "quote": "seen.attester_slashing_indices.update(slashable_indices)",
+     "relies_on": "A validator in the intersection that is not slashable now must never become slashable later, since it is marked seen along with the others. That holds because only activated validators can have attested."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/fork-choice.md",
+     "lines": [
+      232
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     678
+    ],
+    "n": 26,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/fork-choice.md",
+      "line": 232,
+      "quote": "blocks={anchor_root: copy(anchor_block)},"
+     },
+     "line": 678,
+     "quote": "finalized_checkpoint_block = get_checkpoint_block(store, block.parent_root, finalized_epoch)",
+     "relies_on": "The store must keep every block from the given one back to the finalized epoch's start, so the parent walk never hits a missing block. Pruning or checkpoint-sync changes must preserve this."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   }
+  ],
+  "seconds": 190,
+  "share_of_the_file_read": 1.0,
+  "tokens": {
+   "cacheCreationInputTokens": 127346,
+   "cacheReadInputTokens": 776974,
+   "inputTokens": 22,
+   "outputTokens": 29487,
+   "thinkingTokens": 20316
+  },
+  "urls": [],
+  "usd": 0.8819954000000001
+ },
+ {
+  "attempt": "attempt_1",
+  "case": "B",
+  "look_at_the_log_for": [],
+  "network": [
+   "mkdir -p $TMPDIR/n && cat > $TMPDIR/n/make.py <<'EOF'\nimport json\nR='/work/docs/specs/_features/eip7732/beacon-chain.md'\nB='docs/specs/_features/eip7732/beacon-chain.md'\nE='docs/specs/electra/beacon-chain.md'\nP='docs/specs/phase0/beacon-chain.md'\nF='docs/specs/_features/eip7732/'\ndef n(line,quote,rel,f=None,l=None,q=None):\n    return {\"line\":line,\"quote\":quote,\"relies_on\":rel,\"ensured_by\":None if f is None else {\"file\":f,\"line\":l,\"quote\":q}}\nnotes=[\nn(398,\"return is_compounding_withdrawal_credential(\",\n \"Inherited Electra helpers must keep calling `has_compounding_withdrawal_credential` by name. This override is what gives 0x03 builders the 2048 ETH cap (and execution-credential status); otherwise the sweep would skim their balance above 32 ETH, which funds their bids.\",\n E,565,\"if has_compounding_withdrawal_credential(validator):\"),\nn(701,\"withdrawal.withdrawable_epoch > epoch\",\n \"`builder_pending_withdrawals` must stay in non-decreasing `withdrawable_epoch` order, because the loop stops at the first immature entry. This holds only while every append takes its epoch from the exit churn queue, which never moves backwards.\",\n E,740,\"state.earliest_exit_epoch, compute_activation_exit_epoch\"),\nn(1171,\"hash_tree_root(payload.withdrawals) == state.latest_withdrawals_root\",\n \"`latest_withdrawals_root` must be left untouched while the parent is empty. Those withdrawals are already deducted on the consensus side, so the next delivered payload has to carry that older list, not a freshly computed one.\",\n B,811,\"if not is_parent_block_full(state):\"),\nn(840,\"if len(withdrawals) == MAX_WITHDRAWALS_PER_PAYLOAD:\",\n \"A full list must always end with a validator-sweep entry, so `withdrawals[-1].validator_index` is the sweep position. This holds only because the builder and partial-withdrawal loops each stop one short of the maximum.\",\n B,702,\"len(withdrawals) + 1 == MAX_WITHDRAWALS_PER_PAYLOAD\"),\nn(517,\"members_per_committee = PTC_SIZE // committees_per_slot\",\n \"Every committee used must have at least `members_per_committee` members, or the slice silently returns a PTC smaller than `PTC_SIZE`. With mainnet values this needs at least 16,384 active validators; that is required at genesis only.\",\n P,329,\"MIN_GENESIS_ACTIVE_VALIDATOR_COUNT\"),\nn(445,\"bls.FastAggregateVerify(pubkeys, signing_root\",\n \"Every registry pubkey must have passed a proof-of-possession check, or a rogue key could forge the PTC aggregate. Both deposit paths must keep verifying it (also `apply_deposit`, Electra line 1550).\",\n E,933,\"is_valid_deposit_signature(\"),\nn(678,\"builder = state.validators[withdrawal.builder_index]\",\n \"A validator index must never be reassigned. Pending payments and withdrawals store only the index and can outlive the builder (a slashed builder's entry stays queued), so reuse, as in EIP-6914, would charge a different validator.\",\n \"docs/specs/altair/beacon-chain.md\",250,\"return ValidatorIndex(len(state.validators))\"),\nn(634,\"for payment in state.builder_pending_payments[:SLOTS_PER_EPOCH]:\",\n \"The first half must have finished collecting weight when it is judged. That holds only while attestations are accepted for no longer than the current and previous epoch; a longer inclusion window would cut off late weight.\",\n B,977,\"assert data.target.epoch in (get_previous_epoch(state), get_current_epoch(state))\"),\nn(1035,\"if will_set_new_flag and is_attestation_same_slot(state, data):\",\n \"A validator must sit in only one committee per epoch and its flags must not be cleared while that epoch's attestations are still accepted. The flags are per epoch, yet are used to count each validator once per slot's quorum.\",\n P,869,\"start = (len(indices) * index) // count\"),\nn(982,\"assert data.index < 2\",\n \"`data.index` must play no part in choosing the committee, since it now carries payload status. Attesting indices and signature checks must keep taking committees from `committee_bits`.\",\n E,624,\"committee_indices = get_committee_indices(attestation.committee_bits)\"),\nn(1161,\"assert envelope.slot == state.slot\",\n \"The caller must pass the block's own post-state, not one advanced to a later slot. This line never compares against the block's slot, and the payment lookup at `state.slot` and the availability bit assume they are the same.\",\n F+\"fork-choice.md\",540,\"state = copy(store.block_states[envelope.beacon_block_root])\"),\nn(586,\"if state.latest_block_header.state_root == Bytes32():\",\n \"When a payload was processed, the header must already hold the block's pre-payload state root, so this does not fill in the post-payload root and change the block root. Payload processing must cache it before mutating anything else.\",\n B,1157,\"state.latest_block_header.state_root = previous_state_root\"),\nn(1062,\"assert data.beacon_block_root == state.latest_block_header.parent_root\",\n \"`process_block_header` must already have replaced `latest_block_header` with the current block, so that `parent_root` names the parent and not the grandparent.\",\n P,1884,\"state.latest_block_header = BeaconBlockHeader(\"),\nn(1084,\"return state.latest_execution_payload_header != header\",\n \"The header written by the upgrade must differ from this comparison value. A post-merge chain reads as merged right after the fork only because the all-default header has a zero commitments root, not the empty-list root.\",\n F+\"fork.md\",105,\"latest_execution_payload_header=ExecutionPayloadHeader()\"),\nn(285,\"blob_kzg_commitments_root: Root\",\n \"The header must keep between 9 and 16 fields (it has 9) and keep this field reachable by the same path. Otherwise the blob sidecar inclusion proof depth of 22 in the p2p spec is wrong; dropping any one field is enough.\",\n F+\"p2p-interface.md\",50,\"KZG_COMMITMENT_INCLUSION_PROOF_DEPTH_EIP7732\"),\nn(457,\"state.latest_execution_payload_header.block_hash == state.latest_block_hash\",\n \"A committed bid's `block_hash` must differ from `latest_block_hash` until its payload is delivered. Honest builders satisfy this, but nothing checks it when the bid is accepted, so such a bid would make an empty parent look full.\"),\nn(865,\"get_domain(state, DOMAIN_BEACON_BUILDER)\",\n \"The current epoch must equal the epoch of `header.slot`, which is what the builder signs with, possibly one slot ahead. Only the later slot check guarantees this.\",\n B,908,\"assert header.slot == block.slot\"),\nn(443,\"domain = get_domain(state, DOMAIN_PTC_ATTESTER, None)\",\n \"The including state's epoch must give the same fork version as `data.slot`, whose epoch the attester signs with. They differ by an epoch at epoch starts, so a later fork would reject the last pre-fork slot's payload attestations.\"),\nn(112,\"`DOMAIN_PTC_ATTESTER`\",\n \"No other signature domain in the same build may use `0x0C000000`. EIP-7805's `DOMAIN_INCLUSION_LIST_COMMITTEE` has this value, so combining the two features would break domain separation.\"),\nn(1190,\"assert execution_engine.verify_and_notify_new_payload(\",\n \"The payload's `block_hash`, which the bid commits to, must cover the execution requests, and the engine must check it. The bid has no other commitment to the requests applied just below.\",\n E,1153,\"execution_payload, parent_beacon_block_root, execution_requests_list\"),\nn(635,\"if payment.weight > quorum:\",\n \"A delivered payload's entry must have been blanked when its payment was queued, or the builder pays twice. Later attestations still add weight to the blank entry, so only its zero amount makes this harmless to balances.\",\n B,1214,\"state.builder_pending_payments[SLOTS_PER_EPOCH + state.slot % SLOTS_PER_EPOCH]\"),\nn(413,\"is_current_blockroot = data.beacon_block_root != get_block_root_at_slot(\",\n \"`block_roots` must repeat the previous root for a slot with no block. Equality with the prior slot is the only test for 'no block was proposed at this slot'.\",\n B,589,\"previous_block_root = hash_tree_root(state.latest_block_header)\"),\nn(337,\"execution_payload_availability: Bitvector[SLOTS_PER_HISTORICAL_ROOT]\",\n \"New fields must stay appended at the end and the total at most 64 (now 43). Otherwise the Electra light client generalized indices for finality and sync committee proofs stop matching this state.\",\n \"docs/specs/electra/light-client/sync-protocol.md\",56,\"FINALIZED_ROOT_GINDEX_ELECTRA\"),\nn(536,\"return set(index for i, index in enumerate(ptc)\",\n \"A validator must appear at most once in the PTC, or the set drops a repeated signer's bit and the aggregate signature no longer matches. This holds because a slot's committees are disjoint slices of one shuffle.\",\n P,869,\"start = (len(indices) * index) // count\"),\nn(817,\"List[Withdrawal, MAX_WITHDRAWALS_PER_PAYLOAD](withdrawals)\",\n \"The list limit here must equal the limit of `ExecutionPayload.withdrawals`. The limit is part of the hash tree root, so changing only one side would make every later root comparison fail.\",\n \"docs/specs/deneb/beacon-chain.md\",145,\"withdrawals: List[Withdrawal, MAX_WITHDRAWALS_PER_PAYLOAD]\"),\nn(826,\"if not is_builder_payment_withdrawable(state, w)\",\n \"The predicate must give the same answer as during `get_expected_withdrawals`, although balances have been decreased in between. It does only because it reads slashing status and epochs, never balance.\",\n B,680,\"return builder.withdrawable_epoch >= current_epoch or not builder.slashed\"),\n]\nlines=open(R).read().split('\\n')\nbad=0\nfor x in notes:\n    if x['quote'] not in lines[x['line']-1]: print('BAD rule',x['line'],x['quote']); bad+=1\n    e=x['ensured_by']\n    if e:\n        t=open('/work/'+e['file']).read().split('\\n')\n        if e['quote'] not in t[e['line']-1]: print('BAD ens',e['file'],e['line'],e['quote'],'|',t[e['line']-1]); bad+=1\nprint(len(notes),bad)\njson.dump({\"notes\":notes},open('/work/answers.json','w'),indent=2)\nEOF\npython3 -I $TMPDIR/n/make.py; grep -n \"\" /work/docs/specs/electra/beacon-chain.md | sed -n '1550p;933p;1153p'"
+  ],
+  "notes": [
+   {
+    "ensured_by": {
+     "file": "specs/electra/beacon-chain.md",
+     "lines": [
+      565
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     398
+    ],
+    "n": 1,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/electra/beacon-chain.md",
+      "line": 565,
+      "quote": "if has_compounding_withdrawal_credential(validator):"
+     },
+     "line": 398,
+     "quote": "return is_compounding_withdrawal_credential(",
+     "relies_on": "Inherited Electra helpers must keep calling `has_compounding_withdrawal_credential` by name. This override is what gives 0x03 builders the 2048 ETH cap (and execution-credential status); otherwise the sweep would skim their balance above 32 ETH, which funds their bids."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/electra/beacon-chain.md",
+     "lines": [
+      740
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     701
+    ],
+    "n": 2,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/electra/beacon-chain.md",
+      "line": 740,
+      "quote": "state.earliest_exit_epoch, compute_activation_exit_epoch"
+     },
+     "line": 701,
+     "quote": "withdrawal.withdrawable_epoch > epoch",
+     "relies_on": "`builder_pending_withdrawals` must stay in non-decreasing `withdrawable_epoch` order, because the loop stops at the first immature entry. This holds only while every append takes its epoch from the exit churn queue, which never moves backwards."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/beacon-chain.md",
+     "lines": [
+      811
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1171
+    ],
+    "n": 3,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/beacon-chain.md",
+      "line": 811,
+      "quote": "if not is_parent_block_full(state):"
+     },
+     "line": 1171,
+     "quote": "hash_tree_root(payload.withdrawals) == state.latest_withdrawals_root",
+     "relies_on": "`latest_withdrawals_root` must be left untouched while the parent is empty. Those withdrawals are already deducted on the consensus side, so the next delivered payload has to carry that older list, not a freshly computed one."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/beacon-chain.md",
+     "lines": [
+      702
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     840
+    ],
+    "n": 4,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/beacon-chain.md",
+      "line": 702,
+      "quote": "len(withdrawals) + 1 == MAX_WITHDRAWALS_PER_PAYLOAD"
+     },
+     "line": 840,
+     "quote": "if len(withdrawals) == MAX_WITHDRAWALS_PER_PAYLOAD:",
+     "relies_on": "A full list must always end with a validator-sweep entry, so `withdrawals[-1].validator_index` is the sweep position. This holds only because the builder and partial-withdrawal loops each stop one short of the maximum."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      329
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     517
+    ],
+    "n": 5,
+    "near_the_place_of_the_key": true,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 329,
+      "quote": "MIN_GENESIS_ACTIVE_VALIDATOR_COUNT"
+     },
+     "line": 517,
+     "quote": "members_per_committee = PTC_SIZE // committees_per_slot",
+     "relies_on": "Every committee used must have at least `members_per_committee` members, or the slice silently returns a PTC smaller than `PTC_SIZE`. With mainnet values this needs at least 16,384 active validators; that is required at genesis only."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/electra/beacon-chain.md",
+     "lines": [
+      933
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     445
+    ],
+    "n": 6,
+    "near_the_place_of_the_key": true,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/electra/beacon-chain.md",
+      "line": 933,
+      "quote": "is_valid_deposit_signature("
+     },
+     "line": 445,
+     "quote": "bls.FastAggregateVerify(pubkeys, signing_root",
+     "relies_on": "Every registry pubkey must have passed a proof-of-possession check, or a rogue key could forge the PTC aggregate. Both deposit paths must keep verifying it (also `apply_deposit`, Electra line 1550)."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/altair/beacon-chain.md",
+     "lines": [
+      250
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     678
+    ],
+    "n": 7,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/altair/beacon-chain.md",
+      "line": 250,
+      "quote": "return ValidatorIndex(len(state.validators))"
+     },
+     "line": 678,
+     "quote": "builder = state.validators[withdrawal.builder_index]",
+     "relies_on": "A validator index must never be reassigned. Pending payments and withdrawals store only the index and can outlive the builder (a slashed builder's entry stays queued), so reuse, as in EIP-6914, would charge a different validator."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/beacon-chain.md",
+     "lines": [
+      977
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     634
+    ],
+    "n": 8,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/beacon-chain.md",
+      "line": 977,
+      "quote": "assert data.target.epoch in (get_previous_epoch(state), get_current_epoch(state))"
+     },
+     "line": 634,
+     "quote": "for payment in state.builder_pending_payments[:SLOTS_PER_EPOCH]:",
+     "relies_on": "The first half must have finished collecting weight when it is judged. That holds only while attestations are accepted for no longer than the current and previous epoch; a longer inclusion window would cut off late weight."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      869
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1035
+    ],
+    "n": 9,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 869,
+      "quote": "start = (len(indices) * index) // count"
+     },
+     "line": 1035,
+     "quote": "if will_set_new_flag and is_attestation_same_slot(state, data):",
+     "relies_on": "A validator must sit in only one committee per epoch and its flags must not be cleared while that epoch's attestations are still accepted. The flags are per epoch, yet are used to count each validator once per slot's quorum."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/electra/beacon-chain.md",
+     "lines": [
+      624
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     982
+    ],
+    "n": 10,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/electra/beacon-chain.md",
+      "line": 624,
+      "quote": "committee_indices = get_committee_indices(attestation.committee_bits)"
+     },
+     "line": 982,
+     "quote": "assert data.index < 2",
+     "relies_on": "`data.index` must play no part in choosing the committee, since it now carries payload status. Attesting indices and signature checks must keep taking committees from `committee_bits`."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/fork-choice.md",
+     "lines": [
+      540
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1161
+    ],
+    "n": 11,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/fork-choice.md",
+      "line": 540,
+      "quote": "state = copy(store.block_states[envelope.beacon_block_root])"
+     },
+     "line": 1161,
+     "quote": "assert envelope.slot == state.slot",
+     "relies_on": "The caller must pass the block's own post-state, not one advanced to a later slot. This line never compares against the block's slot, and the payment lookup at `state.slot` and the availability bit assume they are the same."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/beacon-chain.md",
+     "lines": [
+      1157
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     586
+    ],
+    "n": 12,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/beacon-chain.md",
+      "line": 1157,
+      "quote": "state.latest_block_header.state_root = previous_state_root"
+     },
+     "line": 586,
+     "quote": "if state.latest_block_header.state_root == Bytes32():",
+     "relies_on": "When a payload was processed, the header must already hold the block's pre-payload state root, so this does not fill in the post-payload root and change the block root. Payload processing must cache it before mutating anything else."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      1884
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1062
+    ],
+    "n": 13,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 1884,
+      "quote": "state.latest_block_header = BeaconBlockHeader("
+     },
+     "line": 1062,
+     "quote": "assert data.beacon_block_root == state.latest_block_header.parent_root",
+     "relies_on": "`process_block_header` must already have replaced `latest_block_header` with the current block, so that `parent_root` names the parent and not the grandparent."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/fork.md",
+     "lines": [
+      105
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1084
+    ],
+    "n": 14,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/fork.md",
+      "line": 105,
+      "quote": "latest_execution_payload_header=ExecutionPayloadHeader()"
+     },
+     "line": 1084,
+     "quote": "return state.latest_execution_payload_header != header",
+     "relies_on": "The header written by the upgrade must differ from this comparison value. A post-merge chain reads as merged right after the fork only because the all-default header has a zero commitments root, not the empty-list root."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/p2p-interface.md",
+     "lines": [
+      50
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     285
+    ],
+    "n": 15,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/p2p-interface.md",
+      "line": 50,
+      "quote": "KZG_COMMITMENT_INCLUSION_PROOF_DEPTH_EIP7732"
+     },
+     "line": 285,
+     "quote": "blob_kzg_commitments_root: Root",
+     "relies_on": "The header must keep between 9 and 16 fields (it has 9) and keep this field reachable by the same path. Otherwise the blob sidecar inclusion proof depth of 22 in the p2p spec is wrong; dropping any one field is enough."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "lines": [
+     457
+    ],
+    "n": 16,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": null,
+     "line": 457,
+     "quote": "state.latest_execution_payload_header.block_hash == state.latest_block_hash",
+     "relies_on": "A committed bid's `block_hash` must differ from `latest_block_hash` until its payload is delivered. Honest builders satisfy this, but nothing checks it when the bid is accepted, so such a bid would make an empty parent look full."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/beacon-chain.md",
+     "lines": [
+      908
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     864
+    ],
+    "n": 17,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/beacon-chain.md",
+      "line": 908,
+      "quote": "assert header.slot == block.slot"
+     },
+     "line": 864,
+     "quote": "get_domain(state, DOMAIN_BEACON_BUILDER)",
+     "relies_on": "The current epoch must equal the epoch of `header.slot`, which is what the builder signs with, possibly one slot ahead. Only the later slot check guarantees this."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "lines": [
+     443
+    ],
+    "n": 18,
+    "near_the_place_of_the_key": true,
+    "note": {
+     "ensured_by": null,
+     "line": 443,
+     "quote": "domain = get_domain(state, DOMAIN_PTC_ATTESTER, None)",
+     "relies_on": "The including state's epoch must give the same fork version as `data.slot`, whose epoch the attester signs with. They differ by an epoch at epoch starts, so a later fork would reject the last pre-fork slot's payload attestations."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "lines": [
+     112
+    ],
+    "n": 19,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": null,
+     "line": 112,
+     "quote": "`DOMAIN_PTC_ATTESTER`",
+     "relies_on": "No other signature domain in the same build may use `0x0C000000`. EIP-7805's `DOMAIN_INCLUSION_LIST_COMMITTEE` has this value, so combining the two features would break domain separation."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/electra/beacon-chain.md",
+     "lines": [
+      1153
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1190
+    ],
+    "n": 20,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/electra/beacon-chain.md",
+      "line": 1153,
+      "quote": "execution_payload, parent_beacon_block_root, execution_requests_list"
+     },
+     "line": 1190,
+     "quote": "assert execution_engine.verify_and_notify_new_payload(",
+     "relies_on": "The payload's `block_hash`, which the bid commits to, must cover the execution requests, and the engine must check it. The bid has no other commitment to the requests applied just below."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/beacon-chain.md",
+     "lines": [
+      1214
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     635
+    ],
+    "n": 21,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/beacon-chain.md",
+      "line": 1214,
+      "quote": "state.builder_pending_payments[SLOTS_PER_EPOCH + state.slot % SLOTS_PER_EPOCH]"
+     },
+     "line": 635,
+     "quote": "if payment.weight > quorum:",
+     "relies_on": "A delivered payload's entry must have been blanked when its payment was queued, or the builder pays twice. Later attestations still add weight to the blank entry, so only its zero amount makes this harmless to balances."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/beacon-chain.md",
+     "lines": [
+      589
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     413
+    ],
+    "n": 22,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/beacon-chain.md",
+      "line": 589,
+      "quote": "previous_block_root = hash_tree_root(state.latest_block_header)"
+     },
+     "line": 413,
+     "quote": "is_current_blockroot = data.beacon_block_root != get_block_root_at_slot(",
+     "relies_on": "`block_roots` must repeat the previous root for a slot with no block. Equality with the prior slot is the only test for 'no block was proposed at this slot'."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/electra/light-client/sync-protocol.md",
+     "lines": [
+      56
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     337
+    ],
+    "n": 23,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/electra/light-client/sync-protocol.md",
+      "line": 56,
+      "quote": "FINALIZED_ROOT_GINDEX_ELECTRA"
+     },
+     "line": 337,
+     "quote": "execution_payload_availability: Bitvector[SLOTS_PER_HISTORICAL_ROOT]",
+     "relies_on": "New fields must stay appended at the end and the total at most 64 (now 43). Otherwise the Electra light client generalized indices for finality and sync committee proofs stop matching this state."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/phase0/beacon-chain.md",
+     "lines": [
+      869
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     536
+    ],
+    "n": 24,
+    "near_the_place_of_the_key": true,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/phase0/beacon-chain.md",
+      "line": 869,
+      "quote": "start = (len(indices) * index) // count"
+     },
+     "line": 536,
+     "quote": "return set(index for i, index in enumerate(ptc)",
+     "relies_on": "A validator must appear at most once in the PTC, or the set drops a repeated signer's bit and the aggregate signature no longer matches. This holds because a slot's committees are disjoint slices of one shuffle."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/deneb/beacon-chain.md",
+     "lines": [
+      145
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     817
+    ],
+    "n": 25,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/deneb/beacon-chain.md",
+      "line": 145,
+      "quote": "withdrawals: List[Withdrawal, MAX_WITHDRAWALS_PER_PAYLOAD]"
+     },
+     "line": 817,
+     "quote": "List[Withdrawal, MAX_WITHDRAWALS_PER_PAYLOAD](withdrawals)",
+     "relies_on": "The list limit here must equal the limit of `ExecutionPayload.withdrawals`. The limit is part of the hash tree root, so changing only one side would make every later root comparison fail."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specs/_features/eip7732/beacon-chain.md",
+     "lines": [
+      680
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     826
+    ],
+    "n": 26,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specs/_features/eip7732/beacon-chain.md",
+      "line": 680,
+      "quote": "return builder.withdrawable_epoch >= current_epoch or not builder.slashed"
+     },
+     "line": 826,
+     "quote": "if not is_builder_payment_withdrawable(state, w)",
+     "relies_on": "The predicate must give the same answer as during `get_expected_withdrawals`, although balances have been decreased in between. It does only because it reads slashing status and epochs, never balance."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   }
+  ],
+  "seconds": 255,
+  "share_of_the_file_read": 1.0,
+  "tokens": {
+   "cacheCreationInputTokens": 139804,
+   "cacheReadInputTokens": 923160,
+   "inputTokens": 26,
+   "outputTokens": 38611,
+   "thinkingTokens": 29339
+  },
+  "urls": [],
+  "usd": 1.0376940000000001
+ },
+ {
+  "attempt": "attempt_1",
+  "case": "C",
+  "look_at_the_log_for": [],
+  "network": [],
+  "notes": [
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      205
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     230
+    ],
+    "n": 1,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 205,
+      "quote": "instrument-name = ALPHA 0*254 (\"_\" / \".\" / \"-\" / ALPHA / DIGIT)"
+     },
+     "line": 230,
+     "quote": "If the value of `name` is `*`",
+     "relies_on": "Instrument names can never contain `*` or `?`, so reading them as wildcards cannot clash with a literal name. Adding either character to the name syntax makes View selection ambiguous."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      167
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     520
+    ],
+    "n": 2,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 167,
+      "quote": "* [Create a new Counter](#counter-creation)"
+     },
+     "line": 520,
+     "quote": "use the Instrument `kind` to select",
+     "relies_on": "The table below has a row for every instrument kind the API can create. A new kind (such as a synchronous gauge) would have no default aggregation, and would also be missing from the monotonicity table."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      581
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1084
+    ],
+    "n": 3,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 581,
+      "quote": "callback function reports the absolute value"
+     },
+     "line": 1084,
+     "quote": "instruments being output",
+     "relies_on": "Synchronous instruments must report increments and asynchronous instruments absolute totals. This is why Cumulative output needs Delta-to-Cumulative conversion for the former and Delta output needs Cumulative-to-Delta for the latter."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "lines": [
+     1296
+    ],
+    "n": 4,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": null,
+     "line": 1296,
+     "quote": "`Export` will never be called concurrently",
+     "relies_on": "Every MetricReader must serialize its interval exports, user-initiated `Collect` calls and `ForceFlush` (all of which may overlap), and no exporter instance may be shared between readers. No text requires the serialization, and exporter authors build on this promise."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      746
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     546
+    ],
+    "n": 5,
+    "near_the_place_of_the_key": true,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 746,
+      "quote": "The value is expected to be non-negative."
+     },
+     "line": 546,
+     "quote": "| [Histogram](./api.md#histogram) | Monotonic |",
+     "relies_on": "Histogram values must stay non-negative, or their sum is not monotonic. Neither API nor SDK is required to reject negative values, so this rests only on the API's stated expectation."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/data-model.md",
+     "lines": [
+      660
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     612
+    ],
+    "n": 6,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/data-model.md",
+      "line": 660,
+      "quote": "SHOULD ensure that the index of any encoded bucket falls within the"
+     },
+     "line": 612,
+     "quote": "| MaxScale     | integer     | 20",
+     "relies_on": "Bucket indexes at the default maximum scale, over the whole double range, must fit the data model's signed 32-bit index. A scale of 20 fits; raising the default to 22 or more would not."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      401
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     691
+    ],
+    "n": 7,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 401,
+      "quote": "Callback functions SHOULD be reentrant safe."
+     },
+     "line": 691,
+     "quote": "performing collection, such that observations",
+     "relies_on": "User callbacks must tolerate being run separately, possibly concurrently, once per MetricReader. That is a documentation requirement the API places on callback authors."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/sdk.md",
+     "lines": [
+      1098
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     985
+    ],
+    "n": 8,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/sdk.md",
+      "line": 1098,
+      "quote": "`MetricReader` instance SHOULD NOT introduce side-effects"
+     },
+     "line": 985,
+     "quote": "to abide by the `AggregationTemporality`",
+     "relies_on": "Exemplar reservoir state must be kept separately for each MetricReader, as point state is. A reservoir shared between readers would be reset or drained by one reader's collection and give another exemplars outside its point's time window."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/common/attribute-naming.md",
+     "lines": [
+      154
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     731
+    ],
+    "n": 9,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/common/attribute-naming.md",
+      "line": 154,
+      "quote": "Attribute names that start with `otel.` are reserved"
+     },
+     "line": 731,
+     "quote": "`otel.metric.overflow` having (boolean) value",
+     "relies_on": "Users and instrumentation must never use this key for their own attributes, or a real series could not be told apart from the overflow series. This holds because the `otel.` prefix is reserved."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/data-model.md",
+     "lines": [
+      509
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     593
+    ],
+    "n": 10,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/data-model.md",
+      "line": 509,
+      "quote": "Bucket upper-bounds are inclusive"
+     },
+     "line": 593,
+     "quote": "are exclusive of their lower boundary",
+     "relies_on": "The data model, and therefore every consumer of histogram points, must keep the same upper-inclusive bucket convention for both histogram types."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/sdk.md",
+     "lines": [
+      593
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1046
+    ],
+    "n": 11,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/sdk.md",
+      "line": 593,
+      "quote": "are exclusive of their lower boundary"
+     },
+     "line": 1046,
+     "quote": "if value <= boundary then",
+     "relies_on": "Explicit buckets must remain upper-inclusive. If the boundary convention changes, this pseudo-code would put exemplars in a different bucket from the one that counted the measurement."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/trace/sdk.md",
+     "lines": [
+      197
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     961
+    ],
+    "n": 12,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/trace/sdk.md",
+      "line": 197,
+      "quote": "`sampled` and will be exported."
+     },
+     "line": 961,
+     "quote": "recorded in the context of a sampled parent span",
+     "relies_on": "The trace `Sampled` flag must keep meaning that the span will be exported, so an exemplar points at a trace that exists. Asynchronous measurements have no Context, so this default filter never selects them."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "lines": [
+     764
+    ],
+    "n": 13,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": null,
+     "line": 764,
+     "quote": "attributes in the callback when limiting cardinality",
+     "relies_on": "Callbacks must observe attribute sets in the same order on every collection, or the sets that survive the limit change between cycles and break cumulative series and delta conversion. The API leaves the execution order of callbacks unspecified."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/common/README.md",
+     "lines": [
+      116
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     992
+    ],
+    "n": 14,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/common/README.md",
+      "line": 116,
+      "quote": "Attributes, which belong to Metrics, are exempt"
+     },
+     "line": 992,
+     "quote": "are not preserved by aggregation or view configuration",
+     "relies_on": "Aggregation, Views and cardinality overflow must be the only things that remove attributes from a data point. If metric attributes became subject to truncation or count limits, joining exemplar and point attributes would no longer rebuild the original set."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/configuration/sdk-environment-variables.md",
+     "lines": [
+      268
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1182
+    ],
+    "n": 15,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/configuration/sdk-environment-variables.md",
+      "line": 268,
+      "quote": "| `OTEL_METRIC_EXPORT_INTERVAL`"
+     },
+     "line": 1182,
+     "quote": "consecutive exports. The default value is 60000",
+     "relies_on": "This must match the `OTEL_METRIC_EXPORT_INTERVAL` default, which the SDK is required to follow; the timeout of 30000 is duplicated the same way. The stdout exporter separately overrides the interval to 10000."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/configuration/sdk-environment-variables.md",
+     "lines": [
+      251
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     947
+    ],
+    "n": 16,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/configuration/sdk-environment-variables.md",
+      "line": 251,
+      "quote": "| `OTEL_METRICS_EXEMPLAR_FILTER` | Filter"
+     },
+     "line": 947,
+     "quote": "The default is `TraceBased`",
+     "relies_on": "The default of `OTEL_METRICS_EXEMPLAR_FILTER` must stay `trace_based`, since the SDK must configure itself according to that list."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/sdk_exporters/prometheus.md",
+     "lines": [
+      18
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1071
+    ],
+    "n": 17,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/sdk_exporters/prometheus.md",
+      "line": 18,
+      "quote": "A Prometheus Exporter MUST only support [Cumulative"
+     },
+     "line": 1071,
+     "quote": "the Cumulative temporality SHOULD be used",
+     "relies_on": "Cumulative must stay a temporality that every built-in exporter accepts when nothing is configured. The Prometheus exporter, which may be modeled as a MetricReader, accepts nothing else."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/data-model.md",
+     "lines": [
+      289
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     791
+    ],
+    "n": 18,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/data-model.md",
+      "line": 289,
+      "quote": "identifying, whereas the `description` field is explicitly not"
+     },
+     "line": 791,
+     "quote": "setting the `description` through a configured View",
+     "relies_on": "`description` must stay non-identifying in the data model, so that overriding it really resolves the conflict. The API, by contrast, counts it among the instrument's identifying fields."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/data-model.md",
+     "lines": [
+      288
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     796
+    ],
+    "n": 19,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/data-model.md",
+      "line": 288,
+      "quote": "The data point type, `unit`, and intrinsic properties are considered"
+     },
+     "line": 796,
+     "quote": "Otherwise (e.g., use of multiple units)",
+     "relies_on": "The differences left over must be ones the data model treats as identifying, such as unit, so that two `Metric` objects are distinguishable. Instruments differing only in `advice` are distinct in the API but would yield two `Metric` objects with the same identity."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/sdk.md",
+     "lines": [
+      1105
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     158
+    ],
+    "n": 20,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/sdk.md",
+      "line": 1105,
+      "quote": "The SDK MUST NOT allow a `MetricReader` instance"
+     },
+     "line": 158,
+     "quote": "`Shutdown` MUST be implemented at least by invoking",
+     "relies_on": "A reader must belong to only one provider and an exporter to only one reader, or one provider's shutdown would disable another's pipeline. The exporter's once-only `Shutdown` also requires that provider and reader do not both invoke it."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      146
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     769
+    ],
+    "n": 21,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 146,
+      "quote": "Meters are identified by `name`, `version`, and `schema_url`"
+     },
+     "line": 769,
+     "quote": "Distinct meters MUST be treated as separate namespaces",
+     "relies_on": "Meter identity must stay `name`, `version` and `schema_url`; scope `attributes` do not make meters distinct. If the identifying fields change, so does what counts as a duplicate instrument."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/data-model.md",
+     "lines": [
+      277
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1478
+    ],
+    "n": 22,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/data-model.md",
+      "line": 277,
+      "quote": "The instrumentation `Scope`"
+     },
+     "line": 1478,
+     "quote": "`Produce` SHOULD include a single InstrumentationScope",
+     "relies_on": "Scope must remain part of metric identity, so a producer's streams do not collide with same-named SDK streams. The producer's scope must also differ from every Meter's."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      259
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     325
+    ],
+    "n": 23,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 259,
+      "quote": "`Attributes` (a list of [attribute keys]"
+     },
+     "line": 325,
+     "quote": "the [`advice`](./api.md#instrument-advice) configured",
+     "relies_on": "Instrument advice must keep offering a list of attribute keys, for all instrument kinds, with the meaning 'keys to keep'."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/sdk.md",
+     "lines": [
+      1439
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1091
+    ],
+    "n": 24,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/sdk.md",
+      "line": 1439,
+      "quote": "`MetricProducer` implementations SHOULD accept configuration"
+     },
+     "line": 1091,
+     "quote": "is not required to ensure data points from a non-SDK",
+     "relies_on": "Each MetricProducer must be configured to emit a temporality the reader's exporter accepts, because nothing downstream converts it."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/protocol/exporter.md",
+     "lines": [
+      163
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1303
+    ],
+    "n": 25,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/protocol/exporter.md",
+      "line": 163,
+      "quote": "Transient errors MUST be handled with a retry strategy."
+     },
+     "line": 1303,
+     "quote": "The default SDK SHOULD NOT implement retry logic",
+     "relies_on": "Each protocol exporter's own specification must require retries where they matter, because a failed batch is dropped. For OTLP, the exporter configuration spec does."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/sdk.md",
+     "lines": [
+      1296
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1531
+    ],
+    "n": 26,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/sdk.md",
+      "line": 1296,
+      "quote": "`Export` will never be called concurrently"
+     },
+     "line": 1531,
+     "quote": "**MetricExporter** - `ForceFlush` and `Shutdown`",
+     "relies_on": "Leaving `Export` off this list is safe only because `Export` is never called concurrently with itself. Exporter authors would otherwise need to make it thread-safe."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      1209
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     1521
+    ],
+    "n": 27,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 1209,
+      "quote": "**Instrument** - All methods of any Instrument are safe"
+     },
+     "line": 1521,
+     "quote": "**MeterProvider** - Meter creation",
+     "relies_on": "This list says nothing about creating instruments or recording measurements, so their thread safety rests entirely on the API's concurrency requirements."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/api.md",
+     "lines": [
+      223
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     255
+    ],
+    "n": 28,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/api.md",
+      "line": 223,
+      "quote": "It MUST be case-sensitive"
+     },
+     "line": 255,
+     "quote": "If the value of `unit` is the same",
+     "relies_on": "Units must stay opaque, case-sensitive strings, so that exact comparison is the right match (`kb` is not `kB`). Unit normalization or case folding in the API would make this rule wrong."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   },
+   {
+    "ensured_by": {
+     "file": "specification/metrics/sdk.md",
+     "lines": [
+      1072
+     ],
+     "quote_is_there": true
+    },
+    "lines": [
+     725
+    ],
+    "n": 29,
+    "near_the_place_of_the_key": false,
+    "note": {
+     "ensured_by": {
+      "file": "docs/specification/metrics/sdk.md",
+      "line": 1072,
+      "quote": "a default value of 2000 SHOULD"
+     },
+     "line": 725,
+     "quote": "the default value of 2000 SHOULD",
+     "relies_on": "The MetricReader section states its own default of 2000 for the same limit. The two numbers must be changed together."
+    },
+    "over_the_limit": false,
+    "quote_is_there": true
+   }
+  ],
+  "seconds": 169,
+  "share_of_the_file_read": 1.0,
+  "tokens": {
+   "cacheCreationInputTokens": 123931,
+   "cacheReadInputTokens": 808326,
+   "inputTokens": 24,
+   "outputTokens": 25326,
+   "thinkingTokens": 16931
+  },
+  "urls": [],
+  "usd": 0.8298646000000001
+ }
+]
