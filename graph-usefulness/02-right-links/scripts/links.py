@@ -2,6 +2,7 @@
 """Show a passage and its links in both directions: links.py docs/<file>:<line>
 
 This file and links.json are put into the task folder of the setup with links. See pilot.py for what is in links.json.
+Only some passages were read for what they depend on. For the others, it says so: "no links" would look like an answer.
 """
 import json
 import sys
@@ -17,7 +18,8 @@ def show(data: dict, file: str, line: int) -> str:
     one = lambda x: f"docs/{x['file']}:{x['line']}\n{x['text']}\n"
     out = ["PASSAGE", one(p)]
     for key, title in (("needs", "IT DEPENDS ON"), ("needed_by", "THESE DEPEND ON IT")):
-        out += [f"{title}: {len(p[key]) or 'no links'}", *(one(data["places"][i]) for i in p[key])]
+        none = "no links" if key == "needed_by" or p["read"] else "not known, nobody read this passage for it"
+        out += [f"{title}: {len(p[key]) or none}", *(one(data["places"][i]) for i in p[key])]
     return "\n".join(out)
 
 

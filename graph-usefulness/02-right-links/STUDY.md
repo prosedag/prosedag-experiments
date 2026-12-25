@@ -1,17 +1,21 @@
-# Do right links help an agent to check a change?
+# Do links help an agent to check a change?
 
 Status: draft, 2026-12-25. Not frozen, not run. Every number here can still change.
 
-[proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. This study gives agents links that are all right, and compares them with agents that can only read and search the text. It is the best case for a graph. If right links do not help, a real graph with gaps will not help either, and nobody has to annotate documents to find that out.
+[proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. This study gives a model links between passages as one more tool. It compares the model with the same model without them, which can read, search and write its own scripts.
+
+**The links are not the truth.** AI readers made them, so some are wrong and some are missing. The main run says how many. A result holds for links of this quality: if they do not help, better ones still could.
 
 ## Question
 
-Somebody changes a passage. Which other places are now wrong? With right links, does an agent
+Somebody changes a passage. Which other places are now wrong? With links, does a model
 
-- **A.** find **more** of them than an agent with plain tools, or
+- **A.** find **more** of them than the same model with plain tools, or
 - **B.** find **the same for less**?
 
-[Study 01](../01-room-for-links/STUDY.md) planned question A only for a `PASS`. It ended `INCONCLUSIVE`, with a hidden share between 5 % and 11 %, depending on who reads and how one searches. It could not say how agents really search. That is why A is asked here after all.
+[Study 01](../01-room-for-links/STUDY.md) planned question A only for a `PASS`. It ended `INCONCLUSIVE`. Its share of hidden places is between 5 % and 11 %, depending on who reads, and up to 20 % with a simpler search. It could not say how models really search. That is why A is asked here after all.
+
+**Hidden** means in this study: the search script of study 01 does not find the place, starting from the changed paragraph. The script is a rule for sorting places. It says nothing about what a model finds.
 
 ## The plan in two parts
 
@@ -20,10 +24,10 @@ Somebody changes a passage. Which other places are now wrong? With right links, 
 | Documents | The contracts and proposals of study 01, each 2 to 52 KB | Larger ones that depend on each other, or those of the pilot. The [pilot decides](#what-the-pilot-decides) |
 | What is changed | A paragraph that depends on another place | A rule, a limit or an exception that others depend on |
 | What the agent looks for | The place that the paragraph now conflicts with | Every place that is now wrong |
-| Sessions | 32 with plain tools, then 32 with links [if there is a gap](#what-the-pilot-decides) | Set before the freeze |
-| Verdict | None. It chooses the documents and gives the real price | `PASS`, `FALSIFIED` or `INCONCLUSIVE` |
+| Sessions | 32 with plain tools, then 16 with links for each model [with a gap](#what-the-pilot-decides) | Set before the freeze |
+| Verdict | None. It chooses the documents | `PASS`, `FALSIFIED` or `INCONCLUSIVE` |
 
-**Why not only the short documents?** An agent can read each of them in full, and then links have little to offer. Of the 342 needed places of study 01, only 4 are in another document. 240 sessions there would probably show again what is known.
+**Why not only the short documents?** An agent can read each of them in full. We guess that links then have little to offer, and the pilot tests this guess. Of the 342 needed places of study 01, only 4 are in another document.
 
 **Why the other direction?** Somebody who edits a rule asks what else it breaks. The pilot starts at the paragraph that depends on something, because the answer key of study 01 was made that way.
 
@@ -37,41 +41,44 @@ These words are in the request, the same for every setup. The definitions are th
 | Main run | "This passage was changed. Which other places have to change too?" | A place has to change too if it is wrong once the change is made |
 
 - The agent sees the old and the new text, and the document already holds the new one. It names only what the change causes. It is told that there may be one place, several or none.
+- **The request does not say how to work.** Nothing asks the agent to read, to search or to use the links. What it does is [recorded](#what-is-measured).
 - The full request of the pilot is in [request.md](inputs/prompts/request.md).
 - The request does not say "upstream", "downstream" or "impact". These can be read in more than one way.
-- The setup with links gets [one more paragraph](inputs/prompts/links.md), which says how to use the command. It says nothing about which links matter or how many there are.
+- The setup with links gets [one more paragraph](inputs/prompts/links.md), which says how to use the command. It says that AI made the links and that some can be wrong or missing, but not which ones matter or how many there are.
 
 ## What each answer changes
 
-| Result | Next step |
+| Verdict | Next step |
 |---|---|
-| A holds | Plan a study with a real graph on the same tasks. Issues [#2](https://github.com/prosedag/prosedag-experiments/issues/2) and [#3](https://github.com/prosedag/prosedag-experiments/issues/3) can go on |
-| Only B holds | proseDAG can say "less reading", and not "finds more". The next study asks when the annotation is paid back. Issue [#4](https://github.com/prosedag/prosedag-experiments/issues/4) fits this |
-| Neither holds | Stop the studies on finding things. Close #2 and #4, and keep only the part of #3 that is about `prosedag check` |
-| Not settled | Say which way it leans. A larger run is a new study |
+| `PASS`, A holds | Plan a study with a proseDAG graph on the same tasks. Issues [#2](https://github.com/prosedag/prosedag-experiments/issues/2) and [#3](https://github.com/prosedag/prosedag-experiments/issues/3) can go on |
+| `PASS`, only B holds | The same, but for cost: links like these make the task cheaper, and nothing shows that they find more. The next study asks when the annotation is paid back. Issue [#4](https://github.com/prosedag/prosedag-experiments/issues/4) fits this |
+| `FALSIFIED` | Stop the studies on finding things for this kind of document and change. Take them up again only with clearly better links. Close #2 and #4, and keep only the part of #3 that is about `prosedag check` |
+| `INCONCLUSIVE` | Say which way it leans, and which condition failed. A larger run is a new study |
 
 ## Setups
 
 | Setup | What the agent has | Models |
 |---|---|---|
-| Plain | The documents. The agent can read all or part of them, and search them | Haiku, Sonnet |
+| Plain | The documents. The agent can read all or part of them, search them, and write its own scripts | Haiku, Sonnet |
 | Links | The same, and a command that shows the links of a passage in both directions, with the text | Haiku, Sonnet |
-| Links switched off, main run only | The same command, but it shows only the text of a passage | Haiku |
+| Links switched off, main run only | The same command, but it shows only the text of a passage | Haiku, Sonnet |
 
 The models are `claude-haiku-5-5` and `claude-sonnet-5-6`.
 
 - **The small model with plain tools has to be there.** In the archived studies, most of the saving came from the small model and not from the tool.
-- **Links switched off** shows whether the links help, or just a handy command.
-- **The links** are all the places that the readers named, and not only those that a task is about. The agent still has to judge which ones matter. See [Copying the links](#copying-the-links). 18 links are left out, because they looked wrong, doubtful or too easy when they were read against the source. In the pilot, the readers were only asked about the paragraphs that study 01 drew, 60 in each set. The others have links to them, but none of their own. All changed paragraphs are among them.
+- **Links switched off** shows whether the links help, or just a handy command. A `PASS` needs links to beat this setup too.
+- **A model is only compared with the same model.** No script is an opponent. The command, `grep` and the agent's own scripts are all tools of a model.
+- **The links of the pilot** are the places that three AI readers named in study 01, and not only those that a task is about. The agent still has to judge which ones matter. Study 01 read about 107 of the named places against the source. 18 links were left out after that, because they looked wrong, doubtful or too easy. 526 are left, and most of them were never checked.
+- **Not every passage was read.** The readers were asked about 60 paragraphs in each set. All changed paragraphs are among them. For any other passage, the command says that nobody read it for what it depends on.
 - The command is a small script and not proseDAG itself. The study tests the idea and not the tool.
 
-### Copying the links
+### The links and the answer key
 
-The links and the planned answers come from the same readers. In all 41 usable pairs with a hidden place, that place is linked, and the paragraph has 6 links in the median. An agent could name every linked place without judging any, and miss nothing.
+In the pilot, the planned answers come from the same readers as the links. In all 41 usable pairs with a hidden place, that place is linked, and the paragraph has 6 links in the median. So the links hold the answer more often than links from somebody else would.
 
-- **A script does exactly that**, and is scored like an agent. In the 16 tasks of the pilot, it finds 12 of the 12 planned places. It names 111 places for that, and names some on all 4 harmless changes. Those are not judged yet.
-- **Harmless changes expose it.** 16 of the 18 paragraphs that were drawn for a harmless change have links too.
-- **In the main run**, links that do no better than the script [do not pass](#proposed-pass-marks-of-the-main-run).
+- **A script shows how far this goes.** It names every linked place. In the 16 tasks of the pilot, it finds 12 of the 12 planned places. It names 111 places for that, and names some on all 4 harmless changes. Those are not judged yet.
+- **This is a check of the answer key.** It is not a setup, and no verdict depends on it.
+- **The pilot is therefore no result about links.** The main run takes its key [from somewhere else](#main-run-on-larger-documents).
 
 Each session runs alone in the sandbox of study 01, with only its task folder. The internet stays open, and the log shows what was fetched.
 
@@ -86,29 +93,41 @@ Invented example: a clause lets a customer use a product. The change adds "at an
 | Conflict with a hidden place | 12 |
 | Harmless change | 4 |
 
-The 16 tasks run with plain tools first, on both models: 32 sessions. The same 32 with links follow only if plain tools leave a gap. Both models work at effort `high`, with at most 20 minutes for a session.
+The 16 tasks run with plain tools first, on both models: 32 sessions. The same 16 with links follow only for a model that [leaves a gap](#what-the-pilot-decides). Both models work at effort `high`, with at most 20 minutes for a session.
 
+- **A session at the time limit counts** with what it wrote. If it wrote no answer, it found nothing.
+- **A session does not count** if it crashed, was cut off, was answered by another model, or ended without an answer in the right form. It is run once more, as in study 01. If that fails too, the pilot stops until the cause is found. Both attempts are reported.
 - **Where the places come from.** Study 01 left 41 usable pairs of a paragraph and a hidden place, from two Claude readers and one Gemini reader. No more than 2 tasks use the same paragraph.
-- **Who writes the changes.** `claude-opus-5-6` writes them. A Gemini model gets the changed paragraph and the place, without being told what is expected, and says whether they conflict. A task counts only if both agree. For a harmless change, the Gemini model gets the whole document.
+- **Who writes the changes.** `claude-opus-5-6` writes them.
+- **Who checks them.** A Gemini model (`gemini-4-neon-high`), in two ways and without being told what is expected. For a conflict, it sees the changed paragraph beside the place. The task counts only if it says that they conflict, and that they did not before the change. It also gets every change with the whole document, and names what conflicts. A harmless change counts only if it names nothing. For conflicts, this second check is only reported, so tasks were not chosen because a model can find the place.
 - **If another passage says the same** as the hidden place, naming that one counts too.
 - **The change must not give the place away.** The search script of study 01 runs again on the changed paragraph. A task is dropped if the script now finds the place.
 - **A second check of 20 tasks.** An AI read the changed paragraph beside the other place: 16 conflicts and 4 harmless changes. All 20 answers agree with the plan. Its model was not recorded, nor whether it saw the planned answers, which were folded away on the same page. A person read the pairs too, and confirms the obvious conflicts. This check is easier than the task of the study: it shows two short texts, and an agent gets a whole document.
 - **A conflict can be shown, but "no conflict" cannot be proven.** For a conflict, two texts side by side are enough: one says "open every day", the other "closed on Sundays". For a harmless change, one would have to rule out every place in the document. So "harmless" means here that the writer meant no conflict and the Gemini model, with the whole document, found none. A place that an agent names there is not wrong by itself. It is judged like any other place that is not in the key, and "unsure" is a possible answer.
 - **What is left.** Of 41 pairs with a hidden place, 40 got a good change. In 21 of these, the new wording made the place findable for the script. 19 count, or 16 with at most 2 for a paragraph. One of the 16 has its place in another document, and the request asks about one document. Two pairs of tasks rest on the same fact, so one of each is left out. That leaves 13, and 12 are drawn: 8 from contracts and 4 from proposals.
-- **A place that is not in the key** is judged after the pilot, without showing which setup named it. If it is right, it joins the key for every setup.
+- **A place that is not in the key** is judged after the sessions with plain tools, and before anything is decided. The Gemini model judges it, without being told the setup or the model. A person reads those that would change the decision. A place that states the same rule as the planned one counts as finding it. Any other right place is reported, and the 12 stay 12.
 
 So a main run on the short documents would need new tasks.
 
 ### What the pilot decides
 
-| With plain tools, the better of the two models finds | Next |
+Each model is looked at by itself.
+
+| With plain tools, a model finds | Next for this model |
 |---|---|
-| 11 or 12 of the 12 | No sessions with links. The short documents leave no room for "more", so the main run goes to larger ones |
-| 10 or fewer | The 32 sessions with links. If they close the gap, new tasks are written for a main run on the short documents. If not, the main run goes to larger ones |
+| 11 or 12 of the 12 | No sessions with links. The pilot shows no room for "more" on this task |
+| 10 or fewer | The 16 sessions with links. The gap is closed if the model then finds 11 or more |
 
-This leaves out one thing: whether links make the same result cheaper on short documents. The main run asks that on larger ones, where there is more to save.
+| Then | Main run |
+|---|---|
+| Links closed the gap of at least one model | New tasks are written for the short documents |
+| No model has a gap, or links closed none | Larger documents. If links closed none, this speaks against them, and the page says so. It is tried there all the same, because cost is open and an agent can less easily read everything |
 
-The pilot is small. It can choose between these two, and it is no result about links.
+- **These limits are a choice, and 12 tasks are few.** A model that truly finds 75 % still gets 11 or 12 in 16 % of all pilots. One that finds 85 % gets there in 44 %.
+- **The number of named places** is reported beside each count. An agent that names nearly everything finds the right place too, and then the count says little.
+- **Not asked here:** whether links make the same result cheaper on short documents, and whether an agent finds all of several places. The main run asks both.
+
+The tasks, prompts, scorer and these limits are pushed or fixed by a hash before the first session. They do not change after it.
 
 ## Main run on larger documents
 
@@ -120,60 +139,71 @@ The pilot is small. It can choose between these two, and it is no result about l
 | `hipaa-fda`, only 45 CFR | US health rules | 9 files, 349 KB | 201 KB |
 | `cfpb-regulation-z` | US consumer credit rules | 8 files, 3.7 MB | 2.9 MB |
 
-Before one is chosen, a script counts how many written references lead to another file. A set where they rarely do is no better than the short documents. The health rules have an advantage and a risk: study [annotation-fidelity/01](../../annotation-fidelity/01-needed-links/STUDY.md) knows them well, and so do the models, probably.
+Before one is chosen, about 10 rules of each set are tried. They are not used again in the main run.
+
+- A reader lists what depends on them. How many of these places are in another file, and how many does the text not write out? Plain tools can follow a written reference, so many of those are no reason to choose a set.
+- A few sessions with plain tools and with links show the price, whether the agent still reads everything, and whether it uses the command. If a model finds nearly everything there too, the set has no room for A.
+
+The health rules have an advantage and a risk: study [annotation-fidelity/01](../../annotation-fidelity/01-needed-links/STUDY.md) knows them well, and so do the models, probably. By a similar count, only 4 % of the needed places are hidden there.
 
 **Tasks.** One rule is changed, and the agent names every place that is now wrong. In the terms of PARAMETERS.md, the task is **affected**. The rules that are changed are limits, exceptions and general rules that stand away from what they apply to. This was the most common hidden kind in the contracts. So the result holds for changes of this kind, and not for all changes.
 
-**Links and answer key are made apart.**
+**The links are a sample.** At least two readers of different makes each annotate the same set, in separate sessions. Each gets a rule and lists every place that depends on it. Their lists are not merged: every task runs with the links of each reader, and the results stand side by side. A sample of each list is judged against the text, and the share of wrong links is reported.
 
-1. **Links.** Readers get a rule and list every place that depends on it. This is more work than in study 01, because they have to look through the whole set. At least two readers of different makes do it. In study 01, a Gemini reader found real hidden places that two Claude readers had missed.
-2. **Answer key.** Then the rule is changed. For each listed place, somebody else judges whether it has to change too. Many do not: a place can depend on a rule and still be right after this change. Places that no reader listed are mixed in, and the judge is not told which is which.
-3. **Reading.** A person reads a part of the key before the freeze, each task next to its key, and above all the places that have to change. That a place does not have to change cannot be shown in the same way.
+**The answer key does not come from the links.**
+
+1. **Change.** A model changes a rule. Real edits are better, if there are enough of them (issue [#5](https://github.com/prosedag/prosedag-experiments/issues/5)).
+2. **Search.** A reader who has made no links and has not seen any goes through the set and lists the places that now have to change. Many places depend on a rule and are still right after a change.
+3. **Check.** A model of another make sees each place beside the changed rule, and says whether it has to change. How often the two disagree is reported.
+4. **Reading.** A person reads a part of the key before the freeze, each task next to its key, and above all the places that have to change. That a place does not have to change cannot be shown in the same way.
 
 A place that an agent names and the key does not have is judged afterwards, without showing which setup named it. If it is right, it joins the key for every setup.
 
-**Still open:** the set, the number of rules and sessions, and the price. The answer key is the expensive part.
+**The key is the best one we have, and not the truth.** People and models made it, and it can miss a place that nobody named. How many right places have no link, for each reader, is reported.
+
+**Still open:** the set, the number of rules, of harmless changes and of sessions, the unit of a place in long sections, whether effects of effects count, and the price. All of this is settled before the freeze. The answer key is the expensive part.
 
 ## What is measured
 
-- **Found:** the share of the right places that the agent names. The same section counts.
-- **Cost:** the list price of a session, whether it found anything or not. Tokens, time and tool calls are reported beside it.
-- **False alarms:** in the pilot, the share of the harmless changes for which the agent names a place that is judged wrong. Those judged "unsure" are reported apart. In the main run, also the share of the named places that do not have to change.
+- **Found:** the share of the right places that the agent names. In the main run, it is the mean over the changed rules, so that a rule with many places does not decide alone. The quote says which place is meant, and the line if the quote is not there. The same section counts, and several answers for one place count once.
+- **Cost:** the list price of a session, whether it found anything or not. The saving compares the total price of two setups for the same tasks. Tokens, time and tool calls are reported beside it.
+- **False alarms:** in the pilot, the share of the harmless changes for which the agent names a place that is judged wrong. Those judged "unsure" are reported apart. In the main run, the share of the named places that do not have to change. Harmless changes are reported beside it.
+- **Hidden places:** how much of the difference comes from them. This decides nothing, because a script says what is hidden.
 - **Way of working:** how many sessions are a read-through, search and read, links first or mixed, for each setup. The [terms and rules](../../PARAMETERS.md#actions-what-the-agent-does) are in PARAMETERS.md, and a script takes them from the logs. This decides nothing, but it shows whether links replace reading everything.
 
 Making the links is not part of the cost here. It is reported apart, with the [break-even tasks](../../PARAMETERS.md#not-parameters-what-a-study-measures): the cost of the links, divided by what one task saves.
 
 ## Proposed pass marks of the main run
 
-Each question is asked for each model, so there are 4 chances to pass. The intervals are therefore wider: 98.75 % instead of 95 %. They come from drawing the changed passages again, as study 01 did with paragraphs.
+Each question is asked for each model, so there are 4 chances to pass. The intervals are therefore wider: 98.75 % instead of 95 %. They come from drawing the changed passages again, as study 01 did with paragraphs. The marks of 15 points, 10 points and 20 % are choices. They say from where on a difference would matter to us.
 
 | Question | It holds for a model if |
 |---|---|
-| A, more | On hidden places, links find at least 15 points more than plain, and the whole interval is above 0 |
-| B, the same for less | On all places, links find no more than 10 points less than plain, and the cost is at least 20 % lower. Both hold for the whole interval |
+| A, more | Links find at least 15 points more than plain, and the whole interval is above 0. Links also find more than links switched off, with the whole interval above 0 |
+| B, the same for less | Links find no more than 10 points less than plain, and the cost is at least 20 % lower. Both hold for the whole interval. Links also cost less than links switched off, with the whole interval above 0 |
 
-- Neither holds if links give more than 10 points more false alarms than plain.
-- Neither holds if the agents with links are no better than the [script that copies them](#copying-the-links): the share of right places among those they name has to be higher, with the whole interval above 0.
+- A or B has to hold with the links of each reader. If it holds with one only, the page says so, and it is no `PASS`.
+- Neither holds for a model if the share of false alarms with links is more than 10 points above plain.
 - `PASS`: A or B holds for at least one model. The page says which one.
-- `FALSIFIED`: for both models, plain finds 85 % or more on hidden places, and the whole interval of the cost shows a saving below 20 %.
-- `INCONCLUSIVE`: anything else.
+- `FALSIFIED`: links help neither model. For both, and with the links of each reader, the whole interval of the gain is below 15 points. The whole interval of the saving is also below 20 %, or the whole interval of what is found is more than 10 points below plain.
+- `INCONCLUSIVE`: anything else. This includes the case that links beat plain, but not links switched off: then the command helps, and nothing shows that the links do.
 
-If the small model with plain tools finds as much as the large one with links, and costs less, the page says so first. Then the links are not the best way to save.
+If a model with plain tools does as well as the other one with links, and costs less, the page says so first. Then changing the model saves more than adding links. All four combinations are shown.
 
 ## Expected result
 
 Written before the pilot, so that it can be wrong.
 
-- **Pilot:** agents with plain tools mostly do a read-through and find 11 or 12 of the 12. The main run goes to larger documents. There is a sign of this already: the Gemini model that checked the changes got the documents without links, and named the planned place in 60 of 60 conflicts, 40 of them hidden. It is another model, and it had many changes in one session.
+- **Pilot:** agents with plain tools mostly do a read-through and find 11 or 12 of the 12. The main run goes to larger documents. There is a sign of this already: in its second check, the Gemini model got the documents without links, and named the planned place in 60 of 60 conflicts, 40 of them hidden. It is another model, and it had many changes in one session.
 - **Main run:** links help more there, first with the cost. Whether they also find more is open.
 
 ## Limits known now
 
 - The changes are made up. Real changes may be less clear.
 - All tested agents are Claude models, and so are most readers of the answer key.
-- Study 01 is the only source for what is hidden, and its rule for a search is a script. How agents search is what this study has to show.
-- The links always hold the planned place, so this is the best case for them. The key can still miss a place that no reader and no agent named.
-- Perfect links do not exist. In annotation-fidelity/01, an agent's graph held 43.6 % of the needed links.
+- What is hidden depends on the search script. How agents search is what this study has to show.
+- In the pilot, the links always hold the planned place. This favours them. The key can still miss a place that no reader and no agent named.
+- Two readers are two samples of how links can come out. In annotation-fidelity/01, an agent's graph held 43.6 % of the needed links, by a key that is itself what two AI readers agree on.
 
 ## Cost
 
@@ -181,17 +211,18 @@ Written before the pilot, so that it can be wrong.
 |---|---|---|
 | Write and check the changes | 6 | 4.24 dollars for the writing, and some Gemini quota |
 | Pilot, plain tools | 32 | 3 to 6 dollars |
-| Pilot, links, if there is a gap | 32 | 3 to 6 dollars |
+| Pilot, links, for each model with a gap | 16 or 32 | 2 to 6 dollars |
 | Answer key for larger documents | open | open, priced after the set is chosen |
-| Main run | open | priced from the pilot |
+| Trial on the candidates, about 10 rules each | open | priced from the pilot, with the larger size in mind |
+| Main run | open | priced from the trial |
 
 ## Order of work
 
 1. [x] Write the changes.
 2. [x] Check them with the Gemini model, and 20 of them once more with another AI. A person confirms the obvious conflicts among these.
 3. [x] Build the command, the request, the scorer, the script that copies the links, the script that names the way of working, and their tests. Dry run without a model: [pilot.py](scripts/pilot.py) `check`.
-4. [ ] Pilot with plain tools. Then with links, if there is a gap.
-5. [ ] Choose the documents of the main run. For larger ones: make the links, then the tasks, then the answer key.
+4. [ ] Pilot with plain tools. Judge the places that are not in the key. Then with links, for each model with a gap.
+5. [ ] Choose the documents of the main run, after a trial. Make the links, the tasks and the answer key, each apart from the others.
 6. [ ] Set the sizes and prices. Freeze and push the plan. The tasks and the answer key are held back, with their hash in the lock file.
 7. [ ] Main run, score, read the misses, write the result.
 8. [ ] Publish the held-back files of studies 01 and 02.

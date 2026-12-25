@@ -16,11 +16,9 @@ $NEW
 
 **This paragraph was changed. Which other places in this document does the new text conflict with?**
 
-Two places conflict if they cannot both hold, or if whoever follows one breaks the other.
-
-- Name only what the change causes. Leave out a conflict that was there with the old text.
-- The same subject is not enough. An exception that the text allows for is no conflict.
-- There may be one such place, several or none.
+Two places conflict if they cannot both hold, or if whoever follows one breaks the other. An
+exception that the text allows for is no conflict, and neither is one that was there with the old text. There may be one such
+place, several or none.
 
 "This document" is the one file named above. The other files in `docs/` belong to the same set, and you can use them to
 understand it. How you go about it is up to you.

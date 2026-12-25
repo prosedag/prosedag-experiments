@@ -9,7 +9,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import pilot  # noqa: E402
 from links import show  # noqa: E402
-from pilot import change, grade, link_data, where  # noqa: E402
+from pilot import PLAN, change, grade, link_data, where, with_a_gap  # noqa: E402
 from rules.addresses import Source, read_set  # noqa: E402
 from working import kinds, share_read, way_of_working  # noqa: E402
 
@@ -75,7 +75,7 @@ class Changes(unittest.TestCase):
 class Links(unittest.TestCase):
     def setUp(self):
         self.source = Source(read_set("contract", {"CSA": CSA}))
-        self.data = link_data({"set": C}, self.source, [["CSA 1.1", "CSA 1.2"], ["CSA 2.1", "CSA 1.1"]])
+        self.data = link_data({"set": C}, self.source, [["CSA 1.1", "CSA 1.2"], ["CSA 2.1", "CSA 1.1"]], {"CSA 1.1", "CSA 1.2", "CSA 2.1"})
         self.file = pilot.path_of(C, "CSA")
 
     def test_both_directions(self):
@@ -89,7 +89,8 @@ class Links(unittest.TestCase):
         self.assertIn("drink tea", show(self.data, self.file, 6))
 
     def test_nothing_there(self):
-        self.assertIn("no links", show(self.data, self.file, 7))
+        self.assertIn("IT DEPENDS ON: no links", show(self.data, self.file, 5))
+        self.assertIn("IT DEPENDS ON: not known", show(self.data, self.file, 7))
         self.assertIn("no passage", show(self.data, "other.md", 7))
 
 
@@ -131,6 +132,23 @@ class Answers(unittest.TestCase):
         for verdict, wrong, unsure in (("yes", 0, 0), ("unsure", 0, 1), ("no", 1, 0)):
             got = grade(self.source, t, ["CSA 2.1"], {next(iter(ask)): {"right": verdict}}, {})
             self.assertEqual((got["wrong_or_open"], got["unsure"], got["open"], got["named"]), (wrong, unsure, 0, 1))
+
+
+class Gate(unittest.TestCase):
+    def table(self, *found, **other):
+        return {f"plain / {k}": {"of": PLAN["hidden"], "of_harmless": PLAN["harmless"], "found": n, "still_to_judge": 0} | other for k, n in zip(PLAN["models"], found)}
+
+    def test_each_model_for_itself(self):
+        small, large = PLAN["models"]
+        self.assertEqual(with_a_gap(self.table(6, 12)), [small])
+        self.assertEqual(with_a_gap(self.table(11, 10)), [large])
+        self.assertEqual(with_a_gap(self.table(10, 10)), [small, large])
+        self.assertEqual(with_a_gap(self.table(11, 12)), [])
+
+    def test_not_before_everything_is_there_and_judged(self):
+        for t in (self.table(10, 12, still_to_judge=1), self.table(10, 12, of=11), self.table(10), {}):
+            with self.assertRaises(SystemExit):
+                with_a_gap(t)
 
 
 class Working(unittest.TestCase):

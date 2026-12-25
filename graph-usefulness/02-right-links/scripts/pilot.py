@@ -9,12 +9,14 @@
 choose  Takes the tasks that a second reader confirmed (held_back/reading_20.json). TWINS rest on the same fact, so only one
         of each pair is used. A place in another document cannot be the answer, because the request asks about one.
 run     An attempt that counts is never repeated, whatever its result. One that crashed is listed and not repeated by itself.
-        `links` is refused until all sessions of `plain` are there, and if the better model found `enough` with plain tools.
+        `links` is refused until all sessions of `plain` are there and every place that they named is judged. It runs only
+        with the models that found fewer than `enough` with plain tools.
 score   A named place that is not in the key goes to to_judge.json, without the setup and the model. For each one,
         write {id: {"right": "yes", "no" or "unsure", "same_rule": true or false}} into held_back/judged.json and score again. A right
         one joins the key of its task for every setup. If it states the same rule as the planned place, naming it counts
         as finding that place. "unsure" counts neither as right nor as wrong. This holds for harmless changes too: nobody can
         be certain that nothing in a whole document conflicts with them.
+        The rows "copy the links" are no setup and no opponent. They show how far the links give the answer key away.
 
 D is a git clone of prosedag-datasets, read at the commit of study 01. W is a folder outside the repository.
 """
@@ -138,8 +140,9 @@ def step_choose(a) -> None:
     print(Counter((x["set"], x["group"]) for x in chosen))
 
 
-def link_data(task: dict, source: Source, links: list[list[str]]) -> dict:
-    """links.json: every passage of the set with the numbers of the places that it is linked to."""
+def link_data(task: dict, source: Source, links: list[list[str]], read: set[str]) -> dict:
+    """links.json: every passage of the set with the numbers of the places that it is linked to, and whether the readers were
+    asked what it depends on (`read`)."""
     order: list[str] = []
     def number(t: str) -> int:
         if t not in order:
@@ -153,7 +156,7 @@ def link_data(task: dict, source: Source, links: list[list[str]]) -> dict:
         if p["kind"] == "links":
             continue
         t = p["address"]
-        passages.append({**place(t), "text": p["text"], "needs": [number(y) for x, y in links if x == t], "needed_by": [number(x) for x, y in links if source.covers(y, t)]})
+        passages.append({**place(t), "text": p["text"], "read": t in read, "needs": [number(y) for x, y in links if x == t], "needed_by": [number(x) for x, y in links if source.covers(y, t)]})
     return {"passages": passages, "places": [place(t) for t in order]}
 
 
@@ -170,7 +173,8 @@ def make_folder(datasets: Path, pilot: dict, task: dict, setup: str, to: Path) -
     if setup == "links":
         fill["LINKS"] = prompt("links.md", fill)
         shutil.copyfile(m.HERE / "links.py", to / "links.py")
-        (to / "links.json").write_text(json.dumps(link_data(task, source, pilot["links"][task["set"]]), ensure_ascii=False), encoding="utf-8")
+        read = set(m.load(m.ONE / "outputs/raw_readings.json")[task["set"]]["paragraphs"].values())
+        (to / "links.json").write_text(json.dumps(link_data(task, source, pilot["links"][task["set"]], read), ensure_ascii=False), encoding="utf-8")
     (to / "task.md").write_text(prompt("request.md", fill), encoding="utf-8")
 
 
@@ -297,27 +301,32 @@ def session(a, pilot: dict, x: dict, setup: str, model: str, extra: list) -> int
     return subprocess.run([str(c) for c in (sys.executable, RUN, "--claude", a.claude, "--task", d / "task", "--out", d / "out", "--timeout", PLAN["timeout"], *extra)]).returncode
 
 
+def with_a_gap(table: dict) -> list[str]:
+    """The models that get sessions with links: those that did not find enough with plain tools."""
+    plain = {k: table.get(f"plain / {k}", {}) for k in PLAN["models"]}
+    if any(t.get("of") != PLAN["hidden"] or t.get("of_harmless") != PLAN["harmless"] for t in plain.values()):
+        sys.exit("the sessions with plain tools are not complete")
+    if n := sum(t["still_to_judge"] for t in plain.values()):       # one of them can state the same rule and close the gap
+        sys.exit(f"{n} places of the sessions with plain tools are not judged yet: see held_back/to_judge.json")
+    return [k for k, t in plain.items() if t["found"] < PLAN["enough"]]
+
+
 def step_run(a) -> None:
     if any(k in os.environ for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")):
         sys.exit("another login is set in the environment")
     got = subprocess.run([a.claude, "--version"], capture_output=True, text=True, check=True).stdout.split()[0]
     if got != PLAN["client_version"]:
         sys.exit(f"claude is {got}, the plan says {PLAN['client_version']}")
-    pilot = m.load(m.HELD / "pilot.json")
-    if a.setup == "links":
-        table = step_score(a)["table"]
-        plain = [table.get(f"plain / {k}", {}) for k in PLAN["models"]]
-        if any(t.get("of") != PLAN["hidden"] or t.get("of_harmless") != PLAN["harmless"] for t in plain):
-            sys.exit("the sessions with plain tools are not complete")
-        if max(t["found"] for t in plain) >= PLAN["enough"]:
-            sys.exit("plain tools find enough: the plan leaves out the sessions with links")
-    todo = [(x, k) for x in pilot["tasks"] for k in PLAN["models"] if not folder(a.work, a.setup, k, x["id"]).exists()]
+    pilot, models = m.load(m.HELD / "pilot.json"), PLAN["models"]
+    if a.setup == "links" and not (models := with_a_gap(step_score(a)["table"])):
+        sys.exit("both models find enough with plain tools: the plan leaves out the sessions with links")
+    todo = [(x, k) for x in pilot["tasks"] for k in models if not folder(a.work, a.setup, k, x["id"]).exists()]
     print(len(todo), "sessions to run", flush=True)
     extra = lambda k: ["--token-file", a.token_file, "--prompt-file", m.PROMPTS / "pilot_task.txt", "--model", k, "--effort", PLAN["effort"], "--tools", PLAN["tools"]]
     with ThreadPoolExecutor(PLAN["side_by_side"]) as pool:
         list(pool.map(lambda t: session(a, pilot, t[0], a.setup, t[1], extra(t[1])), todo))
     for x in pilot["tasks"]:
-        for k in PLAN["models"]:
+        for k in models:
             if why := attempt(folder(a.work, a.setup, k, x["id"]), k)[1]:
                 print(f"{a.setup}/{k}/{x['id']} does not count: {'; '.join(why)}")
 

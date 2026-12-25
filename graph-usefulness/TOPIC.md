@@ -5,7 +5,7 @@
 ## Studies
 
 - [01-room-for-links](01-room-for-links/STUDY.md): How many of the places that a paragraph depends on are hidden from a text search, in contracts and in design proposals? **`INCONCLUSIVE`**: 6.4 % and 5.4 %, and the limit is 10 %. For the contracts the interval reaches 12.2 %. With a simpler search, the verdict would be `PASS`. With a third reader of another make, the share is up to about 11 % in both sets.
-- [02-right-links](02-right-links/STUDY.md): With links that are all right, does an agent find more after a change than with plain tools, or the same for less? A pilot on the short documents of study 01, then larger ones that depend on each other. Draft, not frozen, not run.
+- [02-right-links](02-right-links/STUDY.md): With links made by AI readers, does a model find more after a change than the same model with plain tools, or the same for less? A pilot on the short documents of study 01, then larger ones that depend on each other. Draft, not frozen, not run.
 
 ## Takeaways
 
