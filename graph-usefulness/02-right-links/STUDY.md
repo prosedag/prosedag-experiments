@@ -292,6 +292,9 @@ The trial is one task, and the pilot has 12 made-up changes. That is enough not 
 2. **Do this first for issues [#2](https://github.com/prosedag/prosedag-experiments/issues/2) and [#4](https://github.com/prosedag/prosedag-experiments/issues/4).** #2 is close to the trial: it also asks which files change together. Both plan to annotate documents, and that is the expensive part.
 3. **Keep the open question of issue [#3](https://github.com/prosedag/prosedag-experiments/issues/3): effects of effects.** A place that becomes wrong only two or three steps after the change was not tested here. Plain tools come first here too.
 4. **Look next at what `prosedag check` finds.** It reports circles and missing targets without a model. In an [archived study](../../archive/pre-alpha-record/agent-cli-benefit/01-single-seeded-defect/STUDY.md), Haiku found 116 of 117 defects with the command-line tool and 106 with only the files, and it was cheaper with the tool. That was an early build and small documents, so it is a hint and no result.
+
+   **Note of 2026-12-25:** the hint is weaker than this sounds. 9 of Haiku's 11 misses were circles through nesting. The syntax guide of that time did not say that a list belongs to the paragraph above it also if it is not indented. The guide of version 0.4.1 says so. The setup with only the files also had no shell, so the model could not write a script. [check-benefit/01](../../check-benefit/01-broken-structure/STUDY.md) asks the question again with the current guide and a shell.
+
 5. **For any later study on finding things:**
    - Call a place hidden only if a model's own searches miss it, and not because a script does.
    - Use changes that break several places. They separated the models, and changes that break one did not.

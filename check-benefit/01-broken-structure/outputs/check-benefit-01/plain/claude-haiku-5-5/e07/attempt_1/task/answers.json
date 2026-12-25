@@ -1,0 +1,1 @@
+{"defects": [{"kind": "node without an edge", "nodes": ["@rule:remote-attendance"], "file": "docs/title-45-part-160-subpart-E.md", "line": 311, "why": "The new bold label 'Rule (Remote attendance)' has no typed citation, and it is not contained by the preceding 'Rule (Preponderance standard)' because the declaration paragraph ends that reach, and no other document cites it."}]}

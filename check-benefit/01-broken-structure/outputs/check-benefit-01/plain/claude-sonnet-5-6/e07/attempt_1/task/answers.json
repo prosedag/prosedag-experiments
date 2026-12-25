@@ -1,0 +1,1 @@
+{"defects": [{"kind": "node without an edge", "nodes": ["@rule:remote-attendance"], "file": "docs/title-45-part-160-subpart-E.md", "line": 311, "why": "The added rule has no typed citation, nothing cites it, it declares no nodes beneath it, and no typed heading, list item or lead paragraph contains it (the mention of § 160.504 is plain text, not a citation)."}]}
