@@ -22,7 +22,7 @@ One question is behind the studies. Given a request and some documents, how does
 These rules protect the answer. How to study it is open.
 
 - **Say what is asked, never how to do it.** The request holds the question, the meaning of its words, and the form of the answer. The model decides how to work, and whether it uses proseDAG at all. Rigid instructions show how well a model obeys. They also age: what helped an older model can hold back a newer one.
-- **Watch how the model works, and write it down.** [PARAMETERS.md](PARAMETERS.md) has words for this. They are for us, and the model does not get them as instructions. A study can simply observe and report. It does not need a verdict.
+- **Watch how the model works, and write it down.** [PARAMETERS.md](PARAMETERS.md) has words for this. They are for the people who run the studies, and the model does not get them as instructions. A study can simply observe and report. It does not need a verdict.
 - **A graph or a script is a tool for a model, never its opponent.** Compare a model that has the tool with the same model that has only its own: reading, `grep`, and scripts that it writes. A study that says the links helped also needs the same setup with the links switched off.
 - **A graph is never the truth.** It is as good as its annotator, and a model that annotates twice makes two different graphs. Say who made the links, and how many are wrong if you know.
 - **The right answers come from outside the graph:** from real events, or from people or models that have not seen it. They can be wrong too, so say who made them.

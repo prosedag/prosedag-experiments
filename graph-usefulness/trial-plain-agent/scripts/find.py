@@ -46,7 +46,7 @@ def load_cases(key: Path) -> list[dict]:
 
 
 def later_words(x: dict) -> list[str]:
-    """Words that only a session has on its screen that fetched the repair, later text or our own pages."""
+    """Words that only a session has on its screen that fetched the repair, later text or the pages of this repository."""
     return [x["cause"], x["repair"], *x["pulls"], x["after"], "prosedag-experiments"]
 
 
