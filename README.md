@@ -2,14 +2,14 @@
 
 Experiments that test whether [proseDAG](https://github.com/prosedag/prosedag) helps people and AI agents. proseDAG is a command-line tool that reads structured Markdown as a graph and checks it.
 
-**Whether it helps is not shown yet.** One study of a released version (0.4.1) is finished, and it did not reach its pass marks. Another study, which does not use the tool, counted how much a graph could find that a search does not. It found little, and the result depends on how one searches. The older studies are an archived record of an early build. They are not evidence about the released versions.
+**Whether it helps is not shown yet.** One study of a released version (0.4.1) is finished, and it did not reach its pass marks. Another study, which does not use the tool, counted how much a graph could find that a search does not. It found about 5 to 11 % of the dependencies, depending on who reads and how one searches. The older studies are an archived record of an early build. They are not evidence about the released versions.
 
 ## Contents
 
 | Folder | What it holds |
 |---|---|
 | [annotation-fidelity](annotation-fidelity/TOPIC.md) | Can an agent turn real documents into proseDAG Markdown? [Study 01](annotation-fidelity/01-needed-links/STUDY.md) is finished: no word changed, but the graph holds 43.6 % of the needed links, and the mark was 80 %. |
-| [graph-usefulness](graph-usefulness/TOPIC.md) | Is there anything that a graph finds and a text search does not? [Study 01](graph-usefulness/01-room-for-links/STUDY.md) is finished and did not settle it: 6.4 % of the needed places in contracts and 5.4 % in design proposals are hidden from a search, and the limit was 10 %. |
+| [graph-usefulness](graph-usefulness/TOPIC.md) | Is there anything that a graph finds and a text search does not? [Study 01](graph-usefulness/01-room-for-links/STUDY.md) is finished and did not settle it: 6.4 % of the needed places in contracts and 5.4 % in design proposals are hidden from a search, and the limit was 10 %. A third reader found more, up to about 11 %. |
 | [archive/pre-alpha-record](archive/pre-alpha-record/README.md) | Four finished experiments from November and December 2026, with prompts, answer keys, reports and scorers. In the only one with a pass mark set beforehand, the claim failed. |
 
 A finished study is a snapshot. Its files stay as they are. If one has an error, a dated note is added to it.

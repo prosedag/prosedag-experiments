@@ -1,6 +1,6 @@
 # Is anything hidden from a text search?
 
-Status: run on 2026-12-25. Verdict: `INCONCLUSIVE`. Fewer than 10 % of the places are hidden in both sets, but for the contracts the interval is too wide to be sure. See [Result](#result).
+Status: run on 2026-12-25. Verdict: `INCONCLUSIVE`. About 6 % of the places are hidden by the count of the study, and up to about 11 % if a third reader is added. The limit is 10 %. See [Result](#result).
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. An agent with a text search can already follow a reference that the text writes out, and it can look up a defined term. A graph can help it to find something **more** only where neither helps. This study counts how many such places there are, before more documents are annotated.
 
@@ -156,6 +156,8 @@ The docstring of [run_study.py](run_study.py) says what to install and which arg
 
 **The verdict depends on what counts as a search.** This study uses two searches, and a place is hidden only if both miss it. With the rule of the [draft](#what-changed-since-the-draft), which had one search, the proposals would be at 20.4 % (interval 13.2 % to 28.6 %), and the verdict would be `PASS`. The rule was changed before the freeze and before any reader ran. See [How far to trust this](#how-far-to-trust-this).
 
+**It depends on the readers too.** A Gemini model that read the same paragraphs afterwards found more hidden places, and most of them are real. With it, neither set is clearly below 10 %. See [A third reader](#a-third-reader-of-another-make).
+
 The scores are in [outputs/RESULTS.md](outputs/RESULTS.md) and [outputs/score.json](outputs/score.json).
 
 | | `common-paper` | `kubernetes-keps-auth` |
@@ -218,12 +220,34 @@ The places themselves are not named here, because they are part of the answer ke
 - **Definitions make the share in the contracts small.** Without them it is 18.5 %, but of only 54 places. In the proposals it is 5.6 % of 178.
 - **One paragraph gives 4 of the 10 hidden places in the contracts.** This makes the interval wide. Without this paragraph, 6 of 147 are hidden.
 - **The other extra rules change little.** Leaving out places in the same wider section, places that share a rare word, or places that a search finds from the other side gives 3.9 % to 5.8 % in the contracts and 2.7 % to 5.4 % in the proposals.
-- **The readers can have missed hidden places.** Then the true share is higher. They are two sessions of one model, so their agreement does not rule this out.
+- **The readers can have missed hidden places.** Then the true share is higher. They are two sessions of one model, so their agreement does not rule this out. The next section shows that they did miss some.
+
+### A third reader of another make
+
+Both readers are the same Claude model. So a Gemini model (`gemini-4-neon-high`, in the Antigravity CLI 1.5.15) got the same files and the same prompt afterwards, in one session for each set and in a sandbox of the same kind. What to compare was written down before its answers were seen. **This is not part of the frozen study, and the verdict does not change.**
+
+| | `common-paper` | `kubernetes-keps-auth` |
+|---|---|---|
+| Of the places that both Claude readers name, Gemini names | 156 of 156 | 168 of 186 |
+| Places that Gemini names in all | 245 | 268 |
+| Hidden, of all that Gemini names | 11.4 % (6.2 % to 17.3 %) | 10.4 % (5.5 % to 15.7 %) |
+| Hidden, of what at least two of the three readers name | 6.1 % (1.6 % to 11.7 %) | 7.5 % (3.3 % to 12.6 %) |
+
+**The Claude readers missed hidden places.** Gemini names 39 hidden places that they do not both name. The orchestrating AI, a Claude model too, read each of them against the source: 25 are real, 11 are open to argument, and 3 are wrong. Of 24 other places that only Gemini adds, drawn at random, 1 is clearly wrong.
+
+**What is missed is hidden more often.** Of the places that both Claude readers name, 6 % are hidden (20 of 342). Of those that Gemini adds, 21 % are (39 of 186). So a count by agreement of two like readers comes out too low.
+
+All places of the three readers taken together, without the wrong ones, give 11.4 % for the contracts and 9.9 % for the proposals. Without those open to argument too, it is 9.6 % and 7.9 %. In every one of these counts, the 10 % lie inside the interval. The clear "below" for the proposals does not hold with a third reader.
+
+In the contracts, 6 of the 18 new hidden places lead to one clause that says what a missing entry on the cover page means. It applies to nearly every other clause.
+
+This was one session for each set, and another one could differ.
 
 ### What this means
 
-- By the limits set before the run, the claim that a graph finds **more** than a search is not dropped. But the result gives no reason to go on with it as planned either.
-- A larger draw from the contracts could settle the set. If more paragraphs are like these, about 240 would probably do. It would hardly show that there **is** room: the share would have to be well above the one found here.
+- By the limits set before the run, the claim that a graph finds **more** than a search is not dropped. It is not supported either: the share is somewhere around the limit, and it moves with the search and the readers.
+- A larger draw would not settle this. It makes the interval smaller, but not the difference between readers or between searches.
+- An answer key for a later study needs readers of more than one model.
 - The open point is how agents search. The shares above say how much depends on it, and only a test with agents can answer it.
 - Whether a graph finds **the same for less** is open. This study says nothing about it.
 
