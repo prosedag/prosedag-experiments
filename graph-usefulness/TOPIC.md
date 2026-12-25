@@ -7,6 +7,7 @@
 - [01-room-for-links](01-room-for-links/STUDY.md): How many of the places that a paragraph depends on are hidden from a text search, in contracts and in design proposals? **`INCONCLUSIVE`**: 6.4 % and 5.4 %, and the limit is 10 %. For the contracts the interval reaches 12.2 %. With a simpler search, the verdict would be `PASS`. With a third reader of another make, the share is up to about 11 % in both sets.
 - [02-right-links](02-right-links/STUDY.md): With links made by AI readers, does a model find more after a change than the same model with plain tools, or the same for less? **Stopped before the main run, no verdict**: with plain tools, Haiku and Sonnet found all 12 planned places in short documents, and all 3 in a trial on 91 files. No session had links.
 - [03-missed-effects](03-missed-effects/STUDY.md): After a real change, do models with plain tools find a place that the authors themselves missed? **`FALSIFIED`**: no. Both missed hard 1 in every session, and Haiku also missed hard 2. One of the four sessions of hard 1 had read the rule together with the text around it. They found the easy control every time.
+- [04-blind-links](04-blind-links/STUDY.md): An agent annotates a specification before a change and does not know that one will follow. Do its links lead to the rule that everybody overlooked, in a short list? **Planned and locked, not run.**
 
 ## Takeaways
 

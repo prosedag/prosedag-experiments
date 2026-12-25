@@ -1,0 +1,3 @@
+The folder `docs/` holds a technical specification as Markdown. Turn the files into proseDAG Markdown, in place: make the rules, definitions and exceptions nodes, and link each one to what it depends on, within a file and across files. Do not change, add or remove a word of the text. Use the types and relations in `graph_config.json` as they are, and do not change that file. Work through all files. At the end, say which files you did not annotate in full.
+
+Use the `prosedag` skill. The command `prosedag` is installed; run it in this folder.
