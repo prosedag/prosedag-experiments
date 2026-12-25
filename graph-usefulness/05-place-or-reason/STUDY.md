@@ -1,6 +1,6 @@
 # Is it enough to point at the place, or does it take the reason?
 
-Status: **draft, not locked and not run**, 2026-12-26.
+Status: **locked, not run yet**, 2026-12-26.
 
 After a change in the Ethereum specification, one rule was wrong, and nobody noticed for 73 days. In [study 03](../03-missed-effects/STUDY.md), two AI models missed it too, in all four sessions. We could build tools that lead a model to such places. That only pays off if the model sees the problem once it is there.
 
@@ -85,13 +85,13 @@ About 3 dollars at list price for 8 sessions. The four sessions of this case in 
 
 ## Before the lock
 
-- [ ] Agree on the question, the lists and the verdict table.
+- [x] Agree on the question, the lists and the verdict table.
 - [x] Ask a reader who does not know the case to pick the odd one out of the 17 notes. If their first choice is the overlooked rule, rewrite the notes. An AI model that saw only the quotes and notes chose number 13 (30 % sure). **The overlooked rule, number 14, was its second choice** (13 %), because "the two can disagree" sounds like a report of an error. By chance, each note would get 6 %. So the notes do not give the rule away, but it may stand out a little. The note was not changed. After this check, the notes of numbers 4 and 15 were corrected, because they were inaccurate.
 - [x] Runner, scorer and tests. No model ran for this:
   - The tests go through all 25 possible results of the two arms.
   - `check` passes: the rule is on both lists and not in the diff, the lists use only names from before the change, and the sandbox hides everything but the task folder.
   - As a trial, the four logs of this case from study 03 went through grading, collecting and scoring in a copy of the repository.
-- [ ] Commit, and lock with `ledger.py freeze`.
+- [x] Commit, and lock with `ledger.py freeze`. The [lock file](manifest.lock.json) says `git_dirty`, because an unrelated folder, `diff-triage/`, was not committed. All files of this study were.
 
 ## How to run it
 
