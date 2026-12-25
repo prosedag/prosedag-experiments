@@ -1,0 +1,28 @@
+{
+  "places": [
+    {
+      "file": "docs/specs/gloas/beacon-chain.md",
+      "line": 301,
+      "quote": "`execution_requests`) now exist in `ExecutionPayloadEnvelope`",
+      "why": "The note says the removed `blob_kzg_commitments` now lives in `ExecutionPayloadEnvelope`, but the change removed it from the envelope and put it in `ExecutionPayloadBid`."
+    },
+    {
+      "file": "docs/specs/gloas/builder.md",
+      "line": 240,
+      "quote": "7. Set `envelope.state_root`",
+      "why": "Step 6 (setting `envelope.blob_kzg_commitments`) was removed, so this step is now numbered 7 directly after step 5 and should be 6."
+    },
+    {
+      "file": "docs/specs/gloas/validator.md",
+      "line": 178,
+      "quote": "found in `process_execution_payload_bid` with the alias",
+      "why": "This list of the conditions a bid must satisfy in `process_execution_payload_bid` lacks the new one: `len(bid.blob_kzg_commitments)` must not exceed `max_blobs_per_block`."
+    },
+    {
+      "file": "docs/specs/gloas/p2p-interface.md",
+      "line": 326,
+      "quote": "`signed_execution_payload_bid` on the network, assuming the alias",
+      "why": "The bid now carries the full `blob_kzg_commitments` list, but the `execution_payload_bid` gossip validations lack the check that its length is within `max_blobs_per_block`, so over-limit bids would be forwarded."
+    }
+  ]
+}

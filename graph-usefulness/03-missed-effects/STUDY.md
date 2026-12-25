@@ -1,10 +1,36 @@
 # Does a model see what experts missed?
 
-Status: **locked, running**, 2026-12-25. Two sessions ran as a [pilot](#pilot). They are not part of the result.
+Status: **finished, `FALSIFIED`**, 2026-12-25. With plain tools, two models did not find what experts had missed. In four of the seven misses, the model had the place on the screen and did not name it.
 
 Rules in a long document often depend on each other. A shop promises delivery within 3 days, and another page says that customers can complain from day 4. If the promise changes to 10 days, the second rule is wrong too, although nobody touched it. Such places are easy to overlook, above all when the second rule does not mention the first.
 
 [proseDAG](https://github.com/prosedag/prosedag) lets authors store which rule depends on which, so that the affected rules can be looked up after a change. Whether AI models need that is open. In our studies so far, they found every planned place with ordinary search. Those tasks may have been too easy. So this test uses real cases that the authors of the documents overlooked themselves and repaired only months later.
+
+## Result
+
+| Right answers | Haiku 5.5 | Sonnet 5.6 |
+|---|---|---|
+| Hard 1: a new way to leave, and a check that does not know it | 0 of 2 | 0 of 2 |
+| Hard 2: an old rule that lost its reason | 0 of 2 | 1 of 2 |
+| Control: a note that is out of date | 2 of 2 | 2 of 2 |
+| Price of the 6 sessions, list price | 0.51 dollars | 2.52 dollars |
+| Time of one session | 49 to 323 seconds | 43 to 91 seconds |
+
+All 12 sessions counted at the first attempt, and none fetched anything from the internet. By the rules below this is a **gap**, because both models missed hard 1 in both sessions. The verdict and the numbers are in [RESULTS.md](outputs/RESULTS.md).
+
+**What the models did**
+
+- **Hard 1.** They looked for leftovers: old names, old numbers, broken links, and lists without the new entry. All of that was in order, so all four sessions answered that nothing was left behind. In three of the four, the overlooked check was on the screen. The problem lies in the order in which things happen, and no session wrote anything about that. The logs do not show what the models thought.
+- **Hard 2.** Sonnet noticed the rule in both sessions. In the second one it left the rule out of its answer, because being careful there was still valid. So for Sonnet this was a question of judgement, and not of finding. Haiku never had the rule on the screen. In one session it named two sentences in another document that the same change had made untrue.
+- **They also found something that experts had missed and that was not in our key.** In both sessions on the control, Sonnet named a missing limit in the network rules for bids. The authors [added it](https://github.com/ethereum/consensus-specs/pull/5056) ten weeks after the change.
+
+**What it means**
+
+- **The gap is mostly in seeing the problem, and less in getting to the place.** A link that only says "look here" would have led to a check that was on the screen already in three of the four sessions of hard 1. A link that says *why* one rule depends on the other might help. This study did not test that.
+- **It is one clear case.** Hard 2 can be argued about. Nothing here says how often such a gap occurs.
+- **The three guesses:** both models found the control, and Sonnet named more places than Haiku (11 and 4). We were wrong that hard 2 would be missed more often than hard 1.
+
+**What next.** The plan says to collect more cases and then to test links. We recommend a cheaper step first: hard 1 again, with a perfect link that gives the reason. Somebody who knows the answer would write it, so it can only show the best case. If models still miss the problem, links are unlikely to help with this kind, and nobody has to collect more cases.
 
 ## Question
 
@@ -21,19 +47,21 @@ If more than one line fits, the last line goes first, then the gap. A study with
 
 ## Cases
 
-Three changes from the public history of one technical specification, with 81 to 87 files and 1.1 to 1.3 MB of Markdown.
+Three changes from the public history of the [Ethereum consensus specification](https://github.com/ethereum/consensus-specs), with 81 to 87 files and 1.1 to 1.3 MB of Markdown.
 
-| Case | Repaired after | How it can be found |
-|---|---|---|
-| Hard 1 | More than two months | It takes several steps, and the reason is in the order in which things happen |
-| Hard 2 | More than a year | The reason for an old rule went away. The change does not name that rule |
-| Control | Ten months | One search for a name from the change |
+| Case | Change | Left behind | Repair |
+|---|---|---|---|
+| Hard 1 | [Builders can leave by a request in a payload](https://github.com/ethereum/consensus-specs/pull/5359), which is applied at the start of the next block | The network check of a bid. It can still treat such a builder as active, although the next block will refuse the bid | [73 days later](https://github.com/ethereum/consensus-specs/pull/5580) |
+| Hard 2 | [Proposers are fixed one epoch in advance](https://github.com/ethereum/consensus-specs/pull/4190) | The rule not to replace a block at an epoch boundary, "where the proposer shuffling could change" | [14 months later](https://github.com/ethereum/consensus-specs/pull/5547) |
+| Control | [A field moves from the envelope to the bid](https://github.com/ethereum/consensus-specs/pull/4875) | A note that says the field is in the envelope | [10 months later](https://github.com/ethereum/consensus-specs/pull/5882) |
 
-The specification, the changes and the key are in `inputs/held_back/`. They stay out of git until the study is over, because the agents have internet access. The lock file [manifest.lock.json](manifest.lock.json) holds the hash of that file.
+Hard 1 takes several steps, and the reason is in the order in which things happen. In hard 2 the change does not name the old rule. The control needs one search for a name from the change.
+
+The exact commits, the places and what counts as the reason are in [tasks.json](inputs/held_back/tasks.json). That file stayed out of git until the study was over, because the agents have internet access. The [lock file](manifest.lock.json) of before the run holds its hash.
 
 **How they were found.** A script listed changes in which one edited section names another one, in three document sets. Then an AI model (Claude Opus 5.6) read about 55 changes of this set, many of them only in part. Changes that carry a new input from function to function were left out, because an ordinary code checker finds what they miss. These three were chosen from the later repairs. No model under test was asked before they were chosen.
 
-**Who says what is right?** The authors, by their repair. In one hard case the repair does not name the change that caused the problem. We worked that out from the history: before the change, the situation could not come up.
+**Who says what is right?** The authors, by their repair. In hard 1 the repair does not name the change that caused the problem. We worked that out from the history: before the change, the situation could not come up.
 
 ## Setup
 
@@ -76,10 +104,11 @@ Written before the pilot, and not changed since. It changes no rule above.
 
 ## Price
 
-About 5.50 dollars at list price for 12 sessions. In the pilot, a session cost 0.41 dollars with Haiku and 0.51 with Sonnet.
+3.03 dollars at list price for the 12 sessions, and 0.92 for the pilot. The guess before the run was 5.50.
 
 ## Weak points
 
+- **The reader is an AI model that knew the key.** Nine of the twelve sheets needed no judgement: five are empty, and four name the control. The answers are published, so that anybody can check the grades.
 - **There are two hard cases.** They can show that a gap exists. They cannot say how often it happens.
 - **We know how hard 1 went in the pilot.** So a gap is likely before the first session that counts. This is why nothing that decides the result was changed after it.
 - **The models may know the repair.** It is public, and may have been in their training. So a miss says more than a find.
@@ -101,4 +130,6 @@ python3 $S/scripts/effects.py collect --work W --repo G
 python3 L verify $S
 ```
 
-W is a folder outside the repository, G a git clone of the specification, C the Claude Code program, version 2.1.355, F a file with its login, and L the `ledger.py` of study-folio 0.4.0. After `read`, a person writes the grades to `W/judged.json`. The tests need nothing else. The other steps also need `inputs/held_back/`, which is published when the study is over.
+W is a folder outside the repository, G a git clone of the specification, C the Claude Code program, version 2.1.355, F a file with its login, and L the `ledger.py` of study-folio 0.4.0. After `read`, a person writes the grades to `W/judged.json`. The tests need nothing else.
+
+To check the result without a new session, run `python3 L verify $S --check`. To build the records again from the logs, copy [outputs/](outputs/) out of the repository and use the copy as W for `collect`. The logs are published in full, except for the lines on how much of the Claude subscription is used. The grades are in [judged.json](outputs/judged.json). An AI model (Claude Opus 5.6) gave them without seeing which model wrote a sheet.

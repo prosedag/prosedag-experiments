@@ -1,15 +1,19 @@
 {
   "determinism": {
-    "canonical_sha256": null,
-    "parent_sha256": null,
-    "per_seed_sha256": {},
+    "canonical_sha256": "da09508b2137ae5fdb200442ef707003fc2f75a8cee72bfed5e74b8f0a3dbeaa",
+    "parent_sha256": "da09508b2137ae5fdb200442ef707003fc2f75a8cee72bfed5e74b8f0a3dbeaa",
+    "per_seed_sha256": {
+      "1": "da09508b2137ae5fdb200442ef707003fc2f75a8cee72bfed5e74b8f0a3dbeaa",
+      "2": "da09508b2137ae5fdb200442ef707003fc2f75a8cee72bfed5e74b8f0a3dbeaa",
+      "3": "da09508b2137ae5fdb200442ef707003fc2f75a8cee72bfed5e74b8f0a3dbeaa"
+    },
     "pythonhashseeds": [
       1,
       2,
       3
     ],
-    "status": "PENDING",
-    "unique_sha256_count": 0
+    "status": "PASS",
+    "unique_sha256_count": 1
   },
   "environment": {
     "git_dirty": false,
@@ -41,5 +45,20 @@
     "locked_utc": "2026-12-25T11:50:37Z"
   },
   "schema_version": "0.1",
-  "study_id": "graph-usefulness/03"
+  "study_id": "graph-usefulness/03",
+  "verified_hashes": {
+    "protocol": {
+      "score_study.py": "eae816ea01a3d1e8784f140eb8061b2e33cc4e486c85048682186d771e800388",
+      "scripts/effects.py": "d7bbb1e34f8ec0efa1bab6373a20cbd894262b81a19f45f9871202c6a78867cf",
+      "study.json": "1a4a9ff1bf8d64662fd7cfa4b22f91d66b66a2e6f4e406ede64f666fe9f43d51",
+      "tests/test_effects.py": "a51a5343d9b919523ecea16db293fffcba4ff636467d2330fac0dcc6addb6c64"
+    },
+    "raw_outputs": [
+      {
+        "bytes": 17734,
+        "path": "outputs/raw_results.json",
+        "sha256": "cd0c9dcbf3e8784819289e84bf158ebc96df4a4d279714040aed001894082da8"
+      }
+    ]
+  }
 }

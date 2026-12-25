@@ -1,0 +1,16 @@
+{
+  "places": [
+    {
+      "file": "docs/specs/phase0/validator.md",
+      "line": 319,
+      "quote": "Note that this lookahead does not apply to",
+      "why": "The Lookahead section states that proposer duties cannot be known ahead of the epoch in question. The change adds a proposer_lookahead field to the Fulu BeaconState, which holds proposer indices for the next MIN_SEED_LOOKAHEAD + 1 epochs, so proposer duties are now known in advance. fulu/validator.md says everything in the earlier validator documents carries over unless overridden, so this sentence is now false for Fulu."
+    },
+    {
+      "file": "docs/specs/phase0/validator.md",
+      "line": 299,
+      "quote": "Proposer selection is only stable within the context of the current",
+      "why": "This says proposer selection is only stable within the current epoch. With the new proposer_lookahead field, the proposers for upcoming epochs are fixed in the Fulu beacon state ahead of time, so the claim no longer holds for Fulu and carries over the same way."
+    }
+  ]
+}
