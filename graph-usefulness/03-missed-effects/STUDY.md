@@ -1,6 +1,6 @@
 # Does a model see what experts missed?
 
-Status: **running**, 2026-12-25. The results come when all sessions are done.
+Status: **prepared, not locked yet**, 2026-12-25. Two sessions ran as a [pilot](#pilot). They are not part of the result.
 
 Rules in a long document often depend on each other. A shop promises delivery within 3 days, and another page says that customers can complain from day 4. If the promise changes to 10 days, the second rule is wrong too, although nobody touched it. Such places are easy to overlook, above all when the second rule does not mention the first.
 
@@ -10,14 +10,14 @@ Rules in a long document often depend on each other. A shop promises delivery wi
 
 A model gets the documents right after a real change, and the change itself. It has plain tools: it can read, search and write its own scripts. Does it find the place that the authors left behind, and does it say why it is wrong?
 
-| Result | When | What we do |
+| Verdict | When | What we do |
 |---|---|---|
-| No gap | Both models find both hard cases in all sessions | Stop the studies on finding things. proseDAG is then presented as a tool that checks and shows structure |
-| Gap | A model misses a hard case in both of its sessions | Collect more repairs of this kind. Then test whether links help that model |
-| Undecided | Anything between | Say so, and read the logs. No further sessions without a new decision |
-| Look at the setup first | A model misses the control in both sessions | The request or the setup may be at fault. Nothing is said about the hard cases until that is clear |
+| `PASS`: no gap | Both models find both hard cases in all sessions | Stop the studies on finding things. proseDAG is then presented as a tool that checks and shows structure |
+| `FALSIFIED`: gap | A model misses a hard case in both of its sessions | Collect more repairs of this kind. Then test whether links help that model |
+| `INCONCLUSIVE`: undecided | Anything between | Say so, and read the logs. No further sessions without a new decision |
+| `INCONCLUSIVE`: look at the setup first | A model misses the control in both sessions | The request or the setup may be at fault. Nothing is said about the hard cases until that is clear |
 
-If more than one line fits, the last line goes first, then the gap.
+If more than one line fits, the last line goes first, then the gap. A study with a missing session is also `INCONCLUSIVE`. [score_study.py](score_study.py) applies these rules, and the limits are in [study.json](study.json).
 
 ## Cases
 
@@ -29,9 +29,9 @@ Three changes from the public history of one technical specification, with 81 to
 | Hard 2 | More than a year | The reason for an old rule went away. The change does not name that rule |
 | Control | Ten months | One search for a name from the change |
 
-The specification, the changes and the key are in `inputs/held_back/`. They stay out of git until the study is over, because the agents have internet access. The hash of that file is in `PLAN` in [effects.py](scripts/effects.py).
+The specification, the changes and the key are in `inputs/held_back/`. They stay out of git until the study is over, because the agents have internet access. The lock file `manifest.lock.json` will hold the hash of that file.
 
-**How they were found.** A script listed changes in which one edited section names another one, in three document sets. Then an AI model (Claude Opus 5.6) read about 55 changes of this set, many of them only in part. Changes that carry a new input from function to function were left out, because an ordinary code checker finds what they miss. These three were chosen from the later repairs. No model under test was asked before.
+**How they were found.** A script listed changes in which one edited section names another one, in three document sets. Then an AI model (Claude Opus 5.6) read about 55 changes of this set, many of them only in part. Changes that carry a new input from function to function were left out, because an ordinary code checker finds what they miss. These three were chosen from the later repairs. No model under test was asked before they were chosen.
 
 **Who says what is right?** The authors, by their repair. In one hard case the repair does not name the change that caused the problem. We worked that out from the history: before the change, the situation could not come up.
 
@@ -54,26 +54,34 @@ The reader does not see which model wrote a sheet, but knows the key. Other plac
 
 Also written down for each session: how many places it named, the price, the time, how much was read, the searches, its own scripts, and the pages that it fetched. A session that fetched the repair, or text from after the change, does not show that a model can find the place. It is reported apart and counts as not complete.
 
-**Added on 2026-12-25, after the first two sessions:** the script also reports whether the text of the place stood in something that the model read or searched. This tells a model that never got there from one that had it on the screen and did not see the problem. Links could only help with the first kind directly. It changes no grade and no rule.
+The script also reports whether the text of the place stood in something that the model read or searched. This tells a model that never got there from one that had it on the screen and did not see the problem. Links could only help with the first kind directly. It changes no grade and no rule.
+
+## Pilot
+
+Two sessions of hard 1 ran before the study was locked, one with each model. Both models missed the place, although both had it on the screen. This changed how we run the study, and nothing that decides the result:
+
+- The study now follows the protocol of [study-folio](https://github.com/jakelongdsgn/study-folio): `study.json`, a lock before the sessions that count, and a verdict by a script. The first plan, of the same day, did not. That was an oversight.
+- The script reports whether a model had the place on the screen.
+- All 12 sessions run fresh. The pilot is published with the raw outputs, but does not count.
+
+The request, the cases, the key and the rules for each verdict are the same as in the [first plan](https://github.com/prosedag/prosedag-experiments/blob/e87f8b0/graph-usefulness/03-missed-effects/STUDY.md), which was public before the pilot.
 
 ## What we expect
 
-Written before the first session. It changes no rule above.
+Written before the pilot, and not changed since. It changes no rule above.
 
 - Both models find the control.
 - Hard 2 is missed more often than hard 1, because nothing in the change leads to it by name.
 - Sonnet names more places than Haiku.
 
-## Order and price
+## Price
 
-1. Hard 1 with both models: 2 sessions. Then we read their logs.
-2. The other 10 sessions.
-
-Our guess is 2 to 5 dollars at list price. In the last trial on documents of this size, a session cost 0.02 dollars with Haiku and 0.26 with Sonnet, but these cases may need more work.
+About 5.50 dollars at list price for 12 sessions. In the pilot, a session cost 0.41 dollars with Haiku and 0.51 with Sonnet.
 
 ## Weak points
 
 - **There are two hard cases.** They can show that a gap exists. They cannot say how often it happens.
+- **We know how hard 1 went in the pilot.** So a gap is likely before the first session that counts. This is why nothing that decides the result was changed after it.
 - **The models may know the repair.** It is public, and may have been in their training. So a miss says more than a find.
 - **In hard 2, the old rule was no longer needed.** It did no harm. One can argue whether it had to change, and this makes it the weaker case.
 - **The model is asked.** It is told that a place may have been left behind. A model that only makes the change may not look at all.
@@ -85,10 +93,12 @@ Our guess is 2 to 5 dollars at list price. In the last trial on documents of thi
 ```bash
 S=graph-usefulness/03-missed-effects
 python3 -m unittest discover -s $S/tests
-python3 $S/scripts/effects.py check --work W --repo G --claude C
-python3 $S/scripts/effects.py run   --work W --repo G --claude C --token-file F --limit 2
-python3 $S/scripts/effects.py read  --work W --repo G
-python3 $S/scripts/effects.py score --work W --repo G
+python3 $S/scripts/effects.py check   --work W --repo G --claude C
+python3 L freeze $S
+python3 $S/scripts/effects.py run     --work W --repo G --claude C --token-file F
+python3 $S/scripts/effects.py read    --work W --repo G
+python3 $S/scripts/effects.py collect --work W --repo G
+python3 L verify $S
 ```
 
-W is a folder outside the repository, G a git clone of the specification, C the Claude Code program, version 2.1.355, and F a file with its login. The first command needs nothing else. The others also need `inputs/held_back/`, which is published when the study is over.
+W is a folder outside the repository, G a git clone of the specification, C the Claude Code program, version 2.1.355, F a file with its login, and L the `ledger.py` of study-folio 0.4.0. After `read`, a person writes the grades to `W/judged.json`. The tests need nothing else. The other steps also need `inputs/held_back/`, which is published when the study is over.

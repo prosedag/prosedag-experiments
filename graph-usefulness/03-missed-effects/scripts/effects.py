@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Does a model see what a real change left behind? Plain tools only. Standard library only. Settings are in PLAN.
+"""Does a model see what a real change left behind? Plain tools only. Standard library only. Settings are in study.json.
 
-  effects.py check --work W --repo G --claude C                      no model: tasks against git, scorer, sandbox
-  effects.py run   --work W --repo G --claude C --token-file F [--limit N] [--again]
-  effects.py read  --work W --repo G                                 -> held_back/to_read.json, without the names of the models
-  effects.py score --work W --repo G                                 -> held_back/score.json, needs held_back/judged.json
+  effects.py check   --work W --repo G --claude C                    no model: tasks against git, scorer, sandbox
+  effects.py run     --work W --repo G --claude C --token-file F [--limit N] [--again]
+  effects.py read    --work W --repo G                               -> W/to_read.json, without the names of the models
+  effects.py collect --work W --repo G                               -> outputs/raw_results.json, needs W/judged.json
 
-G is a git clone of the documents. held_back/tasks.json names the changes and the key, so it stays out of git until the study is
-over. Its hash is in PLAN. The agent gets the documents right after a change that left a place behind. Its authors repaired that
-place later. `read` lists every answer with the text that it points to, in an order that does not show the model. A person then
-writes held_back/judged.json: {"<name of the answer sheet>": "right" | "place only" | "missed"}, by the words in tasks.json.
-run    Needs the study committed. The first task of both models comes first, so `--limit 2` starts one session of each. No new
-       session starts after one that does not count. `--again` gives such a session its second and last attempt.
+G is a git clone of the documents. inputs/held_back/tasks.json names the changes and the key, so it stays out of git until the
+study is over. The lock file holds its hash. The agent gets the documents right after a change that left a place behind. Its
+authors repaired that place later. `read` lists every answer with the text that it points to, in an order that does not show the
+model. A person then writes W/judged.json: {"<name of the answer sheet>": grade}, by the words in tasks.json. A grade is "right",
+"place only", "missed", or "saw the repair" for a session that fetched the repair or text from after the change.
+`collect` writes one record for each session and counts nothing. score_study.py gives the verdict.
+run    Needs the study locked and committed. No new session starts after one that does not count. `--again` gives such a session
+       its second and last attempt.
 """
 from __future__ import annotations
 
@@ -32,28 +34,29 @@ STUDY = Path(__file__).resolve().parents[1]
 ROOT, TWO = STUDY.parents[1], STUDY.parent / "02-right-links"     # study 02 is finished: its files do not change
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(TWO / "scripts"))
-from pilot import RUN, attempts, cost, folder  # noqa: E402
+from pilot import RUN, attempts, cost  # noqa: E402
 from trial import attempt, git, locate, read_answer, version  # noqa: E402
 from sessions.prepare import complete  # noqa: E402
 from working import WHOLE, calls, share_read, way_of_working  # noqa: E402
 
-PLAN = {"models": ["claude-haiku-5-5", "claude-sonnet-5-6"], "effort": "high", "tools": "Bash,Read,Write", "timeout": 1800,
-        "client_version": "2.1.355", "side_by_side": 4, "attempts": 2, "runs": 2,
-        "tasks_sha256": "91800c4fdfa4d8cab891df24ef82d603824dbf2472916a992ff97d66ec0fe21f"}
-SETUP = "effects-plain"
-HELD, PROMPTS = STUDY / "inputs/held_back", STUDY / "inputs/prompts"
-GRADES = ("right", "place only", "missed")
+STUDY_JSON = json.loads((STUDY / "study.json").read_text(encoding="utf-8"))
+MODELS, PLAN = STUDY_JSON["arms"], STUDY_JSON["sessions"]
+KEY = "inputs/held_back/tasks.json"
+PROMPTS = STUDY / "inputs/prompts"
+GRADES = ("right", "place only", "missed", "saw the repair")
 
 
 def load_tasks() -> dict:
-    raw = (HELD / "tasks.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != PLAN["tasks_sha256"]:
-        sys.exit("held_back/tasks.json is not the file whose hash is in PLAN")
+    """The key. Once the study is locked, only the file that the lock names."""
+    raw, lock = (STUDY / KEY).read_bytes(), STUDY / "manifest.lock.json"
+    if lock.is_file() and hashlib.sha256(raw).hexdigest() not in [x["sha256"] for x in json.loads(lock.read_text(encoding="utf-8"))["inputs"] if x["path"] == KEY]:
+        sys.exit(f"{KEY} is not the file that the lock names")
     return json.loads(raw)
 
 
-def save(name: str, data) -> None:
-    (HELD / name).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+def save(to: Path, data) -> None:
+    to.parent.mkdir(parents=True, exist_ok=True)
+    to.write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def the_change(repo: Path, part: str, x: dict) -> str:
@@ -81,7 +84,7 @@ def at_place(docs: dict[str, str], x: dict, y: dict) -> tuple[bool, str | None, 
 
 def sessions(work: Path, tasks: dict) -> list[tuple[dict, str, int, Path]]:
     """(task, model, run, folder with its attempts), in the order in which they start."""
-    return [(x, k, n, folder(work, SETUP, k, f"{x['id']}_{n}")) for n in range(1, PLAN["runs"] + 1) for x in tasks["tasks"] for k in PLAN["models"]]
+    return [(x, k, n, work / "main" / k / f"{x['id']}_{n}") for n in range(1, PLAN["runs"] + 1) for x in tasks["tasks"] for k in MODELS]
 
 
 def sheet(work: Path, d: Path) -> str:
@@ -103,53 +106,40 @@ def step_read(a) -> list[dict]:
                 row["answers"].append({"answer": y, "at_a_place_of_the_key": hit, "quote_is_there": there, "text": "\n".join(text)})
             out.append(row)
     out.sort(key=lambda r: (r["task"], r["sheet"]))
-    save("to_read.json", out)
+    save(a.work / "to_read.json", out)
     print(len(out), "answer sheets to read")
     return out
 
 
-def verdict(rows: list[dict], tasks: dict) -> dict:
-    """What the plan says, for each model: `finds` a task with all its runs right, `misses` it with none, else `mixed`."""
-    out = {}
-    for k in PLAN["models"]:
-        of = {}
-        for x in tasks["tasks"]:
-            g = [r["grade"] for r in rows if (r["model"], r["task"]) == (k, x["id"]) and r.get("grade")]
-            n = g.count("right")
-            of[x["id"]] = "not complete" if len(g) < PLAN["runs"] else "finds" if n == PLAN["runs"] else "mixed" if n else "misses"
-        out[k] = of
-    hard, easy = ([out[k][x["id"]] for k in out for x in tasks["tasks"] if x["hard"] == h] for h in (True, False))
-    all_ = hard + easy
-    out["result"] = ("not complete" if "not complete" in all_ else "look at the setup first" if "misses" in easy else
-                     "gap" if "misses" in hard else "no gap" if set(hard) == {"finds"} else "undecided")
-    return out
-
-
-def step_score(a) -> list[dict]:
-    tasks, rows = load_tasks(), []
-    judged = json.loads((HELD / "judged.json").read_text(encoding="utf-8")) if (HELD / "judged.json").is_file() else {}
+def step_collect(a) -> dict:
+    """One record for each attempt that counts. A session without one is not there, and the scorer then calls the study incomplete."""
+    tasks, judged = load_tasks(), json.loads((a.work / "judged.json").read_text(encoding="utf-8"))
     if bad := {v for v in judged.values() if v not in GRADES}:
         sys.exit(f"judged.json has unknown grades: {bad}")
+    arms, out = {k: [] for k in MODELS}, []
     for x, k, n, f in sessions(a.work, tasks):
         docs = version(a.repo, x["cause"], tasks["folder"])
         for d in attempts(f):
             log, why = attempt(d, k)
-            row = {"task": x["id"], "model": k, "run": n, "attempt": d.name}
             if why:
-                rows.append(row | {"does_not_count": why})
+                out.append({"model": k, "task": x["id"], "run": n, "attempt": d.name, "why": why})
                 continue
+            if (name := sheet(a.work, d)) not in judged:
+                sys.exit(f"answer sheet {name} has no grade")
             text, answer = (d / "out/log.jsonl").read_text(encoding="utf-8", errors="replace"), read_answer(d / "task") or []
-            outputs = [c["output"] for c in calls(text)]
-            rows.append(row | {
-                "grade": judged.get(sheet(a.work, d)), "at_a_place_of_the_key": any(at_place(docs, x, y)[0] for y in answer), "named": len(answer),
+            outputs, answers = [c["output"] for c in calls(text)], []
+            for y in answer:
+                hit, file, lines, there = at_place(docs, x, y)
+                answers.append({"answer": y, "file_found": file, "lines_found": lines, "quote_is_there": there})
+            arms[k].append({
+                "id": f"{x['id']}/{n}", "task": x["id"], "run": n, "attempt": d.name, "sheet": name, "grade": judged[name], "answers": answers,
                 "had_the_place_on_screen": any(q["text"] in o for q in x["places"] for o in outputs),
                 "usd": cost(text), "seconds": log["seconds"], "tokens": log["tokens"], "network": log["network_commands"], "urls": log["urls"], "files": len(docs),
                 "files_read_whole": sum(bool(t.strip()) and share_read(t, outputs) >= WHOLE for t in docs.values()), **way_of_working(text, "\n".join(docs.values()))})
-    save("score.json", rows)
-    for r in rows:
-        print(json.dumps({k: v for k, v in r.items() if k not in ("tokens", "network")}))
-    print(json.dumps(verdict(rows, tasks)))
-    return rows
+    raw = {"arms": arms, "attempts_that_do_not_count": out}
+    save(STUDY / "outputs/raw_results.json", raw)
+    print(sum(map(len, arms.values())), "sessions written,", len(out), "attempts do not count")
+    return raw
 
 
 def session(a, tasks: dict, x: dict, f: Path, extra: list) -> int:
@@ -158,7 +148,7 @@ def session(a, tasks: dict, x: dict, f: Path, extra: list) -> int:
     with complete(d) as new:
         (new / "task").mkdir()
         make_folder(a.repo, tasks["folder"], x, new / "task")
-    return subprocess.run([str(c) for c in (sys.executable, RUN, "--claude", a.claude, "--task", d / "task", "--out", d / "out", "--timeout", PLAN["timeout"], *extra)]).returncode
+    return subprocess.run([str(c) for c in (sys.executable, RUN, "--claude", a.claude, "--task", d / "task", "--out", d / "out", "--timeout", PLAN["timeout_seconds"], *extra)]).returncode
 
 
 def step_run(a) -> None:
@@ -169,11 +159,13 @@ def step_run(a) -> None:
         sys.exit(f"claude is {got}, the plan says {PLAN['client_version']}")
     if out := subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", str(STUDY.parent)], capture_output=True, text=True, check=True).stdout:
         sys.exit("commit the study first, so that the history shows what the sessions ran with:\n" + out)
+    if not (STUDY / "manifest.lock.json").is_file():
+        sys.exit("lock the study first, with `ledger.py freeze`")
     tasks = load_tasks()
 
     def waits(k: str, f: Path) -> bool:
         done = attempts(f)
-        return not done or bool(a.again and len(done) < PLAN["attempts"] and attempt(done[-1], k)[1])
+        return not done or bool(a.again and len(done) < PLAN["max_attempts"] and attempt(done[-1], k)[1])
     todo = [(x, k, f) for x, k, _, f in sessions(a.work, tasks) if waits(k, f)][:a.limit]
     print(len(todo), "sessions to run", flush=True)
     stop = threading.Event()
@@ -225,7 +217,7 @@ def step_check(a) -> None:
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    steps = {"check": (step_check, ("work", "repo", "claude")), "run": (step_run, ("work", "repo", "claude", "token_file")), "read": (step_read, ("work", "repo")), "score": (step_score, ("work", "repo"))}
+    steps = {"check": (step_check, ("work", "repo", "claude")), "run": (step_run, ("work", "repo", "claude", "token_file")), "read": (step_read, ("work", "repo")), "collect": (step_collect, ("work", "repo"))}
     p.add_argument("step", choices=steps)
     for n in ("work", "repo", "claude", "token-file"):
         p.add_argument("--" + n, type=lambda s: Path(s).resolve())

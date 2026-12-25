@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/03",
+  "question": "With plain tools, do two models find the places that experts left behind after a real change, in both hard cases and in every session?",
+  "lineage": {
+    "parent_studies": [],
+    "triggered_by": [
+      {
+        "study": "graph-usefulness/01",
+        "reason": "Few dependencies are hidden from a search. Study 02 then stopped, because plain tools found every planned place"
+      }
+    ],
+    "consumed_artifacts": []
+  },
+  "determinism": {
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "arms": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+  ],
+  "parameters": {
+    "names_from": "PARAMETERS.md",
+    "varied": {
+      "Model": "Haiku 5.5, Sonnet 5.6",
+      "Case": "two hard ones and a control"
+    },
+    "fixed": {
+      "Tools": "plain",
+      "Links": "none",
+      "Size": "1.1 to 1.3 MB of Markdown, 81 to 87 files",
+      "Known to the model": "likely, the documents and the repairs are public",
+      "Internet": "yes, logged"
+    }
+  },
+  "sessions": {
+    "client_version": "2.1.355",
+    "effort": "high",
+    "tools": "Bash,Read,Write",
+    "timeout_seconds": 1800,
+    "side_by_side": 4,
+    "max_attempts": 2,
+    "runs": 2
+  },
+  "gates": {
+    "min_right_runs_to_find": 2,
+    "max_right_runs_to_miss": 0
+  },
+  "deviations": []
+}
