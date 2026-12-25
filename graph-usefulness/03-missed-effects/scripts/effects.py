@@ -142,6 +142,7 @@ def step_score(a) -> list[dict]:
             outputs = [c["output"] for c in calls(text)]
             rows.append(row | {
                 "grade": judged.get(sheet(a.work, d)), "at_a_place_of_the_key": any(at_place(docs, x, y)[0] for y in answer), "named": len(answer),
+                "had_the_place_on_screen": any(q["text"] in o for q in x["places"] for o in outputs),
                 "usd": cost(text), "seconds": log["seconds"], "tokens": log["tokens"], "network": log["network_commands"], "urls": log["urls"], "files": len(docs),
                 "files_read_whole": sum(bool(t.strip()) and share_read(t, outputs) >= WHOLE for t in docs.values()), **way_of_working(text, "\n".join(docs.values()))})
     save("score.json", rows)

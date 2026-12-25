@@ -1,8 +1,10 @@
 # Does a model see what experts missed?
 
-Status: **prepared, no session has run**, 2026-12-25.
+Status: **running**, 2026-12-25. The results come when all sessions are done.
 
-A rule changes. Somewhere else, another rule rests on it and is now wrong, and nobody notices. [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which, so it could help here. But in our studies so far, models with plain tools found every planned place. This small test uses cases that are hard for people: the authors of the documents missed them, and repaired them only later.
+Rules in a long document often depend on each other. A shop promises delivery within 3 days, and another page says that customers can complain from day 4. If the promise changes to 10 days, the second rule is wrong too, although nobody touched it. Such places are easy to overlook, above all when the second rule does not mention the first.
+
+[proseDAG](https://github.com/prosedag/prosedag) lets authors store which rule depends on which, so that the affected rules can be looked up after a change. Whether AI models need that is open. In our studies so far, they found every planned place with ordinary search. Those tasks may have been too easy. So this test uses real cases that the authors of the documents overlooked themselves and repaired only months later.
 
 ## Question
 
@@ -51,6 +53,8 @@ A place alone is not enough, because a long list hits something by luck. Every a
 The reader does not see which model wrote a sheet, but knows the key. Other places that a model names are read too and reported. They do not change the result.
 
 Also written down for each session: how many places it named, the price, the time, how much was read, the searches, its own scripts, and the pages that it fetched. A session that fetched the repair, or text from after the change, does not show that a model can find the place. It is reported apart and counts as not complete.
+
+**Added on 2026-12-25, after the first two sessions:** the script also reports whether the text of the place stood in something that the model read or searched. This tells a model that never got there from one that had it on the screen and did not see the problem. Links could only help with the first kind directly. It changes no grade and no rule.
 
 ## What we expect
 
