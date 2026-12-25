@@ -1,0 +1,171 @@
+{
+  "arms": {
+    "common-paper": {
+      "attempts_discarded": 0,
+      "hidden_without_definitions": 0.1852,
+      "if_defined_otherwise": {
+        "hidden_and_no_rare_word_shared": 0.0449,
+        "hidden_and_not_in_the_same_wide_section": 0.0577,
+        "hidden_from_both_sides": 0.0385,
+        "hidden_from_the_search_with_names_alone": 0.0833
+      },
+      "interval": [
+        0.0171,
+        0.1222
+      ],
+      "kinds": {
+        "definition": 102,
+        "findable": 32,
+        "hidden": 10,
+        "named_nearby": 4,
+        "same_section": 0,
+        "written_out": 8
+      },
+      "n_items": 156,
+      "paragraphs": 60,
+      "paragraphs_with_a_hidden_place": 6,
+      "paragraphs_with_a_place": 49,
+      "places_without_definitions": 54,
+      "primary_score": 0.0641,
+      "readers": {
+        "addresses_that_do_not_exist": 0,
+        "both_name": 156,
+        "one_names": 7,
+        "overlap": 0.9571,
+        "same_section_only": 0
+      },
+      "sessions": [
+        {
+          "answers_by_model": {
+            "claude-opus-5-6": 6
+          },
+          "list_price_usd": 1.39,
+          "model": "claude-opus-5-6",
+          "seconds": 121,
+          "tokens": {
+            "cacheCreationInputTokens": 131511,
+            "cacheReadInputTokens": 185891,
+            "inputTokens": 12,
+            "outputTokens": 14919,
+            "thinkingTokens": 8806
+          },
+          "turns": 18
+        },
+        {
+          "answers_by_model": {
+            "claude-opus-5-6": 6
+          },
+          "list_price_usd": 1.28,
+          "model": "claude-opus-5-6",
+          "seconds": 125,
+          "tokens": {
+            "cacheCreationInputTokens": 115497,
+            "cacheReadInputTokens": 212114,
+            "inputTokens": 12,
+            "outputTokens": 15455,
+            "thinkingTokens": 9301
+          },
+          "turns": 21
+        }
+      ],
+      "state": "close"
+    },
+    "kubernetes-keps-auth": {
+      "attempts_discarded": 0,
+      "hidden_without_definitions": 0.0562,
+      "if_defined_otherwise": {
+        "hidden_and_no_rare_word_shared": 0.043,
+        "hidden_and_not_in_the_same_wide_section": 0.0538,
+        "hidden_from_both_sides": 0.0269,
+        "hidden_from_the_search_with_names_alone": 0.2043
+      },
+      "interval": [
+        0.0231,
+        0.0909
+      ],
+      "kinds": {
+        "definition": 8,
+        "findable": 77,
+        "hidden": 10,
+        "named_nearby": 9,
+        "same_section": 71,
+        "written_out": 11
+      },
+      "n_items": 186,
+      "paragraphs": 60,
+      "paragraphs_with_a_hidden_place": 9,
+      "paragraphs_with_a_place": 60,
+      "places_without_definitions": 178,
+      "primary_score": 0.0538,
+      "readers": {
+        "addresses_that_do_not_exist": 0,
+        "both_name": 186,
+        "one_names": 44,
+        "overlap": 0.8087,
+        "same_section_only": 3
+      },
+      "sessions": [
+        {
+          "answers_by_model": {
+            "claude-opus-5-6": 6
+          },
+          "list_price_usd": 2.21,
+          "model": "claude-opus-5-6",
+          "seconds": 168,
+          "tokens": {
+            "cacheCreationInputTokens": 217036,
+            "cacheReadInputTokens": 283952,
+            "inputTokens": 12,
+            "outputTokens": 20964,
+            "thinkingTokens": 11142
+          },
+          "turns": 19
+        },
+        {
+          "answers_by_model": {
+            "claude-opus-5-6": 7
+          },
+          "list_price_usd": 2.31,
+          "model": "claude-opus-5-6",
+          "seconds": 154,
+          "tokens": {
+            "cacheCreationInputTokens": 230715,
+            "cacheReadInputTokens": 430393,
+            "inputTokens": 14,
+            "outputTokens": 19036,
+            "thinkingTokens": 9776
+          },
+          "turns": 18
+        }
+      ],
+      "state": "under"
+    }
+  },
+  "derived_metrics": {
+    "attempts_discarded": 0,
+    "common-paper_hidden": "10 of 156",
+    "common-paper_interval": "1.7% to 12.2%",
+    "common-paper_readers_overlap": 0.9571,
+    "common-paper_state": "close",
+    "kubernetes-keps-auth_hidden": "10 of 186",
+    "kubernetes-keps-auth_interval": "2.3% to 9.1%",
+    "kubernetes-keps-auth_readers_overlap": 0.8087,
+    "kubernetes-keps-auth_state": "under",
+    "list_price_usd_in_all": 7.19,
+    "session_seconds_in_all": 568,
+    "sessions": 4
+  },
+  "gates": {
+    "common-paper_hidden_share_limit_pass": false,
+    "common-paper_min_places_pass": true,
+    "common-paper_min_readers_overlap_pass": true,
+    "common-paper_readers_valid_pass": true,
+    "kubernetes-keps-auth_hidden_share_limit_pass": false,
+    "kubernetes-keps-auth_min_places_pass": true,
+    "kubernetes-keps-auth_min_readers_overlap_pass": true,
+    "kubernetes-keps-auth_readers_valid_pass": true
+  },
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/01",
+  "verdict": "INCONCLUSIVE"
+}

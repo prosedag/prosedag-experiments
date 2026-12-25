@@ -1,6 +1,6 @@
 # Is anything hidden from a text search?
 
-Status: plan, frozen before the run. Not run yet.
+Status: run on 2026-12-25. Verdict: `INCONCLUSIVE`. Fewer than 10 % of the places are hidden in both sets, but for the contracts the interval is too wide to be sure. See [Result](#result).
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. An agent with a text search can already follow a reference that the text writes out, and it can look up a defined term. A graph can help it to find something **more** only where neither helps. This study counts how many such places there are, before more documents are annotated.
 
@@ -145,10 +145,87 @@ The docstring of [run_study.py](run_study.py) says what to install and which arg
 2. [x] Run the five `test_*.py` files in [tests/](tests/).
 3. [x] Do the dry run: `run_study.py check`. It calls no model.
 4. [x] Freeze with `ledger.py freeze`, commit the lock file, push both.
-5. [ ] Let the readers read: `run_study.py read`.
-6. [ ] Score: `ledger.py verify`.
-7. [ ] Read the hidden places and write the result below.
+5. [x] Let the readers read: `run_study.py read`.
+6. [x] Score: `ledger.py verify`.
+7. [x] Read the hidden places and write the result below.
 8. [ ] After study 02, or when it is dropped: delete `.gitignore`, commit the lists and logs.
+
+## Result
+
+`INCONCLUSIVE`: about 1 place in 17 is hidden from the search. In the proposals the whole interval is below 10 %. In the contracts it reaches 12.2 %, so the set is not settled. No set shows the room for links that study 02 was to start from.
+
+**The verdict depends on what counts as a search.** This study uses two searches, and a place is hidden only if both miss it. With the rule of the [draft](#what-changed-since-the-draft), which had one search, the proposals would be at 20.4 % (interval 13.2 % to 28.6 %), and the verdict would be `PASS`. The rule was changed before the freeze and before any reader ran. See [How far to trust this](#how-far-to-trust-this).
+
+The scores are in [outputs/RESULTS.md](outputs/RESULTS.md) and [outputs/score.json](outputs/score.json).
+
+| | `common-paper` | `kubernetes-keps-auth` |
+|---|---|---|
+| **Hidden** | **10 of 156 (6.4 %)** | **10 of 186 (5.4 %)** |
+| 95 % interval | 1.7 % to 12.2 % | 2.3 % to 9.1 % |
+| Against the limit of 10 % | open | below |
+| Drawn paragraphs with a hidden place | 6 of 60 | 9 of 60 |
+| Places that both readers name, as a share of all | 95.7 % | 80.9 % |
+
+All places by kind:
+
+| Kind | `common-paper` | `kubernetes-keps-auth` |
+|---|---|---|
+| Written out | 8 | 11 |
+| Definition | 102 | 8 |
+| Same section | 0 | 71 |
+| Named nearby | 4 | 9 |
+| Findable | 32 | 77 |
+| Hidden | 10 | 10 |
+
+All 4 sessions counted at the first attempt. They took 568 seconds together, and their list price is 7.19 US dollars.
+
+### What the hidden places are
+
+After the verdict, all 20 hidden places were read against the source, and 24 others, drawn at random. The orchestrating AI did this, not a person. No mistake was found in the 24 others.
+
+| What it is | Contracts | Proposals |
+|---|---|---|
+| Really hidden | 9 | 7 |
+| Hidden by the rule, but easy to find: the paragraph or a heading above it holds the title of the place, word for word | 0 | 2 |
+| A mistake of the script | 1 | 0 |
+| Perhaps a mistake of the readers: the place is only background | 0 | 1 |
+
+**The mistake of the script.** The rule says that a plural is the same term. The script knows "-s" and "-es", but not "-y" and "-ies", so it did not match a term with its definition. With that repaired, the contracts have 9 of 156 (5.8 %, interval 1.2 % to 11.8 %). The verdict stays the same. The frozen score is not changed.
+
+The really hidden ones are mostly of two kinds:
+
+- **A limit that stands elsewhere.** One clause gives a right, and a clause in another part restricts it, suspends it or ends it. The first clause does not say so. In the contracts, 6 of the 9 are like this.
+- **A plain word for something that has a name elsewhere.** The paragraph says "the feature gate" or "the planned metrics", and the name stands in another section.
+
+In one case, the two places seem to contradict each other. This is the kind of find that a link would be for.
+
+19 of the 20 places are in the same document as the paragraph. These documents have 7 to 51 KB of text. An agent can read one in full and needs no search for that.
+
+The places themselves are not named here, because they are part of the answer key that is [held back](#what-is-held-back).
+
+### How far to trust this
+
+- **The cutoff matters.** A place is findable if it is among the first 20 hits. This was fixed before the run. Tried afterwards: with 25 hits, both sets are below the limit (4.5 % and 4.3 %, whole intervals below 10 %). With 15 hits, both are open (7.1 % and 6.5 %). With 10 hits too, and the shares are 10.9 % and 10.8 %. None of the six cutoffs that were tried, from 10 to 40, puts a whole interval above the limit.
+- **The second search matters more.** One search uses the names in a paragraph, the other all its words. An agent can do both, so the rule asks for both. Each one alone misses more:
+
+  | Share of places that are missed | `common-paper` | `kubernetes-keps-auth` |
+  |---|---|---|
+  | Names only, the rule of the draft | 8.3 % (3.0 % to 14.5 %) | 20.4 % (13.2 % to 28.6 %) |
+  | All words only | 10.9 % (4.8 % to 17.3 %) | 11.3 % (6.5 % to 17.2 %) |
+  | Both, the rule of this study | 6.4 % (1.7 % to 12.2 %) | 5.4 % (2.3 % to 9.1 %) |
+
+  In the proposals, 28 places are found only by the search with all words. Whether an agent really searches in both ways was not tested.
+- **Definitions make the share in the contracts small.** Without them it is 18.5 %, but of only 54 places. In the proposals it is 5.6 % of 178.
+- **One paragraph gives 4 of the 10 hidden places in the contracts.** This makes the interval wide. Without this paragraph, 6 of 147 are hidden.
+- **The other extra rules change little.** Leaving out places in the same wider section, places that share a rare word, or places that a search finds from the other side gives 3.9 % to 5.8 % in the contracts and 2.7 % to 5.4 % in the proposals.
+- **The readers can have missed hidden places.** Then the true share is higher. They are two sessions of one model, so their agreement does not rule this out.
+
+### What this means
+
+- By the limits set before the run, the claim that a graph finds **more** than a search is not dropped. But the result gives no reason to go on with it as planned either.
+- A larger draw from the contracts could settle the set. If more paragraphs are like these, about 240 would probably do. It would hardly show that there **is** room: the share would have to be well above the one found here.
+- The open point is how agents search. The shares above say how much depends on it, and only a test with agents can answer it.
+- Whether a graph finds **the same for less** is open. This study says nothing about it.
 
 ## Study 02, an outline
 
@@ -181,4 +258,5 @@ The archived runs used older models, and defects that `prosedag check` can mostl
 | [scripts/rules/](scripts/rules/) | What counts: addresses, the draw, the search, the kinds, the readers' lists, sessions |
 | [scripts/sessions/](scripts/sessions/) | Task folder, sandbox, and copying the logs |
 | [inputs/prompts/](inputs/prompts/) | What the readers are told |
+| [outputs/](outputs/) | The score, in numbers. The readers' lists and the logs are held back |
 | [tests/](tests/) | Small invented cases, and the places sorted by hand |

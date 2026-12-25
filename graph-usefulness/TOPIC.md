@@ -4,8 +4,13 @@
 
 ## Studies
 
-- [01-room-for-links](01-room-for-links/STUDY.md): Are there dependencies that a search does not find, does an agent miss them, and would right links help? Draft, not frozen, not run.
+- [01-room-for-links](01-room-for-links/STUDY.md): How many of the places that a paragraph depends on are hidden from a text search, in contracts and in design proposals? **`INCONCLUSIVE`**: 6.4 % and 5.4 %, and the limit is 10 %. The proposals are clearly below it. For the contracts the interval reaches 12.2 %. With a simpler search, the verdict would be `PASS`.
+- *Outline, no plan yet:* [study 02](01-room-for-links/STUDY.md#study-02-an-outline). Does an agent miss the hidden places, and does a graph find the same places at a lower cost?
 
 ## Takeaways
 
-None yet.
+- **Few dependencies are hidden from a thorough search.** It is about 1 in 17 here, and 11 of 289 in the health rules of [annotation-fidelity/01](../annotation-fidelity/01-needed-links/STUDY.md), by a similar count.
+- **The hidden ones are often limits.** One clause gives a right, and another one elsewhere restricts or ends it. If links are made for finding things, these may be the ones worth making.
+- **Nearly all are in the same document.** In documents of this size, an agent can read the whole file.
+- **The count depends on what the search is.** With only the names in a paragraph, 20.4 % of the places in the proposals are missed. With all its words as a second search, 5.4 % are. This choice decides the verdict.
+- **Not tested yet:** whether an agent misses the hidden places, and whether a graph saves reading where a search would find the place too.
