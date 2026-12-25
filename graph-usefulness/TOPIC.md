@@ -9,6 +9,7 @@
 - [03-missed-effects](03-missed-effects/STUDY.md): After a real change, do models with plain tools find a place that the authors themselves missed? **`FALSIFIED`**: no. Both missed hard 1 in every session, and Haiku also missed hard 2. One of the four sessions of hard 1 had read the rule together with the text around it. They found the easy control every time.
 - [04-blind-links](04-blind-links/STUDY.md): An agent annotates a specification before a change and does not know that one will follow. Do its links lead to the rule that everybody overlooked, in a short list? **`FALSIFIED`**: not in this one case. None of three graphs had a path to the rule. All three lacked the same link.
 - [05-place-or-reason](05-place-or-reason/STUDY.md): Does a model see the problem of hard 1 once a list names the place, or once a note says what the rule relies on? **`FALSIFIED`**: neither. But with the notes, both Sonnet sessions described the dependency, and then judged that the rule was fine.
+- [Trial: blind notes](trial-blind-notes/PLAN.md): Before a change, an agent writes 30 notes on what the rules of a file rely on. Is the assumption that later broke among them? Three cases, **not run yet**.
 
 ## Takeaways
 
