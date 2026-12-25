@@ -1,17 +1,31 @@
 # Do right links help an agent to check a change?
 
-Status: draft, 2026-12-25. Not frozen, not built, not run. Every number here can still change.
+Status: draft, 2026-12-25. Not frozen, not run. Every number here can still change.
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. This study gives agents links that are all right, and compares them with agents that can only read and search the text. It is the best case for a graph. If right links do not help, a real graph with gaps will not help either, and nobody has to annotate documents to find that out.
 
 ## Question
 
-Somebody changes one paragraph. Does it now conflict with something elsewhere in the document, and with what? With right links, does an agent
+Somebody changes a passage. Which other places are now wrong? With right links, does an agent
 
-- **A.** find **more** of the conflicts than an agent with plain tools, or
+- **A.** find **more** of them than an agent with plain tools, or
 - **B.** find **the same for less**?
 
 [Study 01](../01-room-for-links/STUDY.md) planned question A only for a `PASS`. It ended `INCONCLUSIVE`, with a hidden share between 5 % and 11 %, depending on who reads and how one searches. It could not say how agents really search. That is why A is asked here after all.
+
+## The plan in two parts
+
+| | Pilot | Main run |
+|---|---|---|
+| Documents | The contracts and proposals of study 01, each 2 to 52 KB | Larger ones that depend on each other, or those of the pilot. The [pilot decides](#what-the-pilot-decides) |
+| What is changed | A paragraph that depends on another place | A rule, a limit or an exception that others depend on |
+| What the agent looks for | The place that the paragraph now conflicts with | Every place that is now wrong |
+| Sessions | 64 | Set before the freeze |
+| Verdict | None. It chooses the documents and gives the real price | `PASS`, `FALSIFIED` or `INCONCLUSIVE` |
+
+**Why not only the short documents?** An agent can read each of them in full, and then links have little to offer. Of the 342 needed places of study 01, only 4 are in another document. 240 sessions there would probably show again what is known.
+
+**Why the other direction?** Somebody who edits a rule asks what else it breaks. The pilot starts at the paragraph that depends on something, because the answer key of study 01 was made that way.
 
 ## What each answer changes
 
@@ -22,59 +36,90 @@ Somebody changes one paragraph. Does it now conflict with something elsewhere in
 | Neither holds | Stop the studies on finding things. Close #2 and #4, and keep only the part of #3 that is about `prosedag check` |
 | Not settled | Say which way it leans. A larger run is a new study |
 
-## Tasks
-
-A task is one changed paragraph in an otherwise unchanged document. The agent names each place that the change conflicts with, or says that there is none.
-
-In the terms of [PARAMETERS.md](../../PARAMETERS.md), the task is a **review** with one edit, and the request is **open**: "Does this change conflict with anything in the document?" The agent sees the old and the new version of the paragraph. It is told that a change may conflict with something or with nothing.
-
-Invented example: a clause lets a customer use a product. The change adds "at any time, also while an invoice is open". Another clause lets the provider block customers who have not paid. The right answer is that clause.
-
-| Kind of task | How many | What it shows |
-|---|---|---|
-| Conflict with a hidden place | 24 | Question A |
-| Conflict with a place that a search finds | 12 | Whether links change anything in the common case |
-| Harmless change | 12 | False alarms |
-
-- **Where the places come from.** Study 01 left 41 usable pairs of a paragraph and a hidden place, from two Claude readers and one Gemini reader. The places that a search finds come from the same lists. No more than 2 tasks use the same paragraph.
-- **Who writes the changes.** `claude-opus-5-6` writes them. A Gemini model gets the changed paragraph and the place, without being told what is expected, and says whether they conflict. A task counts only if both agree. For a harmless change, the Gemini model gets the whole document.
-- **A person reads 20 tasks before the freeze.** So far only AI has judged these pairs.
-- **The change must not give the place away.** The search script of study 01 runs again on the changed paragraph. A task with a hidden place is dropped if the script now finds it.
-
 ## Setups
 
 | Setup | What the agent has | Models |
 |---|---|---|
-| Plain | The document. The agent can read all or part of it, and search it | Haiku, Sonnet |
-| Links | The same, and a command that shows what a paragraph depends on, with the text | Haiku, Sonnet |
-| Links switched off | The same command, but it shows only the text of a paragraph | Haiku |
+| Plain | The documents. The agent can read all or part of them, and search them | Haiku, Sonnet |
+| Links | The same, and a command that shows the links of a passage in both directions, with the text | Haiku, Sonnet |
+| Links switched off, main run only | The same command, but it shows only the text of a passage | Haiku |
 
-The models are `claude-haiku-5-5` and `claude-sonnet-5-6`. 48 tasks in 5 setups make 240 sessions.
+The models are `claude-haiku-5-5` and `claude-sonnet-5-6`.
 
 - **The small model with plain tools has to be there.** In the archived studies, most of the saving came from the small model and not from the tool.
 - **Links switched off** shows whether the links help, or just a handy command.
-- **The links** are all the places that the readers named for the paragraph, and not only the one that the task is about. The agent still has to judge which one conflicts. In the median there will be only a few, so this is an easy case, and it is meant to be.
+- **The links** are all the places that the readers named, and not only those that a task is about. The agent still has to judge which ones matter.
 - The command is a small script and not proseDAG itself. The study tests the idea and not the tool.
 
 Each session runs alone in the sandbox of study 01, with only its task folder. The internet stays open, and the log shows what was fetched.
 
+## Pilot
+
+A task is one changed paragraph in an otherwise unchanged document. The agent names each place that the change conflicts with, or says that there is none. In the terms of [PARAMETERS.md](../../PARAMETERS.md), it is a **review** with one edit, and the request is **open**: "Does this change conflict with anything in the document?" The agent sees the old and the new version. It is told that a change may conflict with something or with nothing.
+
+Invented example: a clause lets a customer use a product. The change adds "at any time, also while an invoice is open". Another clause lets the provider block customers who have not paid. The right answer is that clause.
+
+| Kind of task | How many |
+|---|---|
+| Conflict with a hidden place | 12 |
+| Harmless change | 4 |
+
+16 tasks in 2 setups with 2 models make 64 sessions. Those with plain tools run first.
+
+- **Where the places come from.** Study 01 left 41 usable pairs of a paragraph and a hidden place, from two Claude readers and one Gemini reader. No more than 2 tasks use the same paragraph.
+- **Who writes the changes.** `claude-opus-5-6` writes them. A Gemini model gets the changed paragraph and the place, without being told what is expected, and says whether they conflict. A task counts only if both agree. For a harmless change, the Gemini model gets the whole document.
+- **If another passage says the same** as the hidden place, naming that one counts too.
+- **The change must not give the place away.** The search script of study 01 runs again on the changed paragraph. A task is dropped if the script now finds the place.
+- **A person reads 20 of the written tasks** before the pilot. So far only AI has judged these pairs.
+
+More changes are written than the pilot needs. The rest stays unused, so that a main run on the short documents would still have new tasks.
+
+### What the pilot decides
+
+| With plain tools, the better of the two models finds | Main run |
+|---|---|
+| 11 or 12 of the 12 | On larger documents. The short ones leave no room for "more" |
+| 10 or fewer | On the short documents first, with the changes that are left. There is a gap to close, and the tasks are ready |
+
+The pilot is small. It can choose between these two, and it is no result about links.
+
+## Main run on larger documents
+
+**Candidates** from [prosedag-datasets](https://github.com/prosedag/prosedag-datasets). The largest file matters, because an agent opens files and not sets.
+
+| Set | Kind | Size | Largest file |
+|---|---|---|---|
+| `opentelemetry-spec` | technical specification | 91 files, 1.2 MB | 102 KB |
+| `hipaa-fda`, only 45 CFR | US health rules | 9 files, 349 KB | 201 KB |
+| `cfpb-regulation-z` | US consumer credit rules | 8 files, 3.7 MB | 2.9 MB |
+
+Before one is chosen, a script counts how many written references lead to another file. A set where they rarely do is no better than the short documents. The health rules have an advantage and a risk: study [annotation-fidelity/01](../../annotation-fidelity/01-needed-links/STUDY.md) knows them well, and so do the models, probably.
+
+**Tasks.** One rule is changed, and the agent names every place that is now wrong. In the terms of PARAMETERS.md, the task is **affected**. The rules that are changed are limits, exceptions and general rules that stand away from what they apply to. This was the most common hidden kind in the contracts. So the result holds for changes of this kind, and not for all changes.
+
+**Answer key.** Readers get a rule and list every place that depends on it. This is more work than in study 01, because they have to look through the whole set. At least two readers of different makes do it. In study 01, a Gemini reader found real hidden places that two Claude readers had missed. A person reads a part of the key before the freeze.
+
+A place that an agent names and the key does not have is judged afterwards, without showing which setup named it.
+
+**Still open:** the set, the number of rules and sessions, and the price. The answer key is the expensive part.
+
 ## What is measured
 
-- **Found:** the share of the conflicts that the agent names. The same section counts.
-- **Cost:** the list price of a session, whether it found the conflict or not. Tokens, time and tool calls are reported beside it.
-- **False alarms:** the share of the harmless changes for which the agent names a conflict.
-- **Way of working:** how many sessions are a read-through, search and read, links first or mixed, for each setup. The [terms and rules](../../PARAMETERS.md#actions-what-the-agent-does) are in PARAMETERS.md, and a script takes them from the logs. This decides nothing, but it shows whether links replace reading the whole document.
+- **Found:** the share of the right places that the agent names. The same section counts.
+- **Cost:** the list price of a session, whether it found anything or not. Tokens, time and tool calls are reported beside it.
+- **False alarms:** in the pilot, the share of the harmless changes for which the agent names a conflict. In the main run, also the share of the named places that are not affected.
+- **Way of working:** how many sessions are a read-through, search and read, links first or mixed, for each setup. The [terms and rules](../../PARAMETERS.md#actions-what-the-agent-does) are in PARAMETERS.md, and a script takes them from the logs. This decides nothing, but it shows whether links replace reading everything.
 
 Making the links is not part of the cost here. It is reported apart, with the number of tasks after which it would be paid back.
 
-## Proposed pass marks
+## Proposed pass marks of the main run
 
-Each question is asked for each model, so there are 4 chances to pass. The intervals are therefore wider: 98.75 % instead of 95 %. They come from drawing paragraphs again, as in study 01.
+Each question is asked for each model, so there are 4 chances to pass. The intervals are therefore wider: 98.75 % instead of 95 %. They come from drawing the changed passages again, as study 01 did with paragraphs.
 
 | Question | It holds for a model if |
 |---|---|
 | A, more | On hidden places, links find at least 15 points more than plain, and the whole interval is above 0 |
-| B, the same for less | On all conflicts, links find no more than 10 points less than plain, and the cost is at least 20 % lower. Both hold for the whole interval |
+| B, the same for less | On all places, links find no more than 10 points less than plain, and the cost is at least 20 % lower. Both hold for the whole interval |
 
 - Neither holds if links give more than 10 points more false alarms than plain.
 - `PASS`: A or B holds for at least one model. The page says which one.
@@ -85,35 +130,34 @@ If the small model with plain tools finds as much as the large one with links, a
 
 ## Expected result
 
-Written before anything is built, so that it can be wrong.
+Written before the pilot, so that it can be wrong.
 
-- The documents have 2 to 52 KB. An agent with plain tools will often do a read-through. Then plain finds most conflicts, and A does not hold.
-- B may hold, since reading the whole file is what costs.
+- **Pilot:** agents with plain tools mostly do a read-through and find 11 or 12 of the 12. The main run goes to larger documents.
+- **Main run:** links help more there, first with the cost. Whether they also find more is open.
 
 ## Limits known now
 
-- 24 hidden places show only large differences, of about 25 points or more.
-- The documents are short. With documents that do not fit into one reading, links could help more. That would be the next thing to vary.
 - The changes are made up. Real changes may be less clear.
-- Most readers of the answer key and all tested agents are Claude models.
-- Perfect links do not exist. In [annotation-fidelity/01](../../annotation-fidelity/01-needed-links/STUDY.md), an agent's graph held 43.6 % of the needed links.
+- All tested agents are Claude models, and so are most readers of the answer key.
+- Study 01 is the only source for what is hidden, and its rule for a search is a script. How agents search is what this study has to show.
+- Perfect links do not exist. In annotation-fidelity/01, an agent's graph held 43.6 % of the needed links.
 
 ## Cost
 
 | Step | Sessions | List price, a rough guess |
 |---|---|---|
-| Write and check the changes | about 6 | 5 to 10 dollars, and some Gemini quota |
-| Pilot: 6 tasks that are not used later | 30 | 3 to 6 dollars |
-| Main run | 240 | 25 to 45 dollars |
-
-The pilot measures the real price. The guess for the main run is replaced before the freeze. If plain finds all or none of the pilot's conflicts, the tasks are changed and not the number of sessions.
+| Write and check the changes | 6 | 4.24 dollars for the writing, and some Gemini quota |
+| Pilot | 64 | 6 to 12 dollars |
+| Answer key for larger documents | open | open, priced after the set is chosen |
+| Main run | open | priced from the pilot |
 
 ## Order of work
 
-1. [ ] Agree on this plan.
-2. [ ] Write and check the changes. A person reads 20.
+1. [x] Write the changes.
+2. [ ] Check them with the Gemini model. A person reads 20.
 3. [ ] Build the command, the scorer, the script that names the way of working, and their tests. Dry run.
-4. [ ] Pilot. Fix the prices and the marks.
-5. [ ] Freeze and push the plan. The tasks and the answer key are held back, with their hash in the lock file.
-6. [ ] Main run, score, read the misses, write the result.
-7. [ ] Publish the held-back files of studies 01 and 02.
+4. [ ] Pilot, first with plain tools and then with links.
+5. [ ] Choose the documents of the main run. For larger ones: make the answer key and the tasks.
+6. [ ] Set the sizes and prices. Freeze and push the plan. The tasks and the answer key are held back, with their hash in the lock file.
+7. [ ] Main run, score, read the misses, write the result.
+8. [ ] Publish the held-back files of studies 01 and 02.
