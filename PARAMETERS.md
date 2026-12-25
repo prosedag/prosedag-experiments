@@ -138,7 +138,7 @@ For studies that damage a document on purpose. Two examples use one more node, a
 
 | Parameter | Definition | Values and examples | Suggested start |
 |---|---|---|---|
-| Tools | What the agent can use | **plain**: read files and search text · **CLI**: that and `prosedag` · **MCP**: that and `prosedag mcp`, which has no `lint` and no `diff` | plain as one of the setups |
+| Tools | What the agent can use. What it does with them is a [measure](#actions-what-the-agent-does) | **plain**: read files and search text · **CLI**: that and `prosedag` · **MCP**: that and `prosedag mcp`, which has no `lint` and no `diff` | plain as one of the setups |
 | Files of the plain setup | Which copy an agent without the tool reads | **source**: the documents without annotations · **annotated**: it can then follow the links by reading | worth stating |
 | Guide | What the agent is told about proseDAG | nothing · syntax reference · the full skill | the full skill, for setups with the tool |
 | Model and effort | The exact model ID and its effort level | `claude-sonnet-5-6` at `high` | worth stating |
@@ -159,6 +159,35 @@ For studies that damage a document on purpose. Two examples use one more node, a
 | Problem noticed | The agent says that a name or keyword in the request does not fit | It says that there is no Insurer Notice Deadline |
 | Tool used | Share of the sessions that called `prosedag` at all. Without it, "no help" and "not used" look the same | 7 of 10 |
 | Cost | Tokens, time and tool calls, with the annotation counted apart | |
+
+### Actions: what the agent does
+
+The task says what an agent is asked, and the tools say what it could do. The log shows what it did. State it, because "plain search" can mean a session that never searched. In [graph-usefulness/01](graph-usefulness/01-room-for-links/STUDY.md), all six readers opened every document in full.
+
+The examples are for an agent that checks a change of the Individual Notice Deadline. If a step fits more than one action, the first one in the table counts.
+
+| Action | Definition | Example |
+|---|---|---|
+| follow a link | Uses the graph to get from one place to another | From the deadline to the delay, with `prosedag ancestors` |
+| follow a written reference | Goes to a place that the text names | "except as provided in § 164.412": it opens § 164.412 |
+| look up a term | Goes to the place that says what a word in the text means | "breach": it opens § 164.402 |
+| search words from the text | Looks for words that all stand in the request or in the passage it is about | "unreasonable delay" |
+| search own words | Looks for words of which at least one stands in neither | "police", "investigation" |
+| read all | Opens a whole document, in one step or in several | The whole of subpart D |
+| read part | Opens a part of a document | § 164.408 only |
+
+The lines that a search prints are part of the search, and not a "read part".
+
+A whole session gets one name:
+
+| Way of working | Definition |
+|---|---|
+| read-through | It read all of the document that the task is about, and did not search or follow a link |
+| search and read | It searched and read parts, and never the whole document. It followed no link |
+| links first | It followed a link before any search, and never read the whole document |
+| mixed | Anything else |
+
+**A search by a script is something else.** Some studies use one to say what a search *could* find, such as the two searches of graph-usefulness/01. It is a rule for sorting places, and no action of an agent. Say which one is meant.
 
 ## Tips
 
