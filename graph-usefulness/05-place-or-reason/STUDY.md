@@ -50,6 +50,8 @@ A tool like proseDAG can only help with the first part. The locked grade needs b
 1. **Structure:** ask which places have to be *checked* after a change, and why. This is what a tool can deliver. Count it on more than one case.
 2. **Validity:** let a model or a person judge each of these places, and compare with everything that the authors changed later, not with one repair.
 
+The plan below mentions `diff-triage`. That was an unpublished draft of a study on shortlists. It is dropped, and the [topic page](../TOPIC.md#takeaways) says why.
+
 **What we expected:** we were right about the places only. We were wrong about the notes: Sonnet was right in no session, and not in both.
 
 Everything below was written before the sessions, except the list "Before the lock".
