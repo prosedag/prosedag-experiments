@@ -92,8 +92,8 @@ The 16 tasks run with plain tools first, on both models: 32 sessions. The same 3
 - **Who writes the changes.** `claude-opus-5-6` writes them. A Gemini model gets the changed paragraph and the place, without being told what is expected, and says whether they conflict. A task counts only if both agree. For a harmless change, the Gemini model gets the whole document.
 - **If another passage says the same** as the hidden place, naming that one counts too.
 - **The change must not give the place away.** The search script of study 01 runs again on the changed paragraph. A task is dropped if the script now finds the place.
-- **A second check of 20 tasks.** An AI read the changed paragraph beside the other place: 16 conflicts and 4 harmless changes. All 20 answers agree with the plan. Its model was not recorded, nor whether it saw the planned answers, which were folded away on the same page. A person read the pairs too, and confirms the conflicts that are short and obvious. This check is easier than the task of the study: it shows two short texts, and an agent gets a whole document.
-- **"No conflict" is less certain than "conflict".** The person found it hard to tell whether a pair does not conflict or is unclear. For a harmless change it is harder still, because nothing in the whole document may conflict with it. Only the Gemini model checked that. So a place that an agent names for a harmless change is not wrong by itself. It is judged like any other place that is not in the key, and "unsure" is a possible answer.
+- **A second check of 20 tasks.** An AI read the changed paragraph beside the other place: 16 conflicts and 4 harmless changes. All 20 answers agree with the plan. Its model was not recorded, nor whether it saw the planned answers, which were folded away on the same page. A person read the pairs too, and confirms the obvious conflicts. This check is easier than the task of the study: it shows two short texts, and an agent gets a whole document.
+- **A conflict can be shown, but "no conflict" cannot be proven.** For a conflict, two texts side by side are enough: one says "open every day", the other "closed on Sundays". For a harmless change, one would have to rule out every place in the document. So "harmless" means here that the writer meant no conflict and the Gemini model, with the whole document, found none. A place that an agent names there is not wrong by itself. It is judged like any other place that is not in the key, and "unsure" is a possible answer.
 - **What is left.** Of 41 pairs with a hidden place, 40 got a good change. In 21 of these, the new wording made the place findable for the script. 19 count, or 16 with at most 2 for a paragraph. One of the 16 has its place in another document, and the request asks about one document. Two pairs of tasks rest on the same fact, so one of each is left out. That leaves 13, and 12 are drawn: 8 from contracts and 4 from proposals.
 - **A place that is not in the key** is judged after the pilot, without showing which setup named it. If it is right, it joins the key for every setup.
 
@@ -128,7 +128,7 @@ Before one is chosen, a script counts how many written references lead to anothe
 
 1. **Links.** Readers get a rule and list every place that depends on it. This is more work than in study 01, because they have to look through the whole set. At least two readers of different makes do it. In study 01, a Gemini reader found real hidden places that two Claude readers had missed.
 2. **Answer key.** Then the rule is changed. For each listed place, somebody else judges whether it has to change too. Many do not: a place can depend on a rule and still be right after this change. Places that no reader listed are mixed in, and the judge is not told which is which.
-3. **Reading.** A person reads a part of the key before the freeze, each task next to its key, and above all the places that have to change. That a place does not have to change is harder to confirm.
+3. **Reading.** A person reads a part of the key before the freeze, each task next to its key, and above all the places that have to change. That a place does not have to change cannot be shown in the same way.
 
 A place that an agent names and the key does not have is judged afterwards, without showing which setup named it. If it is right, it joins the key for every setup.
 
@@ -188,7 +188,7 @@ Written before the pilot, so that it can be wrong.
 ## Order of work
 
 1. [x] Write the changes.
-2. [x] Check them with the Gemini model, and 20 of them once more with another AI. A person confirms the short, obvious conflicts among these.
+2. [x] Check them with the Gemini model, and 20 of them once more with another AI. A person confirms the obvious conflicts among these.
 3. [x] Build the command, the request, the scorer, the script that copies the links, the script that names the way of working, and their tests. Dry run without a model: [pilot.py](scripts/pilot.py) `check`.
 4. [ ] Pilot with plain tools. Then with links, if there is a gap.
 5. [ ] Choose the documents of the main run. For larger ones: make the links, then the tasks, then the answer key.
