@@ -1,0 +1,69 @@
+{
+  "determinism": {
+    "canonical_sha256": null,
+    "parent_sha256": null,
+    "per_seed_sha256": {},
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ],
+    "status": "PENDING",
+    "unique_sha256_count": 0
+  },
+  "environment": {
+    "git_dirty": false,
+    "git_sha": "168135fd2021dc709e871bc15fbb424270e78ee3",
+    "platform": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "frozen_utc": "2026-12-25T03:30:21Z",
+  "inputs": [
+    {
+      "bytes": 2076,
+      "path": "inputs/prompts/reader_common-paper.md",
+      "sha256": "24fea9b719d3fbea948e7093b2419a1b2cee187f3d78e89ce9e03ab5997bda89"
+    },
+    {
+      "bytes": 2241,
+      "path": "inputs/prompts/reader_kubernetes-keps-auth.md",
+      "sha256": "602dec2e5abb513c36cddabc37af0edb20d9159c538e3e50f9d33e03403b3915"
+    },
+    {
+      "bytes": 313,
+      "path": "inputs/prompts/reader_task.txt",
+      "sha256": "85d4fd71b015a6c475ea842353e4a8e9e75516969544910f601c255380f637f0"
+    },
+    {
+      "bytes": 1877558,
+      "path": "inputs/source.json",
+      "sha256": "5db9df9c6f98d036b63a2b2beb119ec0553adb87ba0b17818bb5d92a3c97c023"
+    }
+  ],
+  "protocol_lock": {
+    "hashes": {
+      "run_study.py": "09c9ae2649f0faffde5a692cbfcfd972ca2c62037239ead06b3e30013110acfd",
+      "score_study.py": "968fce445c3ef44be2a2292206084dd86031a6f0979adf94432a4ec227e0ed33",
+      "scripts/rules/addresses.py": "126392921c2963281a6aefd32190dfaacdd97068f797476d219cfd1aaf979fcb",
+      "scripts/rules/draw.py": "c35e5fd8c8f0312fedcec0d73eac95f16b516860564de29f9dcd0538bc5747e6",
+      "scripts/rules/kinds.py": "c4c4e1c60753462e70374b6f4391f54744f75ede463c39a7f02be7aa49608d13",
+      "scripts/rules/reading.py": "411fe22b961e468af5b444f564eaf1caa9afd04b2ca793257e97a03a6c136dfc",
+      "scripts/rules/readlog.py": "5a80465ca78d3d4e26d5f7a95d1ba9110a25f04b4f9d84044f402c0fa29a3530",
+      "scripts/rules/search.py": "e8d7cfdc792b2ac2e8ba4dfb97aa9f47f3738efbe7157156034f418ff2cd3d3d",
+      "scripts/sessions/prepare.py": "c4feaa669447a460a601527ce4aa88a7f793a3261a8c99fdea9cd3b35655e72e",
+      "scripts/sessions/publish.py": "2e72134e892508a12409afe8ca343d2a7ace8423d4d43efc015f909ef55eb96b",
+      "scripts/sessions/run_session.py": "94a7dd572bbe1371ef4a82354d34c2f21503bf2ad1796c8b460ad72f0ebe6c91",
+      "study.json": "6545a44f3b4db0769d6591bff7b47e8ac06d9e7dc7e38bd052395564830291d1",
+      "tests/invented.py": "f957e0d892b280610523b3a2bc7120b93024d8e49bbc6cfa5227ca4af50d6d30",
+      "tests/test_addresses.py": "49be41134c5118fd15032c2827aa7b1e34ca94afaf3712c87a270cbf92ee0e68",
+      "tests/test_kinds.py": "f21a52a0f074fc542583cdd4b41cdea0512251df302073bd67364db64662c1fb",
+      "tests/test_reading.py": "b4129eeccf1f71c4b46ab5a77f48518e81ce79abcfc6ee6e8665bc1f687014c5",
+      "tests/test_sessions.py": "bbb70a6c12ceffd390547bda668cf4c7d218038b69fe114fe8392d5b8654d392",
+      "tests/test_verdict.py": "76814d740e75603f939e0d8fae7b7853105843903c63f2ce38cc3ce20b052c87"
+    },
+    "locked_git_sha": "168135fd2021dc709e871bc15fbb424270e78ee3",
+    "locked_utc": "2026-12-25T03:30:21Z"
+  },
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/01"
+}

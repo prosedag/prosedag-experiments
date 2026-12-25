@@ -144,7 +144,7 @@ The docstring of [run_study.py](run_study.py) says what to install and which arg
 1. [x] Make the source file: `run_study.py source`.
 2. [x] Run the five `test_*.py` files in [tests/](tests/).
 3. [x] Do the dry run: `run_study.py check`. It calls no model.
-4. [ ] Freeze with `ledger.py freeze`, commit the lock file, push both.
+4. [x] Freeze with `ledger.py freeze`, commit the lock file, push both.
 5. [ ] Let the readers read: `run_study.py read`.
 6. [ ] Score: `ledger.py verify`.
 7. [ ] Read the hidden places and write the result below.
