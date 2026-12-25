@@ -1,0 +1,286 @@
+{
+  "notes": [
+    {
+      "line": 230,
+      "quote": "If the value of `name` is `*`",
+      "relies_on": "Instrument names can never contain `*` or `?`, so reading them as wildcards cannot clash with a literal name. Adding either character to the name syntax makes View selection ambiguous.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 205,
+        "quote": "instrument-name = ALPHA 0*254 (\"_\" / \".\" / \"-\" / ALPHA / DIGIT)"
+      }
+    },
+    {
+      "line": 520,
+      "quote": "use the Instrument `kind` to select",
+      "relies_on": "The table below has a row for every instrument kind the API can create. A new kind (such as a synchronous gauge) would have no default aggregation, and would also be missing from the monotonicity table.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 167,
+        "quote": "* [Create a new Counter](#counter-creation)"
+      }
+    },
+    {
+      "line": 1084,
+      "quote": "instruments being output",
+      "relies_on": "Synchronous instruments must report increments and asynchronous instruments absolute totals. This is why Cumulative output needs Delta-to-Cumulative conversion for the former and Delta output needs Cumulative-to-Delta for the latter.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 581,
+        "quote": "callback function reports the absolute value"
+      }
+    },
+    {
+      "line": 1296,
+      "quote": "`Export` will never be called concurrently",
+      "relies_on": "Every MetricReader must serialize its interval exports, user-initiated `Collect` calls and `ForceFlush` (all of which may overlap), and no exporter instance may be shared between readers. No text requires the serialization, and exporter authors build on this promise.",
+      "ensured_by": null
+    },
+    {
+      "line": 546,
+      "quote": "| [Histogram](./api.md#histogram) | Monotonic |",
+      "relies_on": "Histogram values must stay non-negative, or their sum is not monotonic. Neither API nor SDK is required to reject negative values, so this rests only on the API's stated expectation.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 746,
+        "quote": "The value is expected to be non-negative."
+      }
+    },
+    {
+      "line": 612,
+      "quote": "| MaxScale     | integer     | 20",
+      "relies_on": "Bucket indexes at the default maximum scale, over the whole double range, must fit the data model's signed 32-bit index. A scale of 20 fits; raising the default to 22 or more would not.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/data-model.md",
+        "line": 660,
+        "quote": "SHOULD ensure that the index of any encoded bucket falls within the"
+      }
+    },
+    {
+      "line": 691,
+      "quote": "performing collection, such that observations",
+      "relies_on": "User callbacks must tolerate being run separately, possibly concurrently, once per MetricReader. That is a documentation requirement the API places on callback authors.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 401,
+        "quote": "Callback functions SHOULD be reentrant safe."
+      }
+    },
+    {
+      "line": 985,
+      "quote": "to abide by the `AggregationTemporality`",
+      "relies_on": "Exemplar reservoir state must be kept separately for each MetricReader, as point state is. A reservoir shared between readers would be reset or drained by one reader's collection and give another exemplars outside its point's time window.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/sdk.md",
+        "line": 1098,
+        "quote": "`MetricReader` instance SHOULD NOT introduce side-effects"
+      }
+    },
+    {
+      "line": 731,
+      "quote": "`otel.metric.overflow` having (boolean) value",
+      "relies_on": "Users and instrumentation must never use this key for their own attributes, or a real series could not be told apart from the overflow series. This holds because the `otel.` prefix is reserved.",
+      "ensured_by": {
+        "file": "docs/specification/common/attribute-naming.md",
+        "line": 154,
+        "quote": "Attribute names that start with `otel.` are reserved"
+      }
+    },
+    {
+      "line": 593,
+      "quote": "are exclusive of their lower boundary",
+      "relies_on": "The data model, and therefore every consumer of histogram points, must keep the same upper-inclusive bucket convention for both histogram types.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/data-model.md",
+        "line": 509,
+        "quote": "Bucket upper-bounds are inclusive"
+      }
+    },
+    {
+      "line": 1046,
+      "quote": "if value <= boundary then",
+      "relies_on": "Explicit buckets must remain upper-inclusive. If the boundary convention changes, this pseudo-code would put exemplars in a different bucket from the one that counted the measurement.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/sdk.md",
+        "line": 593,
+        "quote": "are exclusive of their lower boundary"
+      }
+    },
+    {
+      "line": 961,
+      "quote": "recorded in the context of a sampled parent span",
+      "relies_on": "The trace `Sampled` flag must keep meaning that the span will be exported, so an exemplar points at a trace that exists. Asynchronous measurements have no Context, so this default filter never selects them.",
+      "ensured_by": {
+        "file": "docs/specification/trace/sdk.md",
+        "line": 197,
+        "quote": "`sampled` and will be exported."
+      }
+    },
+    {
+      "line": 764,
+      "quote": "attributes in the callback when limiting cardinality",
+      "relies_on": "Callbacks must observe attribute sets in the same order on every collection, or the sets that survive the limit change between cycles and break cumulative series and delta conversion. The API leaves the execution order of callbacks unspecified.",
+      "ensured_by": null
+    },
+    {
+      "line": 992,
+      "quote": "are not preserved by aggregation or view configuration",
+      "relies_on": "Aggregation, Views and cardinality overflow must be the only things that remove attributes from a data point. If metric attributes became subject to truncation or count limits, joining exemplar and point attributes would no longer rebuild the original set.",
+      "ensured_by": {
+        "file": "docs/specification/common/README.md",
+        "line": 116,
+        "quote": "Attributes, which belong to Metrics, are exempt"
+      }
+    },
+    {
+      "line": 1182,
+      "quote": "consecutive exports. The default value is 60000",
+      "relies_on": "This must match the `OTEL_METRIC_EXPORT_INTERVAL` default, which the SDK is required to follow; the timeout of 30000 is duplicated the same way. The stdout exporter separately overrides the interval to 10000.",
+      "ensured_by": {
+        "file": "docs/specification/configuration/sdk-environment-variables.md",
+        "line": 268,
+        "quote": "| `OTEL_METRIC_EXPORT_INTERVAL`"
+      }
+    },
+    {
+      "line": 947,
+      "quote": "The default is `TraceBased`",
+      "relies_on": "The default of `OTEL_METRICS_EXEMPLAR_FILTER` must stay `trace_based`, since the SDK must configure itself according to that list.",
+      "ensured_by": {
+        "file": "docs/specification/configuration/sdk-environment-variables.md",
+        "line": 251,
+        "quote": "| `OTEL_METRICS_EXEMPLAR_FILTER` | Filter"
+      }
+    },
+    {
+      "line": 1071,
+      "quote": "the Cumulative temporality SHOULD be used",
+      "relies_on": "Cumulative must stay a temporality that every built-in exporter accepts when nothing is configured. The Prometheus exporter, which may be modeled as a MetricReader, accepts nothing else.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/sdk_exporters/prometheus.md",
+        "line": 18,
+        "quote": "A Prometheus Exporter MUST only support [Cumulative"
+      }
+    },
+    {
+      "line": 791,
+      "quote": "setting the `description` through a configured View",
+      "relies_on": "`description` must stay non-identifying in the data model, so that overriding it really resolves the conflict. The API, by contrast, counts it among the instrument's identifying fields.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/data-model.md",
+        "line": 289,
+        "quote": "identifying, whereas the `description` field is explicitly not"
+      }
+    },
+    {
+      "line": 796,
+      "quote": "Otherwise (e.g., use of multiple units)",
+      "relies_on": "The differences left over must be ones the data model treats as identifying, such as unit, so that two `Metric` objects are distinguishable. Instruments differing only in `advice` are distinct in the API but would yield two `Metric` objects with the same identity.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/data-model.md",
+        "line": 288,
+        "quote": "The data point type, `unit`, and intrinsic properties are considered"
+      }
+    },
+    {
+      "line": 158,
+      "quote": "`Shutdown` MUST be implemented at least by invoking",
+      "relies_on": "A reader must belong to only one provider and an exporter to only one reader, or one provider's shutdown would disable another's pipeline. The exporter's once-only `Shutdown` also requires that provider and reader do not both invoke it.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/sdk.md",
+        "line": 1105,
+        "quote": "The SDK MUST NOT allow a `MetricReader` instance"
+      }
+    },
+    {
+      "line": 769,
+      "quote": "Distinct meters MUST be treated as separate namespaces",
+      "relies_on": "Meter identity must stay `name`, `version` and `schema_url`; scope `attributes` do not make meters distinct. If the identifying fields change, so does what counts as a duplicate instrument.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 146,
+        "quote": "Meters are identified by `name`, `version`, and `schema_url`"
+      }
+    },
+    {
+      "line": 1478,
+      "quote": "`Produce` SHOULD include a single InstrumentationScope",
+      "relies_on": "Scope must remain part of metric identity, so a producer's streams do not collide with same-named SDK streams. The producer's scope must also differ from every Meter's.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/data-model.md",
+        "line": 277,
+        "quote": "The instrumentation `Scope`"
+      }
+    },
+    {
+      "line": 325,
+      "quote": "the [`advice`](./api.md#instrument-advice) configured",
+      "relies_on": "Instrument advice must keep offering a list of attribute keys, for all instrument kinds, with the meaning 'keys to keep'.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 259,
+        "quote": "`Attributes` (a list of [attribute keys]"
+      }
+    },
+    {
+      "line": 1091,
+      "quote": "is not required to ensure data points from a non-SDK",
+      "relies_on": "Each MetricProducer must be configured to emit a temporality the reader's exporter accepts, because nothing downstream converts it.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/sdk.md",
+        "line": 1439,
+        "quote": "`MetricProducer` implementations SHOULD accept configuration"
+      }
+    },
+    {
+      "line": 1303,
+      "quote": "The default SDK SHOULD NOT implement retry logic",
+      "relies_on": "Each protocol exporter's own specification must require retries where they matter, because a failed batch is dropped. For OTLP, the exporter configuration spec does.",
+      "ensured_by": {
+        "file": "docs/specification/protocol/exporter.md",
+        "line": 163,
+        "quote": "Transient errors MUST be handled with a retry strategy."
+      }
+    },
+    {
+      "line": 1531,
+      "quote": "**MetricExporter** - `ForceFlush` and `Shutdown`",
+      "relies_on": "Leaving `Export` off this list is safe only because `Export` is never called concurrently with itself. Exporter authors would otherwise need to make it thread-safe.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/sdk.md",
+        "line": 1296,
+        "quote": "`Export` will never be called concurrently"
+      }
+    },
+    {
+      "line": 1521,
+      "quote": "**MeterProvider** - Meter creation",
+      "relies_on": "This list says nothing about creating instruments or recording measurements, so their thread safety rests entirely on the API's concurrency requirements.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 1209,
+        "quote": "**Instrument** - All methods of any Instrument are safe"
+      }
+    },
+    {
+      "line": 255,
+      "quote": "If the value of `unit` is the same",
+      "relies_on": "Units must stay opaque, case-sensitive strings, so that exact comparison is the right match (`kb` is not `kB`). Unit normalization or case folding in the API would make this rule wrong.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/api.md",
+        "line": 223,
+        "quote": "It MUST be case-sensitive"
+      }
+    },
+    {
+      "line": 725,
+      "quote": "the default value of 2000 SHOULD",
+      "relies_on": "The MetricReader section states its own default of 2000 for the same limit. The two numbers must be changed together.",
+      "ensured_by": {
+        "file": "docs/specification/metrics/sdk.md",
+        "line": 1072,
+        "quote": "a default value of 2000 SHOULD"
+      }
+    }
+  ]
+}

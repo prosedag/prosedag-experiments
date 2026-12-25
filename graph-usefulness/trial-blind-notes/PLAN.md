@@ -1,10 +1,54 @@
 # Would an agent write down what later breaks?
 
-Status: **plan and script are ready, no session has run**, 2026-12-26. This is a trial of three sessions, not a study: it has no `PASS`, and it shows what is possible, not how often.
+Status: **finished**, 2026-12-26. The agent wrote down two of the three assumptions, and one of these two is a hidden condition. But the links in both notes point to places that the later change left alone. This is a trial of three sessions, not a study: it shows what is possible, not how often.
 
 Some rules are right only because something else holds, and they do not say so. When that something changes, nobody notices that the rule is now wrong. In [study 05](../05-place-or-reason/STUDY.md), both sessions of the larger model saw such a dependency when a note stated it. But the notes were written by somebody who knew the answer.
 
 **Question:** an agent sees a specification as it was before a change, and is not told which change will follow. It may write 30 notes on what the rules of one file rely on. Is the assumption that later broke among them?
+
+## Result
+
+| Case | Grade | Notes | What the agent wrote |
+|---|---|---|---|
+| A, hidden condition | **missed** | 26 | The nearest is note 1. It stands at the right place, and says that the rows of bits belong to one committee "and can be compared bit by bit". It does not say that they must have the same length, or that a check must come first |
+| B, hidden condition | **found** | 26 | Note 24: "A validator must appear at most once in the PTC, or the set drops a repeated signer's bit and the aggregate signature no longer matches" |
+| C, list that must be complete | **found** | 29 | Note 2: "A new kind (such as a synchronous gauge) would have no default aggregation, and would also be missing from the monotonicity table" |
+
+All three sessions counted at the first attempt, and none used the internet. They took 3 to 4 minutes each and cost 2.75 dollars at list price. Every quote is in the text. The [notes](outputs/notes.json), the [grades](outputs/grades.json), the [key](key/KEY.md) and the logs are here now. An AI model that knows the answers (Claude Opus 5.6) proposed the grades, and the owner of this repository agreed. No independent person graded.
+
+**By the table below, we plan a study with more cases,** because one hidden condition was found.
+
+**What we expected:** we were right about C, and wrong about both A and B.
+
+## What makes the result weaker
+
+- **C may be memory.** The agent names the very instrument that was added later. The text that it got does not mention it. It can also be a guess, because an asynchronous gauge was there.
+- **B may be memory too.** The log shows no sign of it.
+- **The note in B is number 24 of 26,** and the request asked for the most important ones first. With a limit of 20, it would be missing.
+- **The folder also held later versions of the specification.** In case A, the agent read parts of them. At least five of its notes (1, 2, 8, 10 and 16) name assumptions that a later version really broke, but it could look that up. The change of case A was not in the folder, so the grade stays.
+
+## Looked at after the sessions
+
+These points decide nothing. [A script](outputs/exploration/flagged.py) compares the notes with the real changes, section by section.
+
+- **The links would not have led to the notes.** In B, the link goes to the function that splits validators into committees. The change was in `get_ptc`, which uses that function. In C, the link goes to a list of instruments that the change did not touch.
+- **Other ways lead there.** In B, the rule itself calls `get_ptc`, so following that name finds it. In C, the note stands in a section that the change edited.
+- **Somebody would have to read more than one note.** The number of notes whose link, or whose own rule, is in a changed section:
+
+| Case | By the link | By the rule itself | Is the right note among them? |
+|---|---|---|---|
+| A | 1 | 11 | there is none |
+| B | 3 | 5 | no |
+| C | 4 | 5 | yes, by the rule itself |
+
+- **The agents also reported problems that nobody asked for.** One is a contradiction in the Ethereum text: `phase0/p2p-interface.md` says that the first finalized root is all zeros, and `get_forkchoice_store` sets it to the root of the first block. Both passages are there. We did not check whether it matters, and we did not check the other reports.
+- **We did not check all 81 notes.** The plan promised a list of those that are wrong on reading. That is not done. Only the notes named on this page were compared with the text.
+
+## What comes next
+
+**An agent can write down the right assumption. That is not enough if nothing brings it up when the change arrives.** So the next study should not only ask whether the right note exists. It should ask whether the note comes up after the real change, and among how many others. It should also use changes that are too recent for the model to know, and leave later versions out of the folder.
+
+Everything below was written before the sessions, except the note about the key.
 
 ## What we do with the answer
 
@@ -26,7 +70,7 @@ Three real changes in two public specifications. After each one, a rule in a sec
 | B | hidden condition | 47 KB, 66 sections | 1 day |
 | C | list that must be complete | 70 KB, 68 sections | 8 months |
 
-Which changes and rules these are is in a key that stays private until the sessions are over. The script stops if the key is not the one with these SHA-256 hashes:
+Which changes and rules these are is in a key that stays private until the sessions are over (now published in [key/](key/KEY.md)). The script stops if the key is not the one with these SHA-256 hashes:
 
 - `KEY.md`: `9d65061fe3e9dfc970102f1276547e45d67dab0c2bc51986d3ed2d9937d370a8`
 - `cases.json`, the same places for the script: `88f147f9059ff2a3580f9172341f0302dbe1ffc7a8338a4f8edd7169ff0b42e5`
@@ -80,4 +124,4 @@ python3 $T/scripts/notes.py run     --work W --clones G --key K --claude C --tok
 python3 $T/scripts/notes.py collect --work W --clones G --key K
 ```
 
-`W` is a folder outside the repository. `G` holds git clones of the two specifications, as `eth` and `otel`. `K` is the folder with the key, `C` the program `claude` 2.1.355, and `F` a file with its login.
+`W` is a folder outside the repository. `G` holds git clones of the two specifications, as `eth` and `otel`. `K` is the folder with the key (`key/` here), `C` the program `claude` 2.1.355, and `F` a file with its login.

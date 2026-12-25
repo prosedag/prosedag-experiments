@@ -1,0 +1,252 @@
+{
+  "notes": [
+    {
+      "line": 747,
+      "quote": "seen_bits = seen.aggregate_data_roots.get(aggregate_data_root, set())",
+      "relies_on": "AttestationData must identify exactly one committee (it carries the committee index), so bitfields stored under one data root share a committee and can be compared bit by bit. If the index leaves the data, one committee's aggregate can wrongly suppress another's.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 1560,
+        "quote": "get_beacon_committee(state, attestation.data.slot, attestation.data.index)"
+      }
+    },
+    {
+      "line": 563,
+      "quote": "`MESSAGE_DOMAIN_VALID_SNAPPY` with the snappy decompressed",
+      "relies_on": "The same uncompressed bytes must never be legitimately published on two topics, because the message-id leaves out the topic and the second copy would be dropped as a duplicate.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/p2p-interface.md",
+        "line": 1026,
+        "quote": "if expected_subnet != subnet_id:"
+      }
+    },
+    {
+      "line": 1054,
+      "quote": "if attestation_epoch_key in seen.attestation_validator_epochs:",
+      "relies_on": "An honest validator must have only one attestation duty per epoch (one committee in one slot). With more duties, its later valid attestations would be ignored.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 1474,
+        "quote": "count=committees_per_slot * Uint64(SLOTS_PER_EPOCH),"
+      }
+    },
+    {
+      "line": 736,
+      "quote": "if len(aggregation_bits) != len(committee):",
+      "relies_on": "The head state must produce the same committees as the chain the attestation votes on, which holds only if the two forked after that epoch's active set and seed were fixed. Otherwise honest messages fail this and the other committee-based REJECT checks.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 1436,
+        "quote": "state, Epoch(epoch + EPOCHS_PER_HISTORICAL_VECTOR - MIN_SEED_LOOKAHEAD - 1)"
+      }
+    },
+    {
+      "line": 657,
+      "quote": "proposer = state.validators[block.proposer_index]",
+      "relies_on": "A validator index must name the same public key on every branch and never be reused, because the key is read from the head state, not from the block's own chain. The exit, slashing and aggregate checks depend on this too.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 2419,
+        "quote": "state.validators.append(get_validator_from_deposit("
+      }
+    },
+    {
+      "line": 367,
+      "quote": "return Uint64(store.genesis_time * 1000 + slots_since_genesis * SLOT_DURATION_MS)",
+      "relies_on": "Every slot since genesis must have had the same length. A fork that changes the slot duration breaks this formula and every gossip timing check built on it.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 685,
+        "quote": "| `SLOT_DURATION_MS` "
+      }
+    },
+    {
+      "line": 1513,
+      "quote": "`response_chunk` MUST contain a single `SignedBeaconBlock` payload.",
+      "relies_on": "There must be only one SignedBeaconBlock schema, because a chunk carries nothing saying which fork's type to decode. This also applies to BeaconBlocksByRoot v1.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/p2p-interface.md",
+        "line": 338,
+        "quote": "return GENESIS_FORK_VERSION"
+      }
+    },
+    {
+      "line": 1660,
+      "quote": "responds with it's local most up-to-date MetaData.",
+      "relies_on": "The local MetaData must have exactly the fields this v1 response was defined with (seq_number, attnets). Once a fork adds a field, v1 must still send only the old shape.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/p2p-interface.md",
+        "line": 457,
+        "quote": "attnets: Attnets"
+      }
+    },
+    {
+      "line": 1359,
+      "quote": "A reader MUST NOT read more than `max_compressed_len(n)` bytes",
+      "relies_on": "max_compressed_len, derived for Snappy's block format, must also cover the stream identifier and per-chunk headers and checksums of the framed format used by Req/Resp, for every n.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/p2p-interface.md",
+        "line": 484,
+        "quote": "return Uint64(32 + n + n / 6)"
+      }
+    },
+    {
+      "line": 846,
+      "quote": "if validator.exit_epoch != FAR_FUTURE_EPOCH:",
+      "relies_on": "These gossip checks must be the complete set of conditions in process_voluntary_exit. A condition added there (such as no pending withdrawals) would let the network relay exits that no block can include.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 2477,
+        "quote": "def process_voluntary_exit("
+      }
+    },
+    {
+      "line": 858,
+      "quote": "domain = get_domain(state, DOMAIN_VOLUNTARY_EXIT, voluntary_exit.epoch)",
+      "relies_on": "The fork version for the exit's epoch, which may be arbitrarily old, must still be recoverable from state.fork, which holds only the current and previous versions.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 1532,
+        "quote": "state.fork.previous_version if epoch < state.fork.epoch else state.fork.current_version"
+      }
+    },
+    {
+      "line": 658,
+      "quote": "domain = get_domain(state, DOMAIN_BEACON_PROPOSER, compute_epoch_at_slot(block.slot))",
+      "relies_on": "The head state's fork record must already cover the block's epoch. Just after an upgrade, a head state not yet upgraded would use the old version and REJECT a correctly signed block.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/p2p-interface.md",
+        "line": 338,
+        "quote": "return GENESIS_FORK_VERSION"
+      }
+    },
+    {
+      "line": 425,
+      "quote": "return Uint64(MIN_VALIDATOR_WITHDRAWABILITY_DELAY + CHURN_LIMIT_QUOTIENT // 2)",
+      "relies_on": "No weak subjectivity period may ever exceed this many epochs. That depends on the churn rules and SAFETY_DECAY used to compute the period.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/weak-subjectivity.md",
+        "line": 122,
+        "quote": "ws_period += max(epochs_for_validator_set_churn, epochs_for_balance_top_ups)"
+      }
+    },
+    {
+      "line": 522,
+      "quote": "SLOT_DURATION_MS * SLOTS_PER_EPOCH * 2 // 1000",
+      "relies_on": "Any message that can still pass validation more than two epochs after it was first seen must be caught by the Seen sets, or it can be delivered and relayed again.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/p2p-interface.md",
+        "line": 302,
+        "quote": "| `ATTESTATION_PROPAGATION_SLOT_RANGE` |"
+      }
+    },
+    {
+      "line": 355,
+      "quote": "base_digest = compute_fork_data_root(fork_version, genesis_validators_root)",
+      "relies_on": "Every change that must split peers onto separate topics and handshakes must come with a new fork version, since nothing else (such as a parameter-only change) enters the digest.",
+      "ensured_by": null
+    },
+    {
+      "line": 302,
+      "quote": "| `ATTESTATION_PROPAGATION_SLOT_RANGE` |",
+      "relies_on": "Blocks must not include attestations older than this many slots (one epoch). A wider inclusion window would leave still-includable attestations ignored by gossip.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 2371,
+        "quote": "assert data.slot + MIN_ATTESTATION_INCLUSION_DELAY <= state.slot <= data.slot + SLOTS_PER_EPOCH"
+      }
+    },
+    {
+      "line": 299,
+      "quote": "| `MAX_PAYLOAD_SIZE` ",
+      "relies_on": "Every valid block and other message must fit within this size. For blocks carrying execution transactions, that depends on the gas limit staying low enough.",
+      "ensured_by": {
+        "file": "docs/specs/bellatrix/p2p-interface.md",
+        "line": 280,
+        "quote": "the worst case and the current gas limit (~30M) bounds max blocksize to less"
+      }
+    },
+    {
+      "line": 850,
+      "quote": "if current_epoch < voluntary_exit.epoch:",
+      "relies_on": "The head state's epoch must be close to the wall-clock epoch. A head that lags (syncing, or a long run of empty slots) makes this and the active-long-enough check REJECT exits that are already valid.",
+      "ensured_by": null
+    },
+    {
+      "line": 1529,
+      "quote": "the node MUST validate both (1) the proposer signatures and",
+      "relies_on": "The recent state must still supply every historical proposer's public key at the same index, and the fork version in force at each old block's slot.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 2419,
+        "quote": "state.validators.append(get_validator_from_deposit("
+      }
+    },
+    {
+      "line": 383,
+      "quote": "return current_time_ms + MAXIMUM_GOSSIP_CLOCK_DISPARITY < slot_time_ms",
+      "relies_on": "Because gossip lets a block through up to 500 ms before its slot, whatever imports it must hold it until the slot actually starts.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/fork-choice.md",
+        "line": 956,
+        "quote": "assert get_current_slot(store) >= block.slot"
+      }
+    },
+    {
+      "line": 1438,
+      "quote": "blocks from its counterparty via the `BeaconBlocksByRange` request.",
+      "relies_on": "A non-deprecated version of BeaconBlocksByRange must exist elsewhere, because the v1 defined here may answer with an empty list.",
+      "ensured_by": {
+        "file": "docs/specs/altair/p2p-interface.md",
+        "line": 481,
+        "quote": "`/eth2/beacon_chain/req/beacon_blocks_by_range/2/`"
+      }
+    },
+    {
+      "line": 1700,
+      "quote": "- The compressed secp256k1 publickey, 33 bytes (`secp256k1` field).",
+      "relies_on": "The ENR key must also be the node's libp2p identity key, so that a peer ID and dialable multiaddr can be derived from a discovered record.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/p2p-interface.md",
+        "line": 184,
+        "quote": "handshake with `secp256k1` identities will be used for encryption."
+      }
+    },
+    {
+      "line": 1812,
+      "quote": "return SubnetID((permutated_prefix + index) % ATTESTATION_SUBNET_COUNT)",
+      "relies_on": "ATTESTATION_SUBNET_COUNT must be a power of two. Otherwise the 2**prefix_bits prefix space wraps unevenly in this modulo and some subnets get more long-lived subscribers than others.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/p2p-interface.md",
+        "line": 307,
+        "quote": "| `ATTESTATION_SUBNET_COUNT` "
+      }
+    },
+    {
+      "line": 669,
+      "quote": "if block.parent_root not in store.block_states:",
+      "relies_on": "A parent that failed validation must be kept in store.blocks without a state. Fork choice's on_block adds both only on success, so a store built that way IGNOREs at the check above and never reaches this REJECT (same for the vote-block checks).",
+      "ensured_by": null
+    },
+    {
+      "line": 984,
+      "quote": "seen.attester_slashing_indices.update(slashable_indices)",
+      "relies_on": "A validator in the intersection that is not slashable now must never become slashable later, since it is marked seen along with the others. That holds because only activated validators can have attested.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/beacon-chain.md",
+        "line": 1106,
+        "quote": "validator.activation_epoch <= epoch < validator.withdrawable_epoch"
+      }
+    },
+    {
+      "line": 678,
+      "quote": "finalized_checkpoint_block = get_checkpoint_block(store, block.parent_root, finalized_epoch)",
+      "relies_on": "The store must keep every block from the given one back to the finalized epoch's start, so the parent walk never hits a missing block. Pruning or checkpoint-sync changes must preserve this.",
+      "ensured_by": {
+        "file": "docs/specs/phase0/fork-choice.md",
+        "line": 232,
+        "quote": "blocks={anchor_root: copy(anchor_block)},"
+      }
+    }
+  ]
+}

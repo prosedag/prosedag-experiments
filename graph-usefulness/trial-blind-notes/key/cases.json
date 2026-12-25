@@ -1,0 +1,70 @@
+[
+ {
+  "id": "A",
+  "repo": "eth",
+  "folder": "specs",
+  "file": "specs/phase0/p2p-interface.md",
+  "cause": "e524a5830",
+  "repair": "1995f56ef",
+  "pulls": [
+   "pull/5563",
+   "pull/5766"
+  ],
+  "text": "for prior_bit, new_bit in zip(prior_bits, new_bits, strict=True):",
+  "after": "A bitset of a different length cannot be a superset",
+  "lines": [
+   [
+    428,
+    448
+   ],
+   [
+    715,
+    752
+   ]
+  ]
+ },
+ {
+  "id": "B",
+  "repo": "eth",
+  "folder": "specs",
+  "file": "specs/_features/eip7732/beacon-chain.md",
+  "cause": "75121756d",
+  "repair": "d00c9ae82",
+  "pulls": [
+   "pull/4488",
+   "pull/4496"
+  ],
+  "text": "if len(indices) == 0 or not indices == sorted(set(indices)):",
+  "after": "# Verify indices are non-empty and sorted",
+  "lines": [
+   [
+    424,
+    448
+   ],
+   [
+    508,
+    556
+   ]
+  ]
+ },
+ {
+  "id": "C",
+  "repo": "otel",
+  "folder": "specification",
+  "file": "specification/metrics/sdk.md",
+  "cause": "d4b241f451",
+  "repair": "17bda0bad6",
+  "pulls": [
+   "pull/3540",
+   "pull/3977"
+  ],
+  "text": "| [Asynchronous UpDownCounter](./api.md#asynchronous-updowncounter) | Non-Monotonic |",
+  "after": "| [Gauge](./api.md#gauge)",
+  "lines": [
+   [
+    540,
+    549
+   ]
+  ]
+ }
+]
