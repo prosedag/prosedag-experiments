@@ -1,0 +1,45 @@
+{
+  "arms": {
+    "places_only": {
+      "answers_at_another_place_of_the_list": 1,
+      "answers_in_all": 1,
+      "had_the_place_on_screen": 4,
+      "missed": 4,
+      "n_items": 4,
+      "place_only": 0,
+      "primary_score": 0.0,
+      "right": 0,
+      "sessions_that_name_the_overlooked_rule": 0
+    },
+    "places_with_reasons": {
+      "answers_at_another_place_of_the_list": 1,
+      "answers_in_all": 1,
+      "had_the_place_on_screen": 4,
+      "missed": 4,
+      "n_items": 4,
+      "place_only": 0,
+      "primary_score": 0.0,
+      "right": 0,
+      "sessions_that_name_the_overlooked_rule": 0
+    }
+  },
+  "derived_metrics": {
+    "attempts_that_do_not_count": 0,
+    "list_price_usd_in_all": 3.69,
+    "places_only_claude-haiku-5-5_right": 0,
+    "places_only_claude-sonnet-5-6_right": 0,
+    "places_with_reasons_claude-haiku-5-5_right": 0,
+    "places_with_reasons_claude-sonnet-5-6_right": 0,
+    "result": "neither helps",
+    "sessions": 8,
+    "sessions_without_a_price": 0
+  },
+  "gates": {
+    "every_session_counts_pass": true,
+    "places_only_helps_pass": false,
+    "places_with_reasons_helps_pass": false
+  },
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/05",
+  "verdict": "FALSIFIED"
+}

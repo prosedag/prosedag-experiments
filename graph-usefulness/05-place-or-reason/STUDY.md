@@ -1,12 +1,58 @@
 # Is it enough to point at the place, or does it take the reason?
 
-Status: **locked, not run yet**, 2026-12-26.
+Status: **finished, `FALSIFIED`**, 2026-12-26. Neither the place nor the note made a model report the overlooked rule. But with the notes, both sessions of the larger model saw the dependency behind it, and then judged that the rule was fine.
 
 After a change in the Ethereum specification, one rule was wrong, and nobody noticed for 73 days. In [study 03](../03-missed-effects/STUDY.md), two AI models missed it too, in all four sessions. We could build tools that lead a model to such places. That only pays off if the model sees the problem once it is there.
 
 So this study skips the search. We know the answer, and put the overlooked rule on a list of 17 places. One list only names the places. The other one adds a note to each place that says what it relies on, as its author could have written it before the change.
 
 **No tool can make these lists.** They are a test of the best case: if a model fails with them, it will hardly do better with a list that a real tool makes.
+
+## Result
+
+| Right answers | Plain (study 03) | Places only | Places with notes |
+|---|---|---|---|
+| Haiku 5.5 | 0 of 2 | 0 of 2 | 0 of 2 |
+| Sonnet 5.6 | 0 of 2 | 0 of 2 | 0 of 2 |
+
+All 8 sessions counted at the first attempt, and none used the internet. Six answer sheets are empty. The other two name one place each, and not the overlooked rule. By the table below this is `FALSIFIED`: neither helps. The numbers are in [RESULTS.md](outputs/RESULTS.md). The sessions cost 3.69 dollars at list price.
+
+**Two sheets were hard to grade.** They give the right cause, but at another place: the guide for the proposer, who picks a bid for the block. The locked rule asks for the check on the network, so both count as missed. The owner of this repository left this to the recommendation of an AI model that knows the answer (Claude Opus 5.6), so no independent person graded. It does not change the verdict: there is one such sheet in each arm, and an arm needs 3.
+
+## Structure and validity
+
+**We chose this reading after the sessions.** It decides nothing, and the numbers are small. The idea came from the owner of this repository: an answer has two parts.
+
+- **Structure:** the model sees what depends on what. Here: a builder's exit is now applied before the bid is checked, so a bid that looked fine can fail.
+- **Validity:** the model judges whether a text is wrong because of that.
+
+A tool like proseDAG can only help with the first part. The locked grade needs both. So we read the closing messages too, where the models say what they considered and left out:
+
+| Sessions that describe this dependency | Plain (study 03) | Places only | Places with notes |
+|---|---|---|---|
+| Haiku 5.5 | 0 of 2 | 0 of 2 | 0 of 2 |
+| Sonnet 5.6 | 0 of 2 | 1 of 2 | 2 of 2 |
+
+- **One session named the overlooked rule and left it out.** With the notes, Sonnet wrote that the rule "can now disagree with block processing in the same way. I didn't count it, because it still works as a filter for forwarding bids". The authors decided otherwise and repaired it.
+- **Another one left out the whole finding.** It called the dependency its "closest call" and handed in an empty sheet, because the guide points to the function that makes the check.
+- **The place in the guide was a real gap.** 164 days after the change, the authors [added the missing condition](https://github.com/ethereum/consensus-specs/pull/5889): "For external builders, the builder is active and is a payload builder." The condition was missing before the change too, so the change is only a part of the cause. Our key does not have this place.
+
+## What it means
+
+- **For this model and this case, the last step was the judgement.** All three Sonnet sessions that saw the dependency were unsure whether it makes a text wrong. No list can settle that.
+- **The notes may help with the structure.** 2 of 2 against 0 of 2 is a hint and no more. The note also says almost the same as what we looked for.
+- **Haiku got nothing out of either list.** In several sessions it reported that it had checked all 17 places and that all still hold.
+- **A key from one repair is too small.** This is the second time that a model named a gap which the authors closed later and which our key did not have. In study 03 it was a missing limit for bids.
+- **Our request may have made the models too careful.** It says that most places on the list may be fine. One Haiku session concluded that the list "is mostly decoys, so the real answer should lie outside it".
+
+**What next.** As planned, we stop here with this kind of test: no further shortlists or notes that should make a model *report an error*. If there is a next study, it should measure the two parts apart from the start:
+
+1. **Structure:** ask which places have to be *checked* after a change, and why. This is what a tool can deliver. Count it on more than one case.
+2. **Validity:** let a model or a person judge each of these places, and compare with everything that the authors changed later, not with one repair.
+
+**What we expected:** we were right about the places only. We were wrong about the notes: Sonnet was right in no session, and not in both.
+
+Everything below was written before the sessions, except the list "Before the lock".
 
 ## Question
 

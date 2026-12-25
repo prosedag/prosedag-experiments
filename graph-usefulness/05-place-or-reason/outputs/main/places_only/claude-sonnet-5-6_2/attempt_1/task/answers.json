@@ -1,0 +1,10 @@
+{
+  "places": [
+    {
+      "file": "docs/specs/gloas/validator.md",
+      "line": 200,
+      "quote": "MUST satisfy the verification conditions",
+      "why": "A builder exit request in `parent_execution_requests` is now processed before `process_execution_payload_bid` in the same block, so it can make the selected bid's builder inactive and the block invalid, even though the bid passes against `state`. The listed conditions do not tell the proposer to check that the builder is still active after the parent's requests are applied."
+    }
+  ]
+}
