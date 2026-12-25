@@ -1,0 +1,3 @@
+# The tasks and the answer key. The agents under test have internet access, so these files stay out of git until the study
+# is over or dropped. After the freeze, the lock file holds their hash.
+/inputs/held_back/
