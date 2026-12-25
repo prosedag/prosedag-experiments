@@ -9,20 +9,32 @@ Experiments that test whether [proseDAG](https://github.com/prosedag/prosedag) h
 | Folder | What it holds |
 |---|---|
 | [annotation-fidelity](annotation-fidelity/TOPIC.md) | Can an agent turn real documents into proseDAG Markdown? [Study 01](annotation-fidelity/01-needed-links/STUDY.md) is finished: no word changed, but the graph holds 43.6 % of the needed links, and the mark was 80 %. |
-| [graph-usefulness](graph-usefulness/TOPIC.md) | Is there anything that a graph finds and a text search does not? [Study 01](graph-usefulness/01-room-for-links/STUDY.md) is finished and did not settle it: 6.4 % of the needed places in contracts and 5.4 % in design proposals are hidden from a search, and the limit was 10 %. A third reader found more, up to about 11 %. |
+| [graph-usefulness](graph-usefulness/TOPIC.md) | Is there anything that a graph finds and a text search does not? [Study 01](graph-usefulness/01-room-for-links/STUDY.md) is finished and did not settle it: 6.4 % of the needed places in contracts and 5.4 % in design proposals are hidden from a search, and the limit was 10 %. A third reader found more, up to about 11 %. [Study 02](graph-usefulness/02-right-links/STUDY.md) stopped before its main run: two models with plain tools found every planned place, so there was no reason to make links. |
 | [archive/pre-alpha-record](archive/pre-alpha-record/README.md) | Four finished experiments from November and December 2026, with prompts, answer keys, reports and scorers. In the only one with a pass mark set beforehand, the claim failed. |
 
 A finished study is a snapshot. Its files stay as they are. If one has an error, a dated note is added to it.
 
 ## Rules for new studies
 
-These come from the [proseDAG roadmap](https://github.com/prosedag/prosedag/blob/main/docs/roadmap.md):
+One question is behind the studies. Given a request and some documents, how does an AI model do with its own tools, and what changes when proseDAG is there to help?
 
-- The right answers come from real events, or from people who have not seen the graph. They are never computed from the graph under test.
-- One comparison uses plain text with search. Another uses the same setup with the edges of the graph switched off.
-- Models, prompts, questions and the pass mark are fixed and committed before the run.
-- Raw outputs are kept, and every setup runs several times.
-- Results that show no benefit are published too.
+These rules protect the answer. How to study it is open.
+
+- **Say what is asked, never how to do it.** The request holds the question, the meaning of its words, and the form of the answer. The model decides how to work, and whether it uses proseDAG at all. Rigid instructions show how well a model obeys. They also age: what helped an older model can hold back a newer one.
+- **Watch how the model works, and write it down.** [PARAMETERS.md](PARAMETERS.md) has words for this. They are for us, and the model does not get them as instructions. A study can simply observe and report. It does not need a verdict.
+- **A graph or a script is a tool for a model, never its opponent.** Compare a model that has the tool with the same model that has only its own: reading, `grep`, and scripts that it writes. A study that says the links helped also needs the same setup with the links switched off.
+- **A graph is never the truth.** It is as good as its annotator, and a model that annotates twice makes two different graphs. Say who made the links, and how many are wrong if you know.
+- **The right answers come from outside the graph:** from real events, or from people or models that have not seen it. They can be wrong too, so say who made them.
+- **What could be bent afterwards is committed before the run:** models, prompts, questions, and the pass mark if there is one.
+- **Run it often enough for the claim you make.** One session can show that something happens. It cannot show how often.
+- **Keep the raw outputs, and publish results that show no benefit.**
+
+Some of these come from the [proseDAG roadmap](https://github.com/prosedag/prosedag/blob/main/docs/roadmap.md), which is stricter. It asks every study for:
+
+- a comparison with the links switched off
+- several runs of every setup
+- a pass mark
+- right answers from real events or people, and not from models
 
 The archived studies are older than these rules and do not meet all of them.
 
@@ -30,7 +42,7 @@ The archived studies are older than these rules and do not meet all of them.
 
 [prosedag-datasets](https://github.com/prosedag/prosedag-datasets) holds real, freely licensed documents for new studies.
 
-The next study is [#10](https://github.com/prosedag/prosedag-experiments/issues/10). Issues #2, #3 and #4 wait for it. Two more open issues prepare later studies: [#5](https://github.com/prosedag/prosedag-experiments/issues/5) (right answers from real edits) and [#6](https://github.com/prosedag/prosedag-experiments/issues/6) (scripts that seed known defects).
+The studies of [#10](https://github.com/prosedag/prosedag-experiments/issues/10) ended without a gap for links to close. What this means for issues #2, #3 and #4 is in the [recommendations of study 02](graph-usefulness/02-right-links/STUDY.md#recommendations). Two more open issues prepare later studies: [#5](https://github.com/prosedag/prosedag-experiments/issues/5) (right answers from real edits) and [#6](https://github.com/prosedag/prosedag-experiments/issues/6) (scripts that seed known defects).
 
 ## Licence
 

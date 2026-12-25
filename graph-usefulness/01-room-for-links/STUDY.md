@@ -203,6 +203,8 @@ In one case, the two places seem to contradict each other. This is the kind of f
 
 19 of the 20 places are in the same document as the paragraph. These documents have 7 to 51 KB of text. An agent can read one in full and needs no search for that.
 
+**Note of 2026-12-25:** this says something about the documents, and little about hidden places. Of all 342 needed places, only 4 are in another document. The contracts and proposals mostly stand alone. So this study cannot say how many places are hidden in documents that depend on each other. It also looks in one direction only, from a paragraph to what it depends on. Of the 20 hidden places, 11 are also hidden the other way round.
+
 The places themselves are not named here, because they are part of the answer key that is [held back](#what-is-held-back).
 
 ### How far to trust this
