@@ -2,9 +2,9 @@
 
 Status: **finished, `FALSIFIED`**, 2026-12-26. Neither the place nor the note made a model report the overlooked rule. But with the notes, both sessions of the larger model saw the dependency behind it, and then judged that the rule was fine.
 
-After a change in the Ethereum specification, one rule was wrong, and nobody noticed for 73 days. In [study 03](../03-missed-effects/STUDY.md), two AI models missed it too, in all four sessions. We could build tools that lead a model to such places. That only pays off if the model sees the problem once it is there.
+After a change in the Ethereum specification, one rule was wrong, and nobody noticed for 73 days. In [study 03](../03-missed-effects/STUDY.md), two AI models missed it too, in all four sessions. It is possible to build tools that lead a model to such places. That only pays off if the model sees the problem once it is there.
 
-So this study skips the search. We know the answer, and put the overlooked rule on a list of 17 places. One list only names the places. The other one adds a note to each place that says what it relies on, as its author could have written it before the change.
+So this study skips the search. The answer is known, and the overlooked rule is on a list of 17 places. One list only names the places. The other one adds a note to each place that says what it relies on, as its author could have written it before the change.
 
 **No tool can make these lists.** They are a test of the best case: if a model fails with them, it will hardly do better with a list that a real tool makes.
 
@@ -21,12 +21,12 @@ All 8 sessions counted at the first attempt, and none used the internet. Six ans
 
 ## Structure and validity
 
-**We chose this reading after the sessions.** It decides nothing, and the numbers are small. The idea came from the owner of this repository: an answer has two parts.
+**This reading was chosen after the sessions.** It decides nothing, and the numbers are small. The idea came from the owner of this repository: an answer has two parts.
 
 - **Structure:** the model sees what depends on what. Here: a builder's exit is now applied before the bid is checked, so a bid that looked fine can fail.
 - **Validity:** the model judges whether a text is wrong because of that.
 
-A tool like proseDAG can only help with the first part. The locked grade needs both. So we read the closing messages too, where the models say what they considered and left out:
+A tool like proseDAG can only help with the first part. The locked grade needs both. So the closing messages were read too, where the models say what they considered and left out:
 
 | Sessions that describe this dependency | Plain (study 03) | Places only | Places with notes |
 |---|---|---|---|
@@ -35,24 +35,24 @@ A tool like proseDAG can only help with the first part. The locked grade needs b
 
 - **One session named the overlooked rule and left it out.** With the notes, Sonnet wrote that the rule "can now disagree with block processing in the same way. I didn't count it, because it still works as a filter for forwarding bids". The authors decided otherwise and repaired it.
 - **Another one left out the whole finding.** It called the dependency its "closest call" and handed in an empty sheet, because the guide points to the function that makes the check.
-- **The place in the guide was a real gap.** 164 days after the change, the authors [added the missing condition](https://github.com/ethereum/consensus-specs/pull/5889): "For external builders, the builder is active and is a payload builder." The condition was missing before the change too, so the change is only a part of the cause. Our key does not have this place.
+- **The place in the guide was a real gap.** 164 days after the change, the authors [added the missing condition](https://github.com/ethereum/consensus-specs/pull/5889): "For external builders, the builder is active and is a payload builder." The condition was missing before the change too, so the change is only a part of the cause. The key does not have this place.
 
 ## What it means
 
 - **For this model and this case, the last step was the judgement.** All three Sonnet sessions that saw the dependency were unsure whether it makes a text wrong. No list can settle that.
-- **The notes may help with the structure.** 2 of 2 against 0 of 2 is a hint and no more. The note also says almost the same as what we looked for.
+- **The notes may help with the structure.** 2 of 2 against 0 of 2 is a hint and no more. The note also says almost the same as the answer itself.
 - **Haiku got nothing out of either list.** In several sessions it reported that it had checked all 17 places and that all still hold.
-- **A key from one repair is too small.** This is the second time that a model named a gap which the authors closed later and which our key did not have. In study 03 it was a missing limit for bids.
-- **Our request may have made the models too careful.** It says that most places on the list may be fine. One Haiku session concluded that the list "is mostly decoys, so the real answer should lie outside it".
+- **A key from one repair is too small.** This is the second time that a model named a gap which the authors closed later and which the key did not have. In study 03 it was a missing limit for bids.
+- **The request may have made the models too careful.** It says that most places on the list may be fine. One Haiku session concluded that the list "is mostly decoys, so the real answer should lie outside it".
 
-**What next.** As planned, we stop here with this kind of test: no further shortlists or notes that should make a model *report an error*. If there is a next study, it should measure the two parts apart from the start:
+**What next.** As planned, this kind of test stops here: no further shortlists or notes that should make a model *report an error*. If there is a next study, it should measure the two parts apart from the start:
 
 1. **Structure:** ask which places have to be *checked* after a change, and why. This is what a tool can deliver. Count it on more than one case.
 2. **Validity:** let a model or a person judge each of these places, and compare with everything that the authors changed later, not with one repair.
 
 The plan below mentions `diff-triage`. That was an unpublished draft of a study on shortlists. It is dropped, and the [topic page](../TOPIC.md#takeaways) says why.
 
-**What we expected:** we were right about the places only. We were wrong about the notes: Sonnet was right in no session, and not in both.
+**Compared with the expected result:** the guess was right about the places only. It was wrong about the notes: Sonnet was right in no session, and not in both.
 
 Everything below was written before the sessions, except the list "Before the lock".
 
@@ -78,7 +78,7 @@ The places, their order, the quotes and the [request](inputs/prompts/task.md) ar
 
 Each arm has four sessions, two with each model. "Right" means the place and the reason, graded as in study 03.
 
-| Verdict | Right with places only | Right with reasons | What we do |
+| Verdict | Right with places only | Right with reasons | What follows |
 |---|---|---|---|
 | `PASS`: the reason helps | 0 or 1 | 3 or 4 | Stop the work on shortlists (`diff-triage`). Ask next whether an author, or an agent that writes the text, adds such notes without knowing what will change. Only then ask what a graph adds to them |
 | `PARTIAL`: the place is enough | 3 or 4 | any | Shortlists are worth another look. Plan `diff-triage/01` again, with cases where its signal can work |
@@ -108,7 +108,7 @@ A session that fetched the repair, or text from after the change, does not count
 
 **Also reported, and deciding nothing:** which places of the list a model opened (at least 80 % of the section was on its screen), how many places it named, whether it named one of the other 16 and why, the price and the time.
 
-## What we expect
+## Expected result
 
 Written before any session. It changes no rule above.
 
@@ -123,7 +123,7 @@ About 3 dollars at list price for 8 sessions. The four sessions of this case in 
 
 - **It is one case, and a disputed one.** The rule names a `state` and does not say which one. If it means the state after the parent's payload, the rule was never wrong. This study can show that a model sees the problem. It cannot show how often that would happen.
 - **Four sessions for each arm are few.** If a model were right half of the time, an arm would still get 3 or 4 right in about 3 of 10 studies.
-- **The reason is close to the answer.** Study 04 gave this as a ground against such a test. We think it is worth it now, because the arm with places only is new, and because "even the reason does not help" would end the question. A `PASS` only says that such a sentence works if somebody writes it.
+- **The reason is close to the answer.** Study 04 gave this as a ground against such a test. It is worth it now, because the arm with places only is new, and because "even the reason does not help" would end the question. A `PASS` only says that such a sentence works if somebody writes it.
 - **The reason was written by somebody who knows the answer.** Whether an author would have thought of it is open. That would be the next study.
 - **No proseDAG IDs, and no graph.** The function names already work as IDs, and a text search finds them. So a `PASS` says that written notes help, and not that a graph does. In plain prose, such as laws and contracts, rules have no such names. That is where IDs could add something, and this study does not test it.
 - **The word "later" adds something.** The rule itself does not say that the check in the block comes later. The text does, in another place.

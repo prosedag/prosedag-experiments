@@ -1,6 +1,6 @@
 # Do links help an agent to check a change?
 
-Status: **stopped before the main run**, 2026-12-25. There is no verdict, because the main run was never frozen and no session had links. With plain tools, two models found every planned place, in the [pilot](#result-of-the-pilot) and in a [trial on 91 files](#result-of-the-trial). So nobody made links for larger documents. [Why it stops here, and what we recommend](#why-the-study-stops-here).
+Status: **stopped before the main run**, 2026-12-25. There is no verdict, because the main run was never frozen and no session had links. With plain tools, two models found every planned place, in the [pilot](#result-of-the-pilot) and in a [trial on 91 files](#result-of-the-trial). So nobody made links for larger documents. [Why it stops here, and what is recommended](#why-the-study-stops-here).
 
 The plan below stays as it was written. The parts about the main run were not carried out.
 
@@ -31,7 +31,7 @@ Somebody changes a passage. Which other places are now wrong? With links, does a
 | Sessions | 32 with plain tools, then 16 with links for each model [with a gap](#what-the-pilot-decides) | Set before the freeze |
 | Verdict | None. It chooses the documents | `PASS`, `FALSIFIED` or `INCONCLUSIVE` |
 
-**Why not only the short documents?** An agent can read each of them in full. We guess that links then have little to offer, and the pilot tests this guess. Of the 342 needed places of study 01, only 4 are in another document.
+**Why not only the short documents?** An agent can read each of them in full. The guess is that links then have little to offer, and the pilot tests it. Of the 342 needed places of study 01, only 4 are in another document.
 
 **Why the other direction?** Somebody who edits a rule asks what else it breaks. The pilot starts at the paragraph that depends on something, because the answer key of study 01 was made that way.
 
@@ -182,7 +182,7 @@ The pilot decides for each model separately.
 
 Gemini judged the other places. No verdict of it could change the decision, so no person had to read them. An AI compared them with the texts and found one pair that does not fit together: two places describe the same problem, and one is "unsure", the other "no".
 
-**What we saw in the logs**
+**What the logs show**
 
 - **They mostly read.** In 29 of the 32 sessions, the model read the whole document. Many searches came after that, as a second check.
 - **Search was enough in the other three.** In a document of 64 KB, Haiku read 18 to 44 % and found the place each time.
@@ -243,7 +243,7 @@ The first set is `opentelemetry-spec`. In Regulation Z, nearly all of the larges
 
 A place that an agent names and the key does not have is judged as in the pilot, without showing which setup named it. If it is right, it joins the key for every setup.
 
-The key is the best one we have. People and models made it, and it can be wrong or miss a place that nobody named. How many right places have no link, for each reader, is reported.
+The key is the best one available. People and models made it, and it can be wrong or miss a place that nobody named. How many right places have no link, for each reader, is reported.
 
 **Two decisions about the links are open too.** The pilot cannot help with either of them.
 
@@ -267,15 +267,15 @@ The key is the best one we have. People and models made it, and it can be wrong 
 
 - **They searched with their own words.** They read the changed file, thought of words that a rule on this subject would use, and searched all files for them. Then they opened the few files that looked relevant. Neither used the internet.
 - **Many files did not make them read everything.** That was the main reason to expect more from links here.
-- **Our measure of "hard to search for" was too simple.** It knew only the words of the change. The search script of study 01 has the same weakness.
+- **The measure of "hard to search for" was too simple.** It knew only the words of the change. The search script of study 01 has the same weakness.
 
 The other 4 sessions did not run. A search for two words of the change leads to all 6 places of those tasks, so they would hardly have shown a gap. This was decided after seeing the first two results.
 
-**Is there a harder task among real commits?** We counted the corrected places in 181 commits of four sets. 37 commits corrected 10 or more. We read parts of five large ones from the Ethereum specification, and judged most of the others by their titles. In that set, the places mostly share a name, and one search for the name finds them. Many others are rewrites, where no place became wrong because of one rule. The regulations were not looked at.
+**Is there a harder task among real commits?** The corrected places were counted in 181 commits of four sets. 37 commits corrected 10 or more. Parts of five large ones from the Ethereum specification were read, and most of the others were judged by their titles. In that set, the places mostly share a name, and one search for the name finds them. Many others are rewrites, where no place became wrong because of one rule. The regulations were not looked at.
 
 ## Why the study stops here
 
-Issue [#10](https://github.com/prosedag/prosedag-experiments/issues/10) set a rule for this step before any session ran: let an agent with plain search look for the places after an edit, and stop if it finds 85 % or more. The limit was not frozen, but the result is far from it. Both models found all of them, 12 of 12 in the pilot and 3 of 3 in the trial. To go on, we would have to look for a task until plain tools fail. Such a task would be picked to suit the links, and a result on it would say little.
+Issue [#10](https://github.com/prosedag/prosedag-experiments/issues/10) set a rule for this step before any session ran: let an agent with plain search look for the places after an edit, and stop if it finds 85 % or more. The limit was not frozen, but the result is far from it. Both models found all of them, 12 of 12 in the pilot and 3 of 3 in the trial. To go on, somebody would have to look for a task until plain tools fail. Such a task would be picked to suit the links, and a result on it would say little.
 
 | This shows | This does not show |
 |---|---|
@@ -306,13 +306,13 @@ The trial is one task, and the pilot has 12 made-up changes. That is enough not 
 - **Cost:** the list price of a session, whether it found anything or not. The saving compares the total price of two setups for the same tasks. Tokens, time and tool calls are reported beside it.
 - **False alarms:** in the pilot, the share of the harmless changes for which the agent names a place that is judged wrong. Those judged "unsure" are reported apart. In the main run, the share of the named places that do not have to change. Harmless changes are reported beside it.
 - **Hidden places:** how much of the difference comes from them. This decides nothing, because a script says what is hidden.
-- **Way of working:** how many sessions are a read-through, search and read, links first or mixed, for each setup. The [terms and rules](../../PARAMETERS.md#actions-what-the-agent-does) are in PARAMETERS.md. A script takes them from the logs by a rule of thumb. So the numbers behind each name are reported too: how much of the document was read, and how many searches, links and own scripts there were. We also read logs of the pilot by eye. This decides nothing, but it shows whether links replace reading everything.
+- **Way of working:** how many sessions are a read-through, search and read, links first or mixed, for each setup. The [terms and rules](../../PARAMETERS.md#actions-what-the-agent-does) are in PARAMETERS.md. A script takes them from the logs by a rule of thumb. So the numbers behind each name are reported too: how much of the document was read, and how many searches, links and own scripts there were. Logs of the pilot were also read by eye. This decides nothing, but it shows whether links replace reading everything.
 
 Making the links is not part of the cost here. It is reported apart, with the [break-even tasks](../../PARAMETERS.md#not-parameters-what-a-study-measures). Without the upkeep, that number is too low, and the page says so.
 
 ## Proposed pass marks of the main run
 
-Each question is asked for each model, so there are 4 chances to pass. The intervals are therefore wider: 98.75 % instead of 95 %. They come from drawing the changed passages again, as study 01 did with paragraphs. The marks of 15 points, 10 points and 20 % are choices. They say from where on a difference would matter to us.
+Each question is asked for each model, so there are 4 chances to pass. The intervals are therefore wider: 98.75 % instead of 95 %. They come from drawing the changed passages again, as study 01 did with paragraphs. The marks of 15 points, 10 points and 20 % are choices. They say from where on a difference would matter.
 
 | Question | It holds for a model if |
 |---|---|
