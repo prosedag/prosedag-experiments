@@ -1,0 +1,10 @@
+{
+  "places": [
+    {
+      "file": "docs/specs/gloas/validator.md",
+      "line": 207,
+      "quote": "The builder balance can cover the `bid.value`.",
+      "why": "The proposer's bid conditions lack the requirement that the builder still be active after parent_execution_requests are applied. A builder exit request is now processed in process_parent_execution_payload, before process_execution_payload_bid (voluntary exits used to run after it), so a bid that looks valid can fail is_active_builder and invalidate the block."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/05",
+  "question": "In the one case that two models missed in every session, do they see the problem when a list names the overlooked rule among 17 places, and does it help if the list also says what each place relies on?",
+  "lineage": {
+    "parent_studies": [],
+    "triggered_by": [
+      {"study": "graph-usefulness/03", "reason": "Both models missed this rule in every session, and most had it on the screen"},
+      {"study": "graph-usefulness/04", "reason": "No graph made before the change led to this rule. A sentence that says what a rule assumes was left for a study of its own"}
+    ],
+    "consumed_artifacts": [
+      {"local_path": "inputs/key_of_study_03.json", "source_study": "graph-usefulness/03", "source_path": "inputs/held_back/tasks.json", "sha256": "91800c4fdfa4d8cab891df24ef82d603824dbf2472916a992ff97d66ec0fe21f"}
+    ]
+  },
+  "determinism": {"pythonhashseeds": [1, 2, 3]},
+  "arms": ["places_only", "places_with_reasons"],
+  "parameters": {
+    "names_from": "PARAMETERS.md",
+    "varied": {
+      "List": "17 places, or the same 17 places with what each one relies on",
+      "Model": "Haiku 5.5, Sonnet 5.6"
+    },
+    "fixed": {
+      "Case": "hard 1 of graph-usefulness/03",
+      "Task": "affected",
+      "Edit shown": "the diff",
+      "Tools": "plain",
+      "Links": "none in the documents",
+      "Annotator": "an AI model that knows the answer, so this is a best case",
+      "Source of the key": "real edits",
+      "Known to the model": "likely, the documents and the repair are public",
+      "Internet": "yes, logged"
+    }
+  },
+  "sessions": {
+    "models": ["claude-haiku-5-5", "claude-sonnet-5-6"],
+    "client_version": "2.1.355",
+    "effort": "high",
+    "tools": "Bash,Read,Write",
+    "timeout_seconds": 1800,
+    "side_by_side": 4,
+    "max_attempts": 2,
+    "runs": 2
+  },
+  "gates": {
+    "min_right_to_help": 3,
+    "max_right_to_not_help": 1
+  },
+  "deviations": []
+}
