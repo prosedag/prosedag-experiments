@@ -217,6 +217,17 @@ Before one is chosen, about 10 rules of each set are tried. They are not used ag
 
 The health rules have an advantage and a risk: study [annotation-fidelity/01](../../annotation-fidelity/01-needed-links/STUDY.md) knows them well, and so do the models, probably. By a similar count, only 4 % of the needed places are hidden there.
 
+**First a small trial.** It asks whether plain tools leave a gap in the first set, before anybody makes links for it. It has 3 tasks, 2 models and plain tools only, so 6 sessions. One session of each model comes first, and its log is read before the others start. It gives no verdict: 3 tasks show what happens, and not how often.
+
+- Each task is a real commit that corrected several files at once. The agent gets the documents as they were before it, and only one file already has its new text. The request is in [trial.md](inputs/prompts/trial.md).
+- The key is what the authors corrected in the other files. An AI read each correction beside the change and sorted it: 9 places are wrong after the change. The others were only reworded, so naming them is no error, and leaving them out is no miss.
+- Authors overlook places too. So every other place that an agent names is judged.
+- A search for two words of the change leads to 6 of the 9 places. The other 3 are harder to search for. The number of each kind that is found is reported apart.
+- The agents have internet access and could look up the commit. A session that does is reported apart.
+- The tasks are held back, and their hash is in [trial.py](scripts/trial.py). A session may take 30 minutes, because the set has about 1 MB.
+
+The first set is `opentelemetry-spec`. In Regulation Z, nearly all of the largest file is official interpretations. They are sorted by section number, and more than half of the paragraphs name a section, so a search for the number should lead to most of them.
+
 **Tasks.** One rule is changed, and the agent names every place that is now wrong. In the terms of PARAMETERS.md, the task is **affected**. The rules that are changed are limits, exceptions and general rules that stand away from what they apply to. This was the most common hidden kind in the contracts. So the result holds only for changes of this kind.
 
 **The links are a sample.** At least two readers of different makes each annotate the same set, in separate sessions. Each gets a rule and lists every place that depends on it. Their lists are not merged. Every task runs with the links of each reader, and the results stand side by side. Somebody who did not make the links judges a sample of each list against the text, and the study reports the share of wrong links.
@@ -289,6 +300,7 @@ Written before the pilot, so that it can be wrong.
 | Pilot, plain tools | 32 | 3 to 6 dollars. It was 2.04, and some Gemini quota for the judging |
 | Pilot, links, for each model with a gap | none, because no model has a gap | 0 |
 | Answer key for larger documents | open | open, priced after the set is chosen |
+| Trial with real commits, plain tools | 6 | 1 to 5 dollars |
 | Trial on the candidates, about 10 rules each | open | priced from the pilot, with the larger size in mind |
 | Main run | open | priced from the trial |
 
