@@ -1,6 +1,8 @@
 # Do links help an agent to check a change?
 
-Status: draft, 2026-12-25. The [pilot](#result-of-the-pilot) has run. The main run is not frozen and not run, and every number of it can still change.
+Status: **stopped before the main run**, 2026-12-25. There is no verdict, because the main run was never frozen and no session had links. With plain tools, two models found every planned place, in the [pilot](#result-of-the-pilot) and in a [trial on 91 files](#result-of-the-trial). So nobody made links for larger documents. [Why it stops here, and what we recommend](#why-the-study-stops-here).
+
+The plan below stays as it was written. The parts about the main run were not carried out.
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. This study gives a model links between passages as one more tool. It compares the model with the same model without links. Both can read, search and write their own scripts. The question comes up at the moment of an edit: I changed this rule, so what else breaks?
 
@@ -250,6 +252,51 @@ The key is the best one we have. People and models made it, and it can be wrong 
 
 **Still open:** who judges the sample of links, the set, the number of rules, of harmless changes and of sessions, the unit of a place in long sections, whether effects of effects count, and the price. All of this is settled before the freeze. The answer key is the expensive part.
 
+## Result of the trial
+
+2026-12-25, with the request and the script of commit `6d0bbc6`. 2 of the 6 sessions ran, one of each model, both on the task whose places are hardest to search for. Both count.
+
+| One task, 91 files, 1.1 MB | Haiku | Sonnet |
+|---|---|---|
+| Places found | 3 of 3 | 3 of 3 |
+| Places named | 3, all in the key | 5, all in the key. Three of them are rules in the same file |
+| Share of the text that was read | 6 % | 7 % |
+| Searches | 6 | 4 |
+| List price | 0.024 dollars | 0.255 dollars |
+| Time | 77 seconds | 43 seconds |
+
+- **They searched with their own words.** They read the changed file, thought of words that a rule on this subject would use, and searched all files for them. Then they opened the few files that looked relevant. Neither used the internet.
+- **Many files did not make them read everything.** That was the main reason to expect more from links here.
+- **Our measure of "hard to search for" was too simple.** It knew only the words of the change. The search script of study 01 has the same weakness.
+
+The other 4 sessions did not run. A search for two words of the change leads to all 6 places of those tasks, so they would hardly have shown a gap. This was decided after seeing the first two results.
+
+**Is there a harder task among real commits?** We counted the corrected places in 181 commits of four sets. 37 commits corrected 10 or more. We read parts of five large ones from the Ethereum specification, and judged most of the others by their titles. In that set, the places mostly share a name, and one search for the name finds them. Many others are rewrites, where no place became wrong because of one rule. The regulations were not looked at.
+
+## Why the study stops here
+
+Issue [#10](https://github.com/prosedag/prosedag-experiments/issues/10) set a rule for this step before any session ran: let an agent with plain search look for the places after an edit, and stop if it finds 85 % or more. The limit was not frozen, but the result is far from it. Both models found all of them, 12 of 12 in the pilot and 3 of 3 in the trial. To go on, we would have to look for a task until plain tools fail. Such a task would be picked to suit the links, and a result on it would say little.
+
+| This shows | This does not show |
+|---|---|
+| On these tasks, plain tools left no planned place unfound, on short documents and on 91 files | That links never help. No session had any |
+| Two current models search with words of their own | How weaker models or people do |
+| Haiku needs about 1 to 2 cents for such a task, so links can save little there | Whether links would make it cheaper still |
+| In the pilot, Haiku missed one of several extra places that were right | Whether models find ten places that are scattered over plain prose |
+
+The trial is one task, and the pilot has 12 made-up changes. That is enough not to pay for links, and too little to say how often plain tools succeed.
+
+### Recommendations
+
+1. **Try plain tools first, before anybody makes links.** A few sessions cost cents. Make links only if they leave a gap.
+2. **Do this first for issues [#2](https://github.com/prosedag/prosedag-experiments/issues/2) and [#4](https://github.com/prosedag/prosedag-experiments/issues/4).** #2 is close to the trial: it also asks which files change together. Both plan to annotate documents, and that is the expensive part.
+3. **Keep the open question of issue [#3](https://github.com/prosedag/prosedag-experiments/issues/3): effects of effects.** A place that becomes wrong only two or three steps after the change was not tested here. Plain tools come first here too.
+4. **Look next at what `prosedag check` finds.** It reports circles and missing targets without a model. In an [archived study](../../archive/pre-alpha-record/agent-cli-benefit/01-single-seeded-defect/STUDY.md), Haiku found 116 of 117 defects with the command-line tool and 106 with only the files, and it was cheaper with the tool. That was an early build and small documents, so it is a hint and no result.
+5. **For any later study on finding things:**
+   - Call a place hidden only if a model's own searches miss it, and not because a script does.
+   - Use changes that break several places. They separated the models, and changes that break one did not.
+   - Give the answer a field for doubts. Both models knew which of their answers were uncertain, but wrote it only in the last message.
+
 ## What is measured
 
 - **Found:** the share of the right places that the agent names. In the main run, it is the mean over the changed rules, so that a rule with many places does not decide alone. The quote says which place is meant, and the line if the quote is not there. The same section counts. A heading above the place is wider, so it is judged. Several answers for one place count once.
@@ -300,7 +347,7 @@ Written before the pilot, so that it can be wrong.
 | Pilot, plain tools | 32 | 3 to 6 dollars. It was 2.04, and some Gemini quota for the judging |
 | Pilot, links, for each model with a gap | none, because no model has a gap | 0 |
 | Answer key for larger documents | open | open, priced after the set is chosen |
-| Trial with real commits, plain tools | 6 | 1 to 5 dollars |
+| Trial with real commits, plain tools | 2 of 6 | 1 to 5 dollars for all 6. The 2 cost 0.28 |
 | Trial on the candidates, about 10 rules each | open | priced from the pilot, with the larger size in mind |
 | Main run | open | priced from the trial |
 
@@ -310,7 +357,14 @@ Written before the pilot, so that it can be wrong.
 2. [x] Check them with the Gemini model, and 20 of them once more with another AI. A person confirms the obvious conflicts among these.
 3. [x] Build the command, the request, the scorer, the judging step, the script that copies the links, the script that names the way of working, and their tests. Dry run without a model: [pilot.py](scripts/pilot.py) `check`.
 4. [x] Pilot with plain tools. Judge the places that are not in the key. No model has a gap, so there are no sessions with links.
-5. [ ] Choose the documents of the main run, after a trial. Make the links, the tasks and the answer key, each apart from the others.
-6. [ ] Set the sizes and prices. Freeze and push the plan. The tasks and the answer key of the main run are held back, with their hash in the lock file.
-7. [ ] Main run, score, read the misses, write the result.
-8. [ ] Publish the held-back files of studies 01 and 02: the tasks and answer keys, the readers' lists that they were made from, and the logs, answers and judgements of all sessions.
+5. [x] Trial on larger documents with plain tools. It showed no gap, so the study stops here.
+
+Not done, because the study stopped:
+
+- Choose the documents of the main run. Make the links, the tasks and the answer key, each apart from the others.
+- Set the sizes and prices. Freeze and push the plan. The tasks and the answer key of the main run are held back, with their hash in the lock file.
+- Main run, score, read the misses, write the result.
+
+Still to do:
+
+- [ ] Publish the held-back files of studies 01 and 02: the tasks and answer keys, the readers' lists that they were made from, and the logs, answers and judgements of all sessions. They stay held back until it is clear that no later study needs these tasks.

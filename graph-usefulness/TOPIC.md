@@ -5,7 +5,7 @@
 ## Studies
 
 - [01-room-for-links](01-room-for-links/STUDY.md): How many of the places that a paragraph depends on are hidden from a text search, in contracts and in design proposals? **`INCONCLUSIVE`**: 6.4 % and 5.4 %, and the limit is 10 %. For the contracts the interval reaches 12.2 %. With a simpler search, the verdict would be `PASS`. With a third reader of another make, the share is up to about 11 % in both sets.
-- [02-right-links](02-right-links/STUDY.md): With links made by AI readers, does a model find more after a change than the same model with plain tools, or the same for less? In the pilot on the short documents of study 01, Haiku and Sonnet with plain tools both found all 12 planned places, so there was no room for links. The main run on larger documents is a draft, not frozen, not run.
+- [02-right-links](02-right-links/STUDY.md): With links made by AI readers, does a model find more after a change than the same model with plain tools, or the same for less? **Stopped before the main run, no verdict**: with plain tools, Haiku and Sonnet found all 12 planned places in short documents, and all 3 in a trial on 91 files. No session had links.
 
 ## Takeaways
 
@@ -14,5 +14,5 @@
 - **Documents that depend on each other are not tested yet.** In study 01, only 4 of 342 needed places are in another document, and an agent can read each document in full. This is where links have the least to offer.
 - **The count depends on what the search is.** With only the names in a paragraph, 20.4 % of the places in the proposals are missed. With all its words as a second search, 5.4 % are. This choice decides the verdict.
 - **Two readers of the same model are not enough.** A Gemini model found 39 more hidden places than two Claude readers agreed on, and at least 25 of them are real. What readers miss is hidden more often than what they find.
-- **On short documents, agents did not miss the hidden places.** In the pilot of study 02, two models found 12 of 12, mostly by reading everything.
-- **Not tested yet:** whether an agent misses hidden places in larger documents, and whether a graph saves reading where a search would find the place too.
+- **Agents with plain tools did not miss the planned places.** In study 02, two models found 12 of 12 in short documents, mostly by reading everything. On 91 files they found 3 of 3 with searches in their own words, and read 6 to 7 % of the text. So try plain tools before making links.
+- **Not tested yet:** effects of effects, ten or more places scattered over plain prose, weaker models, and whether a graph saves reading where a search would find the place too.
