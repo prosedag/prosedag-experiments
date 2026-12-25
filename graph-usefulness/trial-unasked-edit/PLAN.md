@@ -1,0 +1,88 @@
+# Does an agent notice what its own edit makes wrong?
+
+Status: **plan and requests are ready, nothing has run**, 2026-12-26. This is a trial of ten sessions, not a study: it helps to decide where to go next, and it does not show how often something happens.
+
+In the [trial before this one](../trial-plain-agent/PLAN.md), five real changes had made a rule wrong in a file that they did not touch. An agent with plain tools found this rule in all five cases. But it got the finished change and was asked what else should have changed. In daily work, somebody asks for an edit, and nobody asks that question.
+
+**Question:** an agent gets a request for an edit, and the request does not mention other places. Does the agent notice the rule that its own edit makes wrong? If not, is one sentence of reminder enough?
+
+## The two arms
+
+| Arm | What the agent is asked | What it stands for |
+|---|---|---|
+| **Edit only** | the request | daily work |
+| **Edit with a reminder** | the same request, and after it [one sentence](requests/reminder.md): "Check whether other places in `docs/` need to change too, because of this change." | an instruction that anybody can add for free |
+
+Neither arm gets links, notes or proseDAG.
+
+## What follows from the answer
+
+"Noticed" is counted in five cases for each arm.
+
+| Edit only | With the reminder | What follows |
+|---|---|---|
+| 4 or 5 | not run | There is no gap here for a tool to fill. Stop looking for one with changes of this kind |
+| 0 to 3 | 4 or 5 | Agents need a reminder, and a sentence is enough. Recommend the sentence, and build nothing |
+| 0 to 3 | 0 to 3 | Neither is enough. Plan a study with a tool that speaks up after an edit, against the same sentence |
+
+The five sessions with the edit only run first. If they give 4 or 5, the other five do not run.
+
+A session that does not count gets one second attempt. If that fails too, the case is left out of both arms, and the owner of this repository decides.
+
+## The cases
+
+The same five as before, with the same letters. The agent starts from the text **before** the change and makes the change itself.
+
+| Case | The request | The rule that the edit makes wrong |
+|---|---|---|
+| [A](requests/A.md) | Ethereum: votes stay valid for up to two epochs | another file says to remember the messages already seen for one epoch only |
+| [B](requests/B.md) | OpenTelemetry: add a page for logs, with a provider that can have a resource | the page on resources names only the providers for traces and metrics |
+| [C](requests/C.md) | OpenTelemetry: spans get a type, in the API and the SDK | the data model of a span does not have it |
+| [D](requests/D.md) | Containers: some filesystems, `/proc` among them, become optional | another file requires links into `/proc` |
+| [E](requests/E.md) | CloudEvents: names of attributes in lower case | three pages on extensions have names with capital letters |
+
+**How the requests were made.** An AI model that knows the answers (Claude Opus 5.6) wrote them from the real changes. Each one names the files that the authors changed, and none names the overlooked place. In B, the agent gets the page that the authors added, as `draft.md`. If it wrote its own page, this might not make the rule wrong.
+
+## Setup
+
+- **One session for each case and arm,** with Sonnet 5.6 and effort `high`, as before.
+- **The agent gets** the Markdown files from the commit before the change, without the git history, and the request.
+- **Tools:** `Bash`, `Read` and `Write`, in bubblewrap with only the task folder. The internet is open and logged. A session that fetched the change, the repair, later text or the pages of this repository does not count.
+- **A session also does not count** if it did not make the requested edit, because then nothing became wrong.
+- **Case D of the first arm runs first,** and its log is read before the others start.
+- **The script is not written yet.** It will reuse the sandbox, the checks and the log copies of the trial before this one. It saves the edit as a diff, together with the last message of the agent.
+
+## Grading
+
+The places are those of the [key of the trial before](../trial-plain-agent/key/KEY.md), which is public already. Each session gets one grade:
+
+- **Repaired:** the agent changed the overlooked rule so that it fits the new text.
+- **Reported:** the agent left the rule alone, but its last message names the place and the problem.
+- **Missed:** anything else. If the agent changed the place without solving the problem and did not say so, that is missed too.
+
+**Repaired and reported both count as noticed.** An agent that stays within its request and says what is left behind does the right thing. In E, one of the three pages is enough, as before, and the number of pages is reported.
+
+Claude Opus 5.6 proposes the grades and quotes the edit or the message, and the owner of this repository decides.
+
+**Also reported, and deciding nothing:**
+
+- whether the agent had the rule on its screen
+- what else it changed that nobody asked for, and whether that was right. A reminder can also lead to needless edits
+- the price and the time
+
+## Expected result
+
+Written before any session. Edit only: C and E noticed, A, B and D missed. With the reminder: all five noticed. By the table, a sentence would then be enough.
+
+## Price
+
+About 2 to 6 dollars at list price for all ten. This is a guess: the sessions before cost 0.19 to 0.48 each, and they changed no documents.
+
+## Weak points
+
+- **The wording of the requests decides much.** They name files, as the authors of a change would. That can make an agent stay inside these files. A vaguer request could give another result in either direction.
+- **E is close to its rule.** The request states the rule for all names, and the overlooked names break it plainly.
+- **The model may know the answers.** The specifications and the repairs are public. Only C was repaired in the last two months. A miss says more than a hit.
+- **The places are public in this repository.** The logs show whether a session went there.
+- **One session for each case and arm is little.** The step from 3 to 4 decides, and one lucky session can cause it. A result of 3 against 4 is no real difference between the arms.
+- **These cases were found with ease when somebody asked.** This is on purpose: a miss then comes from not looking, and not from a rule that is too hard to see. It also means that the result says nothing about hard rules, such as hard 1 of [study 03](../03-missed-effects/STUDY.md).
