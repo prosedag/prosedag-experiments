@@ -20,7 +20,7 @@ Somebody changes a passage. Which other places are now wrong? With right links, 
 | Documents | The contracts and proposals of study 01, each 2 to 52 KB | Larger ones that depend on each other, or those of the pilot. The [pilot decides](#what-the-pilot-decides) |
 | What is changed | A paragraph that depends on another place | A rule, a limit or an exception that others depend on |
 | What the agent looks for | The place that the paragraph now conflicts with | Every place that is now wrong |
-| Sessions | 64 | Set before the freeze |
+| Sessions | 32 with plain tools, then 32 with links [if there is a gap](#what-the-pilot-decides) | Set before the freeze |
 | Verdict | None. It chooses the documents and gives the real price | `PASS`, `FALSIFIED` or `INCONCLUSIVE` |
 
 **Why not only the short documents?** An agent can read each of them in full, and then links have little to offer. Of the 342 needed places of study 01, only 4 are in another document. 240 sessions there would probably show again what is known.
@@ -36,9 +36,10 @@ These words are in the request, the same for every setup. The definitions are th
 | Pilot | "This paragraph was changed. Which other places in this document does the new text conflict with?" | Two places conflict if they cannot both hold, or if whoever follows one breaks the other |
 | Main run | "This passage was changed. Which other places have to change too?" | A place has to change too if it is wrong once the change is made |
 
-- The agent sees the old and the new text. It names only what the change causes. It is told that there may be one place, several or none.
+- The agent sees the old and the new text, and the document already holds the new one. It names only what the change causes. It is told that there may be one place, several or none.
+- The full request of the pilot is in [request.md](inputs/prompts/request.md).
 - The request does not say "upstream", "downstream" or "impact". These can be read in more than one way.
-- The setup with links gets one more paragraph, which says how to use the command. It says nothing about which links matter or how many there are.
+- The setup with links gets [one more paragraph](inputs/prompts/links.md), which says how to use the command. It says nothing about which links matter or how many there are.
 
 ## What each answer changes
 
@@ -61,14 +62,14 @@ The models are `claude-haiku-5-5` and `claude-sonnet-5-6`.
 
 - **The small model with plain tools has to be there.** In the archived studies, most of the saving came from the small model and not from the tool.
 - **Links switched off** shows whether the links help, or just a handy command.
-- **The links** are all the places that the readers named, and not only those that a task is about. The agent still has to judge which ones matter. See [Copying the links](#copying-the-links).
+- **The links** are all the places that the readers named, and not only those that a task is about. The agent still has to judge which ones matter. See [Copying the links](#copying-the-links). 18 links are left out, because they looked wrong, doubtful or too easy when they were read against the source. In the pilot, the readers were only asked about the paragraphs that study 01 drew, 60 in each set. The others have links to them, but none of their own. All changed paragraphs are among them.
 - The command is a small script and not proseDAG itself. The study tests the idea and not the tool.
 
 ### Copying the links
 
 The links and the planned answers come from the same readers. In all 41 usable pairs with a hidden place, that place is linked, and the paragraph has 6 links in the median. An agent could name every linked place without judging any, and miss nothing.
 
-- **A script does exactly that**, and is scored like an agent. It shows what the links give away.
+- **A script does exactly that**, and is scored like an agent. In the 16 tasks of the pilot, it finds 12 of the 12 planned places. It names 111 places for that, and gives a false alarm on all 4 harmless changes.
 - **Harmless changes expose it.** 16 of the 18 paragraphs that were drawn for a harmless change have links too.
 - **In the main run**, links that do no better than the script [do not pass](#proposed-pass-marks-of-the-main-run).
 
@@ -85,23 +86,26 @@ Invented example: a clause lets a customer use a product. The change adds "at an
 | Conflict with a hidden place | 12 |
 | Harmless change | 4 |
 
-16 tasks in 2 setups with 2 models make 64 sessions. Those with plain tools run first.
+The 16 tasks run with plain tools first, on both models: 32 sessions. The same 32 with links follow only if plain tools leave a gap. Both models work at effort `high`, with at most 20 minutes for a session.
 
 - **Where the places come from.** Study 01 left 41 usable pairs of a paragraph and a hidden place, from two Claude readers and one Gemini reader. No more than 2 tasks use the same paragraph.
 - **Who writes the changes.** `claude-opus-5-6` writes them. A Gemini model gets the changed paragraph and the place, without being told what is expected, and says whether they conflict. A task counts only if both agree. For a harmless change, the Gemini model gets the whole document.
 - **If another passage says the same** as the hidden place, naming that one counts too.
 - **The change must not give the place away.** The search script of study 01 runs again on the changed paragraph. A task is dropped if the script now finds the place.
-- **A person reads 20 of the written tasks** before the pilot, each with its key: does the key answer what is asked, and is anything missing? So far only AI has judged these pairs.
+- **A second check of 20 tasks.** An AI read the changed paragraph beside the other place: 16 conflicts and 4 harmless changes. All 20 answers agree with the plan. Its model was not recorded, nor whether it saw the planned answers, which were folded away on the same page. The plan was that a person reads them, and no person has done so. This check is easier than the task of the study: it shows two short texts, and an agent gets a whole document.
+- **What is left.** Of 41 pairs with a hidden place, 40 got a good change. In 21 of these, the new wording made the place findable for the script. 19 count, or 16 with at most 2 for a paragraph. One of the 16 has its place in another document, and the request asks about one document. Two pairs of tasks rest on the same fact, so one of each is left out. That leaves 13, and 12 are drawn: 8 from contracts and 4 from proposals.
 - **A place that is not in the key** is judged after the pilot, without showing which setup named it. If it is right, it joins the key for every setup.
 
-More changes are written than the pilot needs. The rest stays unused, so that a main run on the short documents would still have new tasks.
+So a main run on the short documents would need new tasks.
 
 ### What the pilot decides
 
-| With plain tools, the better of the two models finds | Main run |
+| With plain tools, the better of the two models finds | Next |
 |---|---|
-| 11 or 12 of the 12 | On larger documents. The short ones leave no room for "more" |
-| 10 or fewer | On the short documents first, with the changes that are left. There is a gap to close, and the tasks are ready |
+| 11 or 12 of the 12 | No sessions with links. The short documents leave no room for "more", so the main run goes to larger ones |
+| 10 or fewer | The 32 sessions with links. If they close the gap, new tasks are written for a main run on the short documents. If not, the main run goes to larger ones |
+
+This leaves out one thing: whether links make the same result cheaper on short documents. The main run asks that on larger ones, where there is more to save.
 
 The pilot is small. It can choose between these two, and it is no result about links.
 
@@ -159,7 +163,7 @@ If the small model with plain tools finds as much as the large one with links, a
 
 Written before the pilot, so that it can be wrong.
 
-- **Pilot:** agents with plain tools mostly do a read-through and find 11 or 12 of the 12. The main run goes to larger documents.
+- **Pilot:** agents with plain tools mostly do a read-through and find 11 or 12 of the 12. The main run goes to larger documents. There is a sign of this already: the Gemini model that checked the changes got the documents without links, and named the planned place in 60 of 60 conflicts, 40 of them hidden. It is another model, and it had many changes in one session.
 - **Main run:** links help more there, first with the cost. Whether they also find more is open.
 
 ## Limits known now
@@ -175,16 +179,17 @@ Written before the pilot, so that it can be wrong.
 | Step | Sessions | List price, a rough guess |
 |---|---|---|
 | Write and check the changes | 6 | 4.24 dollars for the writing, and some Gemini quota |
-| Pilot | 64 | 6 to 12 dollars |
+| Pilot, plain tools | 32 | 3 to 6 dollars |
+| Pilot, links, if there is a gap | 32 | 3 to 6 dollars |
 | Answer key for larger documents | open | open, priced after the set is chosen |
 | Main run | open | priced from the pilot |
 
 ## Order of work
 
 1. [x] Write the changes.
-2. [ ] Check them with the Gemini model. A person reads 20, each next to its key.
-3. [ ] Build the command, the request, the scorer, the script that copies the links, the script that names the way of working, and their tests. Dry run.
-4. [ ] Pilot, first with plain tools and then with links.
+2. [x] Check them with the Gemini model, and 20 of them once more with another AI. No person has read them.
+3. [x] Build the command, the request, the scorer, the script that copies the links, the script that names the way of working, and their tests. Dry run without a model: [pilot.py](scripts/pilot.py) `check`.
+4. [ ] Pilot with plain tools. Then with links, if there is a gap.
 5. [ ] Choose the documents of the main run. For larger ones: make the links, then the tasks, then the answer key.
 6. [ ] Set the sizes and prices. Freeze and push the plan. The tasks and the answer key are held back, with their hash in the lock file.
 7. [ ] Main run, score, read the misses, write the result.
