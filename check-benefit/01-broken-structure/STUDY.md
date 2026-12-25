@@ -1,8 +1,40 @@
 # Does a model see that an edit broke the structure?
 
-Status: **running**, 2026-12-25. Edit 1 has run with both models. No result yet.
+Status: **finished**, 2026-12-25. With plain tools, Haiku and Sonnet found all 8 planted defects and called no harmless edit a defect. By the rule set before the run, the study stops here, and the setup with the tool did not run. See the [result](#result).
+
+The plan below stays as it was written before the first session.
 
 [proseDAG](https://github.com/prosedag/prosedag) reads marked-up Markdown as a graph. Its command `prosedag check` reports three kinds of broken structure: circles, citations of something that does not exist, and nodes without an edge. It needs no model for that. Is it worth running after an edit, or does a model see the same without it?
+
+## Result
+
+| | Haiku 5.5 | Sonnet 5.6 |
+|---|---|---|
+| Planted defects found | 8 of 8 | 8 of 8 |
+| Harmless edits called a defect | 0 of 2 | 0 of 2 |
+| Price for the 10 edits, list price | 0.15 dollars | 1.58 dollars |
+| Time for one edit | 41 to 89 seconds | 18 to 45 seconds |
+
+All 20 sessions counted at the first attempt. The logs show no web access, and no session installed `prosedag`. The scores are in [score.json](outputs/score.json).
+
+**What the models did**
+
+- They read the request, the guide and the settings, searched for the names in the diff, and followed the links from there. They read 1 to 7 % of the documents.
+- In 7 of the 20 sessions, the model wrote its own small version of `check`: a script that reads the labels and citations and looks for defects. Both models did this for both circles through citations.
+- All 20 sessions looked for `prosedag`, because the guide mentions it.
+- For one circle, `check` prints one way around, and both models named three. All three are real.
+
+**What we had expected.** We thought that [circles are harder](#what-we-expect). They were not missed more often, because nothing was missed. But the two circles through citations were the most expensive edits for both models.
+
+**What this means**
+
+- When a model is asked, has the current guide and can write scripts, it does not need `check` to see these defects. The gap of the old study did not appear, but [that is weak evidence](#what-it-does-not-show) that it is gone. If it is, this study cannot say why: the guide, the shell, the effort level and the documents are all different. For Haiku, it is not the model, because it is the same one.
+- `check` is still worth running after an edit. It took 0.4 seconds on these documents, costs nothing, and gives the same answer every time. The reason is speed and price, and not that these models overlook something.
+
+### What it does not show
+
+- There were 8 defects, and each model saw each of them once. In the old study, Haiku missed 11 of 117. At that rate, it would still find 8 of 8 in almost half of such studies. So the result shows no large gap, and it cannot rule out a small one.
+- The models were told what to look for and saw the diff. **Open:** does a model break the structure when it makes an edit itself, and nobody asks it to check? That answer would say whether the skill should require `check` after every edit.
 
 ## Question
 
@@ -55,6 +87,8 @@ Each edit changes one file. The model sees it as a diff.
 Every rule that is needed to judge them is in the guide or in the request.
 
 The edits and the key are in `inputs/held_back/` and stay out of git until the study is over, because the agents have internet access. Their hash is in `PLAN`.
+
+**Note of 2026-12-25:** the study is over, and [they are published](inputs/held_back/edits.json).
 
 **Who says what is right?** The defects were planted, so they are known. `edits.py check` tests that `prosedag check` reports exactly the planted defect for each of the 8 edits, and nothing for the other 2 and for the documents before the edits.
 
@@ -110,4 +144,8 @@ python3 $S/scripts/edits.py run   --work W --prosedag G --claude C --token-file 
 python3 $S/scripts/edits.py score --work W --prosedag G
 ```
 
-W is a folder outside the repository, G a git clone of [prosedag](https://github.com/prosedag/prosedag), C the Claude Code program, version 2.1.355, and F a file with its login. The first command needs nothing else. The other three also need `inputs/held_back/edits.json`, which is published when the study is over.
+W is a folder outside the repository, G a git clone of [prosedag](https://github.com/prosedag/prosedag), C the Claude Code program, version 2.1.355, and F a file with its login. The first command needs nothing else.
+
+To check the scores without a new session, use `score` with `--work check-benefit/01-broken-structure/outputs`. The answers and logs are in [outputs/](outputs/). The logs are published in full, except for the lines on how much of the Claude subscription is used.
+
+`score` also counts own scripts for each session, by a rule of thumb that misses some. The 7 sessions above were counted from the commands in the logs.

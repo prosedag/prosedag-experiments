@@ -1,0 +1,11 @@
+{
+  "defects": [
+    {
+      "kind": "circle",
+      "nodes": ["@160E-time", "@rule:evidence-period-start", "@rule:30-day-evidence-deadline"],
+      "file": "docs/title-45-part-160-subpart-E.md",
+      "line": 251,
+      "why": "The new bullet is contained by @160E-time (depends_on) and cites @rule:30-day-evidence-deadline (depends_on), which in turn cites @160E-time (depends_on), closing a loop of causal edges since no relation in graph_config.json is classed as flow except contains."
+    }
+  ]
+}

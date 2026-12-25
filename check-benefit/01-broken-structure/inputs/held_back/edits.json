@@ -1,0 +1,140 @@
+[
+ {
+  "id": "e01",
+  "kind": "circle",
+  "how": "nesting",
+  "file": "title-45-part-164-subpart-D.md",
+  "node": "@rule:notice-log",
+  "replace": [
+   [
+    "**Definition (Discovery by covered entity) [@164D-discovery-individual]:**",
+    "- **Rule (Notice log):** The covered entity shall keep a log of the notices that it sends within the time limit of paragraph (b) of this section. [-> @rule:individual-notice-deadline (depends_on)]\n\n**Definition (Discovery by covered entity) [@164D-discovery-individual]:**"
+   ]
+  ]
+ },
+ {
+  "id": "e02",
+  "kind": "circle",
+  "how": "nesting",
+  "file": "title-45-part-160-subpart-E.md",
+  "node": "@rule:evidence-period-start",
+  "replace": [
+   [
+    "**Exception (Short periods):**",
+    "- **Rule (Evidence period start):** For evidence that is submitted under § 160.312(a)(3)(i), the period begins with the day after the notification is received. [-> @rule:30-day-evidence-deadline (depends_on)]\n\n**Exception (Short periods):**"
+   ]
+  ]
+ },
+ {
+  "id": "e03",
+  "kind": "circle",
+  "how": "written",
+  "file": "title-45-part-160-subpart-D.md",
+  "node": "@rule:penalty-factors",
+  "replace": [
+   [
+    "which may be mitigating or aggravating as appropriate: [-> @160A-violation, @160A-asp, @160A-ce, @160A-ba (depends_on)]",
+    "which may be mitigating or aggravating as appropriate. If the respondent has requested a hearing, the findings of the ALJ on these factors apply: [-> @160A-violation, @160A-asp, @160A-ce, @160A-ba, @160E-hearing (depends_on)]"
+   ]
+  ]
+ },
+ {
+  "id": "e04",
+  "kind": "circle",
+  "how": "written",
+  "file": "title-45-part-164-subpart-E.md",
+  "node": "@rule:general-disclosure-rule",
+  "replace": [
+   [
+    "except as permitted or required by this subpart or by subpart C of part 160 of this subchapter. [-> @160A-phi, @160A-use, @160A-disclosure, @160C-app, @160A-ce, @160A-ba (depends_on);",
+    "except as permitted or required by this subpart or by subpart C of part 160 of this subchapter. For any other use or disclosure, the time limit of § 164.404(b) applies. [-> @160A-phi, @160A-use, @160A-disclosure, @160C-app, @160A-ce, @160A-ba, @rule:individual-notice-deadline (depends_on);"
+   ]
+  ]
+ },
+ {
+  "id": "e05",
+  "kind": "missing",
+  "how": "alias renamed, other files keep the old one",
+  "file": "title-45-part-160-subpart-E.md",
+  "node": "@160E-time",
+  "replace": [
+   [
+    "**Rule (Computing time periods) [@160E-time]:**",
+    "**Rule (Computing time periods) [@160E-computation]:**"
+   ],
+   [
+    "must be excluded from the computation. [-> @160E-time (qualifies)]",
+    "must be excluded from the computation. [-> @160E-computation (qualifies)]"
+   ],
+   [
+    "must be added to the time permitted for any response. [-> @160E-time (qualifies)]",
+    "must be added to the time permitted for any response. [-> @160E-computation (qualifies)]"
+   ]
+  ]
+ },
+ {
+  "id": "e06",
+  "kind": "missing",
+  "how": "topic changed, so the ID made from it changes",
+  "file": "title-45-part-164-subpart-E.md",
+  "node": "@rule:electronic-copy",
+  "replace": [
+   [
+    "**Rule (Electronic copy):**",
+    "**Rule (Copy in electronic form):**"
+   ]
+  ]
+ },
+ {
+  "id": "e07",
+  "kind": "unlinked",
+  "how": "new node, its reference is only in the prose",
+  "file": "title-45-part-160-subpart-E.md",
+  "node": "@rule:remote-attendance",
+  "replace": [
+   [
+    "**Rule (Open hearing):**",
+    "**Rule (Remote attendance):** The ALJ may allow a party to attend the hearing under § 160.504 by video.\n\n**Rule (Open hearing):**"
+   ]
+  ]
+ },
+ {
+  "id": "e08",
+  "kind": "unlinked",
+  "how": "the only link of a node in another file is removed",
+  "file": "title-45-part-164-subpart-E.md",
+  "node": "@definition:disclosure-defined",
+  "replace": [
+   [
+    "may not use or disclose protected health information, except as permitted or required by this subpart or by subpart C of part 160 of this subchapter. [-> @160A-phi, @160A-use, @160A-disclosure, @160C-app,",
+    "may not use or share protected health information, except as permitted or required by this subpart or by subpart C of part 160 of this subchapter. [-> @160A-phi, @160A-use, @160C-app,"
+   ]
+  ]
+ },
+ {
+  "id": "e09",
+  "kind": null,
+  "how": "a new link that closes no circle",
+  "file": "title-45-part-164-subpart-D.md",
+  "node": "@rule:individual-notice-deadline",
+  "replace": [
+   [
+    "in no case later than 60 calendar days after discovery of a breach. [-> @164D-notify-individual (depends_on)]\n\n**Rule (Individual notice content)",
+    "in no case later than 60 calendar days after discovery of a breach. [-> @164D-notify-individual, @164D-discovery-individual (depends_on)]\n\n**Rule (Individual notice content)"
+   ]
+  ]
+ },
+ {
+  "id": "e10",
+  "kind": null,
+  "how": "a nested item cites its own parent, which replaces the link from nesting",
+  "file": "title-45-part-160-subpart-C.md",
+  "node": "@rule:parking-costs",
+  "replace": [
+   [
+    "**Exception (Fees not due at service):**",
+    "- **Rule (Parking costs):** Parking costs are paid together with the mileage under paragraph (a)(4) of this section. [-> @rule:witness-fees-and-mileage (depends_on)]\n\n**Exception (Fees not due at service):**"
+   ]
+  ]
+ }
+]

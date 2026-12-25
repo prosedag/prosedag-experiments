@@ -1,0 +1,5 @@
+{"defects": [
+  {"kind": "circle", "nodes": ["@160D-factors", "@160E-hearing", "@160E-app", "@160A-cmp", "@160D-amount"], "file": "docs/title-45-part-160-subpart-D.md", "line": 79, "why": "The new dependency on @160E-hearing leads through the hearing subpart scope to the penalty definition, which depends on the amount method, which depends on the penalty factors."},
+  {"kind": "circle", "nodes": ["@160D-factors", "@160E-hearing", "@160E-app", "@160D-app", "@160A-cmp", "@160D-amount"], "file": "docs/title-45-part-160-subpart-D.md", "line": 79, "why": "The new dependency on @160E-hearing also returns to the penalty factors through the hearing subpart scope and then the penalty subpart scope."},
+  {"kind": "circle", "nodes": ["@160D-factors", "@160E-hearing", "@160A-respondent", "@160A-cmp", "@160D-amount"], "file": "docs/title-45-part-160-subpart-D.md", "line": 79, "why": "The new dependency on @160E-hearing also returns to the penalty factors through the definition of respondent, which depends on the penalty definition."}
+]}

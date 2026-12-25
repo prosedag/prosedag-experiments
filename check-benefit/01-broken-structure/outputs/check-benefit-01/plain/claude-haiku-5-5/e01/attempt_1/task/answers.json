@@ -1,0 +1,11 @@
+{
+  "defects": [
+    {
+      "kind": "circle",
+      "nodes": ["@164D-notify-individual", "@rule:notice-log", "@rule:individual-notice-deadline"],
+      "file": "docs/title-45-part-164-subpart-D.md",
+      "line": 37,
+      "why": "The new unindented 'Rule (Notice log)' item is contained by 'Rule (Notice to individuals)' (a depends_on containment edge) and cites 'Rule (Individual notice deadline)' with depends_on, which in turn depends_on 'Rule (Notice to individuals)' at line 41; all three edges are causal (no flow relation), so the loop is forbidden."
+    }
+  ]
+}

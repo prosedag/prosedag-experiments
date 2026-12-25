@@ -1,0 +1,1 @@
+{"defects": [{"kind": "node without an edge", "nodes": ["@160A-disclosure"], "file": "docs/title-45-part-160-subpart-A.md", "line": 81, "why": "The edit removed @160A-disclosure from the depends_on citations of @164E-general, which was its only edge, since its own definition cites nothing and nothing contains it."}]}

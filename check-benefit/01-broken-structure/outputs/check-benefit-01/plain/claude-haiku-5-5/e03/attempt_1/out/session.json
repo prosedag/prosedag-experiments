@@ -1,0 +1,9 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "timeout_s": 1800,
+  "exit": 0,
+  "start_utc": "2026-12-25T11:11:09+00:00",
+  "end_utc": "2026-12-25T11:12:38+00:00",
+  "seconds": 89
+}

@@ -3,10 +3,10 @@
 
   edits.py check --work W --prosedag G --claude C                    no model: edits against `prosedag check`, sandbox, scorer
   edits.py run   --work W --prosedag G --claude C --token-file F --setup plain|tool [--model M] [--limit N] [--again]
-  edits.py score --work W --prosedag G                               -> held_back/score.json
+  edits.py score --work W --prosedag G                               -> outputs/score.json. W can be outputs/
 
 G is a git clone of the tool. The guide and the tool come from its release in PLAN, and the documents from
-annotation-fidelity/01. held_back/edits.json holds the edits and the key. It stays out of git until the study is over.
+annotation-fidelity/01. held_back/edits.json holds the edits and the key. It stayed out of git until the study was over.
 An answer is right if it names the planted defect:
   circle                 the named nodes, in their order, are a circle in the graph of the edited documents
   missing target         the name of the target that is gone
@@ -199,7 +199,7 @@ def step_score(a) -> list[dict]:
                     rows.append(row | grade(e, graphs[e["id"]], read_answer(d / "task") or []) | {
                         "tool_calls": len(used), "usd": cost(text), "seconds": log["seconds"], "tokens": log["tokens"],
                         "network": log["network_commands"], "urls": log["urls"], **way_of_working(text, "\n".join(edited(e).values()))})
-    (HELD / "score.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (STUDY / "outputs/score.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for r in rows:
         print(json.dumps({k: v for k, v in r.items() if k not in ("tokens", "false", "network", "to_read")} | {"to_read": len(r.get("to_read", []))}))
     for s in SETUPS:
@@ -318,6 +318,6 @@ if __name__ == "__main__":
     run, needs = steps[x.step]
     if missing := [n for n in needs if not getattr(x, n)]:
         p.error("missing: " + ", ".join("--" + n.replace("_", "-") for n in missing))
-    if x.work.is_relative_to(ROOT):
+    if x.step != "score" and x.work.is_relative_to(ROOT):
         p.error("--work must be outside the repository")
     run(x)

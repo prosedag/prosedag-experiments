@@ -1,0 +1,1 @@
+{"defects": [{"kind": "circle", "nodes": ["@rule:evidence-period-start", "@rule:30-day-evidence-deadline", "@160E-time"], "file": "docs/title-45-part-160-subpart-E.md", "line": 251, "why": "The new unindented list item is contained by @160E-time (a depends_on edge, which is not a flow relation) and cites @rule:30-day-evidence-deadline, which already depends on @160E-time."}]}

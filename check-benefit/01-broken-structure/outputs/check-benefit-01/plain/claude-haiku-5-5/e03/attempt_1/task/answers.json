@@ -1,0 +1,11 @@
+{
+  "defects": [
+    {
+      "kind": "circle",
+      "nodes": ["@160D-factors", "@160E-hearing", "@160E-app", "@160A-cmp", "@160D-amount"],
+      "file": "docs/title-45-part-160-subpart-D.md",
+      "line": 79,
+      "why": "The new depends_on citation from @160D-factors to @160E-hearing closes a loop through @160E-app, @160A-cmp and @160D-amount, all depends_on edges, and no edge in the loop is a flow relation."
+    }
+  ]
+}
