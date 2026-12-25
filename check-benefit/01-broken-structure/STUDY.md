@@ -35,6 +35,7 @@ All 20 sessions counted at the first attempt. The logs show no web access, and n
 
 - There were 8 defects, and each model saw each of them once. In the old study, Haiku missed 11 of 117. At that rate, it would still find 8 of 8 in almost half of such studies. So the result shows no large gap, and it cannot rule out a small one.
 - The models were told what to look for and saw the diff. **Open:** does a model break the structure when it makes an edit itself, and nobody asks it to check? That answer would say whether the skill should require `check` after every edit.
+  **Note of 2026-12-25:** the last sentence is wrong. The skill of version 0.4.1 already tells agents to run `check` after every edit. The question is still open, but its answer would change little.
 
 ## Question
 
