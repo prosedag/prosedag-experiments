@@ -4,11 +4,11 @@ These are defaults, not a checklist. If one does not fit, do something better an
 
 ## Ask a question that matters
 
-- Say first what we would do differently for each possible answer. If nothing would change, pick another question.
+- Say first what would be done differently for each possible answer. If nothing would change, pick another question.
 - Pick the parameters that matter for the question, and state them. [PARAMETERS.md](PARAMETERS.md) has definitions and examples to choose from.
 - Start small and read the outputs yourself. Add samples only when the result is close and the answer matters.
-- If every setup scores near 100 % or near 0, change the task, not the sample size. Our [first study](archive/pre-alpha-record/agent-cli-benefit/01-single-seeded-defect/STUDY.md) ran 943 sessions, and both main setups found all 77 defects that counted.
-- Before a bigger run, step back: would another kind of document, task or user teach us more?
+- If every setup scores near 100 % or near 0, change the task, not the sample size. The [first study](archive/pre-alpha-record/agent-cli-benefit/01-single-seeded-defect/STUDY.md) ran 943 sessions, and both main setups found all 77 defects that counted.
+- Before a bigger run, step back: would another kind of document, task or user teach more?
 - Write down surprises, even when they do not fit the question. They are often the next question.
 
 ## Let git do the work

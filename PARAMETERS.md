@@ -142,7 +142,7 @@ Coverage, missing links and wrong links are different faults. Without annotation
 
 **Needs an agent?** No to make them, yes to test who finds the ones that `check` does not report.
 
-For studies that damage a document on purpose. Two examples use one more node, a staff summary: "Patients hear from us within 60 days", which depends on the Individual Notice Deadline.
+For studies that damage a document on purpose. Two examples use one more node, a staff summary: "Patients are told within 60 days", which depends on the Individual Notice Deadline.
 
 | Parameter | Definition | Values and examples | Suggested start |
 |---|---|---|---|

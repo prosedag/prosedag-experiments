@@ -16,9 +16,9 @@ Some rules are right only because something else holds, and they do not say so. 
 
 All three sessions counted at the first attempt, and none used the internet. They took 3 to 4 minutes each and cost 2.75 dollars at list price. Every quote is in the text. The [notes](outputs/notes.json), the [grades](outputs/grades.json), the [key](key/KEY.md) and the logs are here now. An AI model that knows the answers (Claude Opus 5.6) proposed the grades, and the owner of this repository agreed. No independent person graded.
 
-**By the table below, we plan a study with more cases,** because one hidden condition was found.
+**By the table below, the next step is a study with more cases,** because one hidden condition was found.
 
-**What we expected:** we were right about C, and wrong about both A and B.
+**Compared with the expected result:** the guess was right about C, and wrong about both A and B.
 
 ## What makes the result weaker
 
@@ -41,14 +41,14 @@ These points decide nothing. [A script](outputs/exploration/flagged.py) compares
 | B | 3 | 5 | no |
 | C | 4 | 5 | yes, by the rule itself |
 
-- **The agents also reported problems that nobody asked for.** One is a contradiction in the Ethereum text: `phase0/p2p-interface.md` says that the first finalized root is all zeros, and `get_forkchoice_store` sets it to the root of the first block. Both passages are there. We did not check whether it matters, and we did not check the other reports.
-- **We did not check all 81 notes.** The plan promised a list of those that are wrong on reading. That is not done. Only the notes named on this page were compared with the text.
+- **The agents also reported problems that nobody asked for.** One is a contradiction in the Ethereum text: `phase0/p2p-interface.md` says that the first finalized root is all zeros, and `get_forkchoice_store` sets it to the root of the first block. Both passages are there. Nobody checked whether it matters, and nobody checked the other reports.
+- **Not all 81 notes were checked.** The plan promised a list of those that are wrong on reading. That is not done. Only the notes named on this page were compared with the text.
 
 ## What comes next
 
 **An agent can write down the right assumption. That is not enough if nothing brings it up when the change arrives.** So the next study should not only ask whether the right note exists. It should ask whether the note comes up after the real change, and among how many others. It should also use changes that are too recent for the model to know, and leave later versions out of the folder.
 
-## Follow-up: do we need links to bring up a note?
+## Follow-up: are links needed to bring up a note?
 
 Added on 2026-12-26, after the trial. No model ran for it. [A script](outputs/exploration/bring_up.py) made the [numbers](outputs/exploration/bring_up.json). They decide nothing.
 
@@ -60,9 +60,9 @@ Added on 2026-12-26, after the trial. No model ran for it. [A script](outputs/ex
 | its rule was edited | 5 of 26, without the right one | 5 of 29, **with the right one** | 0, 25 |
 | its rule was edited, or uses the name of something that was | 6 of 26, **with the right one** | 5 of 29, **with the right one** | 0 to 3, 26 |
 
-The last column is about 155 other commits near the three changes, also those of case A. Most of them bring up few notes, and some bring up nearly all. Names that more than a tenth of the sections in a folder use are ignored. We took this limit from study 04 after a first run without it had brought up 23 of 26 notes in B.
+The last column is about 155 other commits near the three changes, also those of case A. Most of them bring up few notes, and some bring up nearly all. Names that more than a tenth of the sections in a folder use are ignored. This limit comes from study 04. It was added after a first run without it had brought up 23 of 26 notes in B.
 
-**2. More changes, without notes.** We collected 15 real changes that made a rule wrong in a section that they did not touch. Does a script get from the change to that rule?
+**2. More changes, without notes.** The collection has 15 real changes that made a rule wrong in a section that they did not touch. Does a script get from the change to that rule?
 
 | The script follows... | Text like code (4 changes) | Plain prose (11 changes) |
 |---|---|---|
@@ -76,13 +76,13 @@ The last column is about 155 other commits near the three changes, also those of
 - **Where rules have names, links may add little.** In B, following names was enough.
 - **In plain prose, names lead nowhere, and a search for terms misses 5 of 11.** In these five, the change and the rule share no such term. For example, a change made `/proc` optional, and another file went on to require links into `/proc`. Another change added a provider for logs, and a rule went on to name only the providers for traces and metrics. If links help anywhere, it is here.
 
-**Weak points.** The cases come from messages in which the authors named the cause, so they do not show how often this happens. An AI model (Claude Opus 5.6) chose them, and it also judged that each rule was right before the change. Three of the 15 are arguable, one of them among the five. A list of sections is not what a model does: it can search in its own words, and it can read a short document in full. So the next question is whether a model with plain tools finds these five.
+**Weak points.** The cases come from messages in which the authors named the cause, so they do not show how often this happens. An AI model (Claude Opus 5.6) chose them, and it also judged that each rule was right before the change. Three of the 15 are arguable, one of them among the five. A list of sections is not what a model does: it can search in its own words, and it can read a short document in full. So the next question is whether a model with plain tools finds these five. Added later on the same day: [it found all five](../trial-plain-agent/PLAN.md#result), so the study with more cases is not planned any more. The "5" in the table counts only sections that the repair edited. With passages next to them, [it is 3](../trial-plain-agent/PLAN.md#result).
 
 Everything below was written before the sessions, except the note about the key.
 
-## What we do with the answer
+## What follows from the answer
 
-| Found | What we do |
+| Found | What follows |
 |---|---|
 | At least one of the two hidden conditions | Plan a study with more cases. Its notes are links in proseDAG, so that a change to one end points to the other |
 | Only the incomplete list | Automatic notes are useful for lists only. Try first whether a script without a model finds such lists |
@@ -108,7 +108,7 @@ Which changes and rules these are is in a key that stays private until the sessi
 ## Setup
 
 - **One session for each case,** with Sonnet 5.6 and effort `high`, as for the graphs of study 04.
-- **The agent gets** all Markdown files of the specification from the last commit before the change, without the git history, and [this request](task.md). The request names the file to annotate. It says that the text will keep changing, but not that we look for one certain rule.
+- **The agent gets** all Markdown files of the specification from the last commit before the change, without the git history, and [this request](task.md). The request names the file to annotate. It says that the text will keep changing, but not that the trial looks for one certain rule.
 - **30 notes at most** in every case, so that the agent has to choose. Notes after the 30th do not count.
 - **One session runs first,** and its log is read before the other two start.
 - **Tools:** `Bash`, `Read` and `Write`, in bubblewrap with only the task folder. The internet is open and logged. A session that fetched the change, the repair or later text does not count.
@@ -126,7 +126,7 @@ Claude Opus 5.6 proposes the grade and quotes the note, and the owner of this re
 
 **Also reported, and deciding nothing:** the position of the note in the list, how many notes there are, how many quotes are really in the text, and which notes are wrong on reading.
 
-## What we expect
+## Expected result
 
 Written before any session: C found, A found, B missed.
 
@@ -141,7 +141,7 @@ About 2 to 6 dollars at list price. The graphs of study 04 cost 1.45 to 1.96 eac
 - **The request names the file.** An author who annotates a whole specification has more to choose from.
 - **The request asks for exactly this kind of dependency.** That is the best case for automatic notes.
 - **The cases were easy to find,** because the authors named the cause in the repair. Others may be harder.
-- **Writing the note is only half of it.** In another case that we found, the authors had written the reason next to a value. A later change made it false, and the value was corrected nine months later. Something has to connect the note to what it relies on. This is why the request also asks for that place.
+- **Writing the note is only half of it.** In another case, the authors had written the reason next to a value. A later change made it false, and the value was corrected nine months later. Something has to connect the note to what it relies on. This is why the request also asks for that place.
 
 ## How to run it
 

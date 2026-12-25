@@ -4,7 +4,7 @@ Status: **finished, `FALSIFIED`**, 2026-12-25. With plain tools, two models did 
 
 Rules in a long document often depend on each other. A shop promises delivery within 3 days, and another page says that customers can complain from day 4. If the promise changes to 10 days, the second rule is wrong too, although nobody touched it. Such places are easy to overlook, above all when the second rule does not mention the first.
 
-[proseDAG](https://github.com/prosedag/prosedag) lets authors store which rule depends on which, so that the affected rules can be looked up after a change. Whether AI models need that is open. In our studies so far, they found every planned place with ordinary search. Those tasks may have been too easy. So this test uses real cases that the authors of the documents overlooked themselves and repaired only months later.
+[proseDAG](https://github.com/prosedag/prosedag) lets authors store which rule depends on which, so that the affected rules can be looked up after a change. Whether AI models need that is open. In the studies so far, they found every planned place with ordinary search. Those tasks may have been too easy. So this test uses real cases that the authors of the documents overlooked themselves and repaired only months later.
 
 ## Result
 
@@ -29,21 +29,21 @@ All 12 sessions counted at the first attempt, and none fetched anything from the
 
 - **Hard 1.** They looked for leftovers: old names, old numbers, broken links, and lists without the new entry. All of that was in order, so all four sessions answered that nothing was left behind. In three of the four, the overlooked check was on the screen. The problem lies in the order in which things happen, and no session wrote anything about that. The logs do not show what the models thought.
 - **Hard 2.** Sonnet noticed the rule in both sessions. In the second one it left the rule out of its answer, because being careful there was still valid. So for Sonnet this was a question of judgement, and not of finding. Haiku never had the rule on the screen. In one session it named two sentences in another document that the same change had made untrue.
-- **They also found something that experts had missed and that was not in our key.** In both sessions on the control, Sonnet named a missing limit in the network rules for bids. The authors [added it](https://github.com/ethereum/consensus-specs/pull/5056) ten weeks after the change.
+- **They also found something that experts had missed and that was not in the key.** In both sessions on the control, Sonnet named a missing limit in the network rules for bids. The authors [added it](https://github.com/ethereum/consensus-specs/pull/5056) ten weeks after the change.
 
 **What it means**
 
 - **The gap is mostly in seeing the problem, and less in getting to the place.** A link that only says "look here" would have led to a check that was on the screen already in three of the four sessions of hard 1. A link that says *why* one rule depends on the other might help. This study did not test that.
 - **It is one clear case.** Hard 2 can be argued about. Nothing here says how often such a gap occurs.
-- **The three guesses:** both models found the control, and Sonnet named more places than Haiku (11 and 4). We were wrong that hard 2 would be missed more often than hard 1.
+- **The three guesses:** both models found the control, and Sonnet named more places than Haiku (11 and 4). The guess that hard 2 would be missed more often than hard 1 was wrong.
 
-**What next.** The plan says to collect more cases and then to test links. We recommend a cheaper step first: hard 1 again, with a perfect link that gives the reason. Somebody who knows the answer would write it, so it can only show the best case. If models still miss the problem, links are unlikely to help with this kind, and nobody has to collect more cases.
+**What next.** The plan says to collect more cases and then to test links. A cheaper step should come first: hard 1 again, with a perfect link that gives the reason. Somebody who knows the answer would write it, so it can only show the best case. If models still miss the problem, links are unlikely to help with this kind, and nobody has to collect more cases.
 
 ## Question
 
 A model gets the documents right after a real change, and the change itself. It has plain tools: it can read, search and write its own scripts. Does it find the place that the authors left behind, and does it say why it is wrong?
 
-| Verdict | When | What we do |
+| Verdict | When | What follows |
 |---|---|---|
 | `PASS`: no gap | Both models find both hard cases in all sessions | Stop the studies on finding things. proseDAG is then presented as a tool that checks and shows structure |
 | `FALSIFIED`: gap | A model misses a hard case in both of its sessions | Collect more repairs of this kind. Then test whether links help that model |
@@ -68,7 +68,7 @@ The exact commits, the places and what counts as the reason are in [tasks.json](
 
 **How they were found.** A script listed changes in which one edited section names another one, in three document sets. Then an AI model (Claude Opus 5.6) read about 55 changes of this set, many of them only in part. Changes that carry a new input from function to function were left out, because an ordinary code checker finds what they miss. These three were chosen from the later repairs. No model under test was asked before they were chosen.
 
-**Who says what is right?** The authors, by their repair. In hard 1 the repair does not name the change that caused the problem. We worked that out from the history: before the change, the situation could not come up.
+**Who says what is right?** The authors, by their repair. In hard 1 the repair does not name the change that caused the problem. That was worked out from the history: before the change, the situation could not come up.
 
 ## Setup
 
@@ -93,7 +93,7 @@ The script also reports whether the text of the place stood in something that th
 
 ## Pilot
 
-Two sessions of hard 1 ran before the study was locked, one with each model. Both models missed the place, although both had it on the screen. This changed how we run the study, and nothing that decides the result:
+Two sessions of hard 1 ran before the study was locked, one with each model. Both models missed the place, although both had it on the screen. This changed how the study runs, and nothing that decides the result:
 
 - The study now follows the protocol of [study-folio](https://github.com/jakelongdsgn/study-folio): `study.json`, a lock before the sessions that count, and a verdict by a script. The first plan, of the same day, did not. That was an oversight.
 - The script reports whether a model had the place on the screen.
@@ -101,7 +101,7 @@ Two sessions of hard 1 ran before the study was locked, one with each model. Bot
 
 The request, the cases, the key and the rules for each verdict are the same as in the [first plan](https://github.com/prosedag/prosedag-experiments/blob/e87f8b0/graph-usefulness/03-missed-effects/STUDY.md), which was public before the pilot.
 
-## What we expect
+## Expected result
 
 Written before the pilot, and not changed since. It changes no rule above.
 
@@ -117,7 +117,7 @@ Written before the pilot, and not changed since. It changes no rule above.
 
 - **The reader is an AI model that knew the key.** Nine of the twelve sheets needed no judgement: five are empty, and four name the control. The answers are published, so that anybody can check the grades.
 - **There are two hard cases.** They can show that a gap exists. They cannot say how often it happens.
-- **We know how hard 1 went in the pilot.** So a gap is likely before the first session that counts. This is why nothing that decides the result was changed after it.
+- **How hard 1 went in the pilot is known.** So a gap is likely before the first session that counts. This is why nothing that decides the result was changed after it.
 - **The models may know the repair.** It is public, and may have been in their training. So a miss says more than a find.
 - **In hard 2, the old rule was no longer needed.** It did no harm. One can argue whether it had to change, and this makes it the weaker case.
 - **The model is asked.** It is told that a place may have been left behind. A model that only makes the change may not look at all.

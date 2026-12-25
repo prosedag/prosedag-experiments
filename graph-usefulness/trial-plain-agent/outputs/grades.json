@@ -1,0 +1,9 @@
+{
+ "A": {"grade": "right", "answer": 1},
+ "B": {"grade": "right", "answer": 4},
+ "C": {"grade": "right", "answer": 3},
+ "D": {"grade": "right", "answer": 1},
+ "E": {"grade": "right", "answer": 2},
+ "proposed_by": "claude-opus-5-6",
+ "decided_by": "the owner of this repository"
+}

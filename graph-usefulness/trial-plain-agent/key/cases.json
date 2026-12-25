@@ -1,0 +1,161 @@
+[
+ {
+  "id": "D",
+  "repo": "runtime-spec",
+  "folder": ".",
+  "cause": "279c3c0",
+  "repair": "3aa9eb8",
+  "after": "if the source file exists after processing",
+  "text": "the following standard symlinks MUST be setup within `/dev/`",
+  "places": [
+   {
+    "file": "runtime-linux.md",
+    "lines": [
+     [
+      9,
+      18
+     ]
+    ]
+   }
+  ],
+  "pulls": []
+ },
+ {
+  "id": "A",
+  "repo": "eth",
+  "folder": "specs",
+  "cause": "95f36d99cf",
+  "repair": "1242368b58",
+  "after": "expiry time for cache of seen message ids",
+  "text": "`seen_ttl` (number of heartbeat intervals to retain message IDs): 550",
+  "places": [
+   {
+    "file": "specs/phase0/p2p-interface.md",
+    "lines": [
+     [
+      248,
+      248
+     ],
+     [
+      1283,
+      1284
+     ]
+    ]
+   }
+  ],
+  "pulls": [
+   "pull/3627"
+  ]
+ },
+ {
+  "id": "B",
+  "repo": "otel",
+  "folder": "specification",
+  "cause": "560e5a86",
+  "repair": "50628905",
+  "after": "Similarly, when used with logs",
+  "text": "This resource MUST be associated with a `TracerProvider` or `MeterProvider`",
+  "places": [
+   {
+    "file": "specification/resource/sdk.md",
+    "lines": [
+     [
+      17,
+      29
+     ],
+     [
+      31,
+      45
+     ],
+     [
+      95,
+      107
+     ]
+    ]
+   }
+  ],
+  "pulls": [
+   "pull/5037"
+  ]
+ },
+ {
+  "id": "C",
+  "repo": "otel",
+  "folder": "specification",
+  "cause": "41d51ace07",
+  "repair": "01b97dea4c",
+  "after": "### Field: `Type`",
+  "text": "| `Name` and `Kind`                  |",
+  "places": [
+   {
+    "file": "specification/trace/data-model.md",
+    "lines": [
+     [
+      17,
+      34
+     ],
+     [
+      109,
+      133
+     ],
+     [
+      198,
+      219
+     ]
+    ]
+   }
+  ],
+  "pulls": [
+   "pull/5433"
+  ]
+ },
+ {
+  "id": "E",
+  "repo": "cloudevents",
+  "folder": ".",
+  "cause": "044d6aa",
+  "repair": "4401c6d",
+  "after": "distributedtracing",
+  "text": "uses the key `distributedTracing` for in-memory formats",
+  "places": [
+   {
+    "file": "extensions/distributed-tracing.md",
+    "lines": [
+     [
+      27,
+      27
+     ]
+    ]
+   },
+   {
+    "file": "extensions/sampled-rate.md",
+    "lines": [
+     [
+      34,
+      34
+     ]
+    ]
+   },
+   {
+    "file": "extensions/sequence.md",
+    "lines": [
+     [
+      7,
+      11
+     ],
+     [
+      25,
+      25
+     ],
+     [
+      36,
+      40
+     ]
+    ]
+   }
+  ],
+  "pulls": [
+   "pull/408"
+  ]
+ }
+]

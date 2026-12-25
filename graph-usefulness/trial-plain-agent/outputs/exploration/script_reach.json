@@ -1,0 +1,124 @@
+[
+ {
+  "case": "D",
+  "ways": {
+   "uses": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "used by": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "md link": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "words": {
+    "list": 0,
+    "places_of_the_key": []
+   }
+  },
+  "terms_that_reach_it": []
+ },
+ {
+  "case": "A",
+  "ways": {
+   "uses": {
+    "list": 20,
+    "places_of_the_key": []
+   },
+   "used by": {
+    "list": 96,
+    "places_of_the_key": []
+   },
+   "md link": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "words": {
+    "list": 249,
+    "places_of_the_key": [
+     "specs/phase0/p2p-interface.md #### Why are these specific gossip parameters chosen?"
+    ]
+   }
+  },
+  "terms_that_reach_it": [
+   "SLOTS_PER_EPOCH"
+  ]
+ },
+ {
+  "case": "B",
+  "ways": {
+   "uses": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "used by": {
+    "list": 1,
+    "places_of_the_key": []
+   },
+   "md link": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "words": {
+    "list": 62,
+    "places_of_the_key": []
+   }
+  },
+  "terms_that_reach_it": []
+ },
+ {
+  "case": "C",
+  "ways": {
+   "uses": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "used by": {
+    "list": 10,
+    "places_of_the_key": [
+     "specification/trace/data-model.md ### Field: `Name`"
+    ]
+   },
+   "md link": {
+    "list": 13,
+    "places_of_the_key": [
+     "specification/trace/data-model.md ### Field: `Name`"
+    ]
+   },
+   "words": {
+    "list": 9,
+    "places_of_the_key": [
+     "specification/trace/data-model.md ### Field: `Kind`"
+    ]
+   }
+  },
+  "terms_that_reach_it": [
+   "CLIENT"
+  ]
+ },
+ {
+  "case": "E",
+  "ways": {
+   "uses": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "used by": {
+    "list": 0,
+    "places_of_the_key": []
+   },
+   "md link": {
+    "list": 9,
+    "places_of_the_key": []
+   },
+   "words": {
+    "list": 22,
+    "places_of_the_key": []
+   }
+  },
+  "terms_that_reach_it": []
+ }
+]

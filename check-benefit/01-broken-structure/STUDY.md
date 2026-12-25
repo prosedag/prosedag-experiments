@@ -24,7 +24,7 @@ All 20 sessions counted at the first attempt. The logs show no web access, and n
 - All 20 sessions looked for `prosedag`, because the guide mentions it.
 - For one circle, `check` prints one way around, and both models named three. All three are real.
 
-**What we had expected.** We thought that [circles are harder](#what-we-expect). They were not missed more often, because nothing was missed. But the two circles through citations were the most expensive edits for both models.
+**Compared with the expected result.** The guess was that [circles are harder](#expected-result). They were not missed more often, because nothing was missed. But the two circles through citations were the most expensive edits for both models.
 
 **What this means**
 
@@ -41,7 +41,7 @@ All 20 sessions counted at the first attempt. The logs show no web access, and n
 
 Somebody edits an annotated document. A model has plain tools (it can read, search and write its own scripts) and the syntax guide of the release. Does it overlook defects that `prosedag check` reports?
 
-| Answer | What we do |
+| Answer | What follows |
 |---|---|
 | It overlooks some | Run the same edits with the tool, for that model. If it then finds clearly more, the proseDAG skill should tell agents to run `check` after every edit |
 | It finds nearly all | Stop. `check` is then an exact and cheap way to do what a model can do too. No further study has to prove more about these defects |
@@ -102,7 +102,7 @@ The edits and the key are in `inputs/held_back/` and stay out of git until the s
 
 Also written down for each session: the price, the time, how much was read, searches, own scripts, and whether the model installed or used `prosedag` although it was not given. Such a session of `plain` is reported apart and does not count as plain.
 
-## What we expect
+## Expected result
 
 Written before the first session. It changes no rule for stopping.
 
@@ -120,15 +120,15 @@ In a check of older, unpublished tests, one word search missed many passages tha
 
 ## Order and price
 
-1. One circle through nesting, with both models: 2 sessions. Then we read their logs.
+1. One circle through nesting, with both models: 2 sessions. Then their logs are read.
 2. The other 9 edits: 18 sessions.
 3. `tool`, only for a model that overlooks some: 10 sessions each.
 
-Our guess for steps 1 and 2 is 2 to 5 dollars at list price. It comes from a trial on 91 files, where a session cost 0.02 dollars with Haiku and 0.26 with Sonnet.
+The guess for steps 1 and 2 is 2 to 5 dollars at list price. It comes from a trial on 91 files, where a session cost 0.02 dollars with Haiku and 0.26 with Sonnet.
 
 ## Weak points
 
-- **The defects are planted.** Nobody knows how often they happen in real work. We found no commit in the history of the project that repaired one. The result says what a model overlooks, and not how much that matters.
+- **The defects are planted.** Nobody knows how often they happen in real work. No commit was found in the history of the project that repaired one. The result says what a model overlooks, and not how much that matters.
 - **It is small.** There are 8 defects, and each model sees each of them once. This can show a large gap. It cannot measure a small one, and a difference of one defect means nothing.
 - **The model is asked.** It knows the three kinds of defect and looks for them. A model that only makes an edit may not look at all. That would be another study.
 - **The diff shows where to start.** A user would ask that way too, but it makes some defects easier to find.

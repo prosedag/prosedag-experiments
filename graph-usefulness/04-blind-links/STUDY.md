@@ -32,17 +32,17 @@ The second place, the check of a bid in the block, was reached by graphs 2 and 3
 
 These counts explain the result and decide nothing. They come from [a script of their own](outputs/exploration/what_if.py).
 
-- **The limit was too strict for these graphs.** One step from the change, their lists already have 20, 29 and 26 sections, and by names it is 11. With a perfect direct link to the overlooked rule, it would be 21, 30 and 27. So none of the graphs could have reached a `PASS`. We had checked the limit only against the list by names. The `FALSIFIED` does not depend on this: a path with the real reason would have given a `PARTIAL` at any length, and there is no path at all.
-- **One natural link gives an error with our settings.** Whether a builder is active depends on how builders leave. But the old rule for leaving asks first whether the builder is active. Both links together make a circle, and `prosedag check` reports that as an error (`E_CYCLE`). We tried it on all three graphs. The direct link from the overlooked rule to the changed one gives no error.
+- **The limit was too strict for these graphs.** One step from the change, their lists already have 20, 29 and 26 sections, and by names it is 11. With a perfect direct link to the overlooked rule, it would be 21, 30 and 27. So none of the graphs could have reached a `PASS`. The limit had been checked only against the list by names. The `FALSIFIED` does not depend on this: a path with the real reason would have given a `PARTIAL` at any length, and there is no path at all.
+- **One natural link gives an error with the settings of this study.** Whether a builder is active depends on how builders leave. But the old rule for leaving asks first whether the builder is active. Both links together make a circle, and `prosedag check` reports that as an error (`E_CYCLE`). A test on all three graphs confirmed it. The direct link from the overlooked rule to the changed one gives no error.
 
-  **Note of 2026-12-25:** the first version of this page said that the link is not allowed. That was too broad. proseDAG allows such a circle if the settings class one of its relations as `flow`, and the skill says so. In our settings, `depends_on` is not classed that way, and the agents were told not to change them. With a separate relation classed as `flow`, all three graphs pass the check. None of the agents got an error about a circle, so this does not explain why the link is missing.
+  **Note of 2026-12-25:** the first version of this page said that the link is not allowed. That was too broad. proseDAG allows such a circle if the settings class one of its relations as `flow`, and the skill says so. In the settings of this study, `depends_on` is not classed that way, and the agents were told not to change them. With a separate relation classed as `flow`, all three graphs pass the check. None of the agents got an error about a circle, so this does not explain why the link is missing.
 - **Connecting the new sections does not help.** The study leaves out sections that are new in the change. With them, still no graph leads to the rule.
 
 **Also noticed.** Two of the three agents reported on their own that the text may contradict itself: it says that deposits of builders are processed "identically to validator deposits", and the code treats them differently. The change rewrote that section.
 
 ## What it means
 
-- **We stop this line for now,** as planned: no further study on finding overlooked rules with graphs made by this skill, unless there is a new reason.
+- **This line stops for now,** as planned: no further study on finding overlooked rules with graphs made by this skill, unless there is a new reason.
 - **It is one case.** It shows that three graphs lacked the same link. It does not show how often that happens, and it is no proof that graphs cannot help.
 - **A possible new reason** would be a graph that also records who changes what a rule reads. That is another kind of link, and this skill does not ask for it.
 
@@ -82,7 +82,7 @@ The sections, the changed lines and the places are in [case.json](inputs/case.js
 
 The limit is half of the list that the `names` script gives for the place that decides, rounded down, in sections **and** in text. That list has 35 sections and 44.7 KB, after two steps. **So the limits are 17 sections and 22 KB** (1 KB is 1000 bytes). The scorer stops if [study.json](study.json) says anything else.
 
-| Verdict | When | What we do |
+| Verdict | When | What follows |
 |---|---|---|
 | `PASS` | At least two of the three graphs each have one path that has to do with the real reason and reaches the place within both limits | Give these links to models: the same task with the links, with the links switched off, and with plain tools |
 | `PARTIAL` | Less than a `PASS`, but at least one graph has one of the three near results below | Read the graphs, then the owner of this repository decides. No further session on its own |
@@ -111,7 +111,7 @@ A `FALSIFIED` says only that these graphs did not lead there. The page names the
 
 - to each node that cites this one, whatever the relation
 - to the node that this one is nested in
-- from an exception to the rule that it limits. `prosedag ancestors` does not do this, so our script adds it
+- from an exception to the rule that it limits. `prosedag ancestors` does not do this, so the script of this study adds it
 
 **The place** is a fixed range of lines. It is reached when links lead to a node that holds one of them. It is not reached if:
 
@@ -186,15 +186,15 @@ Some free counts, made while planning:
 - **In the text before the change, names do not lead to the place.** No chain of names goes from the changed sections to the overlooked rule, in the direction of dependence. In the text after the change it takes two steps, because a new section makes the connection. So a graph from before can only get there with a link that this script does not find. Followed in both directions, names get there in two steps too, but the list then has 93 sections and 95 KB.
 - **The limits can be met.** By names, the 22 changed sections lead to 11 others after one step (18 KB), and to 35 after two. So one step stays within 17 sections.
 - **Leaving out the older versions does not distort the limits.** The new version builds on the folders of older ones. With all of them included, the list by names still holds the same 35 sections of this folder.
-- **The graph that we have gives long lists.** As a trial, a script drew 15 nodes of the health rules at random, 500 times, and treated them as changed. In the median, they lead to 29 other nodes after one step and to 89 after two. With 30 nodes it is 61 and 191. These are nodes and not sections, and laws have many definitions, so the specification may differ.
+- **The graph at hand gives long lists.** As a trial, a script drew 15 nodes of the health rules at random, 500 times, and treated them as changed. In the median, they lead to 29 other nodes after one step and to 89 after two. With 30 nodes it is 61 and 191. These are nodes and not sections, and laws have many definitions, so the specification may differ.
 
-**What we expect:** `FALSIFIED`. The path needs at least one link that the script does not find, and it must be short.
+**Expected result:** `FALSIFIED`. The path needs at least one link that the script does not find, and it must be short.
 
 ## Why not a perfect link first?
 
 Study 03 recommends that: hard 1 again, with a link that gives the reason, written by somebody who knows the answer. If models still miss the problem, links are unlikely to help with this kind. That is a fair argument. This study goes first for three reasons:
 
-- **It is more likely to end the question.** We expect a no here. With a perfect link we expect a yes, because the reason is almost the answer. A yes would still leave open whether anybody would draw that link.
+- **It is more likely to end the question.** The expected answer here is a no. With a perfect link it is a yes, because the reason is almost the answer. A yes would still leave open whether anybody would draw that link.
 - **The perfect link would add a fact.** The rule does not say which `state` it means, and the reason does. A yes could come from the clearer rule.
 - **In study 03, most sessions had not read the place.** Only one of the four had read the rule together with the text around it, and one of the two pilots. So a list that leads there can still be worth something.
 
@@ -219,7 +219,7 @@ About 5 dollars at list price for the three sessions, and less than 1 for the ju
 
 ## What is published
 
-This page, the requests, the settings, the scripts and the limits are published before the sessions. Afterwards, we publish the three annotated copies, the full logs, the paths, the judge's answers, any surprises and the result, also if no graph leads there. Lines on the use of the Claude subscription are left out of the logs.
+This page, the requests, the settings, the scripts and the limits are published before the sessions. The three annotated copies, the full logs, the paths, the judge's answers, any surprises and the result follow afterwards, also if no graph leads there. Lines on the use of the Claude subscription are left out of the logs.
 
 The place is not kept secret until then, because study 03 has already published it. A session that fetches it does not count.
 
