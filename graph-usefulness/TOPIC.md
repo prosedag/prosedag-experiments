@@ -5,7 +5,7 @@
 ## Studies
 
 - [01-room-for-links](01-room-for-links/STUDY.md): How many of the places that a paragraph depends on are hidden from a text search, in contracts and in design proposals? **`INCONCLUSIVE`**: 6.4 % and 5.4 %, and the limit is 10 %. For the contracts the interval reaches 12.2 %. With a simpler search, the verdict would be `PASS`. With a third reader of another make, the share is up to about 11 % in both sets.
-- *Outline, no plan yet:* [study 02](01-room-for-links/STUDY.md#study-02-an-outline). Does an agent miss the hidden places, and does a graph find the same places at a lower cost?
+- [02-right-links](02-right-links/STUDY.md): With links that are all right, does an agent find more conflicts after a change than with plain search, or the same for less? Draft, not frozen, not run.
 
 ## Takeaways
 
