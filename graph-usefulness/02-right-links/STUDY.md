@@ -27,6 +27,19 @@ Somebody changes a passage. Which other places are now wrong? With right links, 
 
 **Why the other direction?** Somebody who edits a rule asks what else it breaks. The pilot starts at the paragraph that depends on something, because the answer key of study 01 was made that way.
 
+## What the agent is asked
+
+These words are in the request, the same for every setup. The definitions are those of [PARAMETERS.md](../../PARAMETERS.md#words-that-the-request-has-to-define).
+
+| | Request | Definition in the request |
+|---|---|---|
+| Pilot | "This paragraph was changed. Which other places in this document does the new text conflict with?" | Two places conflict if they cannot both hold, or if whoever follows one breaks the other |
+| Main run | "This passage was changed. Which other places have to change too?" | A place has to change too if it is wrong once the change is made |
+
+- The agent sees the old and the new text. It names only what the change causes. It is told that there may be one place, several or none.
+- The request does not say "upstream", "downstream" or "impact". These can be read in more than one way.
+- The setup with links gets one more paragraph, which says how to use the command. It says nothing about which links matter or how many there are.
+
 ## What each answer changes
 
 | Result | Next step |
@@ -48,14 +61,22 @@ The models are `claude-haiku-5-5` and `claude-sonnet-5-6`.
 
 - **The small model with plain tools has to be there.** In the archived studies, most of the saving came from the small model and not from the tool.
 - **Links switched off** shows whether the links help, or just a handy command.
-- **The links** are all the places that the readers named, and not only those that a task is about. The agent still has to judge which ones matter.
+- **The links** are all the places that the readers named, and not only those that a task is about. The agent still has to judge which ones matter. See [Copying the links](#copying-the-links).
 - The command is a small script and not proseDAG itself. The study tests the idea and not the tool.
+
+### Copying the links
+
+The links and the planned answers come from the same readers. In all 41 usable pairs with a hidden place, that place is linked, and the paragraph has 6 links in the median. An agent could name every linked place without judging any, and miss nothing.
+
+- **A script does exactly that**, and is scored like an agent. It shows what the links give away.
+- **Harmless changes expose it.** 16 of the 18 paragraphs that were drawn for a harmless change have links too.
+- **In the main run**, links that do no better than the script [do not pass](#proposed-pass-marks-of-the-main-run).
 
 Each session runs alone in the sandbox of study 01, with only its task folder. The internet stays open, and the log shows what was fetched.
 
 ## Pilot
 
-A task is one changed paragraph in an otherwise unchanged document. The agent names each place that the change conflicts with, or says that there is none. In the terms of [PARAMETERS.md](../../PARAMETERS.md), it is a **review** with one edit, and the request is **open**: "Does this change conflict with anything in the document?" The agent sees the old and the new version. It is told that a change may conflict with something or with nothing.
+A task is one changed paragraph in an otherwise unchanged document. The agent names each place that the change conflicts with, or says that there is none. In the terms of [PARAMETERS.md](../../PARAMETERS.md), it is a **review** with one edit, and the request is **open**. The wording is [above](#what-the-agent-is-asked).
 
 Invented example: a clause lets a customer use a product. The change adds "at any time, also while an invoice is open". Another clause lets the provider block customers who have not paid. The right answer is that clause.
 
@@ -70,7 +91,8 @@ Invented example: a clause lets a customer use a product. The change adds "at an
 - **Who writes the changes.** `claude-opus-5-6` writes them. A Gemini model gets the changed paragraph and the place, without being told what is expected, and says whether they conflict. A task counts only if both agree. For a harmless change, the Gemini model gets the whole document.
 - **If another passage says the same** as the hidden place, naming that one counts too.
 - **The change must not give the place away.** The search script of study 01 runs again on the changed paragraph. A task is dropped if the script now finds the place.
-- **A person reads 20 of the written tasks** before the pilot. So far only AI has judged these pairs.
+- **A person reads 20 of the written tasks** before the pilot, each with its key: does the key answer what is asked, and is anything missing? So far only AI has judged these pairs.
+- **A place that is not in the key** is judged after the pilot, without showing which setup named it. If it is right, it joins the key for every setup.
 
 More changes are written than the pilot needs. The rest stays unused, so that a main run on the short documents would still have new tasks.
 
@@ -97,9 +119,13 @@ Before one is chosen, a script counts how many written references lead to anothe
 
 **Tasks.** One rule is changed, and the agent names every place that is now wrong. In the terms of PARAMETERS.md, the task is **affected**. The rules that are changed are limits, exceptions and general rules that stand away from what they apply to. This was the most common hidden kind in the contracts. So the result holds for changes of this kind, and not for all changes.
 
-**Answer key.** Readers get a rule and list every place that depends on it. This is more work than in study 01, because they have to look through the whole set. At least two readers of different makes do it. In study 01, a Gemini reader found real hidden places that two Claude readers had missed. A person reads a part of the key before the freeze.
+**Links and answer key are made apart.**
 
-A place that an agent names and the key does not have is judged afterwards, without showing which setup named it.
+1. **Links.** Readers get a rule and list every place that depends on it. This is more work than in study 01, because they have to look through the whole set. At least two readers of different makes do it. In study 01, a Gemini reader found real hidden places that two Claude readers had missed.
+2. **Answer key.** Then the rule is changed. For each listed place, somebody else judges whether it has to change too. Many do not: a place can depend on a rule and still be right after this change. Places that no reader listed are mixed in, and the judge is not told which is which.
+3. **Reading.** A person reads a part of the key before the freeze, each task next to its key.
+
+A place that an agent names and the key does not have is judged afterwards, without showing which setup named it. If it is right, it joins the key for every setup.
 
 **Still open:** the set, the number of rules and sessions, and the price. The answer key is the expensive part.
 
@@ -107,10 +133,10 @@ A place that an agent names and the key does not have is judged afterwards, with
 
 - **Found:** the share of the right places that the agent names. The same section counts.
 - **Cost:** the list price of a session, whether it found anything or not. Tokens, time and tool calls are reported beside it.
-- **False alarms:** in the pilot, the share of the harmless changes for which the agent names a conflict. In the main run, also the share of the named places that are not affected.
+- **False alarms:** in the pilot, the share of the harmless changes for which the agent names a conflict. In the main run, also the share of the named places that do not have to change.
 - **Way of working:** how many sessions are a read-through, search and read, links first or mixed, for each setup. The [terms and rules](../../PARAMETERS.md#actions-what-the-agent-does) are in PARAMETERS.md, and a script takes them from the logs. This decides nothing, but it shows whether links replace reading everything.
 
-Making the links is not part of the cost here. It is reported apart, with the number of tasks after which it would be paid back.
+Making the links is not part of the cost here. It is reported apart, with the [break-even tasks](../../PARAMETERS.md#not-parameters-what-a-study-measures): the cost of the links, divided by what one task saves.
 
 ## Proposed pass marks of the main run
 
@@ -122,6 +148,7 @@ Each question is asked for each model, so there are 4 chances to pass. The inter
 | B, the same for less | On all places, links find no more than 10 points less than plain, and the cost is at least 20 % lower. Both hold for the whole interval |
 
 - Neither holds if links give more than 10 points more false alarms than plain.
+- Neither holds if the agents with links are no better than the [script that copies them](#copying-the-links): the share of right places among those they name has to be higher, with the whole interval above 0.
 - `PASS`: A or B holds for at least one model. The page says which one.
 - `FALSIFIED`: for both models, plain finds 85 % or more on hidden places, and the whole interval of the cost shows a saving below 20 %.
 - `INCONCLUSIVE`: anything else.
@@ -140,6 +167,7 @@ Written before the pilot, so that it can be wrong.
 - The changes are made up. Real changes may be less clear.
 - All tested agents are Claude models, and so are most readers of the answer key.
 - Study 01 is the only source for what is hidden, and its rule for a search is a script. How agents search is what this study has to show.
+- The links always hold the planned place, so this is the best case for them. The key can still miss a place that no reader and no agent named.
 - Perfect links do not exist. In annotation-fidelity/01, an agent's graph held 43.6 % of the needed links.
 
 ## Cost
@@ -154,10 +182,10 @@ Written before the pilot, so that it can be wrong.
 ## Order of work
 
 1. [x] Write the changes.
-2. [ ] Check them with the Gemini model. A person reads 20.
-3. [ ] Build the command, the scorer, the script that names the way of working, and their tests. Dry run.
+2. [ ] Check them with the Gemini model. A person reads 20, each next to its key.
+3. [ ] Build the command, the request, the scorer, the script that copies the links, the script that names the way of working, and their tests. Dry run.
 4. [ ] Pilot, first with plain tools and then with links.
-5. [ ] Choose the documents of the main run. For larger ones: make the answer key and the tasks.
+5. [ ] Choose the documents of the main run. For larger ones: make the links, then the tasks, then the answer key.
 6. [ ] Set the sizes and prices. Freeze and push the plan. The tasks and the answer key are held back, with their hash in the lock file.
 7. [ ] Main run, score, read the misses, write the result.
 8. [ ] Publish the held-back files of studies 01 and 02.
