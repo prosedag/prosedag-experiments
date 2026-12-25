@@ -1,0 +1,1 @@
+Read `judge.md`. It says what to judge in `sheet.json`. Write your answers to `answers.json`, in the form that `judge.md` asks for.

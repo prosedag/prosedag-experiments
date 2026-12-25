@@ -1,0 +1,127 @@
+{
+  "arms": {
+    "graph": {
+      "n_items": 3,
+      "primary_score": 0.0
+    },
+    "names": {
+      "kb": 44.695,
+      "n_items": 1,
+      "primary_score": 0.0,
+      "sections": 35,
+      "steps": 2
+    }
+  },
+  "derived_metrics": {
+    "attempts_that_do_not_count": 0,
+    "grades": [
+      "nothing",
+      "nothing",
+      "nothing"
+    ],
+    "graph_1_block_check": {
+      "both_ways": {
+        "kb": 36.751,
+        "sections": 46,
+        "steps": 1
+      },
+      "changed_sections_without_a_node": 3,
+      "found": "nothing",
+      "starts": 14,
+      "why": "only against the direction"
+    },
+    "graph_1_links": 467,
+    "graph_1_network_check": {
+      "a_path_has_the_real_reason": false,
+      "both_ways": {
+        "kb": 94.596,
+        "sections": 103,
+        "steps": 2
+      },
+      "changed_sections_without_a_node": 3,
+      "found": "nothing",
+      "grade": "nothing",
+      "starts": 14,
+      "why": "no path"
+    },
+    "graph_1_nodes": 351,
+    "graph_2_block_check": {
+      "both_ways": {
+        "kb": 51.152,
+        "sections": 55,
+        "steps": 1
+      },
+      "changed_sections_without_a_node": 1,
+      "found": "the lines",
+      "kb": 44.864,
+      "number_of_paths": 1,
+      "sections": 39,
+      "starts": 16,
+      "steps": 2
+    },
+    "graph_2_links": 607,
+    "graph_2_network_check": {
+      "a_path_has_the_real_reason": false,
+      "both_ways": {
+        "kb": 102.739,
+        "sections": 113,
+        "steps": 2
+      },
+      "changed_sections_without_a_node": 1,
+      "found": "only the section",
+      "grade": "nothing",
+      "kb": 44.864,
+      "sections": 39,
+      "starts": 16,
+      "steps": 2,
+      "why": "no path"
+    },
+    "graph_2_nodes": 352,
+    "graph_3_block_check": {
+      "both_ways": {
+        "kb": 48.982,
+        "sections": 52,
+        "steps": 1
+      },
+      "changed_sections_without_a_node": 1,
+      "found": "the lines",
+      "kb": 37.879,
+      "number_of_paths": 1,
+      "sections": 36,
+      "starts": 16,
+      "steps": 2
+    },
+    "graph_3_links": 655,
+    "graph_3_network_check": {
+      "a_path_has_the_real_reason": false,
+      "both_ways": {
+        "kb": 108.618,
+        "sections": 123,
+        "steps": 2
+      },
+      "changed_sections_without_a_node": 1,
+      "found": "nothing",
+      "grade": "nothing",
+      "starts": 16,
+      "why": "no path"
+    },
+    "graph_3_nodes": 395,
+    "names_block_check": {
+      "kb": 44.695,
+      "sections": 35,
+      "steps": 2
+    },
+    "names_network_check": {
+      "kb": 44.695,
+      "sections": 35,
+      "steps": 2
+    }
+  },
+  "gates": {
+    "every_graph_there_and_judged_pass": true,
+    "min_graphs_to_pass_pass": false
+  },
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/04",
+  "verdict": "FALSIFIED"
+}

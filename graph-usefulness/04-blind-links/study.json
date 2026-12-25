@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.1",
+  "study_id": "graph-usefulness/04",
+  "question": "An agent annotates a specification as it was before a change and is not told that a change will follow. Do its links lead from the change to the overlooked rule, in a list at most half as long as the one that a script gets by following names?",
+  "lineage": {
+    "parent_studies": [],
+    "triggered_by": [
+      {"study": "graph-usefulness/03", "reason": "Two models with plain tools missed this rule in every session"},
+      {"study": "annotation-fidelity/01", "reason": "Same annotating request, model and settings"}
+    ],
+    "consumed_artifacts": []
+  },
+  "determinism": {"pythonhashseeds": [1, 2, 3]},
+  "arms": ["names", "graph"],
+  "parameters": {
+    "names_from": "PARAMETERS.md",
+    "varied": {"Links": "names only, or the graph of an agent"},
+    "fixed": {
+      "Annotator": "one model with the full skill",
+      "Task": "none for a model",
+      "Steps": "no limit, the distance is measured",
+      "Kind": "technical specification",
+      "Size": "13 files, 207 KB",
+      "Coverage": "all files of the folder",
+      "Updates": "none, the graph is older than the change",
+      "Source of the key": "real edits",
+      "Shared with the graph": "no",
+      "Known to the model": "likely, the specification is public",
+      "Internet": "yes, logged"
+    },
+    "left_to_the_agent": ["Link rule", "Node size", "Topic wording"]
+  },
+  "documents": {
+    "repository": "https://github.com/ethereum/consensus-specs",
+    "folder": "specs/gloas",
+    "before": "bc8470b6771c4a57dec1fc922e83d36ae6f4501d^",
+    "after": "bc8470b6771c4a57dec1fc922e83d36ae6f4501d",
+    "repair": "0c68a7e94",
+    "only_after_the_change": ["EIP-8282", "EIP8282", "eip-8282", "eip8282", "process_builder_exit_request", "BuilderExitRequest", "BuilderDepositRequest", "builder_exits", "BUILDER_DEPOSIT_REQUEST_TYPE", "PAYLOAD_BUILDER_VERSION", "graph-usefulness/"]
+  },
+  "tool": {
+    "repository": "https://github.com/prosedag/prosedag",
+    "version": "0.4.1",
+    "commit": "14ead20efa19e94c9c5b4c252186f6391d465b9a",
+    "skill_folder": "skills/prosedag/"
+  },
+  "sessions": {
+    "repeats": 3,
+    "max_attempts": 2,
+    "client_version": "2.1.355",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "timeout_seconds": 5400,
+    "tools": "Bash,Read,Edit,Write,Skill"
+  },
+  "judging": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "timeout_seconds": 1800,
+    "tools": "Read,Write",
+    "max_attempts": 2,
+    "max_paths": 10,
+    "max_passage_chars": 6000
+  },
+  "gates": {
+    "max_sections": 17,
+    "max_kb": 22,
+    "min_graphs_to_pass": 2
+  },
+  "deviations": []
+}
