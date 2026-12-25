@@ -1,10 +1,50 @@
 # Does a graph lead to what everybody overlooked?
 
-Status: **planned and locked, not run**, 2026-12-25. Locked a second time before the first session, see [below](#checked-before-the-lock). The question was announced in [#19](https://github.com/prosedag/prosedag-experiments/issues/19).
+Status: **finished, `FALSIFIED`**, 2026-12-25. In this one case, none of three graphs led to the overlooked rule. The question was announced in [#19](https://github.com/prosedag/prosedag-experiments/issues/19).
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. After a change, one can list the rules that depend on the changed ones. In [study 03](../03-missed-effects/STUDY.md), the authors of the Ethereum specification and two AI models overlooked such a rule. Would a graph have led to it?
 
 The graph has to come from somebody who does not know the answer. A link drawn by somebody who knows it would only repeat the answer.
+
+## Result
+
+| | Graph 1 | Graph 2 | Graph 3 |
+|---|---|---|---|
+| **Leads to the overlooked rule** | no | no | no |
+| Nearest thing on the list | nothing | its section, but the list has 39 sections and 44.9 KB | nothing |
+| Nodes, and links that the agent wrote | 351, 467 | 352, 607 | 395, 655 |
+| Sections with a node | 67 % | 75 % | 77 % |
+| Time, list price | 7 minutes, 1.45 dollars | 8 minutes, 1.70 dollars | 8 minutes, 1.96 dollars |
+
+The limits were 17 sections and 22 KB. All three sessions counted at the first attempt. None changed a word of the text or fetched anything, and all graphs pass `prosedag check`. No graph had a path to the rule, so the judge had nothing to judge. The verdict and the numbers are in [RESULTS.md](outputs/RESULTS.md).
+
+**Why no graph gets there.** It is the same gap in all three:
+
+- **The first half of the path is there.** Each graph links the overlooked rule to the definition of an active builder. The text names it.
+- **There the path ends.** The definition reads a field of the builder. Other rules write this field when a builder leaves. No graph links the definition to them. The graphs mostly say what a function calls or uses, and not who changes what it reads.
+- **All three wrote down the order of events, but not for this rule.** The text says that the parent's payload is processed before the bid. Each graph has a node for that. The overlooked rule does not cite it.
+
+The second place, the check of a bid in the block, was reached by graphs 2 and 3 after two steps. The lists had 39 and 36 sections, about as many as the 35 by names.
+
+**How the agents worked.** All three went through all the files. Then each wrote a list of nodes and links, and a script put it into the text. They took most links from the names in the code, and chose those between sentences by judgement.
+
+## Looked at after the verdict
+
+These counts explain the result and decide nothing. They come from [a script of their own](outputs/exploration/what_if.py).
+
+- **The limit was too strict for these graphs.** One step from the change, their lists already have 20, 29 and 26 sections, and by names it is 11. With a perfect direct link to the overlooked rule, it would be 21, 30 and 27. So none of the graphs could have reached a `PASS`. We had checked the limit only against the list by names. The `FALSIFIED` does not depend on this: a path with the real reason would have given a `PARTIAL` at any length, and there is no path at all.
+- **One natural link is not allowed.** Whether a builder is active depends on how builders leave. But the old rule for leaving asks first whether the builder is active. Both links together make a circle, and `prosedag check` reports that as an error (`E_CYCLE`). We tried it on all three graphs. The direct link from the overlooked rule to the changed one gives no error.
+- **Connecting the new sections does not help.** The study leaves out sections that are new in the change. With them, still no graph leads to the rule.
+
+**Also noticed.** Two of the three agents reported on their own that the text may contradict itself: it says that deposits of builders are processed "identically to validator deposits", and the code treats them differently. The change rewrote that section.
+
+## What it means
+
+- **We stop this line for now,** as planned: no further study on finding overlooked rules with graphs made by this skill, unless there is a new reason.
+- **It is one case.** It shows that three graphs lacked the same link. It does not show how often that happens, and it is no proof that graphs cannot help.
+- **A possible new reason** would be a graph that also records who changes what a rule reads. That is another kind of link, and this skill does not ask for it.
+
+Everything below was written before the sessions.
 
 ## Question
 
@@ -192,7 +232,7 @@ No model ran for this.
 - **The sandbox.** It hides this repository, the home folder, the clones and the history. The task folder holds no word that exists only after the change.
 - **A dry run** with faked sessions went through every step after the sessions, the judge's sheet and the verdict included. A faked leak was noticed.
 
-**Why it was locked twice.** The first version of `make_case.py` broke a rule of this page at one spot: a whole new section below "Withdrawal prefixes" made the table row above it a start, because that section had also changed for another reason. This was found and corrected before any session. The limits did not change.
+**Why it was locked twice.** The [first lock](https://github.com/prosedag/prosedag-experiments/commit/de4369e) was replaced before the first session. The first version of `make_case.py` broke a rule of this page at one spot: a whole new section below "Withdrawal prefixes" made the table row above it a start, because that section had also changed for another reason. This was found and corrected before any session. The limits did not change.
 
 ## How to run it
 
