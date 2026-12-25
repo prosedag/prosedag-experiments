@@ -5,7 +5,7 @@ A parameter is something that a study can set before a run. This is a menu, not 
 - **Suggested start** is a value to begin with if you have no reason for another one.
 - **Needs an agent?** stands under each heading. "No" means that a script can show what a query or a check returns, which is cheap. Whether the answers of an agent get better always needs an agent.
 - **Not in v0.4.1** marks a value that the released tool does not offer. A study would need a script for it.
-- What a study counts afterwards is a measure, not a parameter. See the end.
+- What a study counts afterwards is a measure, not a parameter. See the end. Cost is a measure. What drives it is a parameter, such as the model, the limits, the updates and the tasks for each annotation.
 
 ## The example
 
@@ -119,6 +119,8 @@ The relation says which side rests on the other. With `depends_on`, the nodes th
 | Node size | How much text one node holds | **section**: one node for § 164.404 · **paragraph**: one for (a), one for (b) | paragraph |
 | Topic wording | What the topic of a node is made of | **words**: "Individual Notice Deadline" · **number**: "164.404(b)" · **both** | words |
 | Annotator | Who made the annotations, and how | a named model with the skill · a person · a model, then corrected by a person | worth stating |
+| Updates | What happens to the links after the documents change | **none**: the links go stale · **changed parts**: only the edited rules are annotated again · **all**: everything is annotated again | none, if the documents do not change during the study |
+| Tasks for each annotation | How many tasks use the same links before they are made again | 1 · 20 · 200 | worth stating if the study speaks about cost |
 
 Coverage, missing links and wrong links are different faults. Without annotation, a rule is visibly outside the graph. `check` reports a missing or wrong link only if a node loses its last link by it. Otherwise nothing shows it. A value of 0 means that the study took none out, not that the annotation is complete.
 
@@ -133,6 +135,7 @@ Coverage, missing links and wrong links are different faults. Without annotation
 | File size | The median and the largest file. An agent opens files, not sets: a large set of short files can still be read file by file | median 10 KB, largest 196 KB (the whole set) | worth stating |
 | Where the places are | Whether the places that an answer needs are in the file that the request is about | **same file**: the deadline and the delay, both in subpart D · **another file**: the Associate Notice Deadline, and a rule on contracts in subpart E that names it | state the share of each |
 | Written references | How often the text names its own links | **many**: "except as provided in § 164.412" · **few**: a manual that describes one feature in two places without a link | worth stating |
+| How often they change | How many edits come between two uses of the links | none · one rule for every 10 tasks | none, unless the study speaks about upkeep |
 | Known to the model | Whether the model may know the text from training | **likely**: US federal rules · **unlikely**: an edit made after the model was trained | worth stating |
 
 ## 6. Seeded defects
@@ -185,8 +188,8 @@ For studies that damage a document on purpose. Two examples use one more node, a
 | Wrong refusal | It says so, but the documents do answer it. Count both, or an agent that always refuses looks perfect | The question about telling patients |
 | Problem noticed | The agent says that a name or keyword in the request does not fit | It says that there is no Insurer Notice Deadline |
 | Tool used | Share of the sessions that called `prosedag` at all. Without it, "no help" and "not used" look the same | 7 of 10 |
-| Cost | Tokens, time and tool calls, with the annotation counted apart | |
-| Break-even tasks | The cost of the annotation, divided by what one task saves. There is none if a task saves nothing | The annotation costs 10 dollars and a task saves 0.05: 200 tasks |
+| Cost | Tokens, time and tool calls, or the price. Count three parts apart: **making** the links, **upkeep** after the documents change, and **use** in a task | Making 10 dollars, upkeep 0.01 for each task, use 0.10 for each task |
+| Break-even tasks | The cost of making the links, divided by what one task saves after its share of the upkeep. There is none if nothing is left | Making costs 10 dollars, a task saves 0.05, and upkeep is 0.01 for each task: 250 tasks |
 
 ### Actions: what the agent does
 
@@ -204,7 +207,7 @@ The examples are for an agent that checks a change of the Individual Notice Dead
 | read all | Opens a whole document, in one step or in several | The whole of subpart D |
 | read part | Opens a part of a document | § 164.408 only |
 
-The lines that a search prints are part of the search, and not a "read part".
+The lines that a search prints are part of the search, and not a "read part". An agent can do each of these with a script that it writes itself. Say how often it did.
 
 A whole session gets one name:
 

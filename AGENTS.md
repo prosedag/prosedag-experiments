@@ -13,14 +13,14 @@ These are defaults, not a checklist. If one does not fit, do something better an
 
 ## Let git do the work
 
-- Push the question, the pass mark and the prompts before the run, and the raw outputs after it. The history then proves the order.
+- Push the question, the prompts and any pass mark before the run, and the raw outputs after it. The history then proves the order.
 - Use a branch or worktree for each idea. Keep a short note of the ones that failed.
 - Real commits and diffs are good tasks and good answer keys. Look there before making something up.
 - The [tool](https://github.com/prosedag/prosedag), the experiments and the [datasets](https://github.com/prosedag/prosedag-datasets) are separate repositories. Name a release or commit of the others instead of copying their files, and link issues across them.
 
 ## Agents under test
 
-- Tell them what is asked, and not how to do it. Before you add a sentence to a prompt, ask: does it explain the question, or does it steer the work? Leave out the second kind. Then watch what they do, and write it down.
+- Tell them what is asked, not how to do it, and watch what they do.
 - Run them in [bubblewrap](https://github.com/containers/bubblewrap) with only their task folder. Internet access is fine; keep a log of what they fetched.
 - Test the sandbox before the first run: try to read a file outside it. Some tools start without a sandbox and do not stop.
 - Push the answer key after the run, since a public key can be found.

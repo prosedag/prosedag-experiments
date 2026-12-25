@@ -16,19 +16,25 @@ A finished study is a snapshot. Its files stay as they are. If one has an error,
 
 ## Rules for new studies
 
-The question behind all studies: given a request and some documents, how does an AI model do with its own tools, and how does it do when proseDAG is there to help?
+One question is behind the studies. Given a request and some documents, how does an AI model do with its own tools, and what changes when proseDAG is there to help?
 
-- **Say what is asked, and never how to do it.** The request holds the question, the meaning of its words, and the form of the answer. How to work is up to the model, and so is whether it uses proseDAG at all. The tasks are prose, and there is more than one good way. Rigid instructions show how well a model obeys, and they age: what helped an older model can hold back a newer one.
-- **Watch, and do not steer.** Record what the model does, and describe it with the words of [PARAMETERS.md](PARAMETERS.md). These words are for us. They are no instructions for the model.
-- **A graph or a script is a tool for a model, and never its opponent.** Compare a model that has the tool with the same model that has only plain tools: reading, `grep` and scripts that it writes itself. Another comparison uses the same setup with the edges of the graph switched off. A script may sort places or check an answer key, but no verdict compares a model with it.
-- **A graph is never the truth.** It is as good as its annotator, and a model that annotates twice makes two different graphs. Say who made the links and how many are wrong, use more than one annotation before a general claim, and do not call links "right" or "perfect".
-- The right answers come from real events, or from people or models that have not seen the graph. They are never computed from the graph under test. They can be wrong too, so say who made them and how often they disagree.
+These rules protect the answer. How to study it is open.
 
-The next ones come from the [proseDAG roadmap](https://github.com/prosedag/prosedag/blob/main/docs/roadmap.md):
+- **Say what is asked, never how to do it.** The request holds the question, the meaning of its words, and the form of the answer. The model decides how to work, and whether it uses proseDAG at all. Rigid instructions show how well a model obeys. They also age: what helped an older model can hold back a newer one.
+- **Watch how the model works, and write it down.** [PARAMETERS.md](PARAMETERS.md) has words for this. They are for us, and the model does not get them as instructions. A study can simply observe and report. It does not need a verdict.
+- **A graph or a script is a tool for a model, never its opponent.** Compare a model that has the tool with the same model that has only its own: reading, `grep`, and scripts that it writes. A study that says the links helped also needs the same setup with the links switched off.
+- **A graph is never the truth.** It is as good as its annotator, and a model that annotates twice makes two different graphs. Say who made the links, and how many are wrong if you know.
+- **The right answers come from outside the graph:** from real events, or from people or models that have not seen it. They can be wrong too, so say who made them.
+- **What could be bent afterwards is committed before the run:** models, prompts, questions, and the pass mark if there is one.
+- **Run it often enough for the claim you make.** One session can show that something happens. It cannot show how often.
+- **Keep the raw outputs, and publish results that show no benefit.**
 
-- Models, prompts, questions and the pass mark are fixed and committed before the run.
-- Raw outputs are kept, and every setup runs several times.
-- Results that show no benefit are published too.
+Some of these come from the [proseDAG roadmap](https://github.com/prosedag/prosedag/blob/main/docs/roadmap.md), which is stricter. It asks every study for:
+
+- a comparison with the links switched off
+- several runs of every setup
+- a pass mark
+- right answers from real events or people, and not from models
 
 The archived studies are older than these rules and do not meet all of them.
 
