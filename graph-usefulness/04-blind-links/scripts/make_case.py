@@ -75,8 +75,8 @@ def uses(secs: list[dict]) -> list[list[int]]:
 def old_lines(diff: str, before: dict[str, str], secs: list[dict]) -> list[list]:
     """[file, line] for each old line that was altered or removed. Where the change only added lines inside a section, it is
     the last line with text before them. Only lines of changed sections: a whole new section starts nothing."""
-    out, file = set(), None
-    for line in diff.split("\n"):
+    out, file, rows = set(), None, diff.split("\n")
+    for i, line in enumerate(rows):
         if line.startswith("--- a/"):
             file = line[len("--- a/" + DOCS["folder"]) + 1:]
         if not (m := re.match(r"@@ -(\d+)(?:,(\d+))? \+", line)):
@@ -85,6 +85,9 @@ def old_lines(diff: str, before: dict[str, str], secs: list[dict]) -> list[list]
         if count:
             got = [n for n in range(first, first + count) if text[n - 1].strip()]
         else:
+            added = next((r[1:] for r in rows[i + 1:] if r[1:].strip()), "")
+            if re.match(r"#+ ", added):         # also if the section above it has changed for another reason
+                continue
             while first > 1 and not text[first - 1].strip():
                 first -= 1
             got = [first]

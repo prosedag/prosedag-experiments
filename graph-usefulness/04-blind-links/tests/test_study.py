@@ -161,7 +161,8 @@ class Case(unittest.TestCase):
         self.assertEqual([x["heading"] for x in b if x["changed"]], ["`tea`", "New"])
         start = f"--- a/{mc.DOCS['folder']}/a.md\n"
         self.assertEqual(mc.old_lines(start + "@@ -8 +8 @@\n@@ -16,0 +17,4 @@", {"a.md": OLD}, a), [["a.md", 8]])
-        self.assertEqual(mc.old_lines(start + "@@ -9,0 +10 @@", {"a.md": OLD}, a), [["a.md", 8]])     # added after a blank line
+        self.assertEqual(mc.old_lines(start + "@@ -9,0 +10 @@\n+more", {"a.md": OLD}, a), [["a.md", 8]])     # added after a blank line
+        self.assertEqual(mc.old_lines(start + "@@ -14,0 +15,2 @@\n+## New\n+", {"a.md": OLD}, a), [])        # below a section that has changed
 
 
 if __name__ == "__main__":

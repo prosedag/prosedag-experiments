@@ -1,6 +1,6 @@
 # Does a graph lead to what everybody overlooked?
 
-Status: **planned and locked, not run**, 2026-12-25. The question was announced in [#19](https://github.com/prosedag/prosedag-experiments/issues/19).
+Status: **planned and locked, not run**, 2026-12-25. Locked a second time before the first session, see [below](#checked-before-the-lock). The question was announced in [#19](https://github.com/prosedag/prosedag-experiments/issues/19).
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. After a change, one can list the rules that depend on the changed ones. In [study 03](../03-missed-effects/STUDY.md), the authors of the Ethereum specification and two AI models overlooked such a rule. Would a graph have led to it?
 
@@ -191,6 +191,8 @@ No model ran for this.
 - **A copy with a known path.** A script annotated three sections of the specification. The scorer finds the path, its two steps and the right number of sections, also if an ID exists twice.
 - **The sandbox.** It hides this repository, the home folder, the clones and the history. The task folder holds no word that exists only after the change.
 - **A dry run** with faked sessions went through every step after the sessions, the judge's sheet and the verdict included. A faked leak was noticed.
+
+**Why it was locked twice.** The first version of `make_case.py` broke a rule of this page at one spot: a whole new section below "Withdrawal prefixes" made the table row above it a start, because that section had also changed for another reason. This was found and corrected before any session. The limits did not change.
 
 ## How to run it
 
