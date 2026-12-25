@@ -16,10 +16,16 @@ A finished study is a snapshot. Its files stay as they are. If one has an error,
 
 ## Rules for new studies
 
-These come from the [proseDAG roadmap](https://github.com/prosedag/prosedag/blob/main/docs/roadmap.md):
+The question behind all studies: given a request and some documents, how does an AI model do with its own tools, and how does it do when proseDAG is there to help?
 
-- The right answers come from real events, or from people who have not seen the graph. They are never computed from the graph under test.
-- One comparison uses plain text with search. Another uses the same setup with the edges of the graph switched off.
+- **Say what is asked, and never how to do it.** The request holds the question, the meaning of its words, and the form of the answer. How to work is up to the model, and so is whether it uses proseDAG at all. The tasks are prose, and there is more than one good way. Rigid instructions show how well a model obeys, and they age: what helped an older model can hold back a newer one.
+- **Watch, and do not steer.** Record what the model does, and describe it with the words of [PARAMETERS.md](PARAMETERS.md). These words are for us. They are no instructions for the model.
+- **A graph or a script is a tool for a model, and never its opponent.** Compare a model that has the tool with the same model that has only plain tools: reading, `grep` and scripts that it writes itself. Another comparison uses the same setup with the edges of the graph switched off. A script may sort places or check an answer key, but no verdict compares a model with it.
+- **A graph is never the truth.** It is as good as its annotator, and a model that annotates twice makes two different graphs. Say who made the links and how many are wrong, use more than one annotation before a general claim, and do not call links "right" or "perfect".
+- The right answers come from real events, or from people or models that have not seen the graph. They are never computed from the graph under test. They can be wrong too, so say who made them and how often they disagree.
+
+The next ones come from the [proseDAG roadmap](https://github.com/prosedag/prosedag/blob/main/docs/roadmap.md):
+
 - Models, prompts, questions and the pass mark are fixed and committed before the run.
 - Raw outputs are kept, and every setup runs several times.
 - Results that show no benefit are published too.

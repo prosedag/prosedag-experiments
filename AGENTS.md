@@ -20,6 +20,7 @@ These are defaults, not a checklist. If one does not fit, do something better an
 
 ## Agents under test
 
+- Tell them what is asked, and not how to do it. Before you add a sentence to a prompt, ask: does it explain the question, or does it steer the work? Leave out the second kind. Then watch what they do, and write it down.
 - Run them in [bubblewrap](https://github.com/containers/bubblewrap) with only their task folder. Internet access is fine; keep a log of what they fetched.
 - Test the sandbox before the first run: try to read a file outside it. Some tools start without a sandbox and do not stop.
 - Push the answer key after the run, since a public key can be found.

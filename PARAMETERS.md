@@ -1,6 +1,6 @@
 # Parameters for proseDAG experiments
 
-A parameter is something that a study can set before a run. This is a menu, not a form: **pick the parameters that matter for your question, and state those.** You can add your own. The list is here so that two studies mean the same thing by the same word.
+A parameter is something that a study can set before a run. This is a menu, not a form: **pick the parameters that matter for your question, and state those.** You can add your own. The list is here so that two studies mean the same thing by the same word. It describes a study for its readers, and it is no set of instructions for the agent under test.
 
 - **Suggested start** is a value to begin with if you have no reason for another one.
 - **Needs an agent?** stands under each heading. "No" means that a script can show what a query or a check returns, which is cheap. Whether the answers of an agent get better always needs an agent.
@@ -154,7 +154,7 @@ For studies that damage a document on purpose. Two examples use one more node, a
 
 | Parameter | Definition | Values and examples | Suggested start |
 |---|---|---|---|
-| Tools | What the agent can use. What it does with them is a [measure](#actions-what-the-agent-does) | **plain**: read files and search text · **CLI**: that and `prosedag` · **MCP**: that and `prosedag mcp`, which has no `lint` and no `diff` | plain as one of the setups |
+| Tools | What the agent can use. What it does with them is a [measure](#actions-what-the-agent-does) | **plain**: read files, search text and write its own scripts · **CLI**: that and `prosedag` · **MCP**: that and `prosedag mcp`, which has no `lint` and no `diff` | plain as one of the setups |
 | Files of the plain setup | Which copy an agent without the tool reads | **source**: the documents without annotations · **annotated**: it can then follow the links by reading | worth stating |
 | Guide | What the agent is told about proseDAG | nothing · syntax reference · the full skill | the full skill, for setups with the tool |
 | Model and effort | The exact model ID and its effort level | `claude-sonnet-5-6` at `high` | worth stating |
