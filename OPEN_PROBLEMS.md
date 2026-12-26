@@ -12,7 +12,7 @@ OpenTelemetry describes three kinds of data: traces, metrics and logs. For trace
 
 It can be found: when an agent was [asked what the change had left behind](graph-usefulness/trial-plain-agent/PLAN.md#result), it searched for places that name traces and metrics together, and found the page.
 
-**proseDAG does not close this gap by itself.** In a small test with version 0.4.2, a rule that lists the providers had links to the providers for traces and for metrics. Then a new page added a provider for logs. `prosedag diff` named the new provider, and did not name the list. It named the list only when the text of an old provider changed. The reason is that `diff` follows links that exist, and nothing links the list to a member that is new.
+**proseDAG does not close this gap by itself.** In a small test with version 0.4.2, a rule that lists the providers had links to the providers for traces and for metrics. Then a new page added a provider for logs. `prosedag diff` named the new provider, and did not name the list. It named the list only when the text of an old provider changed. Nothing links the list to a member that is new. A link from the list to the whole group does connect them, but `diff` does not name the list then either ([#269](https://github.com/prosedag/prosedag/issues/269)). Somebody also has to make the group beforehand.
 
 - **Cheapest next test:** collect a few more real changes that add a member to a group, such as a new signal, type or role. Compare the reminder with one that also says to look for places that list the other members.
 - **If the longer reminder helps:** recommend it.
