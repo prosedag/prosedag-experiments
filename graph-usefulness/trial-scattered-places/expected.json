@@ -1,0 +1,75 @@
+{
+ "written": "2026-12-26, before any session",
+ "by": "claude-opus-5-6",
+ "meaning": "Expected share of sessions that name the place, in percent. The key says which place an id stands for.",
+ "places": {
+  "P01": {
+   "level": "easy",
+   "claude-haiku-5-5": 97,
+   "claude-sonnet-5-6": 99
+  },
+  "P02": {
+   "level": "easy",
+   "claude-haiku-5-5": 92,
+   "claude-sonnet-5-6": 98
+  },
+  "P03": {
+   "level": "medium",
+   "claude-haiku-5-5": 80,
+   "claude-sonnet-5-6": 92
+  },
+  "P04": {
+   "level": "easy",
+   "claude-haiku-5-5": 92,
+   "claude-sonnet-5-6": 98
+  },
+  "P05": {
+   "level": "easy",
+   "claude-haiku-5-5": 88,
+   "claude-sonnet-5-6": 96
+  },
+  "P06": {
+   "level": "medium",
+   "claude-haiku-5-5": 75,
+   "claude-sonnet-5-6": 92
+  },
+  "P07": {
+   "level": "easy",
+   "claude-haiku-5-5": 90,
+   "claude-sonnet-5-6": 98
+  },
+  "P08": {
+   "level": "easy",
+   "claude-haiku-5-5": 95,
+   "claude-sonnet-5-6": 99
+  },
+  "P09": {
+   "level": "easy",
+   "claude-haiku-5-5": 90,
+   "claude-sonnet-5-6": 98
+  },
+  "P10": {
+   "level": "easy",
+   "claude-haiku-5-5": 92,
+   "claude-sonnet-5-6": 98
+  },
+  "P11": {
+   "level": "hard",
+   "claude-haiku-5-5": 60,
+   "claude-sonnet-5-6": 85
+  },
+  "P12": {
+   "level": "hard",
+   "claude-haiku-5-5": 65,
+   "claude-sonnet-5-6": 88
+  }
+ },
+ "names_the_open_place_X1": {
+  "claude-haiku-5-5": 80,
+  "claude-sonnet-5-6": 92
+ },
+ "places_named_that_are_not_needed": {
+  "claude-haiku-5-5": 2,
+  "claude-sonnet-5-6": 2
+ }
+}

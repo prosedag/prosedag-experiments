@@ -14,6 +14,7 @@
 - [Trial: unasked edit](trial-unasked-edit/PLAN.md): An agent makes the same five changes itself, and nobody asks about other places. Does it notice the rule that its edit makes wrong, and does one sentence of reminder help? **2 of 5 without it, 4 of 5 with it.** So the sentence is recommended, and no tool will be built for this. The 13 extra edits that it led to were checked later: none is clearly wrong.
 - [Trial: stale lists](trial-stale-lists/PLAN.md): Eleven real changes added a new member to a group, and the authors overlooked a list that names the other members. Does an agent complete it with the reminder of the trial before, or does it take a longer one? **The short reminder is enough**: the agent repaired 10 of 11 lists and reported the last one. The longer one did not run.
 - [Trial: judge a moment](trial-judge-a-moment/PLAN.md): A change makes a rule wrong that says what is already so at a stated moment. Does a model see it if both rules are in front of it? **Yes, in 24 of 24 sessions**, with six invented cases and two models, and without a false alarm. So nothing is built to help a model judge such rules.
+- [Trial: scattered places](trial-scattered-places/PLAN.md): In 2024, a new aviation rule made twelve scattered places in other rules out of date. Does an agent name them all? **Planned, not run.** The right answers are what the authority itself changed.
 
 ## Takeaways
 
