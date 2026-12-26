@@ -9,7 +9,7 @@
 
 ## What depends on this topic
 
-Issues [#3](https://github.com/prosedag/prosedag-experiments/issues/3) and [#4](https://github.com/prosedag/prosedag-experiments/issues/4) need annotated documents. Study 01 did not pass, so they cannot use its copy as it is. Before a new one is made, a small test should show whether links help at all. The two issues ask for all 20 files of the set `hipaa-fda` in one archive. Study 01 covers 9 of them, the parts of 45 CFR. For the other 11, the parts of 21 CFR, there are two ways: annotate them too, or make the two studies smaller. The pilot of study 01 already annotated 8 of them.
+Nothing at the moment. Issues [#3](https://github.com/prosedag/prosedag-experiments/issues/3) and [#4](https://github.com/prosedag/prosedag-experiments/issues/4) needed annotated documents, and both are closed. Before a new copy is made, a small test should show that links help at all. What is still open is in [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md).
 
 ## Takeaways
 

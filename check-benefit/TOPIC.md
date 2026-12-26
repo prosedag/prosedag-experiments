@@ -10,4 +10,4 @@
 
 - **A model that is asked finds these defects itself.** It needs the current syntax guide and a shell. In a third of the sessions it wrote its own small checker.
 - **Run `prosedag check` all the same.** It takes less than a second, costs nothing and always gives the same answer.
-- **Not tested yet:** whether a model breaks the structure when it makes an edit itself and nobody asks it to check. The answer would change little, because the skill of version 0.4.1 already says to run `check` after every edit. Also what `check` does not report: a citation of the wrong node, a premise that was removed, or a rule that is out of date.
+- **Not tested yet:** whether a model breaks the structure when it makes an edit itself and nobody asks it to check. The answer would change little, because the skill of version 0.4.1 already says to run `check` after every edit. Other open questions are in [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md).
