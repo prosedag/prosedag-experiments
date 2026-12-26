@@ -6,7 +6,7 @@
 
 **Result.** Yes, every time. A small and a larger model each got six such changes twice. All 24 answers named the wrong rule and gave the right reason, and none called a correct rule wrong.
 
-**What to do.** Do not build anything to help a model judge such rules. When you write a rule, say which moment it means. That may be what was missing in the earlier study, but no unclear rules were tested here. The test was easy: the rules were short, and the request asked about each one. It does not show that a model notices the problem by itself in a long document.
+**What to do.** A model needs no extra tool to judge short, clear rules like these. When you write a rule, say which moment it means. That may be what was missing in the earlier study, but no unclear rules were tested here. The test was easy: the rules were short, and the request asked about each one. It does not show that a model notices the problem by itself in a long document.
 
 ## Status and details
 
