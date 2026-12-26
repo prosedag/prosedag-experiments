@@ -1,5 +1,19 @@
 # Do links help an agent to check a change?
 
+## In plain words
+
+*Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** Somebody changes one rule, and other passages are now wrong because of it. Does an AI model find more of these passages if the documents also have links that say which passage depends on which?
+
+**Result.** The study did not get that far, because the models needed no help. Two models could only read and search. In short documents, each of them found all 12 passages that the study had prepared. In one task on 91 files, each found all 3. So the study stopped before it tested any model with links.
+
+**What to do.** First let an AI model work on your documents with reading and search alone. Add links only if it misses something.
+
+**How to read this page.** Much of it is the plan for a larger test. That test never took place.
+
+## Status and details
+
 Status: **stopped before the main run**, 2026-12-25. There is no verdict, because the main run was never frozen and no session had links. With plain tools, two models found every planned place, in the [pilot](#result-of-the-pilot) and in a [trial on 91 files](#result-of-the-trial). So nobody made links for larger documents. [Why it stops here, and what is recommended](#why-the-study-stops-here).
 
 The plan below stays as it was written. The parts about the main run were not carried out.

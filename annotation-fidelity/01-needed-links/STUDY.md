@@ -1,5 +1,17 @@
 # Can an agent annotate real rules faithfully?
 
+## In plain words
+
+*Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** proseDAG is a tool that reads links between rules. A link is a mark that says which rule depends on which. Can an AI agent add such links to existing documents and leave the text as it is? An agent did this with nine files of US health privacy rules. To check its work, two other AI sessions listed what 80 of the paragraphs depend on.
+
+**Result.** Not well enough. No word of the original changed, and the text supports 93 of 100 links that were checked. But only 43.6 % of the listed dependencies got a link, and the goal was 80 %. Most of the missing links lead to definitions, such as the one of "individual".
+
+**What to do.** Do not expect an agent to add every link. The command `prosedag check` does not report the missing ones. Before you spend time on more links, test if links help with your task at all. Links to definitions probably help least, because a text search finds a definition too.
+
+## Status and details
+
 Status: run on 2026-12-25. Verdict: `FALSIFIED`. Later studies cannot use the copy as it is. See [Result](#result). The plan replaces the first one, which issue [#1](https://github.com/prosedag/prosedag-experiments/issues/1) describes.
 
 [proseDAG](https://github.com/prosedag/prosedag) reads marked-up Markdown as a graph. Rules, definitions and exceptions are nodes. Links say what depends on what (`depends_on`) or what limits what (`qualifies`).

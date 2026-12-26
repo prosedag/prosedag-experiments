@@ -1,5 +1,17 @@
 # Does a model see what experts missed?
 
+## In plain words
+
+*Added on 2026-12-26, after the study was finished. The text below it is unchanged, except for one dated note. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** Authors change one rule and overlook that another rule no longer fits. Can an AI model with reading and search find that other rule? The study used three real changes to the Ethereum specification. The main case works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then forward its bid. A change gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the network forwards a bid that is refused later. So the old rule for this check may no longer be enough ([more on this case](../../TERMS.md#the-ethereum-case)).
+
+**Result.** Mostly not. Two models tried each case twice. They found the overlooked rule every time in the easiest case, never in the main case, and once in the third case. In the main case, they searched for old names and numbers, and did not consider the order of events.
+
+**What to do.** If a model says that nothing else has to change, do not take this as proof. In a [later trial](../trial-plain-agent/PLAN.md) with other changes, a model found the overlooked rule in five of five cases. It is not known why.
+
+## Status and details
+
 Status: **finished, `FALSIFIED`**, 2026-12-25. With plain tools, two models did not find what experts had missed. In four of the seven misses, the model had the place on the screen and did not name it.
 
 Rules in a long document often depend on each other. A shop promises delivery within 3 days, and another page says that customers can complain from day 4. If the promise changes to 10 days, the second rule is wrong too, although nobody touched it. Such places are easy to overlook, above all when the second rule does not mention the first.
@@ -34,6 +46,8 @@ All 12 sessions counted at the first attempt, and none fetched anything from the
 **What it means**
 
 - **The gap is mostly in seeing the problem, and less in getting to the place.** A link that only says "look here" would have led to a check that was on the screen already in three of the four sessions of hard 1. A link that says *why* one rule depends on the other might help. This study did not test that.
+
+  **Note of 2026-12-26:** the first sentence of this point is withdrawn. The [note above](#result) says why: the study does not show that the gap is mostly in seeing the problem.
 - **It is one clear case.** Hard 2 can be argued about. Nothing here says how often such a gap occurs.
 - **The three guesses:** both models found the control, and Sonnet named more places than Haiku (11 and 4). The guess that hard 2 would be missed more often than hard 1 was wrong.
 

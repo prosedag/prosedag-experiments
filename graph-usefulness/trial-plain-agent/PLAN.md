@@ -1,5 +1,17 @@
 # Does a plain agent find what a script cannot reach?
 
+## In plain words
+
+*Added on 2026-12-26, after the trial was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** After each of five real changes, a rule in another place was no longer correct, and the authors overlooked it. For example, a specification for containers made the folder `/proc` optional, but another page still required shortcuts into it. In three of the five cases, a script that searched for names and words did not find the rule. Can an AI agent find it if it can read, search and write its own scripts?
+
+**Result.** Yes, in all five cases, and with the right reason. There was one session for each case. The agent was told that something may be missing.
+
+**What to do.** After a change, give an agent the documents and the change, and ask which other places should change too. No other preparation is needed. But if the agent finds nothing, this does not prove that all is right. In a [harder case](../03-missed-effects/STUDY.md), two models found nothing.
+
+## Status and details
+
 Status: **finished**, 2026-12-26. The agent found the overlooked rule in all five cases, and gave the right reason. This is a trial of five sessions, not a study: it helps to decide where to go next, and it does not show how often something happens.
 
 The trial before this one collected 15 real changes that made a rule wrong in a section that they did not touch. In five of them, all in plain prose, [no simple script got from the change to that rule](../trial-blind-notes/PLAN.md#follow-up-are-links-needed-to-bring-up-a-note): not by names, not by Markdown links, and not by a search for the changed terms. If links between rules help anywhere, it should be here.
