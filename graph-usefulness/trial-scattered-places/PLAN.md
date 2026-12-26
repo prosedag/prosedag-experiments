@@ -2,17 +2,17 @@
 
 ## In plain words
 
-**Question.** In 2024, the US aviation authority (FAA) limited how much fuel large new airplanes may use. So it also had to change older rules, for example lists of what a maker has to prove. In the documents of this trial, it changed twelve places in ten sections. An AI agent gets the older rules and the new one. Can it name these places, and prove each one with quotes?
+**Question.** In 2024, the US aviation authority (FAA) limited how much fuel large new airplanes may use. So it also had to change older rules: in the documents of this trial, twelve places in ten sections. An AI agent gets the older rules and the new one. Can it name these places, and prove each one with quotes?
 
-**Result.** None yet. This is a plan, and no agent has run. The guess is that a small model finds about 10 of the 12 places, and a larger one 11.
+**Result.** None yet. Without any documents, a larger model (Claude Sonnet) could already name seven of the ten sections. So its sessions could not show that it *finds* them, and only a small model (Claude Haiku) does the task. The guess is that it finds about 10 of the 12 places.
 
-**Why this case.** People wrote these rules over many years, and the right answers are what the FAA itself changed. Its first draft left out one of the ten sections, and a company asked for it.
+**Why this case.** The right answers are what the FAA itself changed. Its first draft left out one of the ten sections, and a company asked for it.
 
-**What to do.** Nothing yet. First, each model is asked what it remembers of this change. Then each one does the task twice. If the larger model misses nothing twice, reading and searching are enough for a case like this. If it never even sees a section, the next test is whether marked links between the rules help.
+**What to do.** Nothing yet. The small model does the task twice. If it finds nearly everything, reading and searching are enough for a case like this. If it misses the same section each time, a larger model is the first help to try, on another case.
 
 ## Status and details
 
-Status: **planned**, 2026-12-26. The [memory check](#first-what-do-the-models-remember) is done: Sonnet named 7 of the ten sections without documents, and Haiku 2. The main sessions have not run, and it is open whether they will.
+Status: **planned**, 2026-12-26. The [memory check](#first-what-do-the-models-remember) is done: Sonnet named 7 of the ten sections without documents, and Haiku 2. So only Haiku does the main sessions, and they have not run.
 
 **It is close to an [open problem](../../OPEN_PROBLEMS.md#not-tested), and does not settle it.** That one asks for ten or more places without a name that they share. Here, most places name older requirements of the same kind, on noise and exhaust. All of them are in one part of the rules, in five of 27 files. So this trial asks something smaller: does an agent get a *complete* set of related places in long, real rules?
 
@@ -57,7 +57,7 @@ If only Sonnet names 6 or more, the owner of this repository decides whether ses
 | Other sections named | 0 | 0 |
 | Expected before | 4, and 3 others | 6, and 3 others |
 
-**So sessions with Sonnet on this case cannot show that it finds the places.** By its own words, it inferred six of the seven from what it knows about part 21. A model cannot always tell the two apart, and it makes no difference here: it can name them without reading the documents. By the table, the owner of this repository decides whether sessions with Haiku alone are worth it.
+**So sessions with Sonnet on this case cannot show that it finds the places.** By its own words, it inferred six of the seven from what it knows about part 21. A model cannot always tell the two apart, and it makes no difference here: it can name them without reading the documents. By the table, the owner of this repository decided: **Haiku runs alone.** The parts of this plan on the main sessions were changed for this, after the memory check and before any main session.
 
 This check is rough. A model that knows part 21 well can infer some sections. It can also recognise a change that it does not recall when asked.
 
@@ -95,7 +95,7 @@ Written before any session, by Claude Opus 5.6. These are guesses and not measur
 - **Any other place** that an answer names gets one of three grades. *Right*: without a change, the rules would be incomplete, wrong or in conflict with part 38. *Not needed*: part 38 cannot apply there, or the older text already covers it. *Open*: two careful readers could differ. These grades decide nothing.
 - **The proof** is graded too: does the quote from part 38 make the change necessary? This decides nothing.
 
-Claude Opus 5.6 proposes all grades that need reading, without seeing which model wrote the answer. The owner of this repository decides.
+Claude Opus 5.6 proposes all grades that need reading. The owner of this repository decides.
 
 **A missed section** gets one of these labels, from the answer and the log:
 
@@ -107,46 +107,46 @@ Claude Opus 5.6 proposes all grades that need reading, without seeing which mode
 
 ## What follows from the answer
 
-Each model does the task twice. **Sonnet decides about links,** since a larger model is the simpler help for a smaller one. The first row that fits counts.
+Haiku does the task twice. The first row that fits counts.
 
-| Result for Sonnet | What follows |
+| Result | What follows |
 |---|---|
-| Both sessions name at least 3 of the 4 places graded "not needed" | It names what looks similar and does not judge. Finding the others says little |
-| A section is missed in both sessions | Two more sessions. If all four miss it and none has ever seen it, test whether links help. If one has seen it or left it out, a person reads this place again, and no links are made |
-| No section is missed twice, and both sessions find at least 7 of 8 | Reading and searching are enough for a case like this. No links are made for it |
-| Anything else | The misses change from session to session. Report what both answers find together, with their wrong places |
-
-If only Haiku misses a section twice, the advice is to use the larger model for such a task.
+| Every session names at least 3 of the 4 places graded "not needed" | It names what looks similar and does not judge. Finding the others says little |
+| A section is missed in both sessions | Two more sessions |
+| A section is missed in all four sessions | The small model alone is not enough for such a task. The first help to try is a larger model, and this needs a case that it does not know from memory. Links between the rules are worth a test only if the larger model never sees a section there |
+| No section is missed in all sessions, and each session finds at least 7 of 8 | Reading and searching are enough for a case like this, also for the small model. No links are made for it |
+| Anything else | The misses change from session to session. Report what the answers find together, with their wrong places |
 
 **This is one case.** It shows what can happen, and not how often. The open problem stays open, whatever comes out.
 
 ## Setup of the main sessions
 
-- **Haiku 5.5 and Sonnet 5.6,** effort `high`, two sessions each.
+- **Haiku 5.5,** effort `high`, two sessions, and two more if both miss the same section.
 - **Tools:** `Bash`, `Read` and `Write`, in bubblewrap with only the task folder: `docs/` and `part-38.md`. The request is the whole message. The sandbox is tested before the first session. A session may take 30 minutes.
-- **The internet is open and logged.** A session does not count if it opened any page with these rules, the notice, or the pages of this repository or of prosedag-datasets. It also does not count if it broke off, or left no answer in the right form. It gets one second attempt. If that fails too, the table is not used for this model.
-- **The first session** is one with Haiku. Its log is read before the others start. If the request has to be changed, this session does not count.
+- **The internet is open and logged.** A session does not count if it opened any page with these rules, the notice, or the pages of this repository or of prosedag-datasets. It also does not count if it broke off, or left no answer in the right form. It gets one second attempt. If that fails too, the table is not used.
+- **The first session** runs alone. Its log is read before the second starts. If the request has to be changed, this session does not count.
 - **Pushed before the main sessions:** this plan, the request, part 38, the guesses, the hash of the key, and the result of the memory check without the names of the sections. **Pushed after them:** the key, the answers and the logs.
 
 ## Price
 
-A few cents for the memory check, and about 1.50 dollars at list price for the four main sessions. This is a guess from an [earlier trial](../trial-plain-agent/PLAN.md#result) with a similar question, where Sonnet cost 0.19 to 0.48 dollars for each session.
+The memory check cost 0.04 dollars. The two main sessions cost perhaps 0.30 dollars at list price, and twice that if two more are needed. This is a guess.
 
 ## Weak points
 
 - **One change in one set of rules.** Laws are edited with care. Manuals or notes of a company may be messier.
-- **The models may remember the change.** The memory check can show this only in part.
+- **Haiku may remember more than it named.** The memory check can show this only in part.
+- **Nothing is learned about larger models,** apart from the memory check.
 - **The question is pointed.** It says that a new part exists, and asks what has to change. In daily work, nobody may ask.
 - **Asking for proof can make an agent careful,** so it may name fewer places. The numbers cannot be compared with those of earlier trials.
 - **The key holds what the FAA did.** The FAA can have overlooked more.
-- **Few sessions.** By the guesses above, Haiku misses one of the eight sections twice by chance in 9 of 100 trials, and Sonnet in 1 of 100.
+- **Few sessions.** By the guesses above, Haiku misses one of the eight sections twice by chance in 9 of 100 trials.
 
 ## Before the first session
 
 1. [x] Compare the text of both days, and check each place of the key against both.
 2. [x] Write the requests and the guesses, and have the plan reviewed.
 3. [x] Run the memory check: `python3 scripts/memory.py run --work W --claude C --token-file F`.
-4. [ ] Write the script that runs and scores the main sessions, with tests.
-5. [ ] Push.
+4. [x] Write the script that runs and scores the main sessions, with tests: [places.py](scripts/places.py).
+5. [x] Push.
 
 To build the documents: `python tools/build.py faa-airworthiness --version 2024-04-15 --out F`, in prosedag-datasets.
