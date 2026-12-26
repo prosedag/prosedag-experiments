@@ -52,7 +52,7 @@ In [annotation-fidelity/01](annotation-fidelity/01-needed-links/STUDY.md#result)
 
 These may be no problem at all. Try a model with plain tools first. It has closed most gaps that were expected.
 
-- **Effects of effects:** a place that becomes wrong only two or more steps after the change.
+- **Indirect effects:** a change makes one rule wrong, and correcting that rule makes another one wrong, two or more steps from the change.
 - **Many places:** ten or more, scattered over plain prose.
 - **Documents that depend on each other.** In [graph-usefulness/01](graph-usefulness/01-room-for-links/STUDY.md), only 4 of 342 needed places were in another document.
 - **Weaker models, and models of other makers** as the agent under test.
