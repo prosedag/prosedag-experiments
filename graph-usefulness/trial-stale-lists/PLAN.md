@@ -4,7 +4,7 @@
 
 **Question.** Somebody adds a new thing to a manual, such as a new way to send mail. Another sentence lists all the ways to send mail, and is now out of date (*stale*). Does an AI agent that makes the edit notice this, if the request ends with a short reminder? The reminder is: "Check whether other places in `docs/` need to change too, because of this change." This trial uses 11 real changes. In each one, the authors overlooked such a list and completed it later.
 
-**Result.** Yes. The agent (Claude Sonnet 5.6) completed the list in 10 of 11 cases. In the last one, it told the user about the gap and left the text alone. Each change ran once, always with the reminder. So the trial does not show what happens without it.
+**Result.** Yes. The agent (Claude Sonnet 5.6) completed the list in 10 of 11 cases. In the last one, it told the user about the gap and left the text alone. Each change ran once, always with the reminder. In a [trial before](../trial-unasked-edit/PLAN.md), an agent overlooked more without it.
 
 **What to do.** Add this reminder when you ask an agent for an edit, with your own folder in place of `docs/`. Then read all the edits. The agent also changed places that nobody asked for. In two of them, the authors' text says something else today, so the agent may be wrong there.
 
