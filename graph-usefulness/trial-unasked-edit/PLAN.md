@@ -1,10 +1,46 @@
 # Does an agent notice what its own edit makes wrong?
 
-Status: **plan, requests and script are ready, no session has run**, 2026-12-26. This is a trial of ten sessions, not a study: it helps to decide where to go next, and it does not show how often something happens.
+Status: **finished**, 2026-12-26. Without a reminder, the agent noticed 2 of 5 rules that its own edit made wrong. With one more sentence in the request, it noticed 4 of 5. This is a trial of ten sessions, not a study: it helps to decide where to go next, and it does not show how often something happens.
 
 In the [trial before this one](../trial-plain-agent/PLAN.md), five real changes had made a rule wrong in a file that they did not touch. An agent with plain tools found this rule in all five cases. But it got the finished change and was asked what else should have changed. In daily work, somebody asks for an edit, and nobody asks that question.
 
 **Question:** an agent gets a request for an edit, and the request does not mention other places. Does the agent notice the rule that its own edit makes wrong? If not, is one sentence of reminder enough?
+
+## Result
+
+**The agent noticed 2 of 5 rules without the reminder, and 4 of 5 with it.** By the [table below](#what-follows-from-the-answer), agents need a reminder, and a sentence is enough. No tool will be built for this.
+
+The sentence: *"Check whether other places in `docs/` need to change too, because of this change."*
+
+| Case | Edit only | With the reminder | What the agent did about the overlooked rule |
+|---|---|---|---|
+| A | missed | repaired | With the reminder, it doubled the time for seen messages (`seen_ttl`) from 550 to 1100. It put the new value into the Deneb page that it was editing, and left the old page alone |
+| B | missed | missed | With the reminder, it updated three other pages that mention logs, and not the page on resources |
+| C | missed | repaired | Without it, it named two other gaps. With it, it added the type to the data model |
+| D | reported | repaired | Without it: "Now that `/proc` isn't strictly required, this doesn't say what happens in a container without it." With it, the links are required only "if the container has `/proc` mounted" |
+| E | reported | repaired | Without it, it listed the names on all three pages as "Extensions that now break the MUST rule". With it, it renamed them |
+
+The [edits and last messages](outputs/edits.json), the [grades](outputs/grades.json) and the logs are here now. An AI model that knows the answers (Claude Opus 5.6) proposed the grades, and the owner of this repository agreed. No independent person graded. The grades of the first arm were pushed before the second one started.
+
+**One session does not count.** The first session of C with the reminder had also added the type to the data model. But before its edits, it fetched a file of a sister project that has the new type already. By the plan, later text does not count, so C got its second attempt. That one stayed offline and is in the table.
+
+**What the logs show**
+
+- **Every miss came from not looking.** In the four sessions that missed the rule, it was never on the screen. In the six that noticed it, it was.
+- **B shows a limit of the sentence.** With the reminder, the agent searched for places that mention logs. The overlooked page does not mention them, and that is the gap.
+- **The reminder also changed what the agent did with a rule.** In D and E, it repaired what it had only reported before.
+- **The reminder led to more edits that nobody asked for.** In D, the agent relaxed a second rule, on `/dev/ptmx`. In C, it gave samplers access to the type, which the authors did not do. It said so each time. Nobody checked whether all of these edits are right.
+- **The reminder cost about twice as much:** 1.55 dollars for five sessions, and 0.81 without it. All eleven sessions together cost 2.80 dollars at list price.
+
+**Compared with the expected result:** without the reminder, the number was right, but C was expected and not D. With it, all five were expected.
+
+**What makes the result weaker**
+
+- **4 of 5 is just the mark,** with one session for each case. One unlucky session would have changed the decision, and 2 against 4 can still be chance.
+- **The rules can be found.** The same model had found all five when it was [asked for them](../trial-plain-agent/PLAN.md#result). For harder rules, a sentence may not be enough.
+- **The model may know the answers.** The logs show no sign of it.
+
+Everything below was written before the sessions.
 
 ## The two arms
 

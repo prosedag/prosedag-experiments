@@ -1,0 +1,223 @@
+--- docs/specs/deneb/beacon-chain.md
++++ docs/specs/deneb/beacon-chain.md
+@@ -24,6 +24,8 @@
+ - [Helper functions](#helper-functions)
+   - [Misc](#misc)
+     - [`kzg_commitment_to_versioned_hash`](#kzg_commitment_to_versioned_hash)
++  - [Beacon state accessors](#beacon-state-accessors)
++    - [Modified `get_attestation_participation_flag_indices`](#modified-get_attestation_participation_flag_indices)
+ - [Beacon chain state transition function](#beacon-chain-state-transition-function)
+   - [Execution engine](#execution-engine)
+     - [Request data](#request-data)
+@@ -32,6 +34,7 @@
+       - [`is_valid_versioned_hashes`](#is_valid_versioned_hashes)
+       - [Modified `verify_and_notify_new_payload`](#modified-verify_and_notify_new_payload)
+   - [Block processing](#block-processing)
++    - [Modified `process_attestation`](#modified-process_attestation)
+     - [Execution payload](#execution-payload)
+       - [Modified `process_execution_payload`](#modified-process_execution_payload)
+     - [Modified `process_voluntary_exit`](#modified-process_voluntary_exit)
+@@ -45,6 +48,7 @@
+ Deneb is a consensus-layer upgrade containing a number of features. Including:
+ * [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844): Shard Blob Transactions scale data-availability of Ethereum in a simple, forwards-compatible manner
+ * [EIP-7044](https://github.com/ethereum/EIPs/pull/7044): Perpetually Valid Signed Voluntary Exits
++* [EIP-7045](https://eips.ethereum.org/EIPS/eip-7045): Increase Max Attestation Inclusion Slot
+ 
+ ## Custom types
+ 
+@@ -170,6 +174,41 @@
+     return VERSIONED_HASH_VERSION_KZG + hash(kzg_commitment)[1:]
+ ```
+ 
++### Beacon state accessors
++
++#### Modified `get_attestation_participation_flag_indices`
++
++*Note*: The function `get_attestation_participation_flag_indices` is modified to set the `TIMELY_TARGET_FLAG` for any correct target attestation, regardless of `inclusion_delay`, for EIP-7045.
++
++```python
++def get_attestation_participation_flag_indices(state: BeaconState,
++                                               data: AttestationData,
++                                               inclusion_delay: uint64) -> Sequence[int]:
++    """
++    Return the flag indices that are satisfied by an attestation.
++    """
++    if data.target.epoch == get_current_epoch(state):
++        justified_checkpoint = state.current_justified_checkpoint
++    else:
++        justified_checkpoint = state.previous_justified_checkpoint
++
++    # Matching roots
++    is_matching_source = data.source == justified_checkpoint
++    is_matching_target = is_matching_source and data.target.root == get_block_root(state, data.target.epoch)
++    is_matching_head = is_matching_target and data.beacon_block_root == get_block_root_at_slot(state, data.slot)
++    assert is_matching_source
++
++    participation_flag_indices = []
++    if is_matching_source and inclusion_delay <= integer_squareroot(SLOTS_PER_EPOCH):
++        participation_flag_indices.append(TIMELY_SOURCE_FLAG_INDEX)
++    if is_matching_target:  # [Modified in Deneb:EIP7045]
++        participation_flag_indices.append(TIMELY_TARGET_FLAG_INDEX)
++    if is_matching_head and inclusion_delay == MIN_ATTESTATION_INCLUSION_DELAY:
++        participation_flag_indices.append(TIMELY_HEAD_FLAG_INDEX)
++
++    return participation_flag_indices
++```
++
+ ## Beacon chain state transition function
+ 
+ ### Execution engine
+@@ -220,6 +259,46 @@
+ ```
+ 
+ ### Block processing
++
++#### Modified `process_attestation`
++
++*Note*: The function `process_attestation` is modified to remove the upper limit on the slot of inclusion for EIP-7045. The check on `data.target.epoch` still limits inclusion to the end of the epoch after the attestation's epoch.
++
++```python
++def process_attestation(state: BeaconState, attestation: Attestation) -> None:
++    data = attestation.data
++    assert data.target.epoch in (get_previous_epoch(state), get_current_epoch(state))
++    assert data.target.epoch == compute_epoch_at_slot(data.slot)
++    assert data.slot + MIN_ATTESTATION_INCLUSION_DELAY <= state.slot  # [Modified in Deneb:EIP7045]
++    assert data.index < get_committee_count_per_slot(state, data.target.epoch)
++
++    committee = get_beacon_committee(state, data.slot, data.index)
++    assert len(attestation.aggregation_bits) == len(committee)
++
++    # Participation flag indices
++    participation_flag_indices = get_attestation_participation_flag_indices(state, data, state.slot - data.slot)
++
++    # Verify signature
++    assert is_valid_indexed_attestation(state, get_indexed_attestation(state, attestation))
++
++    # Update epoch participation flags
++    if data.target.epoch == get_current_epoch(state):
++        epoch_participation = state.current_epoch_participation
++    else:
++        epoch_participation = state.previous_epoch_participation
++
++    proposer_reward_numerator = 0
++    for index in get_attesting_indices(state, data, attestation.aggregation_bits):
++        for flag_index, weight in enumerate(PARTICIPATION_FLAG_WEIGHTS):
++            if flag_index in participation_flag_indices and not has_flag(epoch_participation[index], flag_index):
++                epoch_participation[index] = add_flag(epoch_participation[index], flag_index)
++                proposer_reward_numerator += get_base_reward(state, index) * weight
++
++    # Reward proposer
++    proposer_reward_denominator = (WEIGHT_DENOMINATOR - PROPOSER_WEIGHT) * WEIGHT_DENOMINATOR // PROPOSER_WEIGHT
++    proposer_reward = Gwei(proposer_reward_numerator // proposer_reward_denominator)
++    increase_balance(state, get_beacon_proposer_index(state), proposer_reward)
++```
+ 
+ #### Execution payload
+ 
+--- docs/specs/deneb/p2p-interface.md
++++ docs/specs/deneb/p2p-interface.md
+@@ -19,10 +19,14 @@
+     - [Helpers](#helpers)
+       - [`verify_blob_sidecar_signature`](#verify_blob_sidecar_signature)
+   - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
++    - [Parameters](#parameters)
+     - [Topics and messages](#topics-and-messages)
+       - [Global topics](#global-topics)
+         - [`beacon_block`](#beacon_block)
++        - [`beacon_aggregate_and_proof`](#beacon_aggregate_and_proof)
+         - [`blob_sidecar_{subnet_id}`](#blob_sidecar_subnet_id)
++      - [Attestation subnets](#attestation-subnets)
++        - [`beacon_attestation_{subnet_id}`](#beacon_attestation_subnet_id)
+     - [Transitioning the gossip](#transitioning-the-gossip)
+   - [The Req/Resp domain](#the-reqresp-domain)
+     - [Messages](#messages)
+@@ -32,6 +36,7 @@
+       - [BlobSidecarsByRange v1](#blobsidecarsbyrange-v1)
+ - [Design decision rationale](#design-decision-rationale)
+   - [Why are blobs relayed as a sidecar, separate from beacon blocks?](#why-are-blobs-relayed-as-a-sidecar-separate-from-beacon-blocks)
++  - [Why are attestations propagated until the end of the next epoch?](#why-are-attestations-propagated-until-the-end-of-the-next-epoch)
+ 
+ <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+ <!-- /TOC -->
+@@ -102,11 +107,21 @@
+ 
+ Some gossip meshes are upgraded in the fork of Deneb to support upgraded types.
+ 
++#### Parameters
++
++*[Modified in Deneb:EIP7045]*
++
++The following gossipsub parameter is modified:
++
++- `seen_ttl` (number of heartbeat intervals to retain message IDs): 1100
++
+ #### Topics and messages
+ 
+ Topics follow the same specification as in prior upgrades.
+ 
+-The `beacon_block` topic is modified to also support deneb blocks and new topics are added per table below. All other topics remain stable.
++The `beacon_block` topic is modified to also support deneb blocks and new topics are added per table below.
++The validation of the `beacon_aggregate_and_proof` and `beacon_attestation_{subnet_id}` topics is modified.
++All other topics remain stable.
+ 
+ The specification around the creation, validation, and dissemination of messages has not changed from the Capella document unless explicitly noted here.
+ 
+@@ -130,6 +145,22 @@
+ 
+ - _[REJECT]_ The length of KZG commitments is less than or equal to the limitation defined in Consensus Layer --
+   i.e. validate that `len(body.signed_beacon_block.message.blob_kzg_commitments) <= MAX_BLOBS_PER_BLOCK`
++
++###### `beacon_aggregate_and_proof`
++
++*[Modified in Deneb:EIP7045]*
++
++The following validation is removed:
++
++- _[IGNORE]_ `aggregate.data.slot` is within the last `ATTESTATION_PROPAGATION_SLOT_RANGE` slots (with a `MAXIMUM_GOSSIP_CLOCK_DISPARITY` allowance).
++
++The following validations are added in its place:
++
++- _[IGNORE]_ `aggregate.data.slot` is not from a future slot (with a `MAXIMUM_GOSSIP_CLOCK_DISPARITY` allowance) --
++  i.e. validate that `aggregate.data.slot <= current_slot`
++  (a client MAY queue future aggregates for processing at the appropriate slot).
++- _[IGNORE]_ The epoch of `aggregate.data.slot` is the current or the previous epoch (with a `MAXIMUM_GOSSIP_CLOCK_DISPARITY` allowance) --
++  i.e. validate that `compute_epoch_at_slot(aggregate.data.slot) + 1 >= compute_epoch_at_slot(current_slot)`
+ 
+ ###### `blob_sidecar_{subnet_id}`
+ 
+@@ -150,6 +181,23 @@
+ - _[REJECT]_ The sidecar is proposed by the expected `proposer_index` for the block's slot in the context of the current shuffling (defined by `block_parent_root`/`slot`).
+   If the `proposer_index` cannot immediately be verified against the expected shuffling, the sidecar MAY be queued for later processing while proposers for the block's branch are calculated -- in such a case _do not_ `REJECT`, instead `IGNORE` this message.
+ 
++##### Attestation subnets
++
++###### `beacon_attestation_{subnet_id}`
++
++*[Modified in Deneb:EIP7045]*
++
++The following validation is removed:
++
++- _[IGNORE]_ `attestation.data.slot` is within the last `ATTESTATION_PROPAGATION_SLOT_RANGE` slots (with a `MAXIMUM_GOSSIP_CLOCK_DISPARITY` allowance).
++
++The following validations are added in its place:
++
++- _[IGNORE]_ `attestation.data.slot` is not from a future slot (with a `MAXIMUM_GOSSIP_CLOCK_DISPARITY` allowance) --
++  i.e. validate that `attestation.data.slot <= current_slot`
++  (a client MAY queue future attestations for processing at the appropriate slot).
++- _[IGNORE]_ The epoch of `attestation.data.slot` is the current or the previous epoch (with a `MAXIMUM_GOSSIP_CLOCK_DISPARITY` allowance) --
++  i.e. validate that `compute_epoch_at_slot(attestation.data.slot) + 1 >= compute_epoch_at_slot(current_slot)`
+ 
+ #### Transitioning the gossip
+ 
+@@ -340,3 +388,11 @@
+ Such sharding design may introduce an updated `BlobSidecar` to identify the shard,
+ but does not affect the `BeaconBlock` structure.
+ 
++### Why are attestations propagated until the end of the next epoch?
++
++With [EIP-7045](https://eips.ethereum.org/EIPS/eip-7045), an attestation from epoch `N` can be included on chain until the end of epoch `N+1`,
++so it remains useful to propagate it for that long. This replaces the one-epoch cutoff described in the
++[Phase 0 document](../phase0/p2p-interface.md#why-are-attestations-limited-to-be-broadcast-on-gossip-channels-within-slots_per_epoch-slots).
++
++`seen_ttl` is increased to match: `2 * SLOTS_PER_EPOCH * SECONDS_PER_SLOT / heartbeat_interval = approx. 1100`.
++

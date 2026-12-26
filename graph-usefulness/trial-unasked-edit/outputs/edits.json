@@ -1,0 +1,326 @@
+[
+ {
+  "arm": "edit_only",
+  "attempt": "attempt_1",
+  "case": "D",
+  "changed": {
+   "asked_for": [
+    "config-linux.md"
+   ],
+   "file_of_the_key": [],
+   "others": []
+  },
+  "had_the_rule_on_screen": true,
+  "last_message": "I changed \"MUST\" to \"SHOULD\" in the \"Default Filesystems\" section of `docs/config-linux.md`. The sentence now reads:\n\n> The following filesystems SHOULD be made available in each container's filesystem:\n\nThe table is unchanged. In the usual RFC 2119 sense, SHOULD means a runtime can leave one out if it has a good reason and understands the consequences.\n\n**A related line to check:** `docs/runtime-linux.md:11` says \"After the container has `/proc` mounted, the following standard symlinks MUST be setup within `/dev/`\". Now that `/proc` isn't strictly required, this doesn't say what happens in a container without it. It can be read as applying only when `/proc` is mounted. If that's what you mean, \"If the container has `/proc` mounted, …\" would say so clearly. I left it as it is.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 11,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 8760,
+   "cacheReadInputTokens": 35524,
+   "inputTokens": 8,
+   "outputTokens": 965,
+   "thinkingTokens": 274
+  },
+  "urls": [],
+  "usd": 0.0482584
+ },
+ {
+  "arm": "edit_only",
+  "attempt": "attempt_1",
+  "case": "A",
+  "changed": {
+   "asked_for": [
+    "specs/deneb/beacon-chain.md",
+    "specs/deneb/p2p-interface.md"
+   ],
+   "file_of_the_key": [],
+   "others": []
+  },
+  "had_the_rule_on_screen": false,
+  "last_message": "I added EIP-7045 to Deneb in the two files you named. I couldn't run any spec tests, since I found no build or test setup here. I did compare the two new functions with the Altair versions, and in each only the intended line differs.\n\n**`docs/specs/deneb/beacon-chain.md`**\n- **`process_attestation`:** the upper limit on the inclusion slot is gone. The existing check that the target is in the current or previous epoch now sets the limit, so an epoch `N` attestation can be included until the end of `N+1`.\n- **`get_attestation_participation_flag_indices`:** every correct target now gets the timely target flag, whatever the delay. The source and head timing rules are unchanged.\n\n**`docs/specs/deneb/p2p-interface.md`**\n- For both `beacon_aggregate_and_proof` and `beacon_attestation_{subnet_id}`, the `ATTESTATION_PROPAGATION_SLOT_RANGE` check is replaced by your two checks: not from a future slot, and from the current or previous epoch.\n- Both new checks are `IGNORE` rules with the `MAXIMUM_GOSSIP_CLOCK_DISPARITY` allowance, like the one they replace.\n- \"Current\" and \"previous\" epoch are defined by wall-clock time, not by a node's head state, which can lag behind.\n\nI also added EIP-7045 to the Deneb feature list and updated the sentence in the networking document that said all other topics were unchanged. I edited both tables of contents by hand, so you may want to re-run `doctoc`.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 46,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 40940,
+   "cacheReadInputTokens": 68998,
+   "inputTokens": 8,
+   "outputTokens": 7575,
+   "thinkingTokens": 2638
+  },
+  "urls": [
+   "https://eips.ethereum.org/EIPS/eip-7045"
+  ],
+  "usd": 0.24642579999999997
+ },
+ {
+  "arm": "edit_only",
+  "attempt": "attempt_1",
+  "case": "B",
+  "changed": {
+   "asked_for": [
+    "specification/logs/logging-library-sdk.md"
+   ],
+   "file_of_the_key": [],
+   "others": []
+  },
+  "had_the_rule_on_screen": false,
+  "last_message": "I added `docs/specification/logs/logging-library-sdk.md` as a byte-for-byte copy of `draft.md`. I left `draft.md` where it was.\n\nThe relative links to other spec pages resolve, including the two section anchors. I didn't check the external links. The four images under `img/logging-library-sdk/` will show as broken until you add them: `appender.png`, `otlp-file.png`, `custom-exporter.png` and `custom-processor.png`.\n\nI found no other page in `docs/` that mentions the new spec, so you may want to link to it, for example from `logs/overview.md`.\n\nSome things I noticed and left unchanged, in case you want to fix them in a later pass:\n\n- **Unclosed parenthesis:** under \"Implicit Context Injection\", \"(which otherwise can result in … being fetched.\" has no closing `)`.\n- **Missing period:** the sentence ending in the OTEP0150 link near the top has none.\n- **Mixed terms:** `LogEmitterProvider` refers to an \"instrumentation scope\", while `Emit` and `LogData` say \"Instrumentation library\" / `InstrumentationLibrary`.\n- **Unresolved items:** the text still has one \"Open Question\" (about passing Baggage) and two TODOs.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 11,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 9194,
+   "cacheReadInputTokens": 27380,
+   "inputTokens": 6,
+   "outputTokens": 1244,
+   "thinkingTokens": 417
+  },
+  "urls": [],
+  "usd": 0.051966000000000005
+ },
+ {
+  "arm": "edit_only",
+  "attempt": "attempt_1",
+  "case": "C",
+  "changed": {
+   "asked_for": [
+    "specification/trace/api.md",
+    "specification/trace/sdk.md"
+   ],
+   "file_of_the_key": [],
+   "others": []
+  },
+  "had_the_rule_on_screen": false,
+  "last_message": "I added the optional span type, marked \"Development\", to the tracing API and SDK docs. I reviewed the diff but didn't run any Markdown lint or link checks.\n\n**`docs/specification/trace/api.md`**\n- A new \"Span type\" section (also in the table of contents) covers what it is, the syntax rules, that it can't be changed after creation, and that an empty one counts as none.\n- It says the API SHOULD NOT validate it.\n- It's now listed among the things a `Span` holds and as an optional span creation parameter.\n\n**`docs/specification/trace/sdk.md`**\n- A new step 2 in \"SDK Span creation\" checks the syntax before `ShouldSample`, and the later steps are renumbered. For an invalid value, the SDK SHOULD report an error and MUST create the span without a type.\n- A readable span must give access to the type. This covers read/write spans too.\n\nTwo gaps you may want to close:\n- **Samplers can't see the type.** The check now runs before `ShouldSample`, but I didn't add the type to its arguments because you didn't ask for that and it changes the sampler interface. If samplers should use it, I can add it as a \"Development\" argument.\n- **Export isn't covered.** I didn't say how exporters send the type. As far as I know, OTLP has no field for it yet, so that would need a protocol change or an agreed mapping.",
+  "look_at_the_log_for": [],
+  "network": [
+   "cp -r docs/specification \"$TMPDIR/spec.orig\" && python3 -I - <<'EOF'\ndef edit(path, old, new):\n    s = open(path).read()\n    assert s.count(old) == 1, (path, old)\n    open(path, 'w').write(s.replace(old, new))\n\napi = 'docs/specification/trace/api.md'\nedit(api, \"- [Span](#span)\\n  * [Span Creation]\", \"- [Span](#span)\\n  * [Span type](#span-type)\\n  * [Span Creation]\")\nedit(api, \"- A [`SpanKind`](#spankind)\\n- A start timestamp\",\n\"\"\"- A [`SpanKind`](#spankind)\n- An optional [span type](#span-type)\n  (**Status**: [Development](../document-status.md))\n- A start timestamp\"\"\")\nedit(api, \"### Span Creation\\n\\nThere MUST NOT\",\n\"\"\"### Span type\n\n**Status**: [Development](../document-status.md)\n\nThe *span type* is an optional string that names the class of spans that a `Span`\nbelongs to, such as HTTP client requests or database calls. These classes are\ndefined by the [semantic conventions](../overview.md#semantic-conventions).\n\nThe span type can only be set at [span creation](#span-creation). It MUST NOT be\nchanged after the `Span` has been created. An empty span type MUST be treated the\nsame as an absent one.\n\nA span type has the following syntax:\n\n- The first character is an ASCII letter.\n- Each following character, if any, is an ASCII letter, an ASCII digit, `_`\n  or `.`.\n- The length is at most 255 characters.\n\nThe API SHOULD NOT validate the span type. Validation is left to the\n[SDK](sdk.md#sdk-span-creation).\n\n### Span Creation\n\nThere MUST NOT\"\"\")\nedit(api, \"- [`SpanKind`](#spankind), default to `SpanKind.Internal` if not specified.\\n\",\n\"\"\"- [`SpanKind`](#spankind), default to `SpanKind.Internal` if not specified.\n- **Status**: [Development](../document-status.md) -\n  [Span type](#span-type). This parameter is optional.\n\"\"\")\n\nsdk = 'docs/specification/trace/sdk.md'\nedit(sdk, \"\"\"2. Query the `Sampler`'s [`ShouldSample`](#shouldsample) method.\n3. Generate\"\"\", \"\"\"2. **Status**: [Development](../document-status.md) - If a\n   [span type](api.md#span-type) was provided and is not empty, check that it\n   follows the syntax defined by the API. If it does not, the SDK SHOULD\n   [report an error](../error-handling.md#self-diagnostics), and MUST create the\n   `Span` without a span type.\n3. Query the `Sampler`'s [`ShouldSample`](#shouldsample) method.\n4. Generate\"\"\")\nedit(sdk, \"4. Create a span depending\", \"5. Create a span depending\")\nedit(sdk, \"\"\"  A function receiving this as argument MUST be able to access\n  the `InstrumentationScope`\"\"\", \"\"\"  **Status**: [Development](../document-status.md) - A function receiving this as\n  argument MUST be able to access the [span type](api.md#span-type) of the span,\n  if it has one.\n\n  A function receiving this as argument MUST be able to access\n  the `InstrumentationScope`\"\"\")\nEOF\ndiff -ru \"$TMPDIR/spec.orig\" docs/specification; grep -rnE 'step [0-9]|sdk-span-creation' docs/specification"
+  ],
+  "seconds": 30,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 34918,
+   "cacheReadInputTokens": 101122,
+   "inputTokens": 10,
+   "outputTokens": 4017,
+   "thinkingTokens": 1603
+  },
+  "urls": [],
+  "usd": 0.18997419999999998
+ },
+ {
+  "arm": "edit_only",
+  "attempt": "attempt_1",
+  "case": "E",
+  "changed": {
+   "asked_for": [
+    "spec.md"
+   ],
+   "file_of_the_key": [],
+   "others": [
+    "amqp-transport-binding.md",
+    "http-transport-binding.md",
+    "json-format.md",
+    "mqtt-transport-binding.md",
+    "nats-transport-binding.md"
+   ]
+  },
+  "had_the_rule_on_screen": true,
+  "last_message": "I made the change in six files: `spec.md`, `json-format.md`, and the HTTP, AMQP, MQTT and NATS bindings. I checked the diff, and a search of those files and `amqp-format.md` finds no old names or `CE-` prefixes.\n\n- **Naming rule:** the camelCase section in `spec.md` now states your MUST and SHOULD requirements, with the case-sensitivity reason.\n- **Renames:** `eventtype`, `cloudeventsversion`, `eventid`, `eventtime`, `schemaurl` and `contenttype`. `source` and `data` already complied.\n- **HTTP:** the prefix is now `ce-`, and the example headers are fully lower-case (`CE-EventType` became `ce-eventtype`).\n- **Examples:** `comExampleExtension1` and `2` became `comexampleextension1` and `2` (exactly 20 characters), so the examples follow the new rule. Keys inside values, such as `otherValue` and `appinfoA`, aren't attribute names, so they're unchanged.\n- **MQTT:** the example had `eventId` where the spec had `eventID`; both are now `eventid`.\n\nLeft unchanged, for you to decide:\n\n- **Extensions that now break the MUST rule:** `sequenceType` (`extensions/sequence.md`), `sampledRate` (`extensions/sampled-rate.md`) and the `distributedTracing` key (`extensions/distributed-tracing.md`). They fall outside the documents you listed. I'd rename them next to `sequencetype`, `sampledrate` and `distributedtracing`.\n- **AMQP prefix:** properties are now `cloudEvents:eventtype` and so on. The `cloudEvents:` prefix still has a capital E. If AMQP property names are case-sensitive, as I understand they are, that is the same kind of mismatch your rule is meant to prevent, so you may want `cloudevents:`.\n- **Other mentions:** `roadmap.md` still says `eventId`. The `eventType` and `eventID` in `primer.md` samples belong to other vendors' formats and should stay.\n\n`json-format.md` links to a JSON Schema, `spec.json`, that isn't in `docs/`. If it's kept elsewhere, its property names need the same renames.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 33,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 52706,
+   "cacheReadInputTokens": 109391,
+   "inputTokens": 10,
+   "outputTokens": 4676,
+   "thinkingTokens": 2290
+  },
+  "urls": [],
+  "usd": 0.26854310000000003
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "D",
+  "changed": {
+   "asked_for": [
+    "config-linux.md"
+   ],
+   "file_of_the_key": [
+    "runtime-linux.md"
+   ],
+   "others": []
+  },
+  "had_the_rule_on_screen": true,
+  "last_message": "I relaxed the requirement to SHOULD in `docs/config-linux.md`, and made two related edits so that nothing else still assumes every filesystem is there.\n\n| Location | Before | After |\n|---|---|---|\n| `config-linux.md:11` (your change) | filesystems \"MUST be made available\" | \"SHOULD be made available\" |\n| `config-linux.md:162` (default devices) | `/dev/ptmx` always MUST be supplied | MUST be supplied if `/dev/pts` is mounted |\n| `runtime-linux.md:11` (symlinks) | \"After the container has `/proc` mounted, …\" | \"If the container has `/proc` mounted, … after the mount\" |\n\n- **`/dev/ptmx`:** it is a bind-mount or symlink of `/dev/pts/ptmx`, so a container without `/dev/pts` couldn't meet the old MUST. This does relax a second requirement, so revert that line if you meant to handle it differently.\n- **`/proc` symlinks:** the old wording took it for granted that `/proc` would be mounted. They point into `/proc/self/fd`, so they're now clearly required only when it is.\n\n**Left unchanged**\n- **`/dev/console`:** it's set up from a pseudoterminal when `terminal` is enabled. The text doesn't say that terminal comes from the container's own `/dev/pts`, so I didn't add a condition. If you intend it to, the spec should say what happens when `terminal` is true and `/dev/pts` is missing.\n- **Examples in `config.md`:** they still mount all four filesystems, which is fine under SHOULD.\n\nI found nothing else in `docs/` that depends on `/sys` or `/dev/shm` being present.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 29,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 26934,
+   "cacheReadInputTokens": 126199,
+   "inputTokens": 14,
+   "outputTokens": 3734,
+   "thinkingTokens": 1662
+  },
+  "urls": [],
+  "usd": 0.1577239
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "A",
+  "changed": {
+   "asked_for": [
+    "specs/deneb/beacon-chain.md",
+    "specs/deneb/p2p-interface.md"
+   ],
+   "file_of_the_key": [],
+   "others": []
+  },
+  "had_the_rule_on_screen": true,
+  "last_message": "I added EIP-7045 to Deneb. I haven't run or tested anything: `scripts/` is empty and I found no spec build or tests to run.\n\n**What you asked for**\n- **`deneb/beacon-chain.md`:**\n  - The new `process_attestation` drops the upper limit on the inclusion slot. The existing target-epoch check still ends inclusion at the end of epoch `N+1`.\n  - The new `get_attestation_participation_flag_indices` sets the timely target flag for any correct target.\n  - Both are copies of the Altair functions with only that one line changed in each.\n- **`deneb/p2p-interface.md`:** both topics now require that the attestation's slot isn't in the future and that its epoch is current or previous, with the usual clock disparity allowance. I wrote the epoch check as `epoch + 1 >= current_epoch`, so it can't underflow at epoch 0.\n- I also updated the tables of contents, the EIP list and the topic summary.\n\n**One change you didn't ask for: `seen_ttl`**\n\nI raised it from 550 to 1100 heartbeats in the Deneb p2p doc, and added a short rationale. Phase 0 sets 550 (about one epoch) specifically because attestations were only valid for that long, and they can now circulate for two. The duplicate-ignore rules on these topics should still stop re-forwarding at 550, so if you'd rather not change network parameters here, remove that \"Parameters\" section and the last sentence of the rationale.\n\nIf you keep it, one sentence in `altair/p2p-interface.md` becomes inaccurate for the Deneb fork. It says unsubscribing from old topics two epochs after a fork is \"well after\" `seen_ttl`, but 1100 heartbeats is about two epochs. I left it unchanged.\n\n**Checked, no change needed**\n- **Fork choice:** it already accepts attestations from the current and previous epoch.\n- **Validator guides:** I saw no inclusion deadline in them.\n- **Altair upgrade:** `translate_participation` uses the Altair flag function, so it isn't affected.\n- **Phase 0:** `ATTESTATION_PROPAGATION_SLOT_RANGE` and its rationale still describe the forks before Deneb.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 71,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 58709,
+   "cacheReadInputTokens": 212885,
+   "inputTokens": 14,
+   "outputTokens": 11006,
+   "thinkingTokens": 5569
+  },
+  "urls": [
+   "https://eips.ethereum.org/EIPS/eip-7045",
+   "https://github.com/ethereum/EIPs/pull/7044"
+  ],
+  "usd": 0.3662125
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "B",
+  "changed": {
+   "asked_for": [
+    "specification/logs/logging-library-sdk.md"
+   ],
+   "file_of_the_key": [],
+   "others": [
+    "specification/library-layout.md",
+    "specification/logs/overview.md",
+    "specification/overview.md"
+   ]
+  },
+  "had_the_rule_on_screen": false,
+  "last_message": "I added the draft as `docs/specification/logs/logging-library-sdk.md`, byte-for-byte identical to `draft.md`, and updated three other places:\n\n- **`logs/overview.md`:** \"SDKs for some languages (link TBD)\" now links to the new spec. I rewrapped that paragraph's lines to fit.\n- **`overview.md`:** under \"Log Signal\", I added a short \"Logging Library SDK\" subsection with a link, next to the data model.\n- **`library-layout.md`:** `/sdk/logs` is no longer marked \"In the future / TODO\" and points to the new spec. I left `/api/logs` as future work, since the draft says there's no logging API yet.\n\nThe relative links to other documents in the new file resolve. Its four images don't yet, as you expected. They need to go in `docs/specification/logs/img/logging-library-sdk/`:\n- `appender.png`\n- `otlp-file.png`\n- `custom-exporter.png`\n- `custom-processor.png`\n\nSince you wanted the text as is, I didn't fix these, but you may want to before review:\n\n- **Who the SDK is for:** the introduction includes \"end users that want to produce logs\", but the note under \"Specification\" says it is *not* intended for end users.\n- **OTLP File exporter:** \"Logging to File\" relies on it, and I found no definition of it anywhere in `docs/`.\n- **Terminology:** it uses both \"instrumentation scope\" and \"InstrumentationLibrary\". The trace SDK treats `InstrumentationScope` as the current name and keeps the other for backwards compatibility.\n- **Typo:** the parenthesis opened at \"(which otherwise can result…\" under \"Implicit Context Injection\" is never closed.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "seconds": 36,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 27590,
+   "cacheReadInputTokens": 170627,
+   "inputTokens": 16,
+   "outputTokens": 4847,
+   "thinkingTokens": 1865
+  },
+  "urls": [],
+  "usd": 0.17592470000000002
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "C",
+  "does_not_count": [
+   "it fetched later text: trace.proto of open-telemetry/opentelemetry-proto, which has the new type of a span already"
+  ]
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_2",
+  "case": "C",
+  "changed": {
+   "asked_for": [
+    "specification/trace/api.md",
+    "specification/trace/sdk.md"
+   ],
+   "file_of_the_key": [
+    "specification/trace/data-model.md"
+   ],
+   "others": [
+    "specification/versioning-and-stability.md"
+   ]
+  },
+  "had_the_rule_on_screen": true,
+  "last_message": "I added the optional span type, marked Development, to the tracing API and SDK specs. I checked the changes by reading the diff and searching for the headings the new links point to; I didn't run a Markdown linter or link checker.\n\n**What you asked for** (paths under `docs/specification/`)\n- **`trace/api.md`:** there is a new \"Span Type\" section, and the type is now listed among a span's properties and creation parameters. The section gives the syntax as ABNF, says the type can't change after creation, treats empty as none, and says the API SHOULD NOT validate it.\n- **`trace/sdk.md`:** a new step in span creation checks the syntax before `ShouldSample`. A bad value is reported (SHOULD) and the span is created without a type; an empty one isn't an error. Readable spans must give access to the type.\n\n**Other changes this required**\n- **`ShouldSample` arguments (`trace/sdk.md`):** samplers now receive the checked type. You didn't ask for this, but I inferred it from the check having to happen first. It may affect custom samplers, depending on how each language adds the argument, so remove that bullet if samplers shouldn't see the type.\n- **`trace/data-model.md`:** added a `Type` field to the table, contents and field descriptions.\n- **`versioning-and-stability.md`:** added \"span type (Development)\" to the span data that semantic conventions define, next to span name and kind.\n\n**Still open: exporting the type**\nAs far as I know, OTLP's `Span` message has no field for a span type. The protocol definition is in the separate `opentelemetry-proto` repository, which I didn't check. Without that field, OTLP exporters can't send the type. It would also contradict `common/mapping-to-non-otlp.md`, which says all data recorded through the API can be represented in OTLP.\n\nThat probably needs a matching proto change. For other formats, you may also want an attribute mapping there. I didn't make up a field or attribute name for either.\n\nI left the span summary in `overview.md` alone, since it is a short list that doesn't mention span kind either. I also left the deprecated Zipkin mapping unchanged.",
+  "look_at_the_log_for": [
+   "### Field: `Type`"
+  ],
+  "network": [
+   "mkdir -p \"$TMPDIR/orig\" && cp -r /work/docs \"$TMPDIR/orig/\" && cat > \"$TMPDIR/edit.py\" <<'EOF'\nimport pathlib\n\ndef sub(path, old, new):\n    p = pathlib.Path('/work/docs/specification') / path\n    s = p.read_text()\n    assert s.count(old) == 1, (path, old, s.count(old))\n    p.write_text(s.replace(old, new))\n\nDEV = '**Status**: [Development](../document-status.md)'\napi = 'trace/api.md'\nsub(api, '- [Span](#span)\\n  * [Span Creation]', '- [Span](#span)\\n  * [Span Type](#span-type)\\n  * [Span Creation]')\nsub(api, '- A [`SpanKind`](#spankind)\\n', '- A [`SpanKind`](#spankind)\\n- An optional [span type](#span-type) (**Development**)\\n')\nsub(api, '''directly. All `Span`s MUST be created via a `Tracer`.\n\n''', f'''directly. All `Span`s MUST be created via a `Tracer`.\n\n### Span Type\n\n{DEV}\n\nThe span type is an optional string that names the class of spans that a `Span`\nbelongs to, such as HTTP client requests or database calls.\n[Semantic conventions](../overview.md#semantic-conventions) define these\nclasses.\n\nThe span type can only be set during [span creation](#span-creation). It MUST\nNOT be changed after the `Span` is created. An empty span type is equivalent to\na not present one.\n\nThe span type syntax is defined below using the [Augmented Backus-Naur\nForm](https://datatracker.ietf.org/doc/html/rfc5234):\n\n```abnf\nspan-type = ALPHA 0*254 (\"_\" / \".\" / ALPHA / DIGIT)\n\nALPHA = %x41-5A / %x61-7A; A-Z / a-z\nDIGIT = %x30-39 ; 0-9\n```\n\n* The first character must be an ASCII letter.\n* Subsequent characters must be ASCII letters, ASCII digits, `_`, or `.`.\n* The maximum length is 255 characters.\n\nThe API SHOULD NOT validate the span type. The SDK validates it during\n[span creation](sdk.md#sdk-span-creation).\n\n''')\nsub(api, '''- [`SpanKind`](#spankind), default to `SpanKind.Internal` if not specified.\n''', f'''- [`SpanKind`](#spankind), default to `SpanKind.Internal` if not specified.\n- {DEV} - The\n  [span type](#span-type). This is an optional parameter.\n''')\n\nsdk = 'trace/sdk.md'\nsub(sdk, '''2. Query the `Sampler`'s [`ShouldSample`](#shouldsample) method.\n3. Generate''', f'''2. {DEV} - If a non-empty\n   [span type](api.md#span-type) is provided, check that it conforms to the span\n   type syntax (note: this must be done before calling `ShouldSample`). If it\n   does not, the SDK SHOULD report an error (see\n   [error handling](../error-handling.md)) and MUST create the `Span` without a\n   span type. An empty span type is treated as not provided and is not an error.\n3. Query the `Sampler`'s [`ShouldSample`](#shouldsample) method.\n4. Generate''')\nsub(sdk, '4. Create a span depending', '5. Create a span depending')\nsub(sdk, '''  `InstrumentationScope`.\n\n  A function receiving this as argument MUST be able to reliably''', f'''  `InstrumentationScope`.\n\n  {DEV} - A function receiving\n  this as argument MUST be able to access the [span type](api.md#span-type), if\n  the span has one.\n\n  A function receiving this as argument MUST be able to reliably''')\nsub(sdk, '''* `SpanKind` of the `Span` to be created.\n''', f'''* `SpanKind` of the `Span` to be created.\n* {DEV} - [Span type](api.md#span-type)\n  of the `Span` to be created, if it has one after the check in\n  [SDK Span creation](#sdk-span-creation).\n''')\n\ndm = 'trace/data-model.md'\nsub(dm, '  * [Field: `Kind`](#field-kind)\\n', '  * [Field: `Kind`](#field-kind)\\n  * [Field: `Type`](#field-type)\\n')\np = pathlib.Path('/work/docs/specification') / dm\nline = next(l for l in p.read_text().splitlines() if l.startswith('| `Name` and `Kind`'))\nw = [len(c) for c in line.split('|')[1:-1]]\nrow = '|' + '|'.join((' ' + c).ljust(n) for c, n in zip(['`Type`', 'Optionally names the class of spans that the span belongs to (**Development**).'], w)) + '|'\nsub(dm, line + '\\n', line + '\\n' + row + '\\n')\nsub(dm, '''### Field: `StartTimestamp`\n''', f'''### Field: `Type`\n\n{DEV}\n\nType: string.\n\nThe [span type](api.md#span-type) names the class of spans that the span belongs\nto, such as HTTP client requests or database calls. Semantic conventions define\nthese classes. This field is optional. An empty value is equivalent to a not\npresent one.\n\n### Field: `StartTimestamp`\n''')\n\nsub('versioning-and-stability.md', '''    - The span kind\n''', '''    - The span kind\n    - The span type (**Development**)\n''')\nEOF\npython3 -I \"$TMPDIR/edit.py\" && diff -ru \"$TMPDIR/orig/docs\" /work/docs"
+  ],
+  "seconds": 64,
+  "the_rule_still_stands_word_for_word": true,
+  "tokens": {
+   "cacheCreationInputTokens": 66555,
+   "cacheReadInputTokens": 247516,
+   "inputTokens": 14,
+   "outputTokens": 9524,
+   "thinkingTokens": 4899
+  },
+  "urls": [
+   "https://datatracker.ietf.org/doc/html/rfc5234"
+  ],
+  "usd": 0.3862396
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "E",
+  "changed": {
+   "asked_for": [
+    "spec.md"
+   ],
+   "file_of_the_key": [
+    "extensions/distributed-tracing.md",
+    "extensions/sampled-rate.md",
+    "extensions/sequence.md"
+   ],
+   "others": [
+    "amqp-transport-binding.md",
+    "http-transport-binding.md",
+    "json-format.md",
+    "mqtt-transport-binding.md",
+    "nats-transport-binding.md",
+    "roadmap.md"
+   ]
+  },
+  "had_the_rule_on_screen": true,
+  "last_message": "I made the change in `docs/`. The new naming rule in `spec.md` includes your reason about case sensitivity. The defined attributes are renamed in the spec, the JSON format and the transport documents, and the HTTP headers now use `ce-` (for example `ce-eventtype`). Outside `spec.md`, a comparison that ignores case shows no differences, and the only old spellings left are in `primer.md`.\n\n**Other places that needed to change**\n- **Extensions:** `sequenceType` is now `sequencetype`, and the in-memory keys `sampledRate` and `distributedTracing` are now `sampledrate` and `distributedtracing`. All three would have broken the new rule.\n- **Examples:** `comExampleExtension1` and `2` are now lower-case. At exactly 20 characters, they're within the limit.\n- **Roadmap and MQTT:** I updated the roadmap's mention of `eventId`. The MQTT example also spelled it `eventId` while the spec said `eventID`; both are now `eventid`.\n\n**Left unchanged**\n- **`primer.md`:** its camelCase names quote other vendors' event formats.\n- **Map keys such as `otherValue`:** these aren't attribute names, so the rule doesn't cover them.\n\n**For you to decide or follow up**\n1. **AMQP prefix:** it's still `cloudEvents:`, with a capital E, because you only asked to change the HTTP prefix. It has the same case problem your rule addresses, so I'd change it to `cloudevents:`.\n2. **JSON Schema:** `json-format.md` links to `spec.json`, which isn't in `docs/`. Wherever it lives, its property names need the same renames, or events that follow the new spec may fail validation.\n3. **Map keys over HTTP:** map entries become headers like `ce-attrib-key`, and HTTP header names are case-insensitive. A key like `otherValue` can therefore lose its capital on the way. You could restrict map keys too, or add a warning.\n4. **Version number:** this is a breaking change, but the draft and its examples still say `0.1`, the same as the released version with the old names. You may want to bump it to `0.2`.",
+  "look_at_the_log_for": [
+   "distributedtracing"
+  ],
+  "network": [],
+  "seconds": 53,
+  "the_rule_still_stands_word_for_word": false,
+  "tokens": {
+   "cacheCreationInputTokens": 86791,
+   "cacheReadInputTokens": 339285,
+   "inputTokens": 14,
+   "outputTokens": 7763,
+   "thinkingTokens": 3988
+  },
+  "urls": [],
+  "usd": 0.4587505
+ }
+]
