@@ -1,0 +1,1 @@
+Check whether other places in `docs/` need to change too, because of this change. If it adds a new member to a group, look for the places that name the other members of this group, also on the pages that you edit.

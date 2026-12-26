@@ -14,7 +14,9 @@ It can be found: when an agent was [asked what the change had left behind](graph
 
 **proseDAG does not close this gap by itself.** In a small test with version 0.4.2, a rule that lists the providers had links to the providers for traces and for metrics. Then a new page added a provider for logs. `prosedag diff` named the new provider, and did not name the list. It named the list only when the text of an old provider changed. Nothing links the list to a member that is new. A link from the list to the whole group does connect them, but `diff` does not name the list then either ([#269](https://github.com/prosedag/prosedag/issues/269)). Somebody also has to make the group beforehand.
 
-- **Cheapest next test:** collect a few more real changes that add a member to a group, such as a new signal, type or role. Compare the reminder with one that also says to look for places that list the other members.
+**The list can also be on the page that is being edited.** A search of 13 collections of documents found more real changes of this kind. In 7 of the 11 that were chosen for a trial, the authors edited the page and overlooked the list on it.
+
+- **Next test, planned:** a [trial with these 11 changes](graph-usefulness/trial-stale-lists/PLAN.md) compares the reminder with a longer one, which also says to look for places that name the other members of the group.
 - **If the longer reminder helps:** recommend it.
 - **If it does not:** this is a gap that a sentence does not close, and a reason to think about a tool again.
 
