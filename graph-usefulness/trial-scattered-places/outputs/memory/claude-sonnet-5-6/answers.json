@@ -1,0 +1,9 @@
+{"sections": [
+  {"section": "21.93", "change": "adds fuel efficiency changes to the classification of type design changes", "how": "remember"},
+  {"section": "21.17", "change": "adds part 38 to the applicable requirements for a type certificate", "how": "infer"},
+  {"section": "21.29", "change": "import type certificates must meet part 38 fuel efficiency requirements", "how": "infer"},
+  {"section": "21.31", "change": "type design data includes what is needed to determine fuel efficiency of later products", "how": "infer"},
+  {"section": "21.101", "change": "adds part 38 to requirements for changes to type certificates", "how": "infer"},
+  {"section": "21.115", "change": "supplemental type certificates must show compliance with part 38", "how": "infer"},
+  {"section": "21.183", "change": "standard airworthiness certificate conditioned on part 38 compliance", "how": "infer"}
+]}

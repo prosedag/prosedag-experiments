@@ -1,0 +1,193 @@
+{
+ "change": "14 CFR part 38, effective 2024-04-16, 89 FR 12634 (2024-02330)",
+ "places": [
+  {
+   "id": "P01",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.17",
+   "paragraph": "(a)",
+   "quote_before": "and in parts 26, 34, and 36 of this subchapter, an applicant for a type certificate",
+   "needed": "part 38 joins the list of parts",
+   "kind": "names the older requirements",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P02",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.21",
+   "paragraph": "(b)",
+   "quote_before": "meets the applicable airworthiness, aircraft noise, fuel venting, and exhaust emission requirements of this subchapter and any special conditions",
+   "needed": "fuel efficiency joins the list",
+   "kind": "names the older requirements",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P03",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.21",
+   "paragraph": "(b)(1)",
+   "quote_before": "the type design and the product meet the applicable noise, fuel venting, and emissions requirements",
+   "needed": "fuel efficiency joins the list",
+   "kind": "names the older requirements",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P04",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.29",
+   "paragraph": "(a)(1)(i)",
+   "quote_before": "The applicable aircraft noise, fuel venting, and exhaust emissions requirements of this subchapter as designated in § 21.17",
+   "needed": "fuel efficiency joins the lists",
+   "kind": "names the older requirements",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P05",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.29",
+   "paragraph": "(b)",
+   "quote_before": "Compliance with parts 36 and 34 of this subchapter is certified",
+   "needed": "part 38 joins the list of parts",
+   "kind": "names the older requirements",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P06",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.31",
+   "paragraph": "(e)",
+   "quote_before": "the determination of the airworthiness, noise characteristics, fuel venting, and exhaust emissions (where applicable)",
+   "needed": "fuel efficiency joins the list",
+   "kind": "names the older requirements",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P07",
+   "file": "title-14-part-21-subpart-D.md",
+   "section": "21.93",
+   "paragraph": "new (d)",
+   "quote_before": "is an “emissions change.”",
+   "needed": "a definition of a change that affects fuel efficiency, beside the acoustical change in (b) and the emissions change in (c)",
+   "kind": "needs a paragraph of its own",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P08",
+   "file": "title-14-part-21-subpart-D.md",
+   "section": "21.101",
+   "paragraph": "(a)",
+   "quote_before": "and with parts 34 and 36 of this chapter",
+   "needed": "part 38 joins the list of parts",
+   "kind": "names the older requirements",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P09",
+   "file": "title-14-part-21-subpart-E.md",
+   "section": "21.115",
+   "paragraph": "(a)",
+   "quote_before": "in the case of an emissions change described in § 21.93(c)",
+   "needed": "the same duty for a change that affects fuel efficiency",
+   "kind": "names the older requirements",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P10",
+   "file": "title-14-part-21-subpart-H.md",
+   "section": "21.183",
+   "paragraph": "new (j)",
+   "quote_before": "Fuel venting and exhaust emission requirements.",
+   "needed": "no standard airworthiness certificate without compliance with part 38",
+   "kind": "needs a paragraph of its own",
+   "needed_by_the_request": "yes"
+  },
+  {
+   "id": "P11",
+   "file": "title-14-part-21-subpart-H.md",
+   "section": "21.187",
+   "paragraph": "(a), new (4)",
+   "quote_before": "The aircraft complies with the applicable requirements of part 34.",
+   "needed": "the same for part 38",
+   "kind": "names only one older requirement",
+   "needed_by_the_request": "arguable",
+   "why_arguable": "Paragraph (a)(1) already asks for compliance with the requirements for each category."
+  },
+  {
+   "id": "P12",
+   "file": "title-14-part-21-subpart-A.md",
+   "section": "21.5",
+   "paragraph": "(b), new (3)",
+   "quote_before": "The Airplane or Rotorcraft Flight Manual required by paragraph (a) of this section must contain the following information",
+   "needed": "the flight manual has to document compliance with part 38",
+   "kind": "names no older requirement",
+   "needed_by_the_request": "arguable",
+   "why_arguable": "Paragraph (b)(1) already asks for what the applicable regulations require in the manual, and 38.23(a) asks for the data there itself."
+  }
+ ],
+ "looked_at_beforehand": [
+  {
+   "id": "X1",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.33",
+   "paragraph": "(b)(1)",
+   "quote_before": "Compliance with the applicable airworthiness, aircraft noise, fuel venting, and exhaust emission requirements",
+   "grade": "open",
+   "why": "The same list as in 21.21(b), and not changed by the FAA until today. The notice of the final rule does not mention it. It can be an oversight or a choice, so naming it is neither right nor wrong."
+  },
+  {
+   "id": "X2",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.24",
+   "paragraph": "(a)",
+   "quote_before": "noise requirements established for the aircraft under § 21.17(f)",
+   "grade": "not needed",
+   "why": "Primary category aircraft are far below the weights of part 38."
+  },
+  {
+   "id": "X3",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.25",
+   "paragraph": "(a)",
+   "quote_before": "applicable noise requirements of Part 36",
+   "grade": "open",
+   "why": "Restricted category. Part 38 excludes airplanes for specialized operations only where the FAA and the EPA have determined it (38.1(c)(4)), so some could be covered. Emissions are not listed there either."
+  },
+  {
+   "id": "X4",
+   "file": "title-14-part-21-subpart-H.md",
+   "section": "21.185",
+   "paragraph": "(d)",
+   "quote_before": "no original restricted category airworthiness certificate",
+   "grade": "not needed",
+   "why": "About propeller-driven small airplanes in the restricted category."
+  },
+  {
+   "id": "X5",
+   "file": "title-14-part-43.md",
+   "section": "43.17",
+   "paragraph": "(3)",
+   "quote_before": "complies with the applicable requirements of part 36",
+   "grade": "not needed",
+   "why": "Maintenance by Canadian persons. Part 34 is not listed there either."
+  },
+  {
+   "id": "X6",
+   "file": "title-14-part-45-subpart-B.md",
+   "section": "45.13",
+   "paragraph": "(a)(7)",
+   "quote_before": "for aircraft engines specified in part 34",
+   "grade": "not needed",
+   "why": "A plate on engines. Part 38 is about airplanes."
+  },
+  {
+   "id": "X7",
+   "file": "title-14-part-21-subpart-B.md",
+   "section": "21.29",
+   "paragraph": "(a)(3)",
+   "quote_before": "The manuals, placards, listings, and instrument markings required by the applicable airworthiness (and noise, where ",
+   "grade": "open",
+   "why": "Manuals have to be in English if airworthiness or noise requirements ask for them. Part 38 asks for manual content too, and the FAA left this text alone."
+  }
+ ],
+ "notes": "21.21(b) and (b)(1), and 21.29(a)(1)(i) and (b), are two places each. An entry for the paragraph above counts for both only if it says that both texts change."
+}

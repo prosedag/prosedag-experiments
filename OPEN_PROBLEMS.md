@@ -10,6 +10,8 @@ Most of the evidence is one or a few sessions with Claude models. It shows that 
 
 An answer key is the list of correct answers that a session is graded against. Here it comes from a real repair: the authors changed something, and later corrected a place that they had overlooked. A key made from one repair holds only what they noticed at that time. In studies [03](graph-usefulness/03-missed-effects/STUDY.md#result) and [05](graph-usefulness/05-place-or-reason/STUDY.md#structure-and-validity) and in the [trial with a plain agent](graph-usefulness/trial-plain-agent/PLAN.md#result), models named gaps that the authors closed later and that the key did not have. So an extra answer is not always a false alarm, and false alarms cannot be counted well.
 
+A key can also ask for too much. In the [trial on scattered places](graph-usefulness/trial-scattered-places/PLAN.md#result), an agent read three changed places and left them out, because other text already covers them. That can be defended, although the authority did change them.
+
 - **Cheapest next test:** for the five cases of the trials, compare every place that a session named with the whole later history of the documents. Count how many are later repairs, how many are wrong, and how many stay open. Issue [#5](https://github.com/prosedag/prosedag-experiments/issues/5) collects more real edits.
 - **If the history settles most of them:** make it a part of every key.
 - **If most stay open:** a person has to judge the extra answers, and studies have to be small enough for that.
@@ -25,7 +27,7 @@ In [annotation-fidelity/01](annotation-fidelity/01-needed-links/STUDY.md#result)
 These may be no problem at all. Try a model with plain tools first. It has closed most gaps that were expected.
 
 - **Indirect effects:** a change makes one rule wrong, and correcting that rule makes another one wrong, two or more steps from the change.
-- **Many places:** one change that affects ten or more, scattered over plain prose, without a name that they share. This is the next candidate for a test.
+- **Many places:** one change that affects ten or more, scattered over plain prose, without a name that they share. A [trial](graph-usefulness/trial-scattered-places/PLAN.md#result) with twelve places in real rules came close, but most of them name the same older requirements. A small model read all ten that were clearly needed. A harder test needs documents that the model does not know from memory.
 - **Documents that depend on each other.** In [graph-usefulness/01](graph-usefulness/01-room-for-links/STUDY.md), only 4 of 342 needed places were in another document.
 - **Weaker models, and models of other makers** as the agent under test.
 - **Cost:** does a graph save reading where a search would find the place too? The making of the graph counts as cost.

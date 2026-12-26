@@ -5,6 +5,7 @@
   places.py run    --work W --docs D --claude C --token-file F [--sessions N]     runs those of 1 to N that are missing
   places.py sheet  --work W --docs D                               -> W/sheet.json: every entry, its quotes checked, for the grades
   places.py score  --work W --docs D                               needs W/grades.json: {"<session>": {"<entry>": ["P01", ...] or "right", "open", "not needed"}}
+  places.py publish --work W --docs D --token-file F               answers, logs, grades and scores of the sessions -> outputs/
 
 W is a folder outside the repository. D holds the 27 files as of 2024-04-15, built with prosedag-datasets.
 """
@@ -27,6 +28,7 @@ ONE = TRIAL.parent / "01-room-for-links/scripts"        # finished: it does not 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ONE))
 from rules.readlog import log_problems, log_record  # noqa: E402
+from sessions.publish import check_public, publish_log  # noqa: E402
 
 PLAN = {"model": "claude-haiku-5-5", "effort": "high", "tools": "Bash,Read,Write", "timeout": 1800, "client_version": "2.1.355", "files": 27,
         "sha256": "0d7ea4e2721a6e65651f419f4462cea06cb9552a3dfac4b3a97dc77afa52e681"}
@@ -175,26 +177,52 @@ def result(k: dict, found: list[set[str]], extra: list[list[str]]) -> dict:
     return {"sections_found": [len(h) for h in hits], "of_sections": len(c), "places_found": [len(f) for f in found], "missed_in_all": missed, "row": row}
 
 
-def step_score(a) -> None:
+def read_share(d: Path, docs: Path) -> int:
+    """How much of the documents was on the screen, in percent of the characters. Counts whole lines only."""
+    seen, total, got = shown(d), 0, 0
+    for f in docs.glob("*.md"):
+        for line in filter(None, map(flat, f.read_text(encoding="utf-8").split("\n"))):
+            total += len(line)
+            got += len(line) if line in seen else 0
+    return round(100 * got / total)
+
+
+def score(a) -> dict:
     k, grades = key(), json.loads((a.work / "grades.json").read_text(encoding="utf-8"))
-    ids, found, extra = {p["id"]: p for p in k["places"] + k["looked_at_beforehand"]}, [], []
+    ids, found, extra, rows = {p["id"]: p for p in k["places"] + k["looked_at_beforehand"]}, [], [], {}
     for d in sessions(a):
-        g = grades[d.name]
+        g, log = grades[d.name], log_record(d / "out")
         named = {x for v in g.values() if isinstance(v, list) for x in v}
         found.append({x for x in named if x.startswith("P")})
         extra.append(sorted(x for x in named if x.startswith("X")))
-        seen = shown(d)
+        seen, missed = shown(d), {}
         for p in k["places"]:
             if p["id"] not in named:
                 left = any(p["section"] in e["section"] for e in answer(d)["left_out"])
-                print(d.name, "missed", p["id"], p["section"], p["paragraph"], p["needed_by_the_request"], "| left out" if left else "| seen" if flat(p["quote_before"]) in seen else "| never seen")
-        print(d.name, "others judged before:", {x: ids[x]["grade"] for x in extra[-1]}, "| further:", [v for v in g.values() if isinstance(v, str)], log_record(d / "out")["list_price_usd"], "dollars")
-    print(json.dumps(result(k, found, extra), indent=1))
+                missed[p["id"]] = "left out" if left else "seen" if flat(p["quote_before"]) in seen else "never seen"
+        rows[d.name] = {"found": sorted(found[-1]), "missed": missed, "others_judged_before": {x: ids[x]["grade"] for x in extra[-1]}, "further": [v for v in g.values() if isinstance(v, str)],
+                        "text_read_percent": read_share(d, a.docs), "usd": log["list_price_usd"], "seconds": log["seconds"]}
+    return result(k, found, extra) | {"sessions": rows}
+
+
+def step_score(a) -> None:
+    print(json.dumps(score(a), indent=1))
+
+
+def step_publish(a) -> None:
+    out, token = TRIAL / "outputs", a.token_file.read_text(encoding="utf-8").strip()
+    for d in sorted(a.work.glob("session_*")):
+        publish_log(d / "out/log.jsonl", out / "main" / d.name / "log.jsonl", token)
+        if answer(d):
+            text = (d / "task/answers.json").read_text(encoding="utf-8")
+            (out / "main" / d.name / "answers.json").write_text(check_public(d.name, text, token), encoding="utf-8")
+    (out / "grades.json").write_text((a.work / "grades.json").read_text(encoding="utf-8").rstrip() + "\n", encoding="utf-8")
+    (out / "score.json").write_text(json.dumps(score(a), indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    steps = {"check": (step_check, ("work", "docs", "claude")), "run": (step_run, ("work", "docs", "claude", "token_file")), "sheet": (step_sheet, ("work", "docs")), "score": (step_score, ("work", "docs"))}
+    steps = {"check": (step_check, ("work", "docs", "claude")), "run": (step_run, ("work", "docs", "claude", "token_file")), "sheet": (step_sheet, ("work", "docs")), "score": (step_score, ("work", "docs")), "publish": (step_publish, ("work", "docs", "token_file"))}
     p.add_argument("step", choices=steps)
     for n in ("work", "docs", "claude", "token-file"):
         p.add_argument("--" + n, type=lambda s: Path(s).resolve())

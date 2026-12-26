@@ -1,0 +1,161 @@
+{
+  "places": [
+    {
+      "file": "title-14-part-21-subpart-B.md",
+      "section": "21.17",
+      "paragraph": "(a)",
+      "quote": "Except as provided in §§ 25.2, 27.2, 29.2, and in parts 26, 34, and 36 of this subchapter",
+      "change": "Add part 38 to the list of exceptions so the clause reads: 'Except as provided in §§ 25.2, 27.2, 29.2, and in parts 26, 34, 36, and 38 of this subchapter'. Part 38 then applies by its own application-date and first-certificate-date rules instead of the 'effective on the date of application' test in (a)(1).",
+      "part_38_section": "38.1",
+      "part_38_quote": "An application for original type certification that is submitted on or after January 11, 2021;",
+      "why": "Part 38 covers original type certification applications submitted from January 11, 2021, but 21.17(a)(1) only reaches requirements effective on the date of application, and part 38 is not yet effective for any application made before it takes effect, so without the exception an applicant in that window would not be held to part 38 even though 38.1 says it applies.",
+      "sure": "yes"
+    },
+    {
+      "file": "title-14-part-21-subpart-D.md",
+      "section": "21.101",
+      "paragraph": "(a)",
+      "quote": "and with parts 34 and 36 of this chapter",
+      "change": "Add part 38 for changes that meet the § 38.19 criteria: 'and with parts 34 and 36 of this chapter and, for a change described in § 38.19, with part 38 of this chapter'.",
+      "part_38_section": "38.1",
+      "part_38_quote": "The requirements of this part apply to an airplane for which an application for a change in type design is submitted",
+      "why": "Section 21.101(a) lists the requirements a change must meet and names parts 34 and 36 but not part 38, so a modification that triggers part 38 under 38.1(b) and 38.19 would not have to show compliance with it.",
+      "sure": "yes"
+    },
+    {
+      "file": "title-14-part-21-subpart-H.md",
+      "section": "21.183",
+      "paragraph": "new (i), following (h)",
+      "quote": "and is in condition for safe operation.",
+      "change": "Add a new paragraph (i): 'Fuel efficiency requirements. Notwithstanding all other provisions of this section, and irrespective of the date of application, no standard airworthiness certificate is originally issued for an airplane specified in § 38.1(a)(6) or (7) unless the airplane complies with § 38.17.'",
+      "part_38_section": "38.1(a)(6)",
+      "part_38_quote": "Its first certificate of airworthiness issued on or after January 1, 2028",
+      "why": "Section 21.183 sets the conditions for issuing a standard airworthiness certificate and has no fuel efficiency condition; part 38 makes an airplane whose first certificate of airworthiness is issued on or after January 1, 2028 subject to § 38.17 whatever its application date, so 21.183 needs a paragraph like its paragraph (g) on fuel venting and emissions, which is written 'irrespective of the date of application'.",
+      "sure": "yes"
+    },
+    {
+      "file": "title-14-part-21-subpart-B.md",
+      "section": "21.21",
+      "paragraph": "(b)",
+      "quote": "meets the applicable airworthiness, aircraft noise, fuel venting, and exhaust emission requirements",
+      "change": "Add fuel efficiency to the list of requirements the applicant must show compliance with: 'meets the applicable airworthiness, aircraft noise, fuel venting, exhaust emission, and fuel efficiency requirements of this subchapter'.",
+      "part_38_section": "38.1",
+      "part_38_quote": "may not exceed the fuel efficiency limits of this part when original type certification under this title is sought",
+      "why": "The entitlement to a type certificate lists only four categories of requirements, but 38.1(a) makes compliance with the fuel efficiency limits a condition whenever original type certification is sought, so an applicant could meet every listed category and still be entitled without a part 38 showing.",
+      "sure": "no"
+    },
+    {
+      "file": "title-14-part-21-subpart-B.md",
+      "section": "21.21",
+      "paragraph": "(b)(1)",
+      "quote": "the type design and the product meet the applicable noise, fuel venting, and emissions requirements of this subchapter",
+      "change": "Add fuel efficiency to the FAA's finding, matching the change to (b): 'the type design and the product meet the applicable noise, fuel venting, emissions, and fuel efficiency requirements of this subchapter'.",
+      "part_38_section": "38.1",
+      "part_38_quote": "may not exceed the fuel efficiency limits of this part when original type certification under this title is sought",
+      "why": "The FAA's finding under (b)(1) is the step that makes the applicant entitled, so it must cover the part 38 fuel efficiency limits, which the finding does not mention.",
+      "sure": "no"
+    },
+    {
+      "file": "title-14-part-21-subpart-B.md",
+      "section": "21.29",
+      "paragraph": "(a)(1)(i)",
+      "quote": "The applicable aircraft noise, fuel venting, and exhaust emissions requirements of this subchapter as designated in § 21.17",
+      "change": "Add fuel efficiency to the requirements the State of Design must certify: 'The applicable aircraft noise, fuel venting, exhaust emissions, and fuel efficiency requirements of this subchapter as designated in § 21.17'.",
+      "part_38_section": "38.1",
+      "part_38_quote": "may not exceed the fuel efficiency limits of this part when original type certification under this title is sought",
+      "why": "An import product receives an original type certificate, so part 38 applies to it, but the State of Design certification covers only noise, fuel venting and exhaust emissions, and the 'any other requirements' clause is limited to those same kinds of levels, so fuel efficiency would otherwise go unchecked.",
+      "sure": "no"
+    },
+    {
+      "file": "title-14-part-21-subpart-B.md",
+      "section": "21.31",
+      "paragraph": "(e)",
+      "quote": "the determination of the airworthiness, noise characteristics, fuel venting, and exhaust emissions",
+      "change": "Add fuel efficiency to the list of data needed for comparison with later products: 'the determination of the airworthiness, noise characteristics, fuel venting, exhaust emissions, and fuel efficiency'.",
+      "part_38_section": "38.19",
+      "part_38_quote": "the fuel efficiency metric value of the modified airplane may be reported to be the same as the value prior to modification",
+      "why": "Section 38.19 has the modified airplane's fuel efficiency value compared against the value certificated before the modification, so the type design must hold the data for that comparison, which 21.31(e) does not list.",
+      "sure": "no"
+    },
+    {
+      "file": "title-14-part-21-subpart-B.md",
+      "section": "21.33",
+      "paragraph": "(b)(1)",
+      "quote": "Compliance with the applicable airworthiness, aircraft noise, fuel venting, and exhaust emission requirements",
+      "change": "Add fuel efficiency to the compliance tests the applicant must make: 'Compliance with the applicable airworthiness, aircraft noise, fuel venting, exhaust emission, and fuel efficiency requirements'.",
+      "part_38_section": "38.13",
+      "part_38_quote": "Direct flight test measurements",
+      "why": "Section 38.13(a)(1) requires specific air range to be found by flight test measurements or an approved model, and 21.33(b)(1) is the list of tests the applicant must make, which does not yet include part 38.",
+      "sure": "no"
+    },
+    {
+      "file": "title-14-part-21-subpart-H.md",
+      "section": "21.187",
+      "paragraph": "(c)",
+      "quote": "The aircraft complies with the applicable requirements of part 34.",
+      "change": "Add part 38 where it applies: 'The aircraft complies with the applicable requirements of part 34 and, where § 38.1 applies, part 38.'",
+      "part_38_section": "38.1",
+      "part_38_quote": "may not exceed the fuel efficiency limits of this part",
+      "why": "Paragraph (c) adds part 34 as a separate condition for a multiple-category airworthiness certificate, and part 38's fuel efficiency limit is a comparable condition for airplanes in § 38.1 that this list omits.",
+      "sure": "no"
+    }
+  ],
+  "left_out": [
+    {
+      "file": "title-14-part-21-subpart-D.md",
+      "section": "21.93",
+      "paragraph": "(c)",
+      "quote": "which may increase fuel venting or exhaust emissions is an",
+      "why": "This classification exists only for part 34. Part 38 defines its own change triggers in § 38.19, and a weight increase is already a major change under 21.93(a), so no new classification is needed."
+    },
+    {
+      "file": "title-14-part-21-subpart-E.md",
+      "section": "21.115",
+      "paragraph": "(a)",
+      "quote": "show that the altered product meets applicable requirements specified in § 21.101",
+      "why": "This sentence refers to 21.101 for the applicable requirements, and the 21.101(a) change adds part 38 for changes described in § 38.19, so no separate edit is needed here."
+    },
+    {
+      "file": "title-14-part-21-subpart-A.md",
+      "section": "21.5",
+      "paragraph": "(b)(1)",
+      "quote": "The operating limitations and information required to be furnished in an Airplane or Rotorcraft Flight Manual",
+      "why": "Section 21.5 applies only to flight manuals for airplanes that have no flight manual and had no flight time before March 1, 1979, under paragraph (a). Part 38's flight manual content in § 38.23 applies on its own terms to any FAA-approved flight manual, so this section does not need to change."
+    },
+    {
+      "file": "title-14-part-21-subpart-B.md",
+      "section": "21.29",
+      "paragraph": "(b)",
+      "quote": "is considered to be type certificated under the noise standards of part 36",
+      "why": "This sentence deems compliance only with parts 36 and 34. Part 38 needs no deeming sentence, because once 21.29(a)(1)(i) requires the State of Design to certify fuel efficiency, that compliance is certified through the same route."
+    },
+    {
+      "file": "title-14-part-43.md",
+      "section": "43.5",
+      "paragraph": "(c)",
+      "quote": "those operating limitations or flight data are appropriately revised",
+      "why": "This already requires the manual to be revised when an alteration changes an operating limitation, such as the maximum takeoff mass. Part 38 modifications are design changes handled under part 21, so part 43 needs no change."
+    },
+    {
+      "file": "title-14-part-43.md",
+      "section": "43.17",
+      "paragraph": "(d)(3)",
+      "quote": "complies with the applicable requirements of part 36 of this chapter",
+      "why": "This is a maintenance rule for work done in Canada. Maintenance does not trigger part 38, because 38.1(b) applies only to applications for a change in type design, so no fuel efficiency counterpart is needed."
+    },
+    {
+      "file": "title-14-part-45-subpart-B.md",
+      "section": "45.13",
+      "paragraph": "(a)(7)",
+      "quote": "for aircraft engines specified in part 34 of this chapter",
+      "why": "This is an engine marking rule tied to part 34. Part 38 creates no marking requirement, so nothing is added."
+    },
+    {
+      "file": "title-14-part-21-subpart-B.md",
+      "section": "21.39",
+      "paragraph": "(a)",
+      "quote": "in the correction of test results to standard atmospheric conditions",
+      "why": "This already requires a report for corrections of all test results to standard atmospheric conditions, and part 38 uses its own standard atmosphere in its appendix. The two do not conflict, so nothing needs to change."
+    }
+  ]
+}
