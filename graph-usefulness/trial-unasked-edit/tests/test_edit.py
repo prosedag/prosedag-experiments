@@ -62,7 +62,7 @@ class Edit(unittest.TestCase):
             self.assertIn("stops here", say("repaired", "reported", "repaired", "reported", "missed"))
             self.assertIsNone(say("repaired", "reported", "repaired", "missed", "left out"))
 
-    def collected(self, new: dict, log: list, token: str = "very-secret") -> tuple:
+    def collected(self, new: dict, log: list, token: str = "very-secret", excluded: dict | None = None) -> tuple:
         """What `collect` makes of one session, with invented documents."""
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(edit, "TRIAL", Path(tmp, "trial")), mock.patch.object(edit, "ROOT", Path(tmp)), \
                 mock.patch.object(edit, "load_cases", lambda k: [CASE]), mock.patch.object(edit, "before", lambda *a: OLD), \
@@ -73,6 +73,9 @@ class Edit(unittest.TestCase):
                 (d / "task/docs" / name).write_text(text, encoding="utf-8")
             (d / "out/log.jsonl").write_text("".join(json.dumps(e) + "\n" for e in log), encoding="utf-8")
             (d / "out/session.json").write_text(json.dumps({"exit": 0, "seconds": 1, "model": edit.PLAN["model"]}), encoding="utf-8")
+            if excluded:
+                Path(tmp, "trial/outputs").mkdir(parents=True)
+                Path(tmp, "trial/outputs/excluded.json").write_text(json.dumps(excluded), encoding="utf-8")
             row = edit.step_collect(argparse.Namespace(work=Path(tmp, "work"), clones=Path(tmp), token_file=Path(tmp, "token")))[0]
             files = {f.name: f.read_text(encoding="utf-8") for f in Path(tmp, "trial/outputs/main/edit_only/D/attempt_1").iterdir()}
             return row, files
@@ -93,6 +96,11 @@ class Edit(unittest.TestCase):
         row, files = self.collected(OLD, LOG)
         self.assertEqual(row["does_not_count"], ["the requested edit was not made in tea.md"])
         self.assertEqual(list(files), ["log.jsonl"])
+
+    def test_a_session_that_people_left_out_does_not_count(self):
+        good = OLD | {"tea.md": "cold"}
+        self.assertEqual(self.collected(good, LOG, excluded={"edit_only/D/attempt_1": "it read the repair"})[0]["does_not_count"], ["it read the repair"])
+        self.assertNotIn("does_not_count", self.collected(good, LOG, excluded={"reminder/D/attempt_1": "it read the repair"})[0])
 
     def test_nothing_with_a_login_is_published(self):
         with self.assertRaises(ValueError):

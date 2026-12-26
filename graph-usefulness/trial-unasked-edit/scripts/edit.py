@@ -9,7 +9,7 @@ W is a folder outside the repository. G holds git clones, as for the trial with 
 edit_only or reminder. The agent gets the documents right before a real change, and a request to make this change. The request is
 the whole message. With the reminder, one more sentence follows it.
 run      Needs this folder committed. No new session starts after one that does not count. `--again` gives such a session its
-         second and last attempt. The arm with the reminder needs outputs/grades.json, with the grades of the first arm.
+         second and last attempt. outputs/excluded.json names sessions that people left out after reading the log. The arm with the reminder needs outputs/grades.json, with the grades of the first arm.
 collect  Saves each edit as a diff with the last message of the agent, and copies the logs without the lines on subscription use.
          It gives no grade: people read the edit and the message. It needs the login only to check that no file holds it.
 """
@@ -89,8 +89,16 @@ def edit(old: dict[str, str], new: dict[str, str]) -> tuple[list[str], str]:
     return files, "\n".join(out) + "\n"
 
 
+def excluded() -> dict[str, str]:
+    """{"arm/case/attempt": reason} for sessions that people left out after reading the log, such as one that fetched later text."""
+    f = TRIAL / "outputs/excluded.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+
+
 def why_not(d: Path, x: dict, old: dict[str, str]) -> list[str]:
     """Why an attempt does not count. Empty if it does. A missed rule is never a reason."""
+    if reason := excluded().get("/".join(d.parts[-3:])):
+        return [reason]
     if why := log_problems(log_record(d / "out") if (d / "out/session.json").is_file() else None, PLAN["model"]):
         return why
     files = edit(old, after(d / "task/docs"))[0]
