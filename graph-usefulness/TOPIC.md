@@ -13,6 +13,7 @@
 - [Trial: plain agent](trial-plain-agent/PLAN.md): Five changes made a rule in plain prose wrong, and no simple script got from the change to the section that was repaired. Does an agent with plain tools find it? **Yes, in all five**, with the right reason. So the work on links that should lead a model to an overlooked rule stops.
 - [Trial: unasked edit](trial-unasked-edit/PLAN.md): An agent makes the same five changes itself, and nobody asks about other places. Does it notice the rule that its edit makes wrong, and does one sentence of reminder help? **2 of 5 without it, 4 of 5 with it.** So the sentence is recommended, and no tool will be built for this. The 13 extra edits that it led to were checked later: none is clearly wrong.
 - [Trial: stale lists](trial-stale-lists/PLAN.md): Eleven real changes added a new member to a group, and the authors overlooked a list that names the other members. Does an agent complete it with the reminder of the trial before, or does it take a longer one? **The short reminder is enough**: the agent repaired 10 of 11 lists and reported the last one. The longer one did not run.
+- [Trial: link and rule difficulty](trial-link-and-rule-difficulty/PLAN.md): In a handbook that is written from a planned graph, does an agent miss a rule because it does not find it, or because it judges it wrongly? **Planned, not run.** How hard each kind of link and rule should be is written down already.
 
 ## Takeaways
 
