@@ -10,7 +10,7 @@
 
 ## Status and details
 
-Status: **planned**, 2026-12-26. The six cases are written, and a person has to read them before the first session.
+Status: **planned**, 2026-12-26. The six cases are written, and no session has run.
 
 This is the next test for [problem 1](../../OPEN_PROBLEMS.md#1-a-model-sees-the-dependency-and-does-not-see-the-problem) of the open problems. It tests only whether a model *judges* a rule rightly. The rule is shown, so the model does not have to find it.
 
@@ -105,10 +105,23 @@ About 1.50 dollars at list price. In the pilot of [study 02](../02-right-links/S
 - **There are six cases,** and two sessions with the same case are not two separate tests.
 - **One model did most of the work.** It wrote the cases, the key and the guesses, and it proposes grades. The owner reads the cases for this reason.
 
-## To do before the first session
+## Before the first session
 
-1. [x] Write the request, the six cases and the guesses.
-2. [ ] A person reads the six cases with their answers: `python3 scripts/cases.py reading` writes them to `held_back/READING.md`.
-3. [ ] Write the script that runs and scores the sessions, with tests.
-4. [ ] Add the hash of the cases here: `python3 scripts/cases.py check`.
-5. [ ] Push.
+- The request, the six cases, the guesses, the [runner](scripts/judge.py) and its tests are written.
+- The owner of this repository got the cases with their answers and approved the run. No second guess was recorded.
+- The SHA-256 hash of the cases is `2e561d27d3d5c715605c3d2691009c676071703b8ae0cb71bc5ddf20c83a8f9a`. The runner stops if the file is another one.
+- The sandbox test passed: a session sees an empty task folder, and neither this repository nor the home folder.
+
+## How to run it
+
+```bash
+T=graph-usefulness/trial-judge-a-moment
+python3 -m unittest discover -s $T/tests
+python3 $T/scripts/judge.py check   --work W --claude C
+python3 $T/scripts/judge.py run     --work W --claude C --token-file F --first
+python3 $T/scripts/judge.py run     --work W --claude C --token-file F
+python3 $T/scripts/judge.py sheet   --work W
+python3 $T/scripts/judge.py collect --work W --token-file F
+```
+
+`W` is a folder outside the repository, `C` the program `claude` 2.1.355, and `F` a file with its login. The grades go into `outputs/grades.json` before `collect`.
