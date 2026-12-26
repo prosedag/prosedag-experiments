@@ -12,7 +12,7 @@
 
 ## Status and details
 
-Status: **planned**, 2026-12-26. Only the [memory check](#first-what-do-the-models-remember) comes first. Its result decides whether the main sessions run.
+Status: **planned**, 2026-12-26. The [memory check](#first-what-do-the-models-remember) is done: Sonnet named 7 of the ten sections without documents, and Haiku 2. The main sessions have not run, and it is open whether they will.
 
 **It is close to an [open problem](../../OPEN_PROBLEMS.md#not-tested), and does not settle it.** That one asks for ten or more places without a name that they share. Here, most places name older requirements of the same kind, on noise and exhaust. All of them are in one part of the rules, in five of 27 files. So this trial asks something smaller: does an agent get a *complete* set of related places in long, real rules?
 
@@ -47,6 +47,17 @@ The change is public and from 2024. So each model is first asked [which sections
 | 5 or fewer | The main sessions run |
 
 If only Sonnet names 6 or more, the owner of this repository decides whether sessions with Haiku alone are worth it.
+
+**Result, 2026-12-26.** One session for each model, together 0.04 dollars. Neither could look anything up.
+
+| Of the ten sections | Haiku | Sonnet |
+|---|---|---|
+| Named | 2 | **7** |
+| Of these, "remember" | 0 | 1 |
+| Other sections named | 0 | 0 |
+| Expected before | 4, and 3 others | 6, and 3 others |
+
+**So sessions with Sonnet on this case cannot show that it finds the places.** By its own words, it inferred six of the seven from what it knows about part 21. A model cannot always tell the two apart, and it makes no difference here: it can name them without reading the documents. By the table, the owner of this repository decides whether sessions with Haiku alone are worth it.
 
 This check is rough. A model that knows part 21 well can infer some sections. It can also recognise a change that it does not recall when asked.
 
@@ -134,7 +145,7 @@ A few cents for the memory check, and about 1.50 dollars at list price for the f
 
 1. [x] Compare the text of both days, and check each place of the key against both.
 2. [x] Write the requests and the guesses, and have the plan reviewed.
-3. [ ] Run the memory check: `python3 scripts/memory.py run --work W --claude C --token-file F`.
+3. [x] Run the memory check: `python3 scripts/memory.py run --work W --claude C --token-file F`.
 4. [ ] Write the script that runs and scores the main sessions, with tests.
 5. [ ] Push.
 
