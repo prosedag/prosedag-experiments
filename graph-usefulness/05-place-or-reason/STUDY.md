@@ -4,7 +4,7 @@
 
 *Added on 2026-12-26, after the study was finished. The text below it is unchanged, except for one dated note. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** The example in this study works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then forward its bid. A change gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the network forwards a bid that is refused later. So the old rule for this check may no longer be enough ([more on this case](../../TERMS.md#the-ethereum-case)). Two AI models had overlooked this before. Do they call the rule wrong if it is on a list of 17 rules to check? One list only names the rules. The other one also says what each rule relies on.
+**Question.** The example works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then forward its bid. A change gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the network forwards a bid that is refused later. So the old rule for this check may no longer be enough ([more on this case](../../TERMS.md#the-ethereum-case)). Two AI models had overlooked this before. Do they call the rule wrong if it is on a list of 17 rules to check? One list only names the rules. The other one also says what each rule relies on.
 
 **Result.** No. Each model tried each list twice, and none of these eight sessions called the rule wrong. But three of them saw that a bidder can now leave after the check.
 
