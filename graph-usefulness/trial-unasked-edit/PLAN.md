@@ -10,6 +10,8 @@
 
 **What to do.** Add this sentence when you ask an agent for an edit: "Check whether other places in `docs/` need to change too, because of this change." Put your own folder in place of `docs/`. Then read all of its edits. With the sentence, the agent also made other changes on its own, and nobody has checked whether all of them are right.
 
+**Note of 2026-12-26:** now [checked](#follow-up-are-the-extra-edits-right). None is clearly wrong.
+
 ## Status and details
 
 Status: **finished**, 2026-12-26. Without a reminder, the agent noticed 2 of 5 rules that its own edit made wrong. With one more sentence in the request, it noticed 4 of 5. This is a trial of ten sessions, not a study: it helps to decide where to go next, and it does not show how often something happens.
@@ -42,6 +44,7 @@ The [edits and last messages](outputs/edits.json), the [grades](outputs/grades.j
 - **B shows a limit of the sentence.** With the reminder, the agent searched for places that mention logs. The overlooked page does not mention them, and that is the gap.
 - **The reminder also changed what the agent did with a rule.** In D and E, it repaired what it had only reported before.
 - **The reminder led to more edits that nobody asked for.** In D, the agent relaxed a second rule, on `/dev/ptmx`. In C, it gave samplers access to the type, which the authors did not do. It said so each time. Nobody checked whether all of these edits are right.
+  **Note of 2026-12-26:** they have been [checked](#follow-up-are-the-extra-edits-right) now. The authors did not give samplers the type in this change, but the project had already decided to do it.
 - **The reminder cost about twice as much:** 1.55 dollars for five sessions, and 0.81 without it. All eleven sessions together cost 2.80 dollars at list price.
 
 **Compared with the expected result:** without the reminder, the number was right, but C was expected and not D. With it, all five were expected.
@@ -51,6 +54,42 @@ The [edits and last messages](outputs/edits.json), the [grades](outputs/grades.j
 - **4 of 5 is just the mark,** with one session for each case. One unlucky session would have changed the decision, and 2 against 4 can still be chance.
 - **The rules can be found.** The same model had found all five when it was [asked for them](../trial-plain-agent/PLAN.md#result). For harder rules, a sentence may not be enough.
 - **The model may know the answers.** The logs show no sign of it.
+
+## Follow-up: are the extra edits right?
+
+Added on 2026-12-26, after the trial. No session ran for it. It covers every place that an agent changed although the request did not ask for it, and compares it with the later history of the documents. Tables of contents, lists of features and names in examples are left out: they belong to the requested change.
+
+**None of the 13 extra edits is clearly wrong.** All 13 come from the sessions with the reminder. Without it, there were none.
+
+| Case | Extra edit | What the authors did later | Grade |
+|---|---|---|---|
+| A | Deneb page: `seen_ttl` from 550 to 1100 | [Doubled it too](https://github.com/ethereum/consensus-specs/pull/3627), in the old page | right |
+| B | `logs/overview.md`: a link to the new page in place of "link TBD" | Linked the same passage to this page, then renamed (`05650d32`) | right |
+| B | `overview.md`: a short part on the new page | nothing | harmless, not confirmed |
+| B | `library-layout.md`: `/sdk/logs` is no longer "in the future" | nothing. It still says so today | harmless, not confirmed |
+| C | `data-model.md`: a field for the type | [Added it](https://github.com/open-telemetry/opentelemetry-specification/pull/5433) | right |
+| C | `sdk.md`: samplers get the type | Not done yet, but [decided](https://github.com/open-telemetry/opentelemetry-specification/pull/5233) before the change, and on the [list of open work](https://github.com/open-telemetry/opentelemetry-specification/issues/5376) | right, but early |
+| C | `versioning-and-stability.md`: the type is in the list of data that stay stable | The same: decided, and on the list | right, but early |
+| D | `runtime-linux.md`: links into `/proc` only if it is mounted | Made them depend on the source file (`3aa9eb8`) | right |
+| D | `config-linux.md`: `/dev/ptmx` only if `/dev/pts` is mounted | nothing. It is still required today | **for the authors to decide** |
+| E | Three pages on extensions: names in lower case (3 edits) | The same names (`4401c6d`) | right |
+| E | `roadmap.md`: `eventId` becomes `eventid` | Changed the same words 7 days later, to "event `id`" (`1c1d152`) | right |
+
+So the authors later changed 8 of the 13 places in the same sense, and had decided 2 more. For 3, the history says nothing.
+
+**Six of these 8 are the overlooked rules themselves:** one in A, one in C, one in D and three in E. They had to be right, because the key comes from their repair. Of the other 7 edits, the authors later made 2 in the same sense and had decided 2 more, and for 3 the history says nothing.
+
+**The one for the authors to decide, `/dev/ptmx`.** It is a link to a file in `/dev/pts`, and the change made `/dev/pts` optional. The authors gave this very reason for the links into `/proc`: there is not "much point in requiring symlinks which will be known broken". So the edit is consistent. But it weakens a requirement that the authors kept, and an agent should not decide that alone. It named the edit in its last message and said how to undo it.
+
+**What follows.** [OPEN_PROBLEMS.md](../../OPEN_PROBLEMS.md) said before this check: if most of the edits are right, keep the sentence as it is. So it stays. Somebody still has to read the edits: an agent can be early, or change a requirement that the authors want to keep.
+
+**What makes this weaker**
+
+- An AI model that knows the answers (Claude Opus 5.6) proposed the grades. The owner of this repository agreed. No independent person graded.
+- The grades were not planned before the trial, and the reader knew which sessions had the reminder.
+- There are five sessions with 13 edits, and 4 of the edits come from one of them. This does not show how often an extra edit is wrong.
+- That the authors did nothing does not show that an edit is wrong, or that it is right.
+- The model may know the later versions.
 
 Everything below was written before the sessions.
 

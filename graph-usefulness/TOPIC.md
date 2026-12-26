@@ -11,7 +11,7 @@
 - [05-place-or-reason](05-place-or-reason/STUDY.md): Does a model see the problem of hard 1 once a list names the place, or once a note says what the rule relies on? **`FALSIFIED`**: neither. But with the notes, both Sonnet sessions described the dependency. One of them judged that the rule was fine, and the other did not mention the rule.
 - [Trial: blind notes](trial-blind-notes/PLAN.md): Before a change, an agent writes 30 notes on what the rules of a file rely on. Is the assumption that later broke among them? **In two of three cases**, and one of the two may be memory. The links in both notes would not have led to them.
 - [Trial: plain agent](trial-plain-agent/PLAN.md): Five changes made a rule in plain prose wrong, and no simple script got from the change to the section that was repaired. Does an agent with plain tools find it? **Yes, in all five**, with the right reason. So the work on links that should lead a model to an overlooked rule stops.
-- [Trial: unasked edit](trial-unasked-edit/PLAN.md): An agent makes the same five changes itself, and nobody asks about other places. Does it notice the rule that its edit makes wrong, and does one sentence of reminder help? **2 of 5 without it, 4 of 5 with it.** So the sentence is recommended, and no tool will be built for this.
+- [Trial: unasked edit](trial-unasked-edit/PLAN.md): An agent makes the same five changes itself, and nobody asks about other places. Does it notice the rule that its edit makes wrong, and does one sentence of reminder help? **2 of 5 without it, 4 of 5 with it.** So the sentence is recommended, and no tool will be built for this. The 13 extra edits that it led to were checked later: none is clearly wrong.
 
 ## Takeaways
 
