@@ -1,0 +1,206 @@
+--- docs/eloquent.md
++++ docs/eloquent.md
+@@ -896,7 +896,7 @@
+     ], uniqueBy: ['departure', 'destination'], update: ['price']);
+     
+ > [!WARNING]  
+-> All databases except SQL Server require the columns in the second argument of the `upsert` method to have a "primary" or "unique" index. In addition, the MySQL database driver ignores the second argument of the `upsert` method and always uses the "primary" and "unique" indexes of the table to detect existing records.
++> All databases except SQL Server require the columns in the second argument of the `upsert` method to have a "primary" or "unique" index. In addition, the MariaDB and MySQL database drivers ignore the second argument of the `upsert` method and always use the "primary" and "unique" indexes of the table to detect existing records.
+ 
+ <a name="deleting-models"></a>
+ ## Deleting Models
+--- docs/homestead.md
++++ docs/homestead.md
+@@ -376,7 +376,7 @@
+ <a name="mariadb"></a>
+ #### MariaDB
+ 
+-Enabling MariaDB will remove MySQL and install MariaDB. MariaDB typically serves as a drop-in replacement for MySQL, so you should still use the `mysql` database driver in your application's database configuration.
++Enabling MariaDB will remove MySQL and install MariaDB. MariaDB typically serves as a drop-in replacement for MySQL; however, Laravel includes a dedicated `mariadb` database driver, which you may use in your application's database configuration.
+ 
+ <a name="mongodb"></a>
+ #### MongoDB
+--- docs/migrations.md
++++ docs/migrations.md
+@@ -71,7 +71,7 @@
+ You should commit your database schema file to source control so that other new developers on your team may quickly create your application's initial database structure.
+ 
+ > [!WARNING]  
+-> Migration squashing is only available for the MySQL, PostgreSQL, and SQLite databases and utilizes the database's command-line client.
++> Migration squashing is only available for the MariaDB, MySQL, PostgreSQL, and SQLite databases and utilizes the database's command-line client.
+ 
+ <a name="migration-structure"></a>
+ ## Migration Structure
+@@ -286,7 +286,7 @@
+         $table->id();
+     });
+ 
+-In addition, a few other properties and methods may be used to define other aspects of the table's creation. The `engine` property may be used to specify the table's storage engine when using MySQL:
++In addition, a few other properties and methods may be used to define other aspects of the table's creation. The `engine` property may be used to specify the table's storage engine when using MariaDB or MySQL:
+ 
+     Schema::create('users', function (Blueprint $table) {
+         $table->engine = 'InnoDB';
+@@ -294,7 +294,7 @@
+         // ...
+     });
+ 
+-The `charset` and `collation` properties may be used to specify the character set and collation for the created table when using MySQL:
++The `charset` and `collation` properties may be used to specify the character set and collation for the created table when using MariaDB or MySQL:
+ 
+     Schema::create('users', function (Blueprint $table) {
+         $table->charset = 'utf8mb4';
+@@ -311,7 +311,7 @@
+         // ...
+     });
+ 
+-If you would like to add a "comment" to a database table, you may invoke the `comment` method on the table instance. Table comments are currently only supported by MySQL and PostgreSQL:
++If you would like to add a "comment" to a database table, you may invoke the `comment` method on the table instance. Table comments are currently only supported by MariaDB, MySQL, and PostgreSQL:
+ 
+     Schema::create('calculations', function (Blueprint $table) {
+         $table->comment('Business calculations');
+@@ -872,7 +872,7 @@
+ <a name="column-method-uuidMorphs"></a>
+ #### `uuidMorphs()` {.collection-method}
+ 
+-The `uuidMorphs` method is a convenience method that adds a `{column}_id` `CHAR(36)` equivalent column and a `{column}_type` `VARCHAR` equivalent column.
++The `uuidMorphs` method is a convenience method that adds a `{column}_id` `UUID` equivalent column and a `{column}_type` `VARCHAR` equivalent column.
+ 
+ This method is intended to be used when defining the columns necessary for a polymorphic [Eloquent relationship](/docs/{{version}}/eloquent-relationships) that use UUID identifiers. In the following example, `taggable_id` and `taggable_type` columns would be created:
+ 
+@@ -915,21 +915,21 @@
+ 
+ Modifier  |  Description
+ --------  |  -----------
+-`->after('column')`  |  Place the column "after" another column (MySQL).
++`->after('column')`  |  Place the column "after" another column (MariaDB / MySQL).
+ `->autoIncrement()`  |  Set INTEGER columns as auto-incrementing (primary key).
+-`->charset('utf8mb4')`  |  Specify a character set for the column (MySQL).
++`->charset('utf8mb4')`  |  Specify a character set for the column (MariaDB / MySQL).
+ `->collation('utf8mb4_unicode_ci')`  |  Specify a collation for the column.
+-`->comment('my comment')`  |  Add a comment to a column (MySQL/PostgreSQL).
++`->comment('my comment')`  |  Add a comment to a column (MariaDB / MySQL / PostgreSQL).
+ `->default($value)`  |  Specify a "default" value for the column.
+-`->first()`  |  Place the column "first" in the table (MySQL).
+-`->from($integer)`  |  Set the starting value of an auto-incrementing field (MySQL / PostgreSQL).
+-`->invisible()`  |  Make the column "invisible" to `SELECT *` queries (MySQL).
++`->first()`  |  Place the column "first" in the table (MariaDB / MySQL).
++`->from($integer)`  |  Set the starting value of an auto-incrementing field (MariaDB / MySQL / PostgreSQL).
++`->invisible()`  |  Make the column "invisible" to `SELECT *` queries (MariaDB / MySQL).
+ `->nullable($value = true)`  |  Allow NULL values to be inserted into the column.
+-`->storedAs($expression)`  |  Create a stored generated column (MySQL / PostgreSQL / SQLite).
+-`->unsigned()`  |  Set INTEGER columns as UNSIGNED (MySQL).
++`->storedAs($expression)`  |  Create a stored generated column (MariaDB / MySQL / PostgreSQL / SQLite).
++`->unsigned()`  |  Set INTEGER columns as UNSIGNED (MariaDB / MySQL).
+ `->useCurrent()`  |  Set TIMESTAMP columns to use CURRENT_TIMESTAMP as default value.
+-`->useCurrentOnUpdate()`  |  Set TIMESTAMP columns to use CURRENT_TIMESTAMP when a record is updated (MySQL).
+-`->virtualAs($expression)`  |  Create a virtual generated column (MySQL / PostgreSQL / SQLite).
++`->useCurrentOnUpdate()`  |  Set TIMESTAMP columns to use CURRENT_TIMESTAMP when a record is updated (MariaDB / MySQL).
++`->virtualAs($expression)`  |  Create a virtual generated column (MariaDB / MySQL / PostgreSQL / SQLite).
+ `->generatedAs($expression)`  |  Create an identity column with specified sequence options (PostgreSQL).
+ `->always()`  |  Defines the precedence of sequence values over input for an identity column (PostgreSQL).
+ 
+@@ -966,7 +966,7 @@
+ <a name="column-order"></a>
+ #### Column Order
+ 
+-When using the MySQL database, the `after` method may be used to add columns after an existing column in the schema:
++When using the MariaDB or MySQL database, the `after` method may be used to add columns after an existing column in the schema:
+ 
+     $table->after('password', function (Blueprint $table) {
+         $table->string('address_line1');
+@@ -1075,7 +1075,7 @@
+ `$table->primary(['id', 'parent_id']);`  |  Adds composite keys.
+ `$table->unique('email');`  |  Adds a unique index.
+ `$table->index('state');`  |  Adds an index.
+-`$table->fullText('body');`  |  Adds a full text index (MySQL/PostgreSQL).
++`$table->fullText('body');`  |  Adds a full text index (MariaDB / MySQL / PostgreSQL).
+ `$table->fullText('body')->language('english');`  |  Adds a full text index of the specified language (PostgreSQL).
+ `$table->spatialIndex('location');`  |  Adds a spatial index (except SQLite).
+ 
+--- docs/queries.md
++++ docs/queries.md
+@@ -484,7 +484,7 @@
+ <a name="json-where-clauses"></a>
+ ### JSON Where Clauses
+ 
+-Laravel also supports querying JSON column types on databases that provide support for JSON column types. Currently, this includes MySQL 8.0+, PostgreSQL 12.0+, SQL Server 2017+, and SQLite 3.39.0+ (with the [JSON1 extension](https://www.sqlite.org/json1.html)). To query a JSON column, use the `->` operator:
++Laravel also supports querying JSON column types on databases that provide support for JSON column types. Currently, this includes MariaDB 10.11+, MySQL 8.0+, PostgreSQL 12.0+, SQL Server 2017+, and SQLite 3.39.0+ (with the [JSON1 extension](https://www.sqlite.org/json1.html)). To query a JSON column, use the `->` operator:
+ 
+     $users = DB::table('users')
+                     ->where('preferences->dining->meal', 'salad')
+@@ -496,7 +496,7 @@
+                     ->whereJsonContains('options->languages', 'en')
+                     ->get();
+ 
+-If your application uses the MySQL or PostgreSQL databases, you may pass an array of values to the `whereJsonContains` method:
++If your application uses the MariaDB, MySQL, or PostgreSQL databases, you may pass an array of values to the `whereJsonContains` method:
+ 
+     $users = DB::table('users')
+                     ->whereJsonContains('options->languages', ['en', 'de'])
+@@ -736,9 +736,9 @@
+ ### Full Text Where Clauses
+ 
+ > [!WARNING]  
+-> Full text where clauses are currently supported by MySQL and PostgreSQL.
+-
+-The `whereFullText` and `orWhereFullText` methods may be used to add full text "where" clauses to a query for columns that have [full text indexes](/docs/{{version}}/migrations#available-index-types). These methods will be transformed into the appropriate SQL for the underlying database system by Laravel. For example, a `MATCH AGAINST` clause will be generated for applications utilizing MySQL:
++> Full text where clauses are currently supported by MariaDB, MySQL, and PostgreSQL.
++
++The `whereFullText` and `orWhereFullText` methods may be used to add full text "where" clauses to a query for columns that have [full text indexes](/docs/{{version}}/migrations#available-index-types). These methods will be transformed into the appropriate SQL for the underlying database system by Laravel. For example, a `MATCH AGAINST` clause will be generated for applications utilizing MariaDB or MySQL:
+ 
+     $users = DB::table('users')
+                ->whereFullText('bio', 'web developer')
+@@ -934,7 +934,7 @@
+ In the example above, Laravel will attempt to insert two records. If a record already exists with the same `departure` and `destination` column values, Laravel will update that record's `price` column.
+ 
+ > [!WARNING]  
+-> All databases except SQL Server require the columns in the second argument of the `upsert` method to have a "primary" or "unique" index. In addition, the MySQL database driver ignores the second argument of the `upsert` method and always uses the "primary" and "unique" indexes of the table to detect existing records.
++> All databases except SQL Server require the columns in the second argument of the `upsert` method to have a "primary" or "unique" index. In addition, the MariaDB and MySQL database drivers ignore the second argument of the `upsert` method and always use the "primary" and "unique" indexes of the table to detect existing records.
+ 
+ <a name="update-statements"></a>
+ ## Update Statements
+@@ -961,7 +961,7 @@
+ <a name="updating-json-columns"></a>
+ ### Updating JSON Columns
+ 
+-When updating a JSON column, you should use `->` syntax to update the appropriate key in the JSON object. This operation is supported on MySQL 5.7+ and PostgreSQL 9.5+:
++When updating a JSON column, you should use `->` syntax to update the appropriate key in the JSON object. This operation is supported on MariaDB 10.11+, MySQL 5.7+, and PostgreSQL 9.5+:
+ 
+     $affected = DB::table('users')
+                   ->where('id', 1)
+--- docs/upgrade.md
++++ docs/upgrade.md
+@@ -233,6 +233,33 @@
+ $table->decimal('amount', total: 8, places: 2)->unsigned();
+ $table->double('amount')->unsigned();
+ $table->float('amount', precision: 53)->unsigned();
++```
++
++<a name="dedicated-mariadb-driver"></a>
++#### Dedicated MariaDB Driver
++
++**Likelihood Of Impact: Very Low**
++
++Instead of always utilizing the MySQL driver when connecting to MariaDB databases, Laravel 11 adds a dedicated database driver for MariaDB.
++
++If your application connects to a MariaDB database, you may update the connection configuration to the new `mariadb` driver to benefit from MariaDB specific features in the future:
++
++    'driver' => 'mariadb',
++    'url' => env('DB_URL'),
++    'host' => env('DB_HOST', '127.0.0.1'),
++    'port' => env('DB_PORT', '3306'),
++    // ...
++
++Currently, the new MariaDB driver behaves like the current MySQL driver with one exception: the `uuid` schema builder method creates native UUID columns instead of `char(36)` columns.
++
++If your existing migrations utilize the `uuid` schema builder method and you choose to use the new `mariadb` database driver, you should update your migration's invocations of the `uuid` method to `char` to avoid breaking changes or unexpected behavior:
++
++```php
++Schema::table('users', function (Blueprint $table) {
++    $table->char('uuid', 36);
++
++    // ...
++});
+ ```
+ 
+ <a name="spatial-types"></a>

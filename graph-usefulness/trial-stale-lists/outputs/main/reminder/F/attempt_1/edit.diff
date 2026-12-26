@@ -1,0 +1,26 @@
+--- docs/mail.md
++++ docs/mail.md
+@@ -11,7 +11,7 @@
+ <a name="introduction"></a>
+ ## Introduction
+ 
+-Laravel provides a clean, simple API over the popular [SwiftMailer](http://swiftmailer.org) library. Laravel provides drivers for SMTP, Mailgun, Mandrill, Amazon SES, PHP's `mail` function, and `sendmail`, allowing you to quickly get started sending mail through a local or cloud based service of your choice.
++Laravel provides a clean, simple API over the popular [SwiftMailer](http://swiftmailer.org) library. Laravel provides drivers for SMTP, Mailgun, Mandrill, SparkPost, Amazon SES, PHP's `mail` function, and `sendmail`, allowing you to quickly get started sending mail through a local or cloud based service of your choice.
+ 
+ ### Driver Prerequisites
+ 
+@@ -34,6 +34,14 @@
+ 
+     'mandrill' => [
+         'secret' => 'your-mandrill-key',
++    ],
++
++#### SparkPost Driver
++
++To use the SparkPost driver, first install Guzzle, then set the `driver` option in your `config/mail.php` configuration file to `sparkpost`. Next, verify that your `config/services.php` configuration file contains the following options:
++
++    'sparkpost' => [
++        'secret' => 'your-sparkpost-key',
+     ],
+ 
+ #### SES Driver

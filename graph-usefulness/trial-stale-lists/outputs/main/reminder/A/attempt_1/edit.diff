@@ -1,0 +1,225 @@
+--- docs/specification/metrics/api.md
++++ docs/specification/metrics/api.md
+@@ -37,6 +37,10 @@
+     + [Histogram creation](#histogram-creation)
+     + [Histogram operations](#histogram-operations)
+       - [Record](#record)
++  * [Gauge](#gauge)
++    + [Gauge creation](#gauge-creation)
++    + [Gauge operations](#gauge-operations)
++      - [Record](#record-1)
+   * [Asynchronous Gauge](#asynchronous-gauge)
+     + [Asynchronous Gauge creation](#asynchronous-gauge-creation)
+     + [Asynchronous Gauge operations](#asynchronous-gauge-operations)
+@@ -167,6 +171,7 @@
+ * [Create a new Counter](#counter-creation)
+ * [Create a new Asynchronous Counter](#asynchronous-counter-creation)
+ * [Create a new Histogram](#histogram-creation)
++* [Create a new Gauge](#gauge-creation)
+ * [Create a new Asynchronous Gauge](#asynchronous-gauge-creation)
+ * [Create a new UpDownCounter](#updowncounter-creation)
+ * [Create a new Asynchronous UpDownCounter](#asynchronous-updowncounter-creation)
+@@ -774,6 +779,97 @@
+ httpServerDuration.Record(100, new HttpRequestAttributes { method = "GET", scheme = "http" });
+ ```
+ 
++### Gauge
++
++**Status**: [Experimental](../document-status.md)
++
++`Gauge` is a [synchronous Instrument](#synchronous-instrument-api) which can be
++used to record non-additive value(s) (e.g. the background noise level - it makes
++no sense to record the background noise level value from multiple rooms and sum
++them up) when changes occur.
++
++Note: If the values are additive (e.g. the process heap size - it makes sense to
++report the heap size from multiple processes and sum them up, so we get the
++total heap usage), use [UpDownCounter](#asynchronous-updowncounter).
++
++Note: Synchronous Gauge is normally used when the measurements are exposed via a
++subscription to change events (
++i.e. `backgroundNoiseLevel.onChange(value -> gauge.record(value))`). If the
++measurement is exposed via an accessor,
++use [Asynchronous Gauge](#asynchronous-gauge) to invoke the accessor in a
++callback function (
++i.e. `createObservableGauge(observable -> observable.record(backgroundNoiseLevel.getCurrentValue()))`.
++
++Example uses for Gauge:
++
++* subscribe to change events for the background noise level
++* subscribe to change events for the CPU fan speed
++
++#### Gauge creation
++
++There MUST NOT be any API for creating a `Gauge` other than with a
++[`Meter`](#meter). This MAY be called `CreateGauge`. If strong type is
++desired, [OpenTelemetry API](../overview.md#api) authors MAY decide the language
++idiomatic name(s), for example `CreateUInt64Gauge`, `CreateDoubleGauge`,
++`CreateGauge<UInt64>`, `CreateGauge<double>`.
++
++See the [general requirements for synchronous instruments](#synchronous-instrument-api).
++
++Here are some examples that [OpenTelemetry API](../overview.md#api) authors
++might consider:
++
++```java
++// Java
++
++DoubleGauge backgroundNoiseLevel = meter.gaugeBuilder("facility.noise.level")
++    .setDescription("Background noise level of rooms")
++    .setUnit("B")
++    .build();
++```
++
++#### Gauge operations
++
++##### Record
++
++Record the Gauge current value.
++
++This API SHOULD NOT return a value (it MAY return a dummy value if required by
++certain programming languages or systems, for example `null`, `undefined`).
++
++This API MUST accept the following parameter:
++
++* A numeric value. The current absolute value.
++
++  The value needs to be provided by a user. If possible, this API
++  SHOULD be structured so a user is obligated to provide this parameter. If it
++  is not possible to structurally enforce this obligation, this API MUST be
++  documented in a way to communicate to users that this parameter is needed.
++* [Attributes](../common/README.md#attribute) to associate with the value.
++
++  Users can provide attributes to associate with the value, but it is
++  up to their discretion. Therefore, this API MUST be structured to accept a
++  variable number of attributes, including none.
++
++The [OpenTelemetry API](../overview.md#api) authors MAY decide to allow flexible
++[attributes](../common/README.md#attribute) to be passed in as arguments. If
++the attribute names and types are provided during the [gauge
++creation](#gauge-creation), the [OpenTelemetry API](../overview.md#api)
++authors MAY allow attribute values to be passed in using a more efficient way
++(e.g. strong typed struct allocated on the callstack, tuple). The API MUST allow
++callers to provide flexible attributes at invocation time rather than having to
++register all the possible attribute names during the instrument creation. Here
++are some examples that [OpenTelemetry API](../overview.md#api) authors might
++consider:
++
++```java
++// Java
++Attributes roomA = Attributes.builder().put("room.id", "Rack A");
++Attributes roomB = Attributes.builder().put("room.id", "Rack B");
++
++backgroundNoiseLevel.record(4.3, roomA);
++backgroundNoiseLevel.record(2.5, roomB);
++```
++
+ ### Asynchronous Gauge
+ 
+ Asynchronous Gauge is an [asynchronous Instrument](#asynchronous-instrument-api)
+--- docs/specification/metrics/noop.md
++++ docs/specification/metrics/noop.md
+@@ -20,6 +20,7 @@
+   * [Asynchronous Counter Creation](#asynchronous-counter-creation)
+   * [Asynchronous UpDownCounter Creation](#asynchronous-updowncounter-creation)
+   * [Asynchronous Gauge Creation](#asynchronous-gauge-creation)
++  * [Gauge Creation](#gauge-creation)
+ - [Instruments](#instruments)
+   * [Counter](#counter)
+     + [Counter Add](#counter-add)
+@@ -27,6 +28,8 @@
+     + [UpDownCounter Add](#updowncounter-add)
+   * [Histogram](#histogram)
+     + [Histogram Record](#histogram-record)
++  * [Gauge](#gauge)
++    + [Gauge Record](#gauge-record)
+   * [Asynchronous Counter](#asynchronous-counter)
+   * [Asynchronous Counter Observations](#asynchronous-counter-observations)
+   * [Asynchronous UpDownCounter](#asynchronous-updowncounter)
+@@ -177,6 +180,22 @@
+ parameters. However, the Meter MUST NOT validate any argument it
+ receives and it MUST NOT hold any reference to the passed callbacks.
+ 
++### Gauge Creation
++
++**Status**: [Experimental](../document-status.md)
++
++The No-Op Meter MUST allow for the creation of a [Gauge
++instrument](#gauge).
++
++Since all Gauges hold the same empty state, a Meter MAY return the same
++Gauge instance to all creation requests.
++
++[The API specifies multiple
++parameters](./api.md#synchronous-instrument-api) that need to be
++accepted by the creation operation. The Meter MUST accept these
++parameters. However, the Meter MUST NOT validate any argument it
++receives.
++
+ ## Instruments
+ 
+ Instruments are used to make measurements and report telemetry for a
+@@ -225,6 +244,21 @@
+ implements the [API](./api.md#record). It MUST NOT validate or retain
+ any state about the arguments it receives.
+ 
++### Gauge
++
++**Status**: [Experimental](../document-status.md)
++
++Gauges MUST NOT return a non-empty error or log any message for any
++operations they perform.
++
++All operations a Gauge provides MUST be safe to be run concurrently.
++
++#### Gauge Record
++
++The No-Op Gauge MUST provide the user an interface to Record that
++implements the [API](./api.md#record-1). It MUST NOT validate or retain
++any state about the arguments it receives.
++
+ ### Asynchronous Counter
+ 
+ Asynchronous Counters MUST NOT return a non-empty error or log any
+--- docs/specification/metrics/sdk.md
++++ docs/specification/metrics/sdk.md
+@@ -527,6 +527,7 @@
+ | [Asynchronous Counter](./api.md#asynchronous-counter)             | [Sum Aggregation](./sdk.md#sum-aggregation)                                                                                                                                    |
+ | [UpDownCounter](./api.md#updowncounter)                           | [Sum Aggregation](./sdk.md#sum-aggregation)                                                                                                                                    |
+ | [Asynchronous UpDownCounter](./api.md#asynchronous-updowncounter) | [Sum Aggregation](./sdk.md#sum-aggregation)                                                                                                                                    |
++| [Gauge](./api.md#gauge)                                           | [Last Value Aggregation](./sdk.md#last-value-aggregation)                                                                                                                      |
+ | [Asynchronous Gauge](./api.md#asynchronous-gauge)                 | [Last Value Aggregation](./sdk.md#last-value-aggregation)                                                                                                                      |
+ | [Histogram](./api.md#histogram)                                   | [Explicit Bucket Histogram Aggregation](./sdk.md#explicit-bucket-histogram-aggregation), with `ExplicitBucketBoundaries` from [advice](./api.md#instrument-advice) if provided |
+ 
+@@ -544,6 +545,7 @@
+ | [Counter](./api.md#counter) | Monotonic |
+ | [UpDownCounter](./api.md#updowncounter) | Non-Monotonic |
+ | [Histogram](./api.md#histogram) | Monotonic |
++| [Gauge](./api.md#gauge) | Non-Monotonic |
+ | [Asynchronous Gauge](./api.md#asynchronous-gauge) | Non-Monotonic |
+ | [Asynchronous Counter](./api.md#asynchronous-counter) | Monotonic |
+ | [Asynchronous UpDownCounter](./api.md#asynchronous-updowncounter) | Non-Monotonic |
+--- docs/specification/metrics/supplementary-guidelines.md
++++ docs/specification/metrics/supplementary-guidelines.md
+@@ -72,8 +72,11 @@
+ * I want to **record** or **time** something, and the **statistics** about this
+   thing are likely to be meaningful - use a [Histogram](./api.md#histogram).
+ * I want to **measure** something (by reporting an absolute value):
+-  * If the measurement values are [non-additive](#additive-property), use
+-    an [Asynchronous Gauge](./api.md#asynchronous-gauge).
++  * If the measurement values are [non-additive](#additive-property):
++    * If the values are exposed via a subscription to change events - use a
++      [Gauge](./api.md#gauge).
++    * If the values are exposed via an accessor - use an [Asynchronous
++      Gauge](./api.md#asynchronous-gauge).
+   * If the measurement values are [additive](#additive-property):
+     * If the value is monotonically increasing - use an [Asynchronous
+       Counter](./api.md#asynchronous-counter).
+@@ -119,6 +122,7 @@
+ | [Counter](./api.md#counter)                                       | additive          |
+ | [UpDownCounter](./api.md#updowncounter)                           | additive          |
+ | [Histogram](./api.md#histogram)                                   | mixed<sup>1</sup> |
++| [Gauge](./api.md#gauge)                                           | non-additive      |
+ | [Asynchronous Gauge](./api.md#asynchronous-gauge)                 | non-additive      |
+ | [Asynchronous Counter](./api.md#asynchronous-counter)             | additive          |
+ | [Asynchronous UpDownCounter](./api.md#asynchronous-updowncounter) | additive          |
