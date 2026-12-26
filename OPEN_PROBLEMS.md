@@ -18,7 +18,7 @@ A key can also ask for too much. In the [trial on scattered places](graph-useful
 
 ## 2. Nothing shows what a graph lacks
 
-In [annotation-fidelity/01](annotation-fidelity/01-needed-links/STUDY.md#result), the tool reported no problem, and the graph held 43.6 % of the needed links. In [study 04](graph-usefulness/04-blind-links/STUDY.md), three graphs of the same text all lacked the same link. So making a graph again and comparing the two does not show every gap.
+In [annotation-fidelity/01](annotation-fidelity/01-needed-links/STUDY.md#result), the tool reported no problem, and the graph held 43.6 % of the needed links. In [study 04](graph-usefulness/04-blind-links/STUDY.md), three graphs of the same text all lacked the same link. So making a graph again and comparing the two does not show every gap. `prosedag diff` has the same limit: it follows only the links in the graph, so it does not name a list that lacks a new member ([#269](https://github.com/prosedag/prosedag/issues/269)).
 
 **This matters only if graphs turn out to be useful,** and that is not shown. No test is suggested until then. For now, a page about `prosedag check` should not suggest that a clean report means a complete graph.
 
