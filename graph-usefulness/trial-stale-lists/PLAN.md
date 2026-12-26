@@ -116,7 +116,7 @@ About 4 dollars at list price for each arm. This is a guess from the last trial,
 T=graph-usefulness/trial-stale-lists
 python3 -m unittest discover -s $T/tests
 python3 $T/scripts/lists.py check   --work W --clones G --key K --claude C
-python3 $T/scripts/lists.py run     --work W --clones G --key K --claude C --token-file F --arm reminder --limit 1
+python3 $T/scripts/lists.py run     --work W --clones G --key K --claude C --token-file F --arm reminder --case C
 python3 $T/scripts/lists.py run     --work W --clones G --key K --claude C --token-file F --arm reminder
 python3 $T/scripts/lists.py collect --work W --clones G --key K --token-file F
 python3 $T/scripts/lists.py run     --work W --clones G --key K --claude C --token-file F --arm longer

@@ -2,7 +2,7 @@
 """Does an agent complete the lists that lack the new member it adds? Up to 22 sessions. Standard library only. Settings are in PLAN.
 
   lists.py check   --work W --clones G --key K --claude C                    no model: requests against git and key, sandbox
-  lists.py run     --work W --clones G --key K --claude C --token-file F --arm A [--limit N] [--again]
+  lists.py run     --work W --clones G --key K --claude C --token-file F --arm A [--case X] [--limit N] [--again]
   lists.py collect --work W --clones G --key K --token-file F                -> outputs/edits.json and outputs/main/
 
 W is a folder outside the repository. G holds git clones: otel, laravel and OpenAPI-Specification. K holds cases.json and KEY.md, which
@@ -163,7 +163,7 @@ def step_run(a) -> None:
     if a.arm == "longer" and (why := second_arm_may_run([x["id"] for x in cases])):
         sys.exit(why)
     todo = []
-    for x in cases:
+    for x in (x for x in cases if a.case in (None, x["id"])):
         done = attempts(f := a.work / "main" / a.arm / x["id"])
         if not done or (a.again and len(done) < PLAN["max_attempts"] and why_not(done[-1], x, before(a.clones, x))):
             todo.append((x, f))
@@ -240,6 +240,7 @@ if __name__ == "__main__":
     for n in ("work", "clones", "key", "claude", "token-file"):
         p.add_argument("--" + n, type=lambda s: Path(s).resolve())
     p.add_argument("--arm", choices=ARMS)
+    p.add_argument("--case")
     p.add_argument("--limit", type=int)
     p.add_argument("--again", action="store_true")
     x = p.parse_args()
