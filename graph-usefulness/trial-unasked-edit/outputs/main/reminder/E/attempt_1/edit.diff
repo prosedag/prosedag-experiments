@@ -1,0 +1,753 @@
+--- docs/amqp-transport-binding.md
++++ docs/amqp-transport-binding.md
+@@ -18,7 +18,7 @@
+ - 1.4. [Event Formats](#14-event-formats)
+ - 1.5. [Security](#15-security)
+ 2. [Use of CloudEvents Attributes](#2-use-of-cloudevents-attributes)
+-- 2.1. [contentType Attribute](#21-contenttype-attribute)
++- 2.1. [contenttype Attribute](#21-contenttype-attribute)
+ - 2.2. [data Attribute](#22-data-attribute)
+ 3. [AMQP Message Mapping](#3-amqp-message-mapping)
+ - 3.2. [Binary Content Mode](#31-binary-content-mode)
+@@ -65,7 +65,7 @@
+ 
+ In the *binary* content mode, the value of the event `data` attribute is placed
+ into the AMQP message's [application data][data] section as-is, with
+-the `contentType` attribute value declaring its media type; all other event
++the `contenttype` attribute value declaring its media type; all other event
+ attributes are mapped to the AMQP [application-properties][app-properties] section.
+ 
+ ### 1.4. Event Formats
+@@ -86,31 +86,31 @@
+ This specification does not further define any of the [CloudEvents][CE] event
+ attributes.
+ 
+-Two of the event attributes, `contentType` and `data` are handled specially
++Two of the event attributes, `contenttype` and `data` are handled specially
+ and mapped onto AMQP constructs, all other attributes are transferred as
+ metadata without further interpretation.
+ 
+ This mapping is intentionally robust against changes, including the addition
+ and removal of event attributes, and also accommodates vendor extensions to the
+-event metadata. Any mention of event attributes other than `contentType` and
++event metadata. Any mention of event attributes other than `contenttype` and
+ `data` is exemplary.
+ 
+-### 2.1. contentType Attribute
+-
+-The `contentType` attribute is assumed to contain a [RFC2046][RFC2046]
++### 2.1. contenttype Attribute
++
++The `contenttype` attribute is assumed to contain a [RFC2046][RFC2046]
+ compliant media-type expression.
+ 
+ ### 2.2. data Attribute
+ 
+ The `data` attribute is assumed to contain opaque application data that is
+-encoded as declared by the `contentType` attribute.
++encoded as declared by the `contenttype` attribute.
+ 
+ An application is free to hold the information in any in-memory representation
+ of its choosing, but as the value is transposed into AMQP as defined in this
+ specification, the assumption is that the `data` attribute value is made
+ available as a sequence of bytes.
+ 
+-For instance, if the declared `contentType` is
++For instance, if the declared `contenttype` is
+ `application/json;charset=utf-8`, the expectation is that the `data` attribute
+ value is made available as [UTF-8][RFC3629] encoded JSON text for use in
+ AMQP.
+@@ -140,7 +140,7 @@
+ #### 3.1.1. AMQP content-type
+ 
+ For the *binary* mode, the AMQP `content-type` property field value maps
+-directly to the CloudEvents `contentType` attribute.
++directly to the CloudEvents `contenttype` attribute.
+ 
+ #### 3.1.2. Event Data Encoding
+ 
+@@ -149,7 +149,7 @@
+ 
+ #### 3.1.3. Metadata Headers
+ 
+-All [CloudEvents][CE] attributes with exception of `contentType` and `data`
++All [CloudEvents][CE] attributes with exception of `contenttype` and `data`
+ MUST be individually mapped to and from the AMQP
+ [application-properties][app-properties] section, with exceptions noted
+ below.
+@@ -172,9 +172,9 @@
+ 
+ Examples:
+ 
+-    * `eventTime` maps to `cloudEvents:eventTime`
+-    * `eventID` maps to `cloudEvents:eventID`
+-    * `cloudEventsVersion` maps to `cloudEvents:cloudEventsVersion`
++    * `eventtime` maps to `cloudEvents:eventtime`
++    * `eventid` maps to `cloudEvents:eventid`
++    * `cloudeventsversion` maps to `cloudEvents:cloudeventsversion`
+ 
+ ##### 3.1.3.2 AMQP Application Property Values
+ 
+@@ -195,10 +195,10 @@
+ 
+ ----------- application-properties -----------
+ 
+-cloudEvents:cloudEventsVersion: "0.1"
+-cloudEvents:eventType: "com.example.someevent"
+-cloudEvents:eventTime: "2018-04-05T03:56:24Z"
+-cloudEvents:eventID: "1234-1234-1234"
++cloudEvents:cloudeventsversion: "0.1"
++cloudEvents:eventtype: "com.example.someevent"
++cloudEvents:eventtime: "2018-04-05T03:56:24Z"
++cloudEvents:eventid: "1234-1234-1234"
+ cloudEvents:source: "/mycontext/subcontext"
+        .... further attributes ...
+ 
+@@ -257,8 +257,8 @@
+ ------------- application-data --------------------------
+ 
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+ 
+     ... further attributes omitted ...
+ 
+--- docs/extensions/distributed-tracing.md
++++ docs/extensions/distributed-tracing.md
+@@ -24,7 +24,7 @@
+ ## Encoding
+ 
+ ### In-memory formats
+-The Distributed Tracing extension uses the key `distributedTracing` for in-memory formats
++The Distributed Tracing extension uses the key `distributedtracing` for in-memory formats
+ 
+ ### HTTP
+ 
+--- docs/extensions/sampled-rate.md
++++ docs/extensions/sampled-rate.md
+@@ -31,7 +31,7 @@
+ ## Encoding
+ 
+ ### In-memory formats
+-The Sampling extension uses the key `sampledRate` for in-memory formats.
++The Sampling extension uses the key `sampledrate` for in-memory formats.
+ 
+ ### Transport bindings
+ The Sampling extension does not customize any transport binding's storage
+--- docs/extensions/sequence.md
++++ docs/extensions/sequence.md
+@@ -6,8 +6,8 @@
+ 
+ The `sequence` attribute represents the value of this event's
+ order in the stream of events.  The exact value and meaning of this
+-attribute is defined by the `sequenceType` attribute. 
+-If the `sequenceType` is missing, or not defined in this specification,
++attribute is defined by the `sequencetype` attribute. 
++If the `sequencetype` is missing, or not defined in this specification,
+ event consumers will need to have some out-of-band communication with the
+ event producer to understand how to interpret the value of the attribute.
+ 
+@@ -22,22 +22,22 @@
+   * MUST be a non-empty lexicographically-orderable string
+   * RECOMMENDED as monotonically increasing and contiguous
+ 
+-### sequenceType
++### sequencetype
+ * Type: `String`
+ * Description: Specifies the semantics of the sequence attribute.
+-  See the [SequenceType Values](#sequencetype-values) section for more
++  See the [sequencetype Values](#sequencetype-values) section for more
+   information.
+ * Constraints:
+   * OPTIONAL
+   * If present, MUST be a non-empty string
+ 
+-## SequenceType Values
++## sequencetype Values
+ 
+-This specification defines the following values for `sequenceType`.
++This specification defines the following values for `sequencetype`.
+ Additional values MAY be defined by other specifications.
+ 
+ ### Integer
+-If the `sequenceType` is set to `Integer`, the `sequence` attribute has
++If the `sequencetype` is set to `Integer`, the `sequence` attribute has
+ the following semantics:
+ * The values of `sequence` are string-encoded signed 32-bit Integers.
+ * The sequence MUST start with a value of `1` and increase by `1` for each 
+--- docs/http-transport-binding.md
++++ docs/http-transport-binding.md
+@@ -18,7 +18,7 @@
+ - 1.4. [Event Formats](#14-event-formats)
+ - 1.5. [Security](#15-security)
+ 2. [Use of CloudEvents Attributes](#2-use-of-cloudevents-attributes)
+-- 2.1. [contentType Attribute](#21-contenttype-attribute)
++- 2.1. [contenttype Attribute](#21-contenttype-attribute)
+ - 2.2. [data Attribute](#22-data-attribute)
+ 3. [HTTP Message Mapping](#3-http-message-mapping)
+ - 3.2. [Binary Content Mode](#31-binary-content-mode)
+@@ -67,7 +67,7 @@
+ format](#14-event-formats).
+ 
+ In the *binary* content mode, the value of the event `data` attribute is placed
+-into the HTTP request or response body as-is, with the `contentType` attribute
++into the HTTP request or response body as-is, with the `contenttype` attribute
+ value declaring its media type; all other event attributes are mapped to HTTP
+ headers.
+ 
+@@ -89,31 +89,31 @@
+ This specification does not further define any of the [CloudEvents][CE] event
+ attributes.
+ 
+-Two of the event attributes, `contentType` and `data` are handled specially
++Two of the event attributes, `contenttype` and `data` are handled specially
+ and mapped onto HTTP constructs, all other attributes are transferred as
+ metadata without further interpretation.
+ 
+ This mapping is intentionally robust against changes, including the addition
+ and removal of event attributes, and also accommodates vendor extensions to the
+-event metadata. Any mention of event attributes other than `contentType` and
++event metadata. Any mention of event attributes other than `contenttype` and
+ `data` is exemplary.
+ 
+-### 2.1. contentType Attribute
+-
+-The `contentType` attribute is assumed to contain a [RFC2046][RFC2046]
++### 2.1. contenttype Attribute
++
++The `contenttype` attribute is assumed to contain a [RFC2046][RFC2046]
+ compliant media-type expression.
+ 
+ ### 2.2. data Attribute
+ 
+ The `data` attribute is assumed to contain opaque application data that is
+-encoded as declared by the `contentType` attribute.
++encoded as declared by the `contenttype` attribute.
+ 
+ An application is free to hold the information in any in-memory representation
+ of its choosing, but as the value is transposed into HTTP as defined in this
+ specification, the assumption is that the `data` attribute value is made
+ available as a sequence of bytes.
+ 
+-For instance, if the declared `contentType` is
++For instance, if the declared `contenttype` is
+ `application/json;charset=utf-8`, the expectation is that the `data` attribute
+ value is made available as [UTF-8][RFC3629] encoded JSON text to HTTP.
+ 
+@@ -144,7 +144,7 @@
+ #### 3.1.1. HTTP Content-Type
+ 
+ For the *binary* mode, the HTTP `Content-Type` value maps directly to the
+-CloudEvents `contentType` attribute.
++CloudEvents `contenttype` attribute.
+ 
+ #### 3.1.2. Event Data Encoding
+ 
+@@ -153,7 +153,7 @@
+ 
+ #### 3.1.3. Metadata Headers
+ 
+-All [CloudEvents][CE] attributes with exception of `contentType` and `data`
++All [CloudEvents][CE] attributes with exception of `contenttype` and `data`
+ MUST be individually mapped to and from distinct HTTP message headers,
+ with exceptions noted below.
+ 
+@@ -172,18 +172,18 @@
+ Except for attributes [explicitly handled in this specification]
+ (#2-use-of-cloudevents-attributes), the naming convention for the 
+ HTTP header mapping of well-known CloudEvents attributes is that 
+-each attribute name MUST be prefixed with "CE-".
++each attribute name MUST be prefixed with "ce-".
+ 
+ Examples:
+ 
+-    * `eventTime` maps to `CE-EventTime`
+-    * `eventID` maps to `CE-EventID`
+-    * `cloudEventsVersion` maps to `CE-CloudEventsVersion`
++    * `eventtime` maps to `ce-eventtime`
++    * `eventid` maps to `ce-eventid`
++    * `cloudeventsversion` maps to `ce-cloudeventsversion`
+ 
+ `Map`-typed CloudEvents attributes MUST be flattened into a set
+ of HTTP headers, where by the name of each header carries the prefix
+-"CE-", an infix reflecting the map attribute followed by a dash 
+-("-"), and the name of the map entry key, e.g. "CE-attrib-key".
++"ce-", an infix reflecting the map attribute followed by a dash 
++("-"), and the name of the map entry key, e.g. "ce-attrib-key".
+ 
+ Note: per the [HTTP](https://tools.ietf.org/html/rfc7230#section-3.2)
+ specification, header names are case-insensitive.
+@@ -220,11 +220,11 @@
+ ``` text
+ POST /someresource HTTP/1.1
+ Host: webhook.example.com
+-CE-CloudEventsVersion: "0.1"
+-CE-EventType: "com.example.someevent"
+-CE-EventTime: "2018-04-05T03:56:24Z"
+-CE-EventID: "1234-1234-1234"
+-CE-Source: "/mycontext/subcontext"
++ce-cloudeventsversion: "0.1"
++ce-eventtype: "com.example.someevent"
++ce-eventtime: "2018-04-05T03:56:24Z"
++ce-eventid: "1234-1234-1234"
++ce-source: "/mycontext/subcontext"
+     .... further attributes ...
+ Content-Type: application/json; charset=utf-8
+ Content-Length: nnnn
+@@ -238,11 +238,11 @@
+ 
+ ``` text
+ HTTP/1.1 200 OK
+-CE-CloudEventsVersion: "0.1"
+-CE-EventType: "com.example.someevent"
+-CE-EventTime: "2018-04-05T03:56:24Z"
+-CE-EventID: "1234-1234-1234"
+-CE-Source: "/mycontext/subcontext"
++ce-cloudeventsversion: "0.1"
++ce-eventtype: "com.example.someevent"
++ce-eventtime: "2018-04-05T03:56:24Z"
++ce-eventid: "1234-1234-1234"
++ce-source: "/mycontext/subcontext"
+     .... further attributes ...
+ Content-Type: application/json; charset=utf-8
+ Content-Length: nnnn
+@@ -297,8 +297,8 @@
+ Content-Length: nnnn
+ 
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+ 
+     ... further attributes omitted ...
+ 
+@@ -318,8 +318,8 @@
+ Content-Length: nnnn
+ 
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+ 
+     ... further attributes omitted ...
+ 
+--- docs/json-format.md
++++ docs/json-format.md
+@@ -95,12 +95,12 @@
+ 
+ | CloudEvents       | Type     | Exemplary JSON Value
+ |--------------------|----------|-------------------------------
+-| eventType          | String   | "com.example.someevent"
+-| cloudEventsVersion | String   | "0.1"
++| eventtype          | String   | "com.example.someevent"
++| cloudeventsversion | String   | "0.1"
+ | source             | URI      | "/mycontext"
+-| eventID            | String   | "1234-1234-1234"
+-| eventTime          | Timestamp| "2018-04-05T17:31:00Z"
+-| contentType        | String   | "application/json"
++| eventid            | String   | "1234-1234-1234"
++| eventtime          | Timestamp| "2018-04-05T17:31:00Z"
++| contenttype        | String   | "application/json"
+ | data               | String   | "<much wow=\"xml\"/>"
+ | data               | Binary   | "Q2xvdWRFdmVudHM="
+ | data               | Map      | { "objA" : "vA", "objB", "vB" }
+@@ -128,15 +128,15 @@
+ rule:
+ 
+ If an implementation determines that the type of the `data` attribute is
+-`Binary` or `String`, it MUST inspect the `contentType` attribute to determine
++`Binary` or `String`, it MUST inspect the `contenttype` attribute to determine
+ whether it is indicated that the data value contains JSON data.
+ 
+-If the `contentType` value is either ["application/json"][RFC4627] or any media type
++If the `contenttype` value is either ["application/json"][RFC4627] or any media type
+ with a [structured +json suffix][RFC6839], the implementation MUST translate
+ the `data` attribute value into a [JSON value][JSON-Value], and set the `data`
+ attribute of the envelope JSON object to this JSON value.
+ 
+-If the `contentType` value does not follow the [structured +json suffix][RFC6839]
++If the `contenttype` value does not follow the [structured +json suffix][RFC6839]
+ but is known to use JSON encoding, the implementation MUST translate the `data` attribute
+ value into a [JSON value][JSON-Value], and set the `data` attribute of the envelope
+ JSON object to this JSON value. Its typical examples are, but not limited to,
+@@ -154,16 +154,16 @@
+ 
+ ``` JSON
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+     "source" : "/mycontext",
+-    "eventID" : "A234-1234-1234",
+-    "eventTime" : "2018-04-05T17:31:00Z",
+-    "comExampleExtension1" : "value",
+-    "comExampleExtension2" : {
++    "eventid" : "A234-1234-1234",
++    "eventtime" : "2018-04-05T17:31:00Z",
++    "comexampleextension1" : "value",
++    "comexampleextension2" : {
+         "otherValue": 5
+     },
+-    "contentType" : "text/xml",
++    "contenttype" : "text/xml",
+     "data" : "<much wow=\"xml\"/>"
+ }
+ ```
+@@ -172,16 +172,16 @@
+ 
+ ``` JSON
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+     "source" : "/mycontext",
+-    "eventID" : "B234-1234-1234",
+-    "eventTime" : "2018-04-05T17:31:00Z",
+-    "comExampleExtension1" : "value",
+-    "comExampleExtension2" : {
++    "eventid" : "B234-1234-1234",
++    "eventtime" : "2018-04-05T17:31:00Z",
++    "comexampleextension1" : "value",
++    "comexampleextension2" : {
+         "otherValue": 5
+     },
+-    "contentType" : "application/vnd.apache.thrift.binary",
++    "contenttype" : "application/vnd.apache.thrift.binary",
+     "data" : "... base64 encoded string ..."
+ }
+ ```
+@@ -191,16 +191,16 @@
+ 
+ ``` JSON
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+     "source" : "/mycontext",
+-    "eventID" : "C234-1234-1234",
+-    "eventTime" : "2018-04-05T17:31:00Z",
+-    "comExampleExtension1" : "value",
+-    "comExampleExtension2" : {
++    "eventid" : "C234-1234-1234",
++    "eventtime" : "2018-04-05T17:31:00Z",
++    "comexampleextension1" : "value",
++    "comexampleextension2" : {
+         "otherValue": 5
+     },
+-    "contentType" : "application/json",
++    "contenttype" : "application/json",
+     "data" : {
+         "appinfoA" : "abc",
+         "appinfoB" : 123,
+--- docs/mqtt-transport-binding.md
++++ docs/mqtt-transport-binding.md
+@@ -19,7 +19,7 @@
+ - 1.4. [Event Formats](#14-event-formats)
+ - 1.5. [Security](#15-security)
+ 2. [Use of CloudEvents Attributes](#2-use-of-cloudevents-attributes)
+-- 2.1. [contentType Attribute](#21-contenttype-attribute)
++- 2.1. [contenttype Attribute](#21-contenttype-attribute)
+ - 2.2. [data Attribute](#22-data-attribute)
+ 3. [MQTT PUBLISH Message Mapping](#3-mqtt-publish-message-mapping)
+ - 3.2. [Binary Content Mode](#31-binary-content-mode)
+@@ -59,7 +59,7 @@
+ 
+ In the *binary* content mode, the value of the event `data` attribute is placed
+ into the MQTT PUBLISH message's payload section as-is, with
+-the `contentType` attribute value declaring its media type; all other event
++the `contenttype` attribute value declaring its media type; all other event
+ attributes are mapped to the MQTT PUBLISH message's
+ [properties section][5-publish-properties].
+ 
+@@ -82,31 +82,31 @@
+ This specification does not further define any of the [CloudEvents][CE] event
+ attributes.
+ 
+-Two of the event attributes, `contentType` and `data` are handled specially
++Two of the event attributes, `contenttype` and `data` are handled specially
+ and mapped onto MQTT constructs, all other attributes are transferred as
+ metadata without further interpretation.
+ 
+ This mapping is intentionally robust against changes, including the addition
+ and removal of event attributes, and also accommodates vendor extensions to the
+-event metadata. Any mention of event attributes other than `contentType` and
++event metadata. Any mention of event attributes other than `contenttype` and
+ `data` is exemplary.
+ 
+-### 2.1. contentType Attribute
+-
+-The `contentType` attribute is assumed to contain a [RFC2046][RFC2046]
++### 2.1. contenttype Attribute
++
++The `contenttype` attribute is assumed to contain a [RFC2046][RFC2046]
+ compliant media-type expression.
+ 
+ ### 2.2. data Attribute
+ 
+ The `data` attribute is assumed to contain opaque application data that is
+-encoded as declared by the `contentType` attribute.
++encoded as declared by the `contenttype` attribute.
+ 
+ An application is free to hold the information in any in-memory representation
+ of its choosing, but as the value is transposed into MQTT as defined in this
+ specification, the assumption is that the `data` attribute value is made
+ available as a sequence of bytes.
+ 
+-For instance, if the declared `contentType` is
++For instance, if the declared `contenttype` is
+ `application/json;charset=utf-8`, the expectation is that the `data` attribute
+ value is made available as [UTF-8][RFC3629] encoded JSON text for use in
+ MQTT.
+@@ -141,7 +141,7 @@
+ 
+ For the *binary* mode, the MQTT PUBLISH message's [`Content
+ Type`][5-content-type] property MUST be mapped directly to the CloudEvents
+-`contentType` attribute.
++`contenttype` attribute.
+ 
+ #### 3.1.2. Event Data Encoding
+ 
+@@ -150,7 +150,7 @@
+ 
+ #### 3.1.3. Metadata Headers
+ 
+-All [CloudEvents][CE] attributes with exception of `contentType` and `data`
++All [CloudEvents][CE] attributes with exception of `contenttype` and `data`
+ MUST be individually mapped to and from the User Property fields in the MQTT
+ PUBLISH message, with exceptions noted below.
+ 
+@@ -178,7 +178,7 @@
+ #### 3.1.4 Examples
+ 
+ This example shows the *binary* mode mapping of an event into the
+-MQTT 5.0 PUBLISH message. The CloudEvents `contentType` attribute
++MQTT 5.0 PUBLISH message. The CloudEvents `contenttype` attribute
+ is mapped to the MQTT PUBLISH `Content Type` field; all other
+ CloudEvents attributes are mapped to MQTT PUBLISH User Property
+ fields. The `Topic name` is chosen by the MQTT client and not derived
+@@ -195,10 +195,10 @@
+ 
+ ------------- User Properties ----------------
+ 
+-cloudEventsVersion: "0.1"
+-eventType: "com.example.someevent"
+-eventTime: "2018-04-05T03:56:24Z"
+-eventId: "1234-1234-1234"
++cloudeventsversion: "0.1"
++eventtype: "com.example.someevent"
++eventtime: "2018-04-05T03:56:24Z"
++eventid: "1234-1234-1234"
+ source: "/mycontext/subcontext"
+        .... further attributes ...
+ 
+@@ -257,8 +257,8 @@
+ ------------------ payload -------------------
+ 
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+ 
+     ... further attributes omitted ...
+ 
+@@ -282,8 +282,8 @@
+ ------------------ payload -------------------
+ 
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+ 
+     ... further attributes omitted ...
+ 
+--- docs/nats-transport-binding.md
++++ docs/nats-transport-binding.md
+@@ -17,7 +17,7 @@
+ - 1.4. [Event Formats](#14-event-formats)
+ - 1.5. [Security](#15-security)
+ 2. [Use of CloudEvents Attributes](#2-use-of-cloudevents-attributes)
+-- 2.1. [contentType Attribute](#21-contenttype-attribute)
++- 2.1. [contenttype Attribute](#21-contenttype-attribute)
+ - 2.2. [data Attribute](#22-data-attribute)
+ 3. [NATS Message Mapping](#3-nats-message-mapping)
+ - 3.1. [Event Data Encoding](#31-event-data-encoding)
+@@ -73,21 +73,21 @@
+ This specification does not further define any of the [CloudEvents][CE] event
+ attributes.
+ 
+-### 2.1. contentType Attribute
++### 2.1. contenttype Attribute
+ 
+-The `contentType` attribute is assumed to contain a media-type expression
++The `contenttype` attribute is assumed to contain a media-type expression
+ compliant with [RFC2046][RFC2046].
+ 
+ ### 2.2. data Attribute
+ 
+ The `data` attribute is assumed to contain opaque application data that is
+-encoded as declared by the `contentType` attribute.
++encoded as declared by the `contenttype` attribute.
+ 
+ An application is free to hold the information in any in-memory representation
+ of its choosing, but as the value is transposed into NATS as defined in this
+ specification, core NATS provides data available as a sequence of bytes.
+ 
+-For instance, if the declared `contentType` is
++For instance, if the declared `contenttype` is
+ `application/json;charset=utf-8`, the expectation is that the `data` attribute
+ value is made available as [UTF-8][RFC3629] encoded JSON text.
+ 
+@@ -122,8 +122,8 @@
+ ------------------ payload -------------------
+ 
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+ 
+     ... further attributes omitted ...
+ 
+--- docs/roadmap.md
++++ docs/roadmap.md
+@@ -62,7 +62,7 @@
+ 1. Review spec for practical-use issues:
+     1. Consider context size limits
+     1. Consider restricting character sets of `String` properties or key names
+-    1. Consider defining uniqueness constraints of `eventId`
++    1. Consider defining uniqueness constraints of `eventid`
+     1. Consider which fields will be immutable (prevents annotation or
+        redaction)
+     1. Consider validating transport bindings with load tests
+--- docs/spec.md
++++ docs/spec.md
+@@ -49,15 +49,11 @@
+ 
+ ### Attribute Naming Convention
+ 
+-CloudEvents attributes use "camelCasing" for the object member names, to aid
+-integration with common programming languages.
+-
+-Attribute names that are composed of multiple words are expressed as compound
+-words, with the first word starting with a lower-case character and all
+-subsequent words starting with an upper-case character, and no separator
+-characters.
+-
+-Words that are acronyms are written in all-caps, e.g. "ID" and "URL".
++Some protocols and programming languages treat names as case-sensitive and
++others do not, and a single event can pass through several of them. Therefore,
++names of attributes MUST consist of lower-case letters (`a` to `z`) or digits
++(`0` to `9`), and MUST begin with a lower-case letter. Attribute names SHOULD be
++descriptive and terse, and SHOULD NOT exceed 20 characters.
+ 
+ ### Terminology
+ 
+@@ -170,7 +166,7 @@
+ and examine the event data. Such identity attributes can also be used to
+ help intermediate gateways determine how to route the events.
+ 
+-### eventType
++### eventtype
+ * Type: `String`
+ * Description: Type of occurrence which has happened. Often this
+   attribute is used for routing, observability, policy enforcement, etc.
+@@ -182,7 +178,7 @@
+ * Examples
+    * com.github.pull.create
+ 
+-### cloudEventsVersion
++### cloudeventsversion
+ * Type: `String`
+ * Description: The version of the CloudEvents specification which the event
+   uses. This enables the interpretation of the context.
+@@ -199,7 +195,7 @@
+ * Constraints:
+   * REQUIRED
+ 
+-### eventID
++### eventid
+ * Type: `String`
+ * Description: ID of the event. The semantics of this string are explicitly
+   undefined to ease the implementation of producers. Enables deduplication.
+@@ -210,7 +206,7 @@
+   * MUST be a non-empty string
+   * MUST be unique within the scope of the producer
+ 
+-### eventTime
++### eventtime
+ * Type: `Timestamp`
+ * Description: Timestamp of when the event happened.
+ * Constraints:
+@@ -218,7 +214,7 @@
+   * If present, MUST adhere to the format specified in
+     [RFC 3339](https://tools.ietf.org/html/rfc3339)
+ 
+-### schemaURL
++### schemaurl
+ * Type: `URI`
+ * Description: A link to the schema that the `data` attribute adheres to.
+ Incompatible changes to the schema SHOULD be reflected by a different URL.
+@@ -227,7 +223,7 @@
+   * If present, MUST adhere to the format specified in
+     [RFC 3986](https://tools.ietf.org/html/rfc3986)
+ 
+-### contentType
++### contenttype
+ * Type: `String` per [RFC 2046](https://tools.ietf.org/html/rfc2046)
+ * Description: Content type of the `data` attribute value. This attribute
+   enables the `data` attribute to carry any type of content, whereby format
+@@ -236,7 +232,7 @@
+   format might carry an XML payload in its `data` attribute, and the
+   consumer is informed by this attribute being set to "application/xml". The
+   rules for how the `data` attribute content is rendered for different
+-  `contentType` values are defined in the event format specifications; for
++  `contenttype` values are defined in the event format specifications; for
+   example, the JSON event format defines the relationship in
+   [section 3.1](./json-format.md#31-special-handling-of-the-data-attribute).
+ 
+@@ -265,9 +261,9 @@
+ 
+ ### data
+ * Type: `Any`
+-* Description: The event payload. The payload depends on the eventType and
+-  the schemaURL. It is encoded into a media format
+-  which is specified by the contentType attribute (e.g. application/json).
++* Description: The event payload. The payload depends on the eventtype and
++  the schemaurl. It is encoded into a media format
++  which is specified by the contenttype attribute (e.g. application/json).
+ * Constraints:
+   * OPTIONAL
+ 
+@@ -277,16 +273,16 @@
+ 
+ ``` JSON
+ {
+-    "cloudEventsVersion" : "0.1",
+-    "eventType" : "com.example.someevent",
++    "cloudeventsversion" : "0.1",
++    "eventtype" : "com.example.someevent",
+     "source" : "/mycontext",
+-    "eventID" : "A234-1234-1234",
+-    "eventTime" : "2018-04-05T17:31:00Z",
+-    "comExampleExtension1" : "value",
+-    "comExampleExtension2" : {
++    "eventid" : "A234-1234-1234",
++    "eventtime" : "2018-04-05T17:31:00Z",
++    "comexampleextension1" : "value",
++    "comexampleextension2" : {
+         "otherValue": 5
+     },
+-    "contentType" : "text/xml",
++    "contenttype" : "text/xml",
+     "data" : "<much wow=\"xml\"/>"
+ }
+ ```

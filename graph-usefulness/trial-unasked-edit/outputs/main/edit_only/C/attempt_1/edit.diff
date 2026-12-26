@@ -1,0 +1,90 @@
+--- docs/specification/trace/api.md
++++ docs/specification/trace/api.md
+@@ -29,6 +29,7 @@
+   * [IsRemote](#isremote)
+   * [TraceState](#tracestate)
+ - [Span](#span)
++  * [Span type](#span-type)
+   * [Span Creation](#span-creation)
+     + [Determining the Parent Span from a Context](#determining-the-parent-span-from-a-context)
+     + [Specifying links](#specifying-links)
+@@ -313,6 +314,8 @@
+ - A parent span in the form of a [`Span`](#span), [`SpanContext`](#spancontext),
+   or null
+ - A [`SpanKind`](#spankind)
++- An optional [span type](#span-type)
++  (**Status**: [Development](../document-status.md))
+ - A start timestamp
+ - An end timestamp
+ - [`Attributes`](../common/README.md#attribute)
+@@ -373,6 +376,28 @@
+ However, alternative implementations MUST NOT allow callers to create `Span`s
+ directly. All `Span`s MUST be created via a `Tracer`.
+ 
++### Span type
++
++**Status**: [Development](../document-status.md)
++
++The *span type* is an optional string that names the class of spans that a `Span`
++belongs to, such as HTTP client requests or database calls. These classes are
++defined by the [semantic conventions](../overview.md#semantic-conventions).
++
++The span type can only be set at [span creation](#span-creation). It MUST NOT be
++changed after the `Span` has been created. An empty span type MUST be treated the
++same as an absent one.
++
++A span type has the following syntax:
++
++- The first character is an ASCII letter.
++- Each following character, if any, is an ASCII letter, an ASCII digit, `_`
++  or `.`.
++- The length is at most 255 characters.
++
++The API SHOULD NOT validate the span type. Validation is left to the
++[SDK](sdk.md#sdk-span-creation).
++
+ ### Span Creation
+ 
+ There MUST NOT be any API for creating a `Span` other than with a [`Tracer`](#tracer).
+@@ -393,6 +418,8 @@
+   The semantic parent of the Span MUST be determined according to the rules
+   described in [Determining the Parent Span from a Context](#determining-the-parent-span-from-a-context).
+ - [`SpanKind`](#spankind), default to `SpanKind.Internal` if not specified.
++- **Status**: [Development](../document-status.md) -
++  [Span type](#span-type). This parameter is optional.
+ - [`Attributes`](../common/README.md#attribute). Additionally,
+   these attributes may be used to make a sampling decision as noted in [sampling
+   description](sdk.md#sampling). An empty collection will be assumed if
+--- docs/specification/trace/sdk.md
++++ docs/specification/trace/sdk.md
+@@ -238,11 +238,16 @@
+ 1. If there is a valid parent trace ID, use it. Otherwise generate a new trace ID
+    (note: this must be done before calling `ShouldSample`, because it expects
+    a valid trace ID as input).
+-2. Query the `Sampler`'s [`ShouldSample`](#shouldsample) method.
+-3. Generate a new span ID for the `Span`, independently of the sampling decision.
++2. **Status**: [Development](../document-status.md) - If a
++   [span type](api.md#span-type) was provided and is not empty, check that it
++   follows the syntax defined by the API. If it does not, the SDK SHOULD
++   [report an error](../error-handling.md#self-diagnostics), and MUST create the
++   `Span` without a span type.
++3. Query the `Sampler`'s [`ShouldSample`](#shouldsample) method.
++4. Generate a new span ID for the `Span`, independently of the sampling decision.
+    This is done so other components (such as logs or exception handling) can rely on
+    a unique span ID, even if the `Span` is a non-recording instance.
+-4. Create a span depending on the decision returned by `ShouldSample`:
++5. Create a span depending on the decision returned by `ShouldSample`:
+    see description of [`ShouldSample`'s](#shouldsample) return value
+    for how to set `IsRecording` and `Sampled` on the Span,
+    and the [Recording Sampled reaction table](#recording-sampled-reaction-table)
+@@ -274,6 +279,10 @@
+   in the API spec for [Span](api.md#span). Note: Below, a few particular properties
+   are called out for clarity, but for the complete list of required properties,
+   the [Span API spec](api.md#span) is authoritative.
++
++  **Status**: [Development](../document-status.md) - A function receiving this as
++  argument MUST be able to access the [span type](api.md#span-type) of the span,
++  if it has one.
+ 
+   A function receiving this as argument MUST be able to access
+   the `InstrumentationScope` [since 1.10.0] and `Resource` information

@@ -1,0 +1,154 @@
+--- docs/specification/trace/api.md
++++ docs/specification/trace/api.md
+@@ -29,6 +29,7 @@
+   * [IsRemote](#isremote)
+   * [TraceState](#tracestate)
+ - [Span](#span)
++  * [Span Type](#span-type)
+   * [Span Creation](#span-creation)
+     + [Determining the Parent Span from a Context](#determining-the-parent-span-from-a-context)
+     + [Specifying links](#specifying-links)
+@@ -313,6 +314,7 @@
+ - A parent span in the form of a [`Span`](#span), [`SpanContext`](#spancontext),
+   or null
+ - A [`SpanKind`](#spankind)
++- An optional [span type](#span-type) (**Development**)
+ - A start timestamp
+ - An end timestamp
+ - [`Attributes`](../common/README.md#attribute)
+@@ -373,6 +375,36 @@
+ However, alternative implementations MUST NOT allow callers to create `Span`s
+ directly. All `Span`s MUST be created via a `Tracer`.
+ 
++### Span Type
++
++**Status**: [Development](../document-status.md)
++
++The span type is an optional string that names the class of spans that a `Span`
++belongs to, such as HTTP client requests or database calls.
++[Semantic conventions](../overview.md#semantic-conventions) define these
++classes.
++
++The span type can only be set during [span creation](#span-creation). It MUST
++NOT be changed after the `Span` is created. An empty span type is equivalent to
++a not present one.
++
++The span type syntax is defined below using the [Augmented Backus-Naur
++Form](https://datatracker.ietf.org/doc/html/rfc5234):
++
++```abnf
++span-type = ALPHA 0*254 ("_" / "." / ALPHA / DIGIT)
++
++ALPHA = %x41-5A / %x61-7A; A-Z / a-z
++DIGIT = %x30-39 ; 0-9
++```
++
++* The first character must be an ASCII letter.
++* Subsequent characters must be ASCII letters, ASCII digits, `_`, or `.`.
++* The maximum length is 255 characters.
++
++The API SHOULD NOT validate the span type. The SDK validates it during
++[span creation](sdk.md#sdk-span-creation).
++
+ ### Span Creation
+ 
+ There MUST NOT be any API for creating a `Span` other than with a [`Tracer`](#tracer).
+@@ -393,6 +425,8 @@
+   The semantic parent of the Span MUST be determined according to the rules
+   described in [Determining the Parent Span from a Context](#determining-the-parent-span-from-a-context).
+ - [`SpanKind`](#spankind), default to `SpanKind.Internal` if not specified.
++- **Status**: [Development](../document-status.md) - The
++  [span type](#span-type). This is an optional parameter.
+ - [`Attributes`](../common/README.md#attribute). Additionally,
+   these attributes may be used to make a sampling decision as noted in [sampling
+   description](sdk.md#sampling). An empty collection will be assumed if
+--- docs/specification/trace/data-model.md
++++ docs/specification/trace/data-model.md
+@@ -23,6 +23,7 @@
+   * [Field: `IsParentRemote`](#field-isparentremote)
+   * [Field: `Name`](#field-name)
+   * [Field: `Kind`](#field-kind)
++  * [Field: `Type`](#field-type)
+   * [Field: `StartTimestamp`](#field-starttimestamp)
+   * [Field: `EndTimestamp`](#field-endtimestamp)
+   * [Field: `Attributes`](#field-attributes)
+@@ -124,6 +125,7 @@
+ | `ParentSpanId`                     | Identifies the operation that directly caused this operation, if any.                                                                    |
+ | `IsParentRemote`                   | Indicates locally whether the parent span is remote or generated locally.                                                                |
+ | `Name` and `Kind`                  | Classify the operation and its role in a communication.                                                                                  |
++| `Type`                             | Optionally names the class of spans that the span belongs to (**Development**).                                                          |
+ | `StartTimestamp` and `EndTimestamp` | Describe when the operation took place.                                                                                                  |
+ | `Attributes`                       | Describe properties of this occurrence of the operation.                                                                                 |
+ | `Events`                           | Describe timestamped occurrences during the operation.                                                                                   |
+@@ -216,6 +218,17 @@
+   asynchronous execution, such as message processing via a broker.
+ - `INTERNAL` represents an operation internal to an application or when other kinds
+   are not applicable.
++
++### Field: `Type`
++
++**Status**: [Development](../document-status.md)
++
++Type: string.
++
++The [span type](api.md#span-type) names the class of spans that the span belongs
++to, such as HTTP client requests or database calls. Semantic conventions define
++these classes. This field is optional. An empty value is equivalent to a not
++present one.
+ 
+ ### Field: `StartTimestamp`
+ 
+--- docs/specification/trace/sdk.md
++++ docs/specification/trace/sdk.md
+@@ -238,11 +238,17 @@
+ 1. If there is a valid parent trace ID, use it. Otherwise generate a new trace ID
+    (note: this must be done before calling `ShouldSample`, because it expects
+    a valid trace ID as input).
+-2. Query the `Sampler`'s [`ShouldSample`](#shouldsample) method.
+-3. Generate a new span ID for the `Span`, independently of the sampling decision.
++2. **Status**: [Development](../document-status.md) - If a non-empty
++   [span type](api.md#span-type) is provided, check that it conforms to the span
++   type syntax (note: this must be done before calling `ShouldSample`). If it
++   does not, the SDK SHOULD report an error (see
++   [error handling](../error-handling.md)) and MUST create the `Span` without a
++   span type. An empty span type is treated as not provided and is not an error.
++3. Query the `Sampler`'s [`ShouldSample`](#shouldsample) method.
++4. Generate a new span ID for the `Span`, independently of the sampling decision.
+    This is done so other components (such as logs or exception handling) can rely on
+    a unique span ID, even if the `Span` is a non-recording instance.
+-4. Create a span depending on the decision returned by `ShouldSample`:
++5. Create a span depending on the decision returned by `ShouldSample`:
+    see description of [`ShouldSample`'s](#shouldsample) return value
+    for how to set `IsRecording` and `Sampled` on the Span,
+    and the [Recording Sampled reaction table](#recording-sampled-reaction-table)
+@@ -281,6 +287,10 @@
+   it MUST also be able to access the `InstrumentationLibrary`
+   [deprecated since 1.10.0] having the same name and version values as the
+   `InstrumentationScope`.
++
++  **Status**: [Development](../document-status.md) - A function receiving
++  this as argument MUST be able to access the [span type](api.md#span-type), if
++  the span has one.
+ 
+   A function receiving this as argument MUST be able to reliably determine
+   whether the Span has ended
+@@ -382,6 +392,9 @@
+   If the parent `SpanContext` contains a valid `TraceId`, they MUST always match.
+ * Name of the `Span` to be created.
+ * `SpanKind` of the `Span` to be created.
++* **Status**: [Development](../document-status.md) - [Span type](api.md#span-type)
++  of the `Span` to be created, if it has one after the check in
++  [SDK Span creation](#sdk-span-creation).
+ * Initial set of `Attributes` of the `Span` to be created.
+ * Collection of links that will be associated with the `Span` to be created.
+   Typically useful for batch operations, see
+--- docs/specification/versioning-and-stability.md
++++ docs/specification/versioning-and-stability.md
+@@ -224,6 +224,7 @@
+   - The following data on [span](trace/api.md#span):
+     - The span name
+     - The span kind
++    - The span type (**Development**)
+     - The attribute keys provided to the span
+       - Whether these attributes must be provided at span start time, due to
+         sampling concerns.
