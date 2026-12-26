@@ -1,5 +1,17 @@
 # Does an agent notice what its own edit makes wrong?
 
+## In plain words
+
+*Added on 2026-12-26, after the trial was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** An edit in one place can make a rule in another place wrong. Does an AI agent notice this if nobody asks it to look? The agent got five requests for an edit, taken from real changes. Each edit makes a rule in another file wrong. The authors of the real changes had overlooked these rules.
+
+**Result.** It noticed two of the five. With one more sentence in the request, it noticed four. Each request ran once without the sentence and once with it, so the numbers are rough.
+
+**What to do.** Add this sentence when you ask an agent for an edit: "Check whether other places in `docs/` need to change too, because of this change." Put your own folder in place of `docs/`. Then read all of its edits. The sentence also led to changes that nobody asked for, and nobody has checked whether all of them are right.
+
+## Status and details
+
 Status: **finished**, 2026-12-26. Without a reminder, the agent noticed 2 of 5 rules that its own edit made wrong. With one more sentence in the request, it noticed 4 of 5. This is a trial of ten sessions, not a study: it helps to decide where to go next, and it does not show how often something happens.
 
 In the [trial before this one](../trial-plain-agent/PLAN.md), five real changes had made a rule wrong in a file that they did not touch. An agent with plain tools found this rule in all five cases. But it got the finished change and was asked what else should have changed. In daily work, somebody asks for an edit, and nobody asks that question.

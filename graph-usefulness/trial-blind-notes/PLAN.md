@@ -1,5 +1,17 @@
 # Would an agent write down what later breaks?
 
+## In plain words
+
+*Added on 2026-12-26, after the trial was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** Some rules are right only because something else is true, and they do not say so. An AI agent reads a specification and writes down what its rules rely on. It does not know which change will follow. Do its notes name the condition that the change breaks?
+
+**Result.** Yes in two of three cases. In one of the two, the model may have known the changed text from its training. But both notes were hard to find when the change came. Each one names the text that its rule relies on, and the change was made in other text.
+
+**What to do.** After a change, ask an agent which other rules are now wrong. In a [later trial](../trial-plain-agent/PLAN.md), this worked in all five cases, without any notes. Notes that are written in advance help only if somebody sees them when the change comes. So the larger study that this page announces was dropped.
+
+## Status and details
+
 Status: **finished**, 2026-12-26. The agent wrote down two of the three assumptions, and one of these two is a hidden condition. But the links in both notes point to places that the later change left alone. This is a trial of three sessions, not a study: it shows what is possible, not how often.
 
 Some rules are right only because something else holds, and they do not say so. When that something changes, nobody notices that the rule is now wrong. In [study 05](../05-place-or-reason/STUDY.md), both sessions of the larger model saw such a dependency when a note stated it. But the notes were written by somebody who knew the answer.

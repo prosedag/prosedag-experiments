@@ -13,7 +13,9 @@ Experiments that test whether [proseDAG](https://github.com/prosedag/prosedag) h
 | [check-benefit](check-benefit/TOPIC.md) | Does a model overlook broken structure that `prosedag check` reports? [Study 01](check-benefit/01-broken-structure/STUDY.md) is finished: no. Two models with plain tools found all 8 planted defects and raised no false alarm. `check` is still the faster and cheaper way. |
 | [archive/pre-alpha-record](archive/pre-alpha-record/README.md) | Four finished experiments from November and December 2026, with prompts, answer keys, reports and scorers. In the only one with a pass mark set beforehand, the claim failed. |
 
-A finished study is a snapshot. Its files stay as they are. If one has an error, a dated note is added to it.
+Each page of a study or trial starts with a short part "In plain words", except in the archive. [TERMS.md](TERMS.md) explains the words that the pages use.
+
+A finished study is a snapshot. Its files stay as they are. If one has an error, a dated note is added to it. The parts "In plain words" were added later, and each one says so.
 
 ## Rules for new studies
 

@@ -1,5 +1,17 @@
 # Does a graph lead to what everybody overlooked?
 
+## In plain words
+
+*Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** The case works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then pass on its bid. A change to the specification gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the next step refuses its bid. So the old rule for this check is no longer enough ([more on this case](../../TERMS.md#the-ethereum-case)). The authors overlooked that. Suppose an AI agent had marked beforehand which rule depends on which, and knew nothing of the change. Would these links lead from the change to the overlooked rule?
+
+**Result.** No. Three agents worked separately, and in none of the three copies does a chain of links lead there. All three lack the same link. They connect the rule to the definition of "active", but not that definition to the rules on how a bidder leaves.
+
+**What to do.** Do not expect the links of an agent to show everything that a change affects. This is one case, so it does not prove that links never help.
+
+## Status and details
+
 Status: **finished, `FALSIFIED`**, 2026-12-25. In this one case, none of three graphs led to the overlooked rule. The question was announced in [#19](https://github.com/prosedag/prosedag-experiments/issues/19).
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. After a change, one can list the rules that depend on the changed ones. In [study 03](../03-missed-effects/STUDY.md), the authors of the Ethereum specification and two AI models overlooked such a rule. Would a graph have led to it?

@@ -1,5 +1,17 @@
 # Is anything hidden from a text search?
 
+## In plain words
+
+*Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** A paragraph often depends on text in another place. Links between such places help to find more only if a text search misses some of them. How many does it miss? An AI model listed what 60 paragraphs from legal contracts and 60 from design proposals depend on. A script then searched for these places with the words of each paragraph. Below 10 %, links would have too little to offer.
+
+**Result.** The search missed 6.4 % in the contracts and 5.4 % in the proposals. With the list of an AI model from another company, it was about 11 % and 10 %. So the study cannot say if the share is below 10 %. In the contracts, most missed places are limits: one clause gives a right, and another one restricts it.
+
+**What to do.** When you rely on a clause that gives a right, look for limits in the rest of the document. Do not trust one search.
+
+## Status and details
+
 Status: run on 2026-12-25. Verdict: `INCONCLUSIVE`. About 6 % of the places are hidden by the count of the study, and up to about 11 % if a third reader is added. The limit is 10 %. See [Result](#result).
 
 [proseDAG](https://github.com/prosedag/prosedag) stores which rule depends on which. An agent with a text search can already follow a reference that the text writes out, and it can look up a defined term. A graph can help it to find something **more** only where neither helps. This study counts how many such places there are, before more documents are annotated.

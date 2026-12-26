@@ -1,5 +1,17 @@
 # Does a model see that an edit broke the structure?
 
+## In plain words
+
+*Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
+
+**Question.** proseDAG reads links between rules in a document. An edit can break these links. For example, a link can point to a rule that is gone, or two rules can each depend on the other. The command `prosedag check` reports this. Does an AI model see it without the command? The study planted 8 such defects in real documents and added 2 harmless edits.
+
+**Result.** Yes. Two models found all 8 defects and raised no false alarm. But they knew which kinds of defect to look for, and each model saw each edit only once. So the test is too small to say that a model never misses one.
+
+**What to do.** Run `prosedag check` after an edit all the same. It took 0.4 seconds here, costs nothing and always gives the same answer.
+
+## Status and details
+
 Status: **finished**, 2026-12-25. With plain tools, Haiku and Sonnet found all 8 planted defects and called no harmless edit a defect. By the rule set before the run, the study stops here, and the setup with the tool did not run. See the [result](#result).
 
 The plan below stays as it was written before the first session.
