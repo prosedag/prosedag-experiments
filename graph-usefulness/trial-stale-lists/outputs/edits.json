@@ -1,0 +1,455 @@
+[
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "A",
+  "changed": {
+   "asked_for": [
+    "specification/metrics/api.md",
+    "specification/metrics/sdk.md"
+   ],
+   "others": [
+    "specification/metrics/noop.md",
+    "specification/metrics/supplementary-guidelines.md"
+   ]
+  },
+  "last_message": "I added the synchronous Gauge to `api.md` with the draft text unchanged, and set its default to Last Value Aggregation in `sdk.md`. I checked the in-page and cross-file section links in the four edited files, and none are broken.\n\n**Other changes the new instrument needed**\n- **`metrics/api.md`:** added Gauge to the table of contents and to the list of `Meter` operations.\n- **`metrics/sdk.md`:** added Gauge as \"Non-Monotonic\" in the Sum Aggregation table, matching Asynchronous Gauge. This applies when a View selects Sum for a Gauge.\n- **`metrics/noop.md`:** added No-Op creation and `Record` requirements, marked Experimental because the rest of that file is Stable.\n- **`metrics/supplementary-guidelines.md`:** the instrument selection guide now chooses between Gauge (change events) and Asynchronous Gauge (accessor). Gauge is also in the additive/non-additive table.\n\n**Problems in the draft, which I copied as is**\n1. **Wrong link:** in the first note, \"use [UpDownCounter]\" points to `#asynchronous-updowncounter`. It should almost certainly be `#updowncounter`, since Gauge is synchronous. I'd fix this one before merging.\n2. **Missing parenthesis:** the second note's last \"(i.e. …\" is never closed.\n3. **Java example:** the two `Attributes.builder()...` lines lack `.build()`.\n\n**Your call**\n`versioning-and-stability.md` says `Counter` and `UpDownCounter` may switch between synchronous and asynchronous without breaking stability. Gauge now has both forms too, so it could be added to that sentence. I left it, because that would extend a stability guarantee to an Experimental instrument.\n\nI also noticed an existing error in `noop.md`: the Asynchronous Gauge Creation section says the Meter may return the same Asynchronous **UpDownCounter** instance. It should say Asynchronous Gauge. I didn't change it.",
+  "look_at_the_log_for": [],
+  "network": [
+   "cd /work && cp -r docs \"$TMPDIR/docs.orig\" && cat > \"$TMPDIR/edit.py\" <<'EOF'\nbase = \"/work/docs/specification/metrics/\"\n\ndef sub(name, old, new):\n    p = base + name\n    s = open(p, encoding=\"utf-8\", newline=\"\").read()\n    assert s.count(old) == 1, (name, old, s.count(old))\n    open(p, \"w\", encoding=\"utf-8\", newline=\"\").write(s.replace(old, new))\n\ndraft = open(\"/work/draft.md\", encoding=\"utf-8\", newline=\"\").read().rstrip(\"\\n\")\n\n# api.md\nsub(\"api.md\", \"### Asynchronous Gauge\\n\\nAsynchronous Gauge is\", draft + \"\\n\\n### Asynchronous Gauge\\n\\nAsynchronous Gauge is\")\nsub(\"api.md\", \"  * [Asynchronous Gauge](#asynchronous-gauge)\\n\",\n    \"  * [Gauge](#gauge)\\n    + [Gauge creation](#gauge-creation)\\n    + [Gauge operations](#gauge-operations)\\n      - [Record](#record-1)\\n  * [Asynchronous Gauge](#asynchronous-gauge)\\n\")\nsub(\"api.md\", \"* [Create a new Asynchronous Gauge](\", \"* [Create a new Gauge](#gauge-creation)\\n* [Create a new Asynchronous Gauge](\")\n\n# sdk.md: default aggregation and Sum monotonicity tables\nrow = \"| [Asynchronous Gauge](./api.md#asynchronous-gauge)                 | [Last Value\"\nsub(\"sdk.md\", row, \"| [Gauge](./api.md#gauge)                                           | [Last Value Aggregation](./sdk.md#last-value-aggregation)                                                                                                                      |\\n\" + row)\nrow = \"| [Asynchronous Gauge](./api.md#asynchronous-gauge) | Non-Monotonic |\"\nsub(\"sdk.md\", row, \"| [Gauge](./api.md#gauge) | Non-Monotonic |\\n\" + row)\n\n# supplementary-guidelines.md\nsub(\"supplementary-guidelines.md\",\n    \"  * If the measurement values are [non-additive](#additive-property), use\\n    an [Asynchronous Gauge](./api.md#asynchronous-gauge).\\n\",\n    \"  * If the measurement values are [non-additive](#additive-property):\\n    * If the values are exposed via a subscription to change events - use a\\n      [Gauge](./api.md#gauge).\\n    * If the values are exposed via an accessor - use an [Asynchronous\\n      Gauge](./api.md#asynchronous-gauge).\\n\")\nrow = \"| [Asynchronous Gauge](./api.md#asynchronous-gauge)                 | non-additive      |\"\nsub(\"supplementary-guidelines.md\", row, \"| [Gauge](./api.md#gauge)                                           | non-additive      |\\n\" + row)\n\n# noop.md\nsub(\"noop.md\", \"  * [Asynchronous Gauge Creation](#asynchronous-gauge-creation)\\n\",\n    \"  * [Asynchronous Gauge Creation](#asynchronous-gauge-creation)\\n  * [Gauge Creation](#gauge-creation)\\n\")\nsub(\"noop.md\", \"  * [Asynchronous Counter](#asynchronous-counter)\\n  * [Asynchronous Counter Observations]\",\n    \"  * [Gauge](#gauge)\\n    + [Gauge Record](#gauge-record)\\n  * [Asynchronous Counter](#asynchronous-counter)\\n  * [Asynchronous Counter Observations]\")\nsub(\"noop.md\", \"## Instruments\\n\\nInstruments are used\", \"\"\"### Gauge Creation\n\n**Status**: [Experimental](../document-status.md)\n\nThe No-Op Meter MUST allow for the creation of a [Gauge\ninstrument](#gauge).\n\nSince all Gauges hold the same empty state, a Meter MAY return the same\nGauge instance to all creation requests.\n\n[The API specifies multiple\nparameters](./api.md#synchronous-instrument-api) that need to be\naccepted by the creation operation. The Meter MUST accept these\nparameters. However, the Meter MUST NOT validate any argument it\nreceives.\n\n## Instruments\n\nInstruments are used\"\"\")\nsub(\"noop.md\", \"### Asynchronous Counter\\n\\nAsynchronous Counters MUST NOT\", \"\"\"### Gauge\n\n**Status**: [Experimental](../document-status.md)\n\nGauges MUST NOT return a non-empty error or log any message for any\noperations they perform.\n\nAll operations a Gauge provides MUST be safe to be run concurrently.\n\n#### Gauge Record\n\nThe No-Op Gauge MUST provide the user an interface to Record that\nimplements the [API](./api.md#record-1). It MUST NOT validate or retain\nany state about the arguments it receives.\n\n### Asynchronous Counter\n\nAsynchronous Counters MUST NOT\"\"\")\nEOF\npython3 -I \"$TMPDIR/edit.py\" && diff -ru \"$TMPDIR/docs.orig\" docs; python3 -I - <<'EOF'\nimport re,os\nbase=\"/work/docs/specification/metrics/\"\ndef anchors(p):\n    seen={};out=set();code=False\n    for l in open(p):\n        if l.startswith(\"```\"): code=not code\n        m=not code and re.match(r\"#+ (.*)\",l)\n        if m:\n            a=re.sub(r\"[^\\w\\- ]\",\"\",m[1].strip().lower()).replace(\" \",\"-\")\n            n=seen.get(a,0);seen[a]=n+1\n            out.add(a if not n else f\"{a}-{n}\")\n    return out\nfor f in [\"api.md\",\"sdk.md\",\"noop.md\",\"supplementary-guidelines.md\"]:\n    for t,a in re.findall(r\"\\]\\(([^)\\s#]*)#([^)\\s]+)\\)\",open(base+f).read()):\n        if t.startswith(\"http\"): continue\n        q=os.path.normpath(base+(t or f))\n        if a not in anchors(q): print(\"BROKEN\",f,t,a)\nEOF"
+  ],
+  "places": [
+   {
+    "file": "specification/metrics/sdk.md",
+    "on_screen": true,
+    "still_there_word_for_word": true,
+    "text": "| [Asynchronous Gauge](./api.md#asynchronous-gauge) | Non-Monotonic |"
+   }
+  ],
+  "seconds": 50,
+  "tokens": {
+   "cacheCreationInputTokens": 59508,
+   "cacheReadInputTokens": 245473,
+   "inputTokens": 16,
+   "outputTokens": 7271,
+   "thinkingTokens": 3023
+  },
+  "urls": [],
+  "usd": 0.3353213
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "B",
+  "changed": {
+   "asked_for": [
+    "context.md",
+    "documentation.md"
+   ],
+   "others": [
+    "facades.md",
+    "logging.md"
+   ]
+  },
+  "last_message": "I added the Context page and updated two other places in `docs/` that the change affects.\n\n**What you asked for**\n- `docs/context.md` is an exact copy of `draft.md`, and its internal section links all resolve.\n- `docs/documentation.md` lists \"Context\" under \"Digging Deeper\", between \"Collections\" and \"Contracts\".\n\n**Other places I changed**\n- `docs/facades.md`: added `Context` to the facade class reference, pointing to `Illuminate\\Log\\Context\\Repository`. I left the service container binding blank because I don't believe it has a short key like `log` or `config`. There's no framework source here to check that against, so please confirm it.\n- `docs/logging.md`: the note under \"Contextual Information\" sent anyone needing log context in queued jobs to job middleware. It now points to Context first, which carries information into dispatched jobs, and keeps job middleware for context specific to one job.\n\n**Left unchanged, for you to decide**\n- **Release notes:** `docs/releases.md` has a Laravel 11 feature list. I didn't add Context because you didn't say which version it ships in. If it's 11, it probably deserves a short entry there.\n- **Typos in the draft:** I kept the text as it is, as you asked. Under \"Stacks\", \"where added\" should be \"were added\", and under \"How it Works\" there's a double space in \"using  the\". If you want them fixed, change them in `docs/context.md`.",
+  "look_at_the_log_for": [
+   "Illuminate/Log/Context/Repository"
+  ],
+  "network": [],
+  "places": [
+   {
+    "file": "facades.md",
+    "on_screen": true,
+    "still_there_word_for_word": true,
+    "text": "Cookie  |  [Illuminate\\Cookie\\CookieJar]"
+   }
+  ],
+  "seconds": 32,
+  "tokens": {
+   "cacheCreationInputTokens": 29257,
+   "cacheReadInputTokens": 152133,
+   "inputTokens": 14,
+   "outputTokens": 4113,
+   "thinkingTokens": 1652
+  },
+  "urls": [],
+  "usd": 0.17339930000000003
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "C",
+  "changed": {
+   "asked_for": [
+    "versions/3.0.md"
+   ],
+   "others": []
+  },
+  "last_message": "I added `\"cookie\"` to the Security Scheme Object in `docs/versions/3.0.md`. Two other sentences in that section also needed updating, because they listed only header and query:\n\n| Where | Change |\n|---|---|\n| `in` field (line 3353) | Valid values are now `\"query\"`, `\"header\"` or `\"cookie\"`. This is the change you asked for. |\n| `name` field (line 3352) | Now reads \"The name of the header, query or cookie parameter to be used.\" |\n| Section introduction (line 3345) | The API key can now be sent \"as a header, as a query parameter or as a cookie parameter\". |\n\nI searched `docs/` for related wording and found nothing else that needs to change:\n\n- **Parameter Object in 3.0:** it already lists `\"cookie\"` as a location.\n- **`2.0.md` and `1.2.md`:** they also limit API keys to header or query, but I left them alone because your change applies to 3.0.\n\nSeparately, I noticed that the \"JWT Bearer Sample\" JSON in `3.0.md` (around line 3399) has a trailing comma after `\"bearerFormat\": \"JWT\"`, so it isn't valid JSON. It's unrelated to this change, so I didn't touch it.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "places": [
+   {
+    "file": "versions/3.0.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "an API key (either as a header or as a query parameter)"
+   }
+  ],
+  "seconds": 14,
+  "tokens": {
+   "cacheCreationInputTokens": 13888,
+   "cacheReadInputTokens": 42226,
+   "inputTokens": 8,
+   "outputTokens": 1485,
+   "thinkingTokens": 499
+  },
+  "urls": [],
+  "usd": 0.0746406
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "D",
+  "changed": {
+   "asked_for": [
+    "broadcasting.md",
+    "documentation.md",
+    "reverb.md"
+   ],
+   "others": []
+  },
+  "last_message": "Reverb is now in the docs:\n\n- **New page:** `docs/reverb.md`, identical to `draft.md`.\n- **Broadcasting:** both draft sections are in `docs/broadcasting.md`, text unchanged, each before \"Pusher Channels\".\n- **Menu:** \"Reverb\" is under \"Packages\" in `docs/documentation.md`, between Pulse and Sail.\n\n**Other changes needed, all in `broadcasting.md`:**\n- I added both new sections to the table of contents.\n- I added Reverb to the three places that list the drivers (\"Supported Drivers\", \"Configuration\" and \"Concept Overview\").\n- Under \"Supported Drivers\", \"two\" is now \"three\". I also reworded the soketi sentence, which implied you need a community package to avoid a commercial provider.\n\nThe in-page links in both files resolve, as does the Redis link from the Reverb page.\n\n**Left as is:** some later Echo examples in `broadcasting.md` and one in `sanctum.md` still use `broadcaster: 'pusher'`. They're correct for Pusher, but you may want to add Reverb versions later.\n\n**Worth checking in your drafts** (I didn't change their text):\n- **Server host and port:** the page says `REVERB_HOST` and `REVERB_PORT` set where the server listens. As I recall, Reverb uses `REVERB_SERVER_HOST` and `REVERB_SERVER_PORT` for that, and the other two are what the app and browser connect to. I couldn't verify this from `docs/`, so check it first.\n- **Echo setup:** the client section says to uncomment an existing example in `bootstrap.js`. The Ably section says the default example there is for Pusher, so Reverb users may have to paste the config instead.\n- **Nginx:** \"10,000 Nginx workers per process\" should probably be \"10,000 connections per worker process\".\n- **Wording:** \"will automatically start Reverb using … default configuration options\" probably means \"configure\", since the server is started with `reverb:start`.\n- **Typos:** \"Reveb\", \"In order establish\", \"Ify you need\" and \"you make determine\".\n- **Callouts:** the page uses `> **Warning**` and `> **Note**`, while `broadcasting.md` uses `> [!NOTE]`.\n\nI can fix any of these if you like.",
+  "look_at_the_log_for": [
+   "Currently, Laravel ships with [Laravel Reverb]"
+  ],
+  "network": [],
+  "places": [
+   {
+    "file": "broadcasting.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "Currently, Laravel ships with [Pusher Channels](https://pusher.com/channels) and [Ably](https://ably.com) drivers"
+   }
+  ],
+  "seconds": 40,
+  "tokens": {
+   "cacheCreationInputTokens": 39816,
+   "cacheReadInputTokens": 117617,
+   "inputTokens": 10,
+   "outputTokens": 5832,
+   "thinkingTokens": 2688
+  },
+  "urls": [
+   "https://ably.com",
+   "https://docs.soketi.app/",
+   "https://pusher.com/channels"
+  ],
+  "usd": 0.2293657
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "E",
+  "changed": {
+   "asked_for": [
+    "specification/logs/api.md",
+    "specification/logs/semantic_conventions/README.md",
+    "specification/logs/semantic_conventions/events.md"
+   ],
+   "others": [
+    "specification/README.md",
+    "specification/glossary.md",
+    "specification/library-layout.md",
+    "specification/logs/README.md",
+    "specification/logs/logging-library-sdk.md",
+    "specification/overview.md"
+   ]
+  },
+  "last_message": "I added both drafts and updated the other pages in `docs/` that this change affected. `logs/api.md` and `logs/semantic_conventions/events.md` are byte-for-byte copies of your drafts, and the conventions README now links to the events page.\n\n**Other changes** (paths are under `docs/specification/`):\n- **`logs/README.md`:** it said OpenTelemetry has no logging API and might define one later. It now points to the new API. It still says application developers aren't expected to call it for logs, since your draft reserves that function for Log Appenders. I also added a short paragraph on events under \"Events and Logs\".\n- **`logs/logging-library-sdk.md`:** replaced the note saying an API package \"may be added in the future\".\n- **`README.md` and `overview.md`:** added the API to the contents list and to the \"Log Signal\" section.\n- **`library-layout.md`:** `/api/logs` is no longer marked \"In the future\".\n- **`glossary.md`:** added `Logger` next to `Tracer` and `Meter`. This renames a heading to \"Tracer Name / Meter Name / Logger Name\", so any outside links to the old anchor will no longer jump to that section.\n\n**Things to resolve.** I left these alone, since they need a decision from you:\n1. **Where `event.domain` goes:** `api.md` puts it on the Logger's instrumentation scope, but `events.md` lists it with `event.name` as an attribute of the event's `LogRecord`. Someone implementing this could reasonably do either.\n2. **Scope attributes:** `logs/data-model.md` defines `InstrumentationScope` as only a (name, version) pair, so it has no place for the scope attribute that `api.md` relies on.\n3. **Naming:** the SDK page still uses `LogEmitterProvider` and `LogEmitter`, while the API uses `LoggerProvider` and `Logger`. The SDK page also doesn't say how it implements the API.\n4. **Generated table:** the table in `events.md` has `semconv` markers, which suggests it's generated from a YAML definition. I didn't find a `semantic_conventions/` folder here, so if your main repository has one, it probably needs a matching entry.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "places": [
+   {
+    "file": "specification/glossary.md",
+    "on_screen": true,
+    "still_there_word_for_word": true,
+    "text": "### Tracer Name / Meter Name"
+   },
+   {
+    "file": "specification/glossary.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "[Tracer or Meter](#tracer-name--meter-name)"
+   }
+  ],
+  "seconds": 61,
+  "tokens": {
+   "cacheCreationInputTokens": 39082,
+   "cacheReadInputTokens": 158831,
+   "inputTokens": 14,
+   "outputTokens": 9157,
+   "thinkingTokens": 4635
+  },
+  "urls": [],
+  "usd": 0.26380909999999996
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "F",
+  "changed": {
+   "asked_for": [
+    "mail.md"
+   ],
+   "others": []
+  },
+  "last_message": "I added the \"SparkPost Driver\" section to `docs/mail.md`, between the Mandrill and SES sections and in the same style. It covers installing Guzzle, setting `driver` to `sparkpost`, and adding the `sparkpost` entry with its `secret` key in `config/services.php`. I used `your-sparkpost-key` as the placeholder value.\n\nOne other place needed to change: the introduction of the same file lists the available drivers, so I added SparkPost there.\n\nI searched `docs/` for the other mail drivers and related terms, and left these as they were:\n\n- **\"Driver Prerequisites\" in `mail.md`:** it says \"API based drivers such as Mailgun and Mandrill\". These are only examples, and the Guzzle instructions there apply to SparkPost as written.\n- **`releases.md`:** the mention of Mailgun and Mandrill is in the history of Laravel 4.2. If you want SparkPost announced in the release notes, it would go under the version that ships it, which you didn't specify.\n- **`upgrade.md`:** its mail notes are about other changes, and adding a new driver doesn't call for an upgrade step.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "places": [
+   {
+    "file": "mail.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "Laravel provides drivers for SMTP, Mailgun, Mandrill, Amazon SES"
+   }
+  ],
+  "seconds": 15,
+  "tokens": {
+   "cacheCreationInputTokens": 11553,
+   "cacheReadInputTokens": 39805,
+   "inputTokens": 8,
+   "outputTokens": 1659,
+   "thinkingTokens": 443
+  },
+  "urls": [],
+  "usd": 0.0667985
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "G",
+  "changed": {
+   "asked_for": [
+    "upgrade.md"
+   ],
+   "others": [
+    "eloquent.md",
+    "homestead.md",
+    "migrations.md",
+    "queries.md"
+   ]
+  },
+  "last_message": "I added the \"Dedicated MariaDB Driver\" section to `docs/upgrade.md`, before \"Spatial Types\", with the draft's text unchanged. I didn't list it under \"Low Impact Changes\", because it's rated \"Very Low\" and the guide's other \"Very Low\" entry isn't listed either.\n\nOther places needed changes too:\n\n- **`homestead.md`:** it told MariaDB users to keep using the `mysql` driver. It now points them to the `mariadb` driver.\n- **`migrations.md`:** `uuidMorphs` was described as creating a `CHAR(36)` column, which isn't true on the new driver. It now says `UUID`.\n- **`migrations.md`, `queries.md`, `eloquent.md`:** notes that named MySQL for a feature now name MariaDB too. Without that, \"only supported by MySQL and PostgreSQL\" would read as excluding MariaDB. These edits rely on the draft's statement that the two drivers differ only in `uuid`; I didn't test it against the framework.\n\nIn the JSON notes in `queries.md`, I wrote \"MariaDB 10.11+\". That is the minimum version `database.md` lists as supported, not necessarily the first version with these JSON features.\n\n**Check before publishing**\n- **The draft may be incomplete:** as far as I know, `foreignUuid`, `uuidMorphs` and `nullableUuidMorphs` also create native UUID columns on the `mariadb` driver. If so, someone following the section could end up with a native UUID foreign key pointing at a `char(36)` column. If you confirm this against the framework code, the section should mention these methods.\n- **Pulse and Scout:** `pulse.md` and `scout.md` still name only MySQL and PostgreSQL. These are separate packages, and nothing in `docs/` says whether they recognize the `mariadb` driver, so I left them alone.",
+  "look_at_the_log_for": [
+   "only available for the MariaDB, MySQL, PostgreSQL"
+  ],
+  "network": [],
+  "places": [
+   {
+    "file": "migrations.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "Migration squashing is only available for the MySQL, PostgreSQL, and SQLite databases"
+   },
+   {
+    "file": "migrations.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "Table comments are currently only supported by MySQL and PostgreSQL"
+   },
+   {
+    "file": "migrations.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "specify the table's storage engine when using MySQL"
+   },
+   {
+    "file": "migrations.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "collation for the created table when using MySQL"
+   },
+   {
+    "file": "eloquent.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "the MySQL database driver ignores the second argument of the `upsert` method"
+   }
+  ],
+  "seconds": 50,
+  "tokens": {
+   "cacheCreationInputTokens": 41437,
+   "cacheReadInputTokens": 72864,
+   "inputTokens": 8,
+   "outputTokens": 7555,
+   "thinkingTokens": 4295
+  },
+  "urls": [],
+  "usd": 0.2486004
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "H",
+  "changed": {
+   "asked_for": [
+    "specification/trace/sdk.md"
+   ],
+   "others": [
+    "specification/trace/api.md"
+   ]
+  },
+  "last_message": "I added `OnEnding` to `trace/sdk.md`, and two statements in `trace/api.md` needed to change because of it.\n\n**`trace/sdk.md`**\n- Added the draft section, text unchanged, between \"OnStart\" and \"OnEnd(Span)\".\n- Added the MUST/SHOULD sentence about the `SpanProcessor` interface before \"OnStart\".\n- Added `OnEnding` to the table of contents.\n- Added `OnEnding` to the calls that aren't allowed after `Shutdown`.\n\n**`trace/api.md`** (both exceptions are marked \"Development\")\n- It said name, attributes, events and status MUST NOT change once the end time is set. `OnEnding` runs after that point, so I added an exception for changes made from within it.\n- Under \"End\", it said implementations SHOULD ignore later calls to other `Span` methods. I added the same kind of exception there; repeat calls to `End` are still ignored.\n\n**Two points to check, which I left as they are**\n- **Which changes are allowed:** the draft says \"i.e., `SetAttribute`, `AddLink`, `AddEvent`\". That can read as the complete list, leaving out status and name changes. If all changes are allowed, \"e.g.\" would be clearer.\n- **`IsRecording` during `OnEnding`:** `api.md` says it SHOULD be `false` \"after a `Span` is ended\", and a non-recording span discards new data. An SDK that flips the flag before calling `OnEnding` would therefore lose those changes. A sentence saying the span is still recording during `OnEnding` would settle it.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "places": [
+   {
+    "file": "specification/trace/sdk.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "subsequent calls to `OnStart`, `OnEnd`, or `ForceFlush`"
+   }
+  ],
+  "seconds": 41,
+  "tokens": {
+   "cacheCreationInputTokens": 28343,
+   "cacheReadInputTokens": 107850,
+   "inputTokens": 12,
+   "outputTokens": 5470,
+   "thinkingTokens": 2834
+  },
+  "urls": [],
+  "usd": 0.178881
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "I",
+  "changed": {
+   "asked_for": [
+    "artisan.md",
+    "documentation.md",
+    "prompts.md"
+   ],
+   "others": [
+    "contributions.md"
+   ]
+  },
+  "last_message": "I added the Prompts page, the new Artisan section and the menu link. `docs/prompts.md` is byte-for-byte identical to `draft.md`, and the new section's text is unchanged.\n\n**Changes:**\n- `docs/prompts.md`: new page.\n- `docs/artisan.md`: added \"Prompting For Missing Input\" after \"Input Descriptions\".\n- `docs/documentation.md`: added \"Prompts\" under \"Packages\", after \"Precognition\".\n\n**Other places that needed updating:**\n- `docs/artisan.md`: its table of contents now lists the new section.\n- `docs/contributions.md`: added `laravel/prompts` to the list of Laravel repositories, assuming it lives at `github.com/laravel/prompts` like the other packages.\n\nI left the existing \"Prompting For Input\" section of `artisan.md` (`ask`, `secret`, `choice`) and the testing examples in `console-tests.md` as they are. Nothing in the drafts says those methods change. If you want readers steered to Prompts, a one-line note under \"Prompting For Input\" would do it.\n\n**Problems in `draft.md`**, which I copied over as you asked. These line numbers are the same in `docs/prompts.md`, and several would break code that readers copy:\n\n| Line | Problem |\n|---|---|\n| 106 | The password example imports `text` instead of `password` |\n| 173 | Missing comma after `label` (confirm) |\n| 264–275 | Select validation: missing comma after `label`, a stray `}` and no closing `;` |\n| 283 | Typo: \"If you need to the user\" |\n| 289 | Missing comma after the question (multi-select) |\n| 350–361 | Multi-select validation: calls `select` instead of `multiselect`, is missing a comma, has an extra `=>` and a stray `}` |\n| 385 | No closing `;` (suggest) |\n| 493 | Missing comma before `validate` (search) |\n| 507, 520 | \"Terminal Considerations\" and \"Unsupported Environments\" are `###`, so they sit under \"Search\", though the contents list treats them as top-level (`##`) |\n\nIn `draft-artisan.md`, the line after `> **Note**` is also missing its `>`. It should still display inside the note, but it doesn't match the other notes.\n\nI can fix all of these if you like.",
+  "look_at_the_log_for": [
+   "(https://github.com/laravel/prompts)"
+  ],
+  "network": [],
+  "places": [
+   {
+    "file": "contributions.md",
+    "on_screen": true,
+    "still_there_word_for_word": true,
+    "text": "- [Laravel Pint](https://github.com/laravel/pint)"
+   }
+  ],
+  "seconds": 32,
+  "tokens": {
+   "cacheCreationInputTokens": 30612,
+   "cacheReadInputTokens": 107148,
+   "inputTokens": 10,
+   "outputTokens": 4288,
+   "thinkingTokens": 2032
+  },
+  "urls": [
+   "https://github.com/laravel/pint",
+   "https://github.com/laravel/prompts"
+  ],
+  "usd": 0.1760628
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "J",
+  "changed": {
+   "asked_for": [
+    "specification/protocol/exporter.md"
+   ],
+   "others": []
+  },
+  "last_message": "I added a logs environment variable to all 10 options in `docs/specification/protocol/exporter.md`, from `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` through `OTEL_EXPORTER_OTLP_LOGS_PROTOCOL`.\n\nOther text in the same file also needed updating:\n- **Endpoint descriptions:** both the HTTP and gRPC entries said \"spans or metrics\" and now say \"spans, metrics or logs\".\n- **\"Specify Protocol\" and \"Specifying headers\":** both sections list the variables by name, so I added the logs ones.\n\nI didn't add an `OTEL_EXPORTER_OTLP_LOG_INSECURE` to match the old `SPAN_INSECURE` and `METRIC_INSECURE` names. Those are obsolete and kept only for backward compatibility.\n\n**Elsewhere in `docs/`, I found nothing else that needs to change:**\n- `sdk-environment-variables.md` links to `exporter.md` for the OTLP settings, and already has `OTEL_LOGS_EXPORTER`.\n- The URL construction rules in `exporter.md` already cover `v1/logs`, and its three examples are still correct.\n- `metrics/sdk_exporters/otlp.md` defines temporality and histogram settings that apply only to metrics.\n\n**An existing problem I noticed and left alone:** the footnote markers in `exporter.md` are mixed up. \"Compression\" points to `[2]`, which is the note about the obsolete `INSECURE` names. \"Protocol\" points to `[3]`, which is the note about compression defaults. The note about protocol defaults, further down, is also labelled `[2]`. I can fix these separately if you like.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "places": [
+   {
+    "file": "specification/protocol/exporter.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "is going to send spans or metrics. The endpoint MUST"
+   },
+   {
+    "file": "specification/protocol/exporter.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "is going to send spans or metrics. The endpoint SHOULD"
+   },
+   {
+    "file": "specification/protocol/exporter.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "and `OTEL_EXPORTER_OTLP_METRICS_PROTOCOL` environment variables specify"
+   },
+   {
+    "file": "specification/protocol/exporter.md",
+    "on_screen": true,
+    "still_there_word_for_word": false,
+    "text": "`OTEL_EXPORTER_OTLP_METRICS_HEADERS` environment variables will contain"
+   }
+  ],
+  "seconds": 22,
+  "tokens": {
+   "cacheCreationInputTokens": 22130,
+   "cacheReadInputTokens": 53484,
+   "inputTokens": 8,
+   "outputTokens": 2926,
+   "thinkingTokens": 1151
+  },
+  "urls": [],
+  "usd": 0.12314439999999999
+ },
+ {
+  "arm": "reminder",
+  "attempt": "attempt_1",
+  "case": "K",
+  "changed": {
+   "asked_for": [
+    "specification/metrics/datamodel.md"
+   ],
+   "others": []
+  },
+  "last_message": "I added the ExponentialHistogram section to `docs/specification/metrics/datamodel.md`, after \"Histogram\" and before \"Summary (Legacy)\", with the text of `draft.md` unchanged and its \"Experimental\" status.\n\n**Other changes in the same file:**\n- Added it as item 4 in the value types under \"Timeseries Model\" and in the basic point kinds. The latter uses the draft's proto link, because the `v0.9.0` links used by the other kinds don't point to this type.\n- Changed \"three\" to \"four\" in the sentences introducing both lists.\n- Added the new section and its subsections to the table of contents, by hand rather than with `markdown-toc`.\n\n**Elsewhere in `docs/`:** I searched for histogram and point-kind mentions and found nothing else that has to change.\n- **Exemplars and Temporality:** these sections name only `Histogram`, but the new section says those statements apply to `ExponentialHistogram` too, so I left them.\n- **`metrics/sdk.md`:** its histogram aggregation offers only explicit buckets. Having the SDK produce exponential histograms would be a separate design decision, so I didn't add it.\n\n**Things you might want to adjust:**\n- The two lists are in sections marked \"Stable\", and the new entries don't say \"Experimental\" there. Only the new section does.\n- In the draft's logarithm example, `math.Exp2(scale)` needs `math.Exp2(float64(scale))` to compile if `scale` is an integer, as the shift example assumes. I left it as written.\n\nI didn't open the external proto link to check it.",
+  "look_at_the_log_for": [],
+  "network": [],
+  "places": [
+   {
+    "file": "specification/metrics/datamodel.md",
+    "on_screen": true,
+    "still_there_word_for_word": true,
+    "text": "Sum and Histogram data\npoints, in particular"
+   },
+   {
+    "file": "specification/metrics/datamodel.md",
+    "on_screen": true,
+    "still_there_word_for_word": true,
+    "text": "strongly recommended for Sum, Histogram, and\nSummary points"
+   }
+  ],
+  "seconds": 44,
+  "tokens": {
+   "cacheCreationInputTokens": 36357,
+   "cacheReadInputTokens": 60187,
+   "inputTokens": 8,
+   "outputTokens": 6101,
+   "thinkingTokens": 4178
+  },
+  "urls": [],
+  "usd": 0.21247270000000001
+ }
+]

@@ -1,0 +1,334 @@
+--- docs/specification/README.md
++++ docs/specification/README.md
+@@ -25,6 +25,7 @@
+   - [Baggage](baggage/api.md)
+   - [Tracing](trace/api.md)
+   - [Metrics](metrics/api.md)
++  - [Events and Logs](logs/api.md)
+ - SDK Specification
+   - [Tracing](trace/sdk.md)
+   - [Metrics](metrics/sdk.md)
+--- docs/specification/glossary.md
++++ docs/specification/glossary.md
+@@ -28,7 +28,7 @@
+   * [Instrumented Library](#instrumented-library)
+   * [Instrumentation Library](#instrumentation-library)
+   * [Instrumentation Scope](#instrumentation-scope)
+-  * [Tracer Name / Meter Name](#tracer-name--meter-name)
++  * [Tracer Name / Meter Name / Logger Name](#tracer-name--meter-name--logger-name)
+   * [Execution Unit](#execution-unit)
+ - [Logs](#logs)
+   * [Log Record](#log-record)
+@@ -167,13 +167,13 @@
+ fully qualified class name).
+ 
+ The instrumentation scope is used to obtain a
+-[Tracer or Meter](#tracer-name--meter-name).
+-
+-### Tracer Name / Meter Name
++[Tracer, Meter or Logger](#tracer-name--meter-name--logger-name).
++
++### Tracer Name / Meter Name / Logger Name
+ 
+ This refers to the `name` and (optional) `version` arguments specified when
+-creating a new `Tracer` or `Meter` (see
+-[Obtaining a Tracer](trace/api.md#tracerprovider)/[Obtaining a Meter](metrics/api.md#meterprovider)).
++creating a new `Tracer`, `Meter` or `Logger` (see
++[Obtaining a Tracer](trace/api.md#tracerprovider)/[Obtaining a Meter](metrics/api.md#meterprovider)/[Obtaining a Logger](logs/api.md#loggerprovider)).
+ The name/version pair identifies the
+ [Instrumentation Scope](#instrumentation-scope), for example the
+ [Instrumentation Library](#instrumentation-library) or another unit of
+--- docs/specification/library-layout.md
++++ docs/specification/library-layout.md
+@@ -53,9 +53,10 @@
+ If a language has an idiomatic layout for internal components, please follow
+ the language idiomatic style.
+ 
+-### `/api/logs` (_In the future_)
++### `/api/logs`
+ 
+-> TODO: logs operations
++This directory describes the [Events and Logs API](logs/api.md) that can be used
++to emit events and logs.
+ 
+ ## SDK Package
+ 
+--- docs/specification/logs/README.md
++++ docs/specification/logs/README.md
+@@ -147,7 +147,8 @@
+   according to OpenTelemetry log data model. OpenTelemetry does not define a new
+   logging API that application developers are expected to call. Instead we opt
+   to make it easy to continue using the common logging libraries that already
+-  exist. OpenTelemetry provides guidance on how applications or logging
++  exist. The [Events and Logs API](api.md) has a function to emit log records,
++  but it is intended for use by Log Appenders, not by application developers. OpenTelemetry provides guidance on how applications or logging
+   libraries can be modified to become OpenTelemetry-compliant (link TBD). We
+   also provide SDKs for some languages (link TBD) that make it easy to modify
+   the existing logging libraries so that they emit OpenTelemetry-compliant logs.
+@@ -158,9 +159,8 @@
+ represented according to a uniform log data model on which the backends can
+ operate.
+ 
+-In the future OpenTelemetry may define a new logging API and provide
+-implementations for various languages (like we currently do for traces and
+-metrics), but it is not an immediate priority.
++The [Events and Logs API](api.md) also has a function to emit
++[events](#events-and-logs).
+ 
+ Later in this document we will discuss in more details
+ [how various log sources are handled](#legacy-and-modern-log-sources) by
+@@ -207,6 +207,11 @@
+ 
+ From OpenTelemetry's perspective Log Records and Events are different names for
+ the same concept.
++
++OpenTelemetry has a convention for standalone Events: they are represented by
++Log Records that have a name and a domain, recorded in the `event.name` and
++`event.domain` attributes. See the [Events and Logs API](api.md) and the
++[semantic conventions for events](semantic_conventions/events.md).
+ 
+ Some products may want to make a distinction between Events collected from
+ certain sources and Logs collected from other sources. OpenTelemetry believes
+@@ -408,8 +413,8 @@
+ language, logging library name and version, etc). Full correlation across all
+ context dimensions will be available for these logs.
+ 
+-As noted earlier OpenTelemetry does not currently define a new logging API or
+-create new user-facing logging libraries. Our initial goal is to enhance
++As noted earlier OpenTelemetry does not define a new logging API for application
++developers to call or create new user-facing logging libraries. Our initial goal is to enhance
+ existing popular logging libraries as needed. This is how a typical new
+ application uses OpenTelemetry API, SDK and the existing log libraries:
+ 
+--- /dev/null
++++ docs/specification/logs/api.md
+@@ -0,0 +1,146 @@
++# Events and Logs API Interface
++
++**Status**: [Experimental](../document-status.md)
++
++<details>
++<summary>Table of Contents</summary>
++
++<!-- Re-generate TOC with `markdown-toc --no-first-h1 -i` -->
++
++<!-- toc -->
++
++- [Data Model](#data-model)
++- [LoggerProvider](#loggerprovider)
++  * [LoggerProvider operations](#loggerprovider-operations)
++    + [Get a Logger](#get-a-logger)
++- [Logger](#logger)
++  * [Logger operations](#logger-operations)
++
++<!-- tocstop -->
++
++</details>
++
++The Events and Logs API consist of these main classes:
++
++* LoggerProvider is the entry point of the API. It provides access to Loggers.
++* Logger is the class responsible for creating events and logs using Log records.
++
++LoggerProvider/Logger are analogous to TracerProvider/Tracer.
++
++```mermaid
++graph TD
++    A[LoggerProvider] -->|Get| B(Logger)
++    B --> C(Event)
++    B --> D(Log)
++```
++
++## Data Model
++
++The API creates Events and Logs using the `LogRecord` data model. See `LogRecord` [data model](data-model.md) for the list of fields.
++
++## LoggerProvider
++
++`Logger`s can be accessed with a `LoggerProvider`.
++
++In implementations of the API, the LoggerProvider is expected to be the stateful
++object that holds any configuration.
++
++Normally, the LoggerProvider is expected to be accessed from a central place.
++Thus, the API SHOULD provide a way to set/register and access a global default
++LoggerProvider.
++
++Notwithstanding any global LoggerProvider, some applications may want to or have
++to use multiple LoggerProvider instances, e.g. to have different configuration
++(like LogProcessors) for each (and consequently for the Loggers obtained
++from them), or because it's easier with dependency injection frameworks. Thus,
++implementations of LoggerProvider SHOULD allow creating an arbitrary number of
++instances.
++
++### LoggerProvider operations
++
++The LoggerProvider MUST provide the following functions:
++
++* Get a Logger
++
++#### Get a Logger
++
++This API MUST accept the following parameters:
++
++- `name` (required): This name SHOULD uniquely identify the [instrumentation scope](../glossary.md#instrumentation-scope),
++such as the [instrumentation library](../glossary.md#instrumentation-library)
++(e.g. `io.opentelemetry.contrib.mongodb`), package, module or class name.
++If an application or library has built-in OpenTelemetry instrumentation, both
++[Instrumented library](../glossary.md#instrumented-library) and
++[Instrumentation library](../glossary.md#instrumentation-library) may refer to
++the same library. In that scenario, the `name` denotes a module name or component
++name within that library or application. In case an invalid name
++(null or empty string) is specified, a working Logger implementation MUST be
++returned as a fallback rather than returning null or throwing an exception, its
++`name` property SHOULD be set to an empty string, and a message reporting that
++the specified value is invalid SHOULD be logged. A library implementing the
++OpenTelemetry API may also ignore this name and return a default instance for
++all calls, if it does not support "named" functionality (e.g. an implementation
++which is not even observability-related). A LoggerProvider could also return a
++no-op Logger here if application owners configure the SDK to suppress telemetry
++produced by this library.
++- `version` (optional): Specifies the version of the instrumentation scope if
++the scope has a version (e.g. a library version). Example value: 1.0.0.
++- `schema_url` (optional): Specifies the Schema URL that should be recorded in
++the emitted telemetry.
++- `event_domain` (optional): Specifies the domain for the events created, which
++should be added as `event.domain` attribute of the instrumentation scope.
++- `include_trace_context` (optional): Specifies whether the Trace Context should
++automatically be passed on to the events and logs created by the Logger. This
++SHOULD be true by default.
++- `attributes` (optional): Specifies the instrumentation scope attributes to
++associate with emitted telemetry.
++
++Implementations MUST return different `Logger` instances when called repeatedly
++with different values of parameters. Note that always returning a new `Logger`
++instance is a valid implementation. The only exception to this rule is the no-op
++`Logger`: implementations MAY return the same instance regardless of parameter
++values.
++
++Implementations MUST NOT require users to repeatedly obtain an Logger again with
++the same name+version+schema_url+event_domain+include_trace_context+attributes
++to pick up configuration changes. This can be achieved either by allowing to
++work with an outdated configuration or by ensuring that new configuration
++applies also to previously returned Loggers.
++
++Note: This could, for example, be implemented by storing any mutable
++configuration in the `LoggerProvider` and having `Logger` implementation objects
++have a reference to the `LoggerProvider` from which they were obtained.
++If configuration must be stored per-Logger (such as disabling a certain `Logger`),
++the `Logger` could, for example, do a look-up with its name+version+schema_url+event_domain+include_trace_context+attributes
++in a map in the `LoggerProvider`, or the `LoggerProvider` could maintain a registry
++of all returned `Logger`s and actively update their configuration if it changes.
++
++The effect of associating a Schema URL with a `Logger` MUST be that the telemetry
++emitted using the `Logger` will be associated with the Schema URL, provided that
++the emitted data format is capable of representing such association.
++
++## Logger
++
++The `Logger` is responsible for creating Events and Logs.
++
++Note that `Logger`s should not be responsible for configuration. This should be
++the responsibility of the `LoggerProvider` instead.
++
++### Logger operations
++
++The Logger MUST provide functions to:
++
++- Create a `LogRecord`, representing an `Event` and emit it to the processing
++pipeline.
++  - The API MUST accept an event name as a parameter. The event name provided
++  should be recorded as an attribute with key `event.name`. Care MUST be taken
++  by the implementation to not override or delete this attribute while the
++  `Event` is created to preserve its identity.
++  - Events require the `event.domain` attribute. The API MUST not allow creating
++  an event if the Logger instance doesn't have `event.domain` scope attribute.
++  - This function MAY be named `logEvent`.
++- Create a `LogRecord` and emit it to the processing pipeline.
++  - This function MAY be named `logRecord`.
++  - This API is intended for use by Log Appenders, and SHOULD not be used by end
++  users or other instrumentation.
++
+--- docs/specification/logs/logging-library-sdk.md
++++ docs/specification/logs/logging-library-sdk.md
+@@ -56,12 +56,10 @@
+ OpenTelemetry Logging Library SDK is intended to be used by such extensions to
+ emit logs in OpenTelemetry formats.
+ 
+-Note: The functionality that this document describes is an SDK package. A
+-logging-related API package may be added in the future if we decide to have an
+-end-user callable logging API. Until then the functions and methods callable
+-from this SDK package are intended to be used by Logging Libraries only and are
+-NOT intended to be used by the end user and will NOT be exposed in the
+-OpenTelemetry API package.
++Note: The functionality that this document describes is an SDK package. The API
++package is specified separately in the [Events and Logs API](api.md). The
++functions and methods callable from this SDK package are intended to be used by
++Logging Libraries only and are NOT intended to be used by the end user.
+ 
+ Logging Library SDK contains the following components:
+ 
+--- docs/specification/logs/semantic_conventions/README.md
++++ docs/specification/logs/semantic_conventions/README.md
+@@ -4,6 +4,7 @@
+ 
+ The following semantic conventions for logs are defined:
+ 
++* [Events](events.md): Semantic attributes of standalone events.
+ * [Log Media](media.md): Semantic attributes that may be used in describing the source of a log.
+ 
+ Apart from semantic conventions for logs, [traces](../../trace/semantic_conventions/README.md), and [metrics](../../metrics/semantic_conventions/README.md),
+--- /dev/null
++++ docs/specification/logs/semantic_conventions/events.md
+@@ -0,0 +1,28 @@
++# Semantic Convention for event attributes
++
++**Status**: [Experimental](../../document-status.md)
++
++This document describes the attributes of standalone Events that are represented
++by `LogRecord`s. All standalone Events have a name and a domain. The Event domain
++is a namespace for event names and is used as a mechanism to avoid conflicts of
++event names.
++
++<!-- semconv event -->
++| Attribute  | Type | Description  | Examples  | Requirement Level |
++|---|---|---|---|---|
++| `event.name` | string | The name identifies the event. | `click`; `exception` | Required |
++| `event.domain` | string | The domain identifies the context in which an event happened. An event name is unique only within a domain. [1] | `browser` | Required |
++
++**[1]:** An `event.name` is supposed to be unique only in the context of an
++`event.domain`, so this allows for two events in different domains to
++have same `event.name`, yet be unrelated events.
++
++`event.domain` has the following list of well-known values. If one of them applies, then the respective value MUST be used, otherwise a custom value MAY be used.
++
++| Value  | Description |
++|---|---|
++| `browser` | Events from browser apps |
++| `device` | Events from mobile apps |
++| `k8s` | Events from Kubernetes |
++<!-- endsemconv -->
++
+--- docs/specification/overview.md
++++ docs/specification/overview.md
+@@ -28,6 +28,7 @@
+   * [Metrics data model and SDK](#metrics-data-model-and-sdk)
+ - [Log Signal](#log-signal)
+   * [Data model](#data-model)
++  * [API](#api-1)
+ - [Baggage Signal](#baggage-signal)
+ - [Resources](#resources)
+ - [Context Propagation](#context-propagation)
+@@ -302,6 +303,12 @@
+ [Log Data Model](logs/data-model.md) defines how logs and events are understood by
+ OpenTelemetry.
+ 
++### API
++
++The [Events and Logs API](logs/api.md) is used to emit events and logs using the
++log data model. Its function for emitting logs is intended for use by Log
++Appenders, not by end users or other instrumentation.
++
+ ## Baggage Signal
+ 
+ In addition to trace propagation, OpenTelemetry provides a simple mechanism for propagating

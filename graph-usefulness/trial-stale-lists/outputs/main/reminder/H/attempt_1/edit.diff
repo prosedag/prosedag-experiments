@@ -1,0 +1,80 @@
+--- docs/specification/trace/api.md
++++ docs/specification/trace/api.md
+@@ -374,7 +374,9 @@
+ A `Span`'s start time SHOULD be set to the current time on [span
+ creation](#span-creation). After the `Span` is created, it SHOULD be possible to
+ change its name, set its `Attribute`s, add `Event`s, and set the `Status`. These
+-MUST NOT be changed after the `Span`'s end time has been set.
++MUST NOT be changed after the `Span`'s end time has been set, except from within
++the SDK's [`OnEnding`](sdk.md#onending) Span processor callback
++(**Status**: [Development](../document-status.md)).
+ 
+ `Span`s are not meant to be used to propagate information within a process. To
+ prevent misuse, implementations SHOULD NOT provide access to a `Span`'s
+@@ -662,6 +664,9 @@
+ i.e. the Span becomes non-recording by being ended
+ (there might be exceptions when Tracer is streaming events
+ and has no mutable state associated with the `Span`).
++Calls other than `End` made from within the SDK's
++[`OnEnding`](sdk.md#onending) Span processor callback are also an exception
++(**Status**: [Development](../document-status.md)).
+ 
+ Language SIGs MAY provide methods other than `End` in the API that also end the
+ span to support language-specific features like `with` statements in Python.
+--- docs/specification/trace/sdk.md
++++ docs/specification/trace/sdk.md
+@@ -38,6 +38,7 @@
+ - [Span processor](#span-processor)
+   * [Interface definition](#interface-definition)
+     + [OnStart](#onstart)
++    + [OnEnding](#onending)
+     + [OnEnd(Span)](#onendspan)
+     + [Shutdown()](#shutdown)
+     + [ForceFlush()](#forceflush)
+@@ -571,6 +572,9 @@
+ 
+ ### Interface definition
+ 
++The `SpanProcessor` interface MUST declare `OnStart`, `OnEnd`, `Shutdown` and
++`ForceFlush`, and SHOULD declare `OnEnding`.
++
+ #### OnStart
+ 
+ `OnStart` is called when a span is started. This method is called synchronously
+@@ -590,6 +594,25 @@
+ 
+ **Returns:** `Void`
+ 
++#### OnEnding
++
++**Status**: [Development](../document-status.md)
++
++`OnEnding` is called during the span `End()` operation, after the end timestamp has been set. The Span object is still mutable (i.e., `SetAttribute`, `AddLink`, `AddEvent` can be called) while `OnEnding` is called.
++This method MUST be called synchronously within the [`Span.End()` API](api.md#end),
++therefore it should not block or throw an exception.
++If multiple `SpanProcessors` are registered, their `OnEnding` callbacks
++are invoked in the order they have been registered.
++The SDK MUST guarantee that the span can no longer be modified by any other thread
++before invoking `OnEnding` of the first `SpanProcessor`. From that point on, modifications
++are only allowed synchronously from within the invoked `OnEnding` callbacks.  All registered SpanProcessor `OnEnding` callbacks are executed before any SpanProcessor's `OnEnd` callback is invoked.
++
++**Parameters:**
++
++* `span` - a [read/write span object](#additional-span-interfaces) for the span which is about to be ended.
++
++**Returns:** `Void`
++
+ #### OnEnd(Span)
+ 
+ `OnEnd` is called after a span is ended (i.e., the end timestamp is already set).
+@@ -610,8 +633,8 @@
+ for processor to do any cleanup required.
+ 
+ `Shutdown` SHOULD be called only once for each `SpanProcessor` instance. After
+-the call to `Shutdown`, subsequent calls to `OnStart`, `OnEnd`, or `ForceFlush`
+-are not allowed. SDKs SHOULD ignore these calls gracefully, if possible.
++the call to `Shutdown`, subsequent calls to `OnStart`, `OnEnding`, `OnEnd`, or
++`ForceFlush` are not allowed. SDKs SHOULD ignore these calls gracefully, if possible.
+ 
+ `Shutdown` SHOULD provide a way to let the caller know whether it succeeded,
+ failed or timed out.
