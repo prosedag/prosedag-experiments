@@ -8,15 +8,15 @@ Most of the evidence is one or a few sessions with Claude models. It shows that 
 
 ## 1. Edits that nobody asked for may be wrong
 
-One sentence, "Check whether other places in `docs/` need to change too, because of this change", raised the number of overlooked rules that an agent noticed from 2 of 5 to 4 of 5. It also led to edits that nobody asked for. In one case the agent relaxed a second requirement, and in another it gave samplers access to a new field, which the authors did not do. It said so each time. [Nobody checked whether all of these edits are right](graph-usefulness/trial-unasked-edit/PLAN.md#result).
+One sentence, "Check whether other places in `docs/` need to change too, because of this change", raised the number of overlooked rules that an agent noticed from 2 of 5 to 4 of 5. It also led to edits that nobody asked for. In a specification for containers, the agent also relaxed a second requirement. In OpenTelemetry, a specification for monitoring software, the request was to give each recorded operation a type. The agent also passed this type to the part that decides which operations are recorded, and the authors did not do that. It said so each time. [Nobody checked whether all of these edits are right](graph-usefulness/trial-unasked-edit/PLAN.md#result).
 
-- **Cheapest next test:** read the [saved edits](graph-usefulness/trial-unasked-edit/outputs/main) of both arms and judge each one that the request did not ask for. Compare with what the authors changed later. This needs no new session.
+- **Cheapest next test:** read the [saved edits](graph-usefulness/trial-unasked-edit/outputs/main) of the sessions with and without the sentence, and judge each one that the request did not ask for. Compare with what the authors changed later. This needs no new session.
 - **If most are right:** keep the sentence as it is.
 - **If many are wrong:** change the sentence, so that the agent reports other places and leaves them alone. Then test the new sentence on the same cases.
 
 ## 2. A page is overlooked because the new thing is missing from it
 
-A new page gave logs a provider of their own. The page on resources went on to name only the providers for traces and metrics. The agent that made the edit [searched for places that mention logs](graph-usefulness/trial-unasked-edit/PLAN.md#result). The page does not mention them, and that is the gap. The agent missed it with and without the reminder.
+OpenTelemetry describes three kinds of data: traces, metrics and logs. For traces and metrics, it already had a "provider", the object through which a program starts to produce such data. A new page added one for logs. Another page, on resources (what the data comes from), lists the providers, and it went on to name only the two old ones. The agent that made the edit [searched for places that mention logs](graph-usefulness/trial-unasked-edit/PLAN.md#result). The page does not mention them, and that is the gap. The agent missed it with and without the reminder.
 
 It can be found: when an agent was [asked what the change had left behind](graph-usefulness/trial-plain-agent/PLAN.md#result), it searched for places that name traces and metrics together, and found the page.
 
@@ -26,9 +26,11 @@ It can be found: when an agent was [asked what the change had left behind](graph
 
 ## 3. A model sees the dependency and does not see the problem
 
-In [study 05](graph-usefulness/05-place-or-reason/STUDY.md#structure-and-validity), three of eight sessions described what the change had broken. None of the eight reported the overlooked rule. One named it and left it out, because it "still works as a filter". A list of places did not help, and neither did notes with the reasons.
+The case comes from the Ethereum specification. Builders offer the content of a block together with a bid, and a rule says to check that the builder is still active before a bid is passed on. After a change, a builder can leave just before the bid is used. The check can then accept a bid that is refused later. The authors repaired this after 73 days.
 
-This is one case, and [a disputed one](graph-usefulness/03-missed-effects/STUDY.md#result): the rule does not say which state it means.
+In [study 05](graph-usefulness/05-place-or-reason/STUDY.md#structure-and-validity), three of eight sessions described what the change had broken. None of the eight reported the overlooked rule. One named the rule and left it out of its answer, because it found the check still useful for sorting out bids. A list of places did not help, and neither did notes with the reasons.
+
+This is one case, and [a disputed one](graph-usefulness/03-missed-effects/STUDY.md#result): the rule does not say at which moment the builder has to be active. If it means the moment after the builder has left, the rule was never wrong.
 
 - **Cheapest next test:** find a second case of this kind, where it is clear that the rule became wrong. Ask two separate questions: which places have to be checked, and which of them are wrong.
 - **If models fail there too:** a tool should ask a person to judge, and not leave the judgement to the model.
@@ -36,7 +38,7 @@ This is one case, and [a disputed one](graph-usefulness/03-missed-effects/STUDY.
 
 ## 4. The answer keys are incomplete
 
-A key made from one repair holds only what the authors noticed at that time. In studies [03](graph-usefulness/03-missed-effects/STUDY.md#result) and [05](graph-usefulness/05-place-or-reason/STUDY.md#structure-and-validity) and in the [trial with a plain agent](graph-usefulness/trial-plain-agent/PLAN.md#result), models named gaps that the authors closed later and that the key did not have. So an extra answer is not always a false alarm, and false alarms cannot be counted well. Problem 1 needs this too.
+An answer key is the list of correct answers that a session is graded against. Here it comes from a real repair: the authors changed something, and later corrected a place that they had overlooked. A key made from one repair holds only what they noticed at that time. In studies [03](graph-usefulness/03-missed-effects/STUDY.md#result) and [05](graph-usefulness/05-place-or-reason/STUDY.md#structure-and-validity) and in the [trial with a plain agent](graph-usefulness/trial-plain-agent/PLAN.md#result), models named gaps that the authors closed later and that the key did not have. So an extra answer is not always a false alarm, and false alarms cannot be counted well. Problem 1 needs this too.
 
 - **Cheapest next test:** for the five cases of the trials, compare every place that a session named with the whole later history of the documents. Count how many are later repairs, how many are wrong, and how many stay open. Issue [#5](https://github.com/prosedag/prosedag-experiments/issues/5) collects more real edits.
 - **If the history settles most of them:** make it a part of every key.
@@ -66,7 +68,7 @@ Do not start these again without a new reason, such as a new kind of case, anoth
 
 | Idea | Why it stopped |
 |---|---|
-| Links that lead a model to an overlooked rule | A model with plain tools [found the rule in 5 of 5 cases](graph-usefulness/trial-plain-agent/PLAN.md#result) when asked. In the hard case, [none of three graphs led there](graph-usefulness/04-blind-links/STUDY.md) |
+| Links that lead a model to an overlooked rule | A model with plain tools [found the rule in 5 of 5 cases](graph-usefulness/trial-plain-agent/PLAN.md#result) when asked. For the Ethereum rule of [problem 3](#3-a-model-sees-the-dependency-and-does-not-see-the-problem), which models missed even when asked, [none of three graphs led there](graph-usefulness/04-blind-links/STUDY.md) |
 | Lists of places, or notes with reasons, that should make a model report an error | [Neither helped](graph-usefulness/05-place-or-reason/STUDY.md#result) |
 | `prosedag check` for broken structure that a model would overlook | Two models that were asked [found all 8 defects](check-benefit/01-broken-structure/STUDY.md). `check` is still faster and cheaper |
 
