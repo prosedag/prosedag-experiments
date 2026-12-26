@@ -4,9 +4,9 @@
 
 **Question.** In 2024, the US aviation authority (FAA) limited how much fuel large new airplanes may use. So it also had to change older rules: in the documents of this trial, twelve places. An AI agent gets the older rules and the new one. Can it name these places, and prove each one with quotes?
 
-**Result.** Mostly. A small model (Claude Haiku) did the task four times and named 8 of the 12 each time. All its quotes were real, and only one place that it named was clearly not needed. Before the run, ten of the twelve had been judged clearly needed. The agent read all ten every time, but decided against two or three. Its usual reason was that another change already covers them. The authority saw this differently, but the reason makes sense.
+**Result.** Mostly. A small model (Claude Haiku) tried four times and named 8 of the 12 each time. All its quotes were real, and only one place that it named was clearly not needed. Before the run, ten of the twelve had been judged clearly needed. The agent read all ten every time, but decided against two or three. Its usual reason was that another change already covers them. The authority saw this differently, but the reason makes sense.
 
-**What to do.** For a task like this, let the agent search and read. Nobody has to mark beforehand which rules depend on each other: the agent found the needed places without that. As in this trial, ask it for a second list, of places that it decided against, with reasons. Read that list too. Here it held every clearly needed place that was missing from the first.
+**What to do.** For a task like this, let the agent search and read. Nobody has to mark which rules depend on each other: it found the needed places without that. As in this trial, ask it for a second list, of places that it decided against, with reasons. Read that list too. Here it held every clearly needed place that was missing from the first.
 
 ## Status and details
 
