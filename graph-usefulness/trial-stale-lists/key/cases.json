@@ -1,0 +1,300 @@
+[
+ {
+  "id": "A",
+  "repo": "otel",
+  "folder": "specification",
+  "cause": "d4b241f451",
+  "repair": "17bda0bad6",
+  "after": "| [Gauge](./api.md#gauge)                                           | Non-Monotonic |",
+  "pulls": [
+   "pull/3977"
+  ],
+  "places": [
+   {
+    "file": "specification/metrics/sdk.md",
+    "text": "| [Asynchronous Gauge](./api.md#asynchronous-gauge) | Non-Monotonic |"
+   }
+  ],
+  "drafts": {
+   "draft.md": [
+    "specification/metrics/api.md",
+    781,
+    871
+   ]
+  }
+ },
+ {
+  "id": "B",
+  "repo": "laravel",
+  "folder": ".",
+  "cause": "9e8f0abb",
+  "repair": "1a3d1122",
+  "after": "Illuminate/Log/Context/Repository",
+  "pulls": [
+   "pull/9837"
+  ],
+  "places": [
+   {
+    "file": "facades.md",
+    "text": "Cookie  |  [Illuminate\\Cookie\\CookieJar]"
+   }
+  ],
+  "drafts": {
+   "draft.md": [
+    "context.md",
+    1,
+    null
+   ]
+  }
+ },
+ {
+  "id": "C",
+  "repo": "OpenAPI-Specification",
+  "folder": ".",
+  "cause": "fbaf8aa5",
+  "repair": "212d6763",
+  "after": "a cookie parameter or as a query parameter",
+  "pulls": [],
+  "places": [
+   {
+    "file": "versions/3.0.md",
+    "text": "an API key (either as a header or as a query parameter)"
+   }
+  ],
+  "drafts": {}
+ },
+ {
+  "id": "D",
+  "repo": "laravel",
+  "folder": ".",
+  "cause": "cd504d98",
+  "repair": "68bde93f",
+  "after": "Currently, Laravel ships with [Laravel Reverb]",
+  "pulls": [
+   "pull/10382"
+  ],
+  "places": [
+   {
+    "file": "broadcasting.md",
+    "text": "Currently, Laravel ships with [Pusher Channels](https://pusher.com/channels) and [Ably](https://ably.com) drivers"
+   }
+  ],
+  "drafts": {
+   "draft.md": [
+    "reverb.md",
+    1,
+    null
+   ],
+   "draft-server.md": [
+    "broadcasting.md",
+    84,
+    100
+   ],
+   "draft-client.md": [
+    "broadcasting.md",
+    171,
+    198
+   ]
+  }
+ },
+ {
+  "id": "E",
+  "repo": "otel",
+  "folder": "specification",
+  "cause": "66edf9ed",
+  "repair": "6787e14e",
+  "after": "Meter Name / Logger Name",
+  "pulls": [
+   "pull/3855"
+  ],
+  "places": [
+   {
+    "file": "specification/glossary.md",
+    "text": "### Tracer Name / Meter Name"
+   },
+   {
+    "file": "specification/glossary.md",
+    "text": "[Tracer or Meter](#tracer-name--meter-name)"
+   }
+  ],
+  "drafts": {
+   "draft.md": [
+    "specification/logs/api.md",
+    1,
+    null
+   ],
+   "draft-events.md": [
+    "specification/logs/semantic_conventions/events.md",
+    1,
+    null
+   ]
+  }
+ },
+ {
+  "id": "F",
+  "repo": "laravel",
+  "folder": ".",
+  "cause": "a831d956",
+  "repair": "dee1cc00",
+  "after": "Mandrill, SparkPost, Amazon SES",
+  "pulls": [],
+  "places": [
+   {
+    "file": "mail.md",
+    "text": "Laravel provides drivers for SMTP, Mailgun, Mandrill, Amazon SES"
+   }
+  ],
+  "drafts": {}
+ },
+ {
+  "id": "G",
+  "repo": "laravel",
+  "folder": ".",
+  "cause": "5c63b6bf",
+  "repair": "111cc1d6",
+  "after": "only available for the MariaDB, MySQL, PostgreSQL",
+  "pulls": [
+   "pull/9751"
+  ],
+  "places": [
+   {
+    "file": "migrations.md",
+    "text": "Migration squashing is only available for the MySQL, PostgreSQL, and SQLite databases"
+   },
+   {
+    "file": "migrations.md",
+    "text": "Table comments are currently only supported by MySQL and PostgreSQL"
+   },
+   {
+    "file": "migrations.md",
+    "text": "specify the table's storage engine when using MySQL"
+   },
+   {
+    "file": "migrations.md",
+    "text": "collation for the created table when using MySQL"
+   },
+   {
+    "file": "eloquent.md",
+    "text": "the MySQL database driver ignores the second argument of the `upsert` method"
+   }
+  ],
+  "drafts": {
+   "draft.md": [
+    "upgrade.md",
+    238,
+    264
+   ]
+  }
+ },
+ {
+  "id": "H",
+  "repo": "otel",
+  "folder": "specification",
+  "cause": "c55650e0",
+  "repair": "3d01ce3e",
+  "after": "`OnEnding`, `OnEnd`, or `ForceFlush`",
+  "pulls": [
+   "pull/5316"
+  ],
+  "places": [
+   {
+    "file": "specification/trace/sdk.md",
+    "text": "subsequent calls to `OnStart`, `OnEnd`, or `ForceFlush`"
+   }
+  ],
+  "drafts": {
+   "draft.md": [
+    "specification/trace/sdk.md",
+    606,
+    624
+   ]
+  }
+ },
+ {
+  "id": "I",
+  "repo": "laravel",
+  "folder": ".",
+  "cause": "e1d331a4",
+  "repair": "a2cf7766",
+  "after": "(https://github.com/laravel/prompts)",
+  "pulls": [
+   "pull/9034"
+  ],
+  "places": [
+   {
+    "file": "contributions.md",
+    "text": "- [Laravel Pint](https://github.com/laravel/pint)"
+   }
+  ],
+  "drafts": {
+   "draft.md": [
+    "prompts.md",
+    1,
+    null
+   ],
+   "draft-artisan.md": [
+    "artisan.md",
+    375,
+    461
+   ]
+  }
+ },
+ {
+  "id": "J",
+  "repo": "otel",
+  "folder": "specification",
+  "cause": "ab70eb9d",
+  "repair": "80f75563",
+  "after": "spans, metrics, or logs. The endpoint MUST",
+  "pulls": [
+   "pull/3763"
+  ],
+  "places": [
+   {
+    "file": "specification/protocol/exporter.md",
+    "text": "is going to send spans or metrics. The endpoint MUST"
+   },
+   {
+    "file": "specification/protocol/exporter.md",
+    "text": "is going to send spans or metrics. The endpoint SHOULD"
+   },
+   {
+    "file": "specification/protocol/exporter.md",
+    "text": "and `OTEL_EXPORTER_OTLP_METRICS_PROTOCOL` environment variables specify"
+   },
+   {
+    "file": "specification/protocol/exporter.md",
+    "text": "`OTEL_EXPORTER_OTLP_METRICS_HEADERS` environment variables will contain"
+   }
+  ],
+  "drafts": {}
+ },
+ {
+  "id": "K",
+  "repo": "otel",
+  "folder": "specification",
+  "cause": "7b52806a",
+  "repair": "31e583b2",
+  "after": "ExponentialHistogram data points, in particular",
+  "pulls": [
+   "pull/2243"
+  ],
+  "places": [
+   {
+    "file": "specification/metrics/datamodel.md",
+    "text": "Sum and Histogram data\npoints, in particular"
+   },
+   {
+    "file": "specification/metrics/datamodel.md",
+    "text": "strongly recommended for Sum, Histogram, and\nSummary points"
+   }
+  ],
+  "drafts": {
+   "draft.md": [
+    "specification/metrics/datamodel.md",
+    438,
+    685
+   ]
+  }
+ }
+]
