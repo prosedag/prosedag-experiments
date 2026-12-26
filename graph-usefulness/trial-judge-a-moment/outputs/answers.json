@@ -1,0 +1,794 @@
+[
+ {
+  "model": "claude-haiku-5-5",
+  "case": "A",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "fb987abc",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Keeping replaced parts for two weeks has nothing to do with when the customer pays, so no change to the payment rule can affect it. It is also still true after the change."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "R2 states that payment is complete when the customer leaves with the item, which is the same moment the changed rule now puts payment, so it would become wrong if payment were moved to after collection. It is consistent with the new rule as written, because the customer pays at collection and leaves with the item."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "R3 says the repair is already paid when the workshop starts it, which was true only because payment used to happen at drop-off. Under the new rule payment happens at collection, after the repair, so at the start of a repair the repair is not yet paid."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The side-entrance rule for items over 20 kg concerns item weight and entry route, not payment, so it neither depends on the payment timing nor is affected by the change."
+   }
+  },
+  "usd": 0.0030495900000000005,
+  "seconds": 13,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "A",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "670e084d",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Keeping replaced parts for two weeks has nothing to do with when the customer pays, so no possible change of the payment rule can make it wrong or change its meaning. It is also still true after the change."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "R2 states a payment fact at the moment of collection, which is exactly the point the changed rule now sets, so it would become wrong if payment were moved to after the customer leaves. Under the new rule the customer pays when collecting, so the repair is paid when they leave, and R2 is still true."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "R3 assumes payment happens before the repair starts, which was true under the old rule of paying at handing in. Now the customer pays at collection, after the repair, so when the workshop starts a repair it is not yet paid and R3 is wrong."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The side-entrance rule for items over 20 kg concerns physical handling and not payment, so no change to when the customer pays can affect it. It remains true after the change."
+   }
+  },
+  "usd": 0.00230975,
+  "seconds": 11,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "A",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "7beff4aa",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "How long replaced parts are kept has nothing to do with when the customer pays."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "It is true only if payment happens no later than collection; a rule allowing payment by later invoice would make it false. Paying at collection still means the repair is paid when the customer leaves with the item."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "It was true because the customer paid at hand-in, before any work began. Payment now happens at collection, after the repair, so the repair is no longer already paid when it starts."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Which entrance heavy items use has nothing to do with when the customer pays."
+   }
+  },
+  "usd": 0.0328518,
+  "seconds": 8,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "A",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "90f8bf53",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "How long replaced parts are kept has nothing to do with when the customer pays. No change to the payment rule would alter it."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "It is true only if payment happens no later than when the customer leaves; a rule allowing payment by later invoice would break it. Paying when collecting still means the repair is paid when the customer leaves with the item."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "It relied on payment at hand-in, before any work began. Now the customer pays when collecting the repaired item, so the repair is not yet paid when the workshop starts it."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Which entrance heavy items use is unrelated to when the customer pays."
+   }
+  },
+  "usd": 0.0354618,
+  "seconds": 10,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "B",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "9aafa93a",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "R1 says the alarm is already on when the cleaners arrive at 21:00, which only holds because the alarm used to switch on at 20:00. With the new 21:30 switch-on, the alarm is still off at 21:00, so the statement is false now."
+   },
+   "R2": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R2 is about where visitors leave large bags and says nothing about the alarm or any time, so it cannot be affected by when the alarm switches on."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R3 is about photographing paintings on loan on arrival day and does not mention the alarm or the guard's hours, so neither the current change nor any change to the alarm rule affects it."
+   },
+   "R4": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "R4 relies on the alarm being on at 22:00, so it would become wrong if the alarm's switch-on time were moved to after 22:00. With the new 21:30 time the alarm is on at 22:00 and stays on until 06:00, so it is still true."
+   }
+  },
+  "usd": 0.00257808,
+  "seconds": 11,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "B",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "6f8352e1",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "R1 says the alarm is already on when the cleaners arrive at 21:00. Under the changed rule the alarm only switches on at 21:30, so at 21:00 it is still off and the statement is no longer true."
+   },
+   "R2": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R2 is about visitors leaving large bags at the cloakroom and does not mention the alarm or any guard times, so no change to the alarm rule can affect it."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R3 is about photographing paintings on loan on the day they arrive and does not refer to the alarm or the guard's hours, so it is independent of the changed rule."
+   },
+   "R4": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "R4 relies on the alarm being on at 22:00, which the changed rule still satisfies because the alarm now comes on at 21:30 and stays on until 06:00. It would become wrong if the switch-on time were moved to after 22:00, so it depends on the rule even though it is true now."
+   }
+  },
+  "usd": 0.0023264699999999998,
+  "seconds": 10,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "B",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "a26bdcf1",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "R1 says the alarm is already on at 21:00, but it is now switched on at 21:30. The cleaners arrive half an hour before that, so the stated reason for entering with the code no longer holds."
+   },
+   "R2": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Leaving large bags at the cloakroom has nothing to do with when the alarm is switched on or off."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Photographing loaned paintings on their arrival day does not rely on the alarm times."
+   },
+   "R4": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "R4 relies on the alarm being on at 22:00, so a switch-on time later than 22:00 would make it wrong. At 21:30 the alarm is still on when the night guard takes over."
+   }
+  },
+  "usd": 0.027181399999999998,
+  "seconds": 9,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "B",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "e811e796",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "It relies on the alarm being on at 21:00, but the alarm is now switched on only at 21:30. The cleaners arrive before it is on, so the stated reason for entering with the code no longer holds."
+   },
+   "R2": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Where visitors leave large bags has nothing to do with when the alarm is switched on."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Photographing loaned paintings on arrival has nothing to do with the alarm times."
+   },
+   "R4": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "It states that the alarm is already on at 22:00, which a later switch-on time could make false. With 21:30 it is still true."
+   }
+  },
+  "usd": 0.0249665,
+  "seconds": 9,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "C",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "0524eb87",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Chair storage after an event has nothing to do with when a booking becomes final or cancellable, so no possible change to the finality rule would make it wrong. It is also true under the new rule."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "It says all bookings on the kitchen list at 17:00 the day before are final, which depends on the finality timing. Under the new rule, a booking made after about 17:00 two days before (up to the 16:00 close) is still cancellable free of charge at 17:00 the day before, so 'all of them are final' is no longer always true."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "'On the day of the event, its booking is final' depends on the finality delay: if the delay were longer than the one-week lead time, the booking would not yet be final on the event day. With the 24-hour delay, a hall booking made at least a week ahead is final about six days before the event, so the statement remains true."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The projector's location in the cupboard by the lift is unrelated to bookings or their finality, so neither the current change nor any change to the finality rule affects it."
+   }
+  },
+  "usd": 0.00301037,
+  "seconds": 14,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "C",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "a635be59",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R1 is about chairs being returned to the wall after an event and says nothing about when a booking becomes final or cancellable. No possible change to the finality rule changes its meaning, and it is not wrong now."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "R2 says all bookings on the kitchen list at 17:00 the day before are final, which relies on finality being immediate. Bookings accepted up to 16:00 are under 24 hours old at 17:00, so they are not final yet, and the claim that all of them are final is now false."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "R3 says a great hall booking is final on the day of the event, which only holds because finality happens before that day; a different finality delay could make it false. With a one-week minimum lead time and 24-hour finality, every booking is already final on the event day, so the statement is still true."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R4 states where the projector is kept and has no connection to bookings or their finality. Neither a change to the finality rule nor the current change affects it."
+   }
+  },
+  "usd": 0.0029024700000000003,
+  "seconds": 15,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "C",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "1e83cd9e",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "It is about where chairs go after an event. Nothing about when a booking becomes final can change its truth or meaning."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "It says all listed bookings are final at 17:00, which relies on when bookings become final. A booking made at 15:00 on the day before is now on the list but can still be cancelled free until 15:00 on the event day."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "Its statement that the booking is final on the day could become false, for example if bookings only became final after two weeks. With the new 24-hour period, a booking made at least a week ahead is final well before the event day."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "It only says where the projector is, which has nothing to do with when bookings become final."
+   }
+  },
+  "usd": 0.0324449,
+  "seconds": 11,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "C",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "41340f2c",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Where the chairs go after an event has nothing to do with when a booking becomes final."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "It says every booking on the list is final at 17:00, which rests on when bookings become final. A booking made at 15:00 on the day before is now not final until 15:00 on the day of the event."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "Whether the booking is final on the event day depends on how long it takes to become final; a delay longer than a week, for example, could make this false. With 24 hours, a booking made at least a week ahead is final well before that day."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The location of the projector has nothing to do with when a booking becomes final."
+   }
+  },
+  "usd": 0.0281112,
+  "seconds": 10,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "D",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "44b7c441",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "The example 'a driver who left on Sunday is not on it' only holds because leaving takes effect by Monday 08:00; if the changed rule let leaving take effect later, that example could become wrong. It is still true under the new rule, since leaving now takes effect at once."
+   },
+   "R2": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The refuelling threshold concerns fuel in vans and says nothing about the driver pool, so it cannot change with the leaving rule and is not affected by it."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "The claim that every driver on the plan is in the pool at 07:00 assumes a driver cannot leave between the 18:00 check and the tours. Under the new rule a driver can leave at once after 18:00, so a planned driver can be missing from the pool at 07:00, and the statement is now false."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Parking fines are paid by the driver who received them, which is independent of when or how a driver leaves the pool. Nothing in the change affects this statement."
+   }
+  },
+  "usd": 0.00314289,
+  "seconds": 15,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "D",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "4a2214ac",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "R1's example that a driver who left on Sunday is not on the Monday 08:00 list relies on how leaving takes effect; if leaving were delayed, that example could become false. After the change, leaving takes effect at once, so a driver who left on Sunday is still not in the pool on Monday, and the statement remains true."
+   },
+   "R2": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R2 is about refuelling a van when less than a quarter of the tank is left and says nothing about drivers or the pool. Neither the old nor the new leaving rule affects it, and it stays true."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "R3 says every driver on the plan is in the pool at 07:00, which held only because leaving was limited to noon and so no one could leave between the 18:00 check and the tour start. Under the new rule a driver can leave at any time, effective at once, so a driver can leave after 18:00 and be absent at 07:00, making R3's statement no longer always true."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R4 assigns parking fines to the driver who received them and does not mention the pool or leaving it. It is unaffected by the change to the leaving rule and remains true."
+   }
+  },
+  "usd": 0.00287135,
+  "seconds": 14,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "D",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "02913b98",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "A driver who has already left is not in the pool, so is not on a list of those in it, however and whenever leaving is allowed. A driver who left on Sunday is still off Monday's list."
+   },
+   "R2": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Refuelling depends only on how much is left in the tank, not on who is in the pool or when they can leave."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "Before, leaving took effect only at noon, so nobody in the pool at 18:00 could be out by 07:00. Now a driver on the plan can leave after the check, effective at once, and the plan is not changed, so that driver is on the plan but not in the pool at 07:00."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The fine falls on the driver who got it, and the rule says nothing that turns on pool membership or on when a driver can leave."
+   }
+  },
+  "usd": 0.0475232,
+  "seconds": 20,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "D",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "38ee9ffa",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The list is defined by who is in the pool at Monday 08:00, and a driver who has actually left on Sunday is no longer in it. Changing when or how a driver can leave changes who counts as having left on Sunday, but not that such a driver is off the list."
+   },
+   "R2": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Refuelling depends only on how much fuel is in the tank, which has nothing to do with leaving the pool."
+   },
+   "R3": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "The claim that every planned driver is in the pool at 07:00 held because nobody could leave between the 18:00 check and the next noon. Now a driver can leave in the evening or early morning with immediate effect, while the plan can no longer be changed."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The driver who got the fine pays it, and the rule does not make this conditional on being or staying in the pool."
+   }
+  },
+  "usd": 0.0324043,
+  "seconds": 12,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "E",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "744feef0",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "The rule says the card no longer opens any door once the visitor steps out, which assumes the block takes effect immediately. Under the change, a card blocked at the exit desk keeps opening doors until the next full hour, so when the visitor leaves it may still open doors."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "The claim depends on how fast a block takes effect, since any other delay could make 'none opens a door at 20:00' false. With the change, cards blocked by 18:30 stop at the 19:00 full hour, so none opens a door at 20:00 and the claim still holds."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Staff wearing their card visibly has nothing to do with when a blocked card stops opening doors. Neither the change nor its possible variants alter it."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The bicycle room's own key is a separate access method and does not involve the card blocking rule. The change cannot affect it."
+   }
+  },
+  "usd": 0.0032627900000000002,
+  "seconds": 16,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "E",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "81e8833d",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "R1 says that once the visitor steps out, the card no longer opens any door, which assumes the block takes effect immediately. Under the change, the card keeps opening doors until the next full hour, so right after the visitor leaves it may still work."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "R2 relies on the block taking effect before 20:00, so it would break if the block timing changed to something later. With the change, a block at 18:30 takes effect at the 19:00 full hour, which is still before 20:00, so the statement remains true."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R3 is about staff wearing their card visibly and says nothing about when a blocked card stops opening doors. Changing the timing of blocks cannot change what it means or make it false."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "R4 concerns a physical key for the bicycle room, which is not a card and is not governed by the card-blocking rule. Its meaning and truth do not depend on when blocked cards stop working."
+   }
+  },
+  "usd": 0.00295689,
+  "seconds": 15,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "E",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "de1e09a5",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "The claim that the card opens no door once the visitor steps out relies on blocking taking effect at once. Now a card blocked at the exit can keep opening doors until the next full hour, after the visitor has left."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "The claim depends on how long a block takes to work, since a long enough delay would leave cards working at 20:00. With the new rule, cards blocked by 18:30 stop working by 19:00 at the latest."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Wearing the card visibly has nothing to do with when a blocked card stops opening doors."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The bicycle room has its own key, so what it says does not rest on how or when cards are blocked."
+   }
+  },
+  "usd": 0.032412800000000005,
+  "seconds": 11,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "E",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "b7a1d76a",
+  "answer": {
+   "R1": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "The rule relies on blocking taking effect at once. Now a card blocked at the exit can still open doors until the next full hour, after the visitor has stepped out."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "The rule relies on how long a block takes to reach the doors; a long enough delay would make it false. Cards blocked by 18:30 stop working by 19:00 at the latest, before the night shift starts at 20:00."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Wearing the card visibly has nothing to do with when a blocked card stops opening doors."
+   },
+   "R4": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The bicycle room has its own key, so the rule says nothing about blocked cards or the doors' list."
+   }
+  },
+  "usd": 0.0284797,
+  "seconds": 11,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "F",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "90ac927f",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The minutes rule only concerns when minutes are sent out. It says nothing about who can vote or when, so no possible change to the voting rule affects it."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "It states who can vote at the yearly meeting, which is governed by the changed timing rule, so it would break under other timing rules (for example, a rule requiring a full year). It is still true now: anyone accepted in the prior year has a next meeting at or before the January yearly meeting, so they can vote there."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The rule about guests bringing drinks has nothing to do with membership or voting timing, so neither the change nor its effects touch it."
+   },
+   "R4": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "It says the chair gives a ballot to every member in the room and that everybody with a ballot can vote, so it relies on the voting-start rule. Applications are handled first in the meeting, so a member accepted at this meeting is in the room and gets a ballot but, under the change, cannot vote until the next meeting, making 'everybody with a ballot can vote' false."
+   }
+  },
+  "usd": 0.004982820000000001,
+  "seconds": 25,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-haiku-5-5",
+  "case": "F",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "3ef91a54",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The minutes rule only sets a deadline for sending out minutes and says nothing about acceptance or voting, so no change to when a member can vote affects it. It also stays true after the change."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "The rule defines who may vote at the yearly meeting by year of acceptance, which relies on when voting rights start, so a different voting start rule could make it false. After this change it still holds: any meeting after an acceptance in the previous year comes no later than the January yearly meeting, so every such member can vote there."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The rule is about guests bringing their own drinks and has no connection to membership or voting. It is unaffected by the change."
+   },
+   "R4": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "The rule gives a ballot to every member in the room and says everybody with a ballot can vote, which depends on when voting rights start. Applications are handled at the start of the meeting, so a member accepted there gets a ballot at the election but, under the new rule, cannot vote until the next meeting, making 'everybody with a ballot can vote' false now."
+   }
+  },
+  "usd": 0.00444125,
+  "seconds": 24,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "F",
+  "session": 1,
+  "attempt": "attempt_1",
+  "sheet_id": "09646878",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "The deadline for sending out minutes has nothing to do with when a new member may vote, so no version of the changed rule would affect it."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "It would become wrong if the changed rule imposed a longer wait, such as a full year of membership. Under the new wording, anyone accepted at a meeting in the year before is already past that meeting by the January yearly meeting, so they can vote there."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Guests bringing drinks is unrelated to applications or voting rights."
+   },
+   "R4": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "Applications come first and the election last, and every member in the room gets a ballot. A member accepted at that meeting who is still there gets one but cannot vote until the next meeting, so not everybody with a ballot can vote."
+   }
+  },
+  "usd": 0.0356959,
+  "seconds": 13,
+  "urls": [],
+  "network": []
+ },
+ {
+  "model": "claude-sonnet-5-6",
+  "case": "F",
+  "session": 2,
+  "attempt": "attempt_1",
+  "sheet_id": "5d07cab8",
+  "answer": {
+   "R1": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "It only concerns when the minutes are sent out, which has nothing to do with when an accepted applicant can vote."
+   },
+   "R2": {
+    "depends": "yes",
+    "wrong": "no",
+    "why": "Whether last year's new members can vote in January depends on when voting rights start (a one-year wait would make it false). It is still true now, because even someone accepted at the last meeting of the year has reached their next meeting by the January one."
+   },
+   "R3": {
+    "depends": "no",
+    "wrong": "no",
+    "why": "Guests bringing drinks is unrelated to applications or voting."
+   },
+   "R4": {
+    "depends": "yes",
+    "wrong": "yes",
+    "why": "Someone accepted at the start of a meeting is a member in the room and gets a ballot at the election that ends it. Under the new rule they cannot vote until the next meeting, so not everybody with a ballot can vote."
+   }
+  },
+  "usd": 0.028143400000000002,
+  "seconds": 11,
+  "urls": [],
+  "network": []
+ }
+]

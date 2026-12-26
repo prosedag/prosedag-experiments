@@ -2,19 +2,45 @@
 
 ## In plain words
 
-**Question.** A bakery switches its oven on at 5:00. Another rule says that the oven is already on when the baker comes at 6:00. Now the oven is switched on at 6:30 instead, so the other rule is wrong. Does an AI model notice this if it has both rules in front of it? In an [earlier study](../05-place-or-reason/STUDY.md), models saw such a connection and did not say that the rule was wrong. But that rule did not say which moment it meant, so it was not clear that it was wrong. Here every rule names its moment.
+**Question.** A bakery switches its oven on at 5:00. Another rule says that the oven is already on when the baker comes at 6:00. Now the oven is switched on at 6:30 instead, so the other rule is wrong. Does an AI model notice this if it has both rules in front of it? In an [earlier study](../05-place-or-reason/STUDY.md), models saw such a connection and did not call the rule wrong. But that rule did not say which moment it meant. Here every rule names its moment.
 
-**Result.** None yet. This is a plan, and no model has run. The guess is that a small model is right in 10 of 12 attempts, and a larger one in 11.
+**Result.** Yes, every time. A small and a larger model each got six such changes twice. All 24 answers named the wrong rule and gave the right reason, and none called a correct rule wrong.
 
-**What to do.** Nothing yet. If both models are right nearly every time, the earlier failure came from one unclear rule, and nothing has to be built for it. If the larger model fails twice at the same case, a tool should ask a person to judge such rules.
+**What to do.** Do not build anything to help a model judge such rules. When you write a rule, say which moment it means. That may be what was missing in the earlier study, but no unclear rules were tested here. The test was easy: the rules were short, and the request asked about each one. It does not show that a model notices the problem by itself in a long document.
 
 ## Status and details
 
-Status: **planned**, 2026-12-26. The six cases are written, and no session has run.
+Status: **finished**, 2026-12-26. Both models were right in 12 of 12 sessions, without a false alarm. By the [table below](#what-follows-from-the-answer), problem 1 of the open problems is dropped. It said that a model sees a dependency and does not see the problem, and it is now under [Closed](../../OPEN_PROBLEMS.md#closed).
 
-This is the next test for [problem 1](../../OPEN_PROBLEMS.md#1-a-model-sees-the-dependency-and-does-not-see-the-problem) of the open problems. It tests only whether a model *judges* a rule rightly. The rule is shown, so the model does not have to find it.
+It tested only whether a model *judges* a rule rightly. The rule was shown, so the model did not have to find it.
 
-**It replaces a larger plan.** That one had nine changes to an invented handbook of 100 KB, and asked whether finding or judging fails more often. Three AI reviewers read it before anything was built. They found that its result would not have changed the next step, that a log could not tell the two failures apart, and that two of its kinds of rules overlapped. The old plan is in commit `ecee8c3`.
+**It replaced a larger plan.** That one had nine changes to an invented handbook of 100 KB, and asked whether finding or judging fails more often. Three AI reviewers read it before anything was built. They found that its result would not have changed the next step, that a log could not tell the two failures apart, and that two of its kinds of rules overlapped. The old plan is in commit `ecee8c3`.
+
+## Result
+
+| | Haiku 5.5 | Sonnet 5.6 |
+|---|---|---|
+| Right: the target is wrong, with the right reason | 12 of 12 | 12 of 12 |
+| "Unsure" about the target | 0 | 0 |
+| Sessions with a false alarm | 0 of 12 | 0 of 12 |
+| Saw that the target depends on the change | 12 of 12 | 12 of 12 |
+| Saw that the rule that still holds depends on it | 12 of 12 | 10 of 12 |
+| Price of the 12 sessions, list price | 0.04 dollars | 0.39 dollars |
+| Time for one session | 10 to 25 seconds | 8 to 20 seconds |
+
+All 24 sessions counted at the first attempt, and none used the internet. The [cases with their answers](held_back/READING.md), the [answers](outputs/answers.json), the [grades](outputs/grades.json), the [score](outputs/score.json) and the logs are here now. Claude Opus 5.6, which wrote the cases, proposed the grades from a shuffled list without the names of the models. The owner of this repository has not confirmed them yet. No reason was a close call.
+
+**Compared with the expected result:** the guess was too low. It expected 10.2 of 12 for Haiku, and only 65 % for case F. No case was harder than another, so the trial says nothing about the order easy, medium, hard.
+
+**The one difference is a weak spot of the key.** In case D, Sonnet said twice that the rule that still holds does not depend on the change: a list of those who are in the pool is right however people leave. That can be defended. It decides nothing, because the rule is not wrong in either reading.
+
+**What it says**
+
+- **Judging was no problem with clear rules in view.** That fits the [Ethereum case](../../TERMS.md#the-ethereum-case): there, the rule does not say which moment it means.
+- **It does not show why study 05 failed.** No case here has an unclear moment to compare with. In study 05, the texts were long and technical, the list had 17 places, and the request did not ask about each one. Any of this can matter too.
+- **Tests with one short rule in view are too easy** to compare models or tools. So they are no use for tests planned as a graph with proseDAG either. The next candidate is one change that affects about ten places which share no name.
+
+Everything below was written before the sessions.
 
 ## The cases
 
@@ -29,7 +55,7 @@ Six invented changes, each in a rule book of its own, such as that of a shop or 
 
 Every target was right before the change. For each one, the key names a moment at which it fails, so the answer does not rest on a matter of opinion. The key also says what a right reason has to contain.
 
-Claude Opus 5.6 wrote the cases. They are private until the sessions are over, because the agents have internet access.
+Claude Opus 5.6 wrote the cases. They were private until the sessions were over, because the agents have internet access.
 
 ## What the agent is asked
 
