@@ -50,3 +50,5 @@ Do not start these again without a new reason, such as a new kind of case, anoth
 ## Keeping this list
 
 When a study or trial ends, update this page in the same pull request. Add what it saw go wrong, and move what it settled to [Closed](#closed), with a link to the result.
+
+The [proseDAG README](https://github.com/prosedag/prosedag#readme) has a note that the tool is in maintenance mode because of these problems. When the list is empty or the tool leaves maintenance mode, update that note.
