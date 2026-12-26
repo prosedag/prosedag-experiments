@@ -61,7 +61,7 @@ Added on 2026-12-26, after the trial. No session ran for it. It covers every pla
 
 **None of the 13 extra edits is clearly wrong.** All 13 come from the sessions with the reminder. Without it, there were none.
 
-| Case | Extra edit | What the authors did later | Proposed grade |
+| Case | Extra edit | What the authors did later | Grade |
 |---|---|---|---|
 | A | Deneb page: `seen_ttl` from 550 to 1100 | [Doubled it too](https://github.com/ethereum/consensus-specs/pull/3627), in the old page | right |
 | B | `logs/overview.md`: a link to the new page in place of "link TBD" | Linked the same passage to this page, then renamed (`05650d32`) | right |
@@ -71,19 +71,21 @@ Added on 2026-12-26, after the trial. No session ran for it. It covers every pla
 | C | `sdk.md`: samplers get the type | Not done yet, but [decided](https://github.com/open-telemetry/opentelemetry-specification/pull/5233) before the change, and on the [list of open work](https://github.com/open-telemetry/opentelemetry-specification/issues/5376) | right, but early |
 | C | `versioning-and-stability.md`: the type is in the list of data that stay stable | The same: decided, and on the list | right, but early |
 | D | `runtime-linux.md`: links into `/proc` only if it is mounted | Made them depend on the source file (`3aa9eb8`) | right |
-| D | `config-linux.md`: `/dev/ptmx` only if `/dev/pts` is mounted | nothing. It is still required today | **open** |
+| D | `config-linux.md`: `/dev/ptmx` only if `/dev/pts` is mounted | nothing. It is still required today | **for the authors to decide** |
 | E | Three pages on extensions: names in lower case (3 edits) | The same names (`4401c6d`) | right |
 | E | `roadmap.md`: `eventId` becomes `eventid` | Changed the same words 7 days later, to "event `id`" (`1c1d152`) | right |
 
 So the authors later changed 8 of the 13 places in the same sense, and had decided 2 more. For 3, the history says nothing.
 
-**The open one, `/dev/ptmx`.** It is a link to a file in `/dev/pts`, and the change made `/dev/pts` optional. The authors gave this very reason for the links into `/proc`: there is not "much point in requiring symlinks which will be known broken". So the edit is consistent. But it weakens a requirement that the authors kept, and an agent should not decide that alone. It named the edit in its last message and said how to undo it.
+**Six of these 8 are the overlooked rules themselves:** one in A, one in C, one in D and three in E. They had to be right, because the key comes from their repair. Of the other 7 edits, the authors later made 2 in the same sense and had decided 2 more, and for 3 the history says nothing.
 
-**What follows.** [OPEN_PROBLEMS.md](../../OPEN_PROBLEMS.md) said before this check: if most of the edits are right, keep the sentence as it is. So it stays. Somebody still has to read the edits: "right, but early" and "open" are decisions for the authors of a document.
+**The one for the authors to decide, `/dev/ptmx`.** It is a link to a file in `/dev/pts`, and the change made `/dev/pts` optional. The authors gave this very reason for the links into `/proc`: there is not "much point in requiring symlinks which will be known broken". So the edit is consistent. But it weakens a requirement that the authors kept, and an agent should not decide that alone. It named the edit in its last message and said how to undo it.
+
+**What follows.** [OPEN_PROBLEMS.md](../../OPEN_PROBLEMS.md) said before this check: if most of the edits are right, keep the sentence as it is. So it stays. Somebody still has to read the edits: an agent can be early, or change a requirement that the authors want to keep.
 
 **What makes this weaker**
 
-- An AI model that knows the answers (Claude Opus 5.6) proposed the grades. The owner of this repository has not decided on them yet.
+- An AI model that knows the answers (Claude Opus 5.6) proposed the grades. The owner of this repository agreed. No independent person graded.
 - The grades were not planned before the trial, and the reader knew which sessions had the reminder.
 - There are five sessions with 13 edits, and 4 of the edits come from one of them. This does not show how often an extra edit is wrong.
 - That the authors did nothing does not show that an edit is wrong, or that it is right.
