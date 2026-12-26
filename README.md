@@ -43,7 +43,9 @@ The archived studies are older than these rules and do not meet all of them.
 
 [prosedag-datasets](https://github.com/prosedag/prosedag-datasets) holds real, freely licensed documents for new studies.
 
-The studies of [#10](https://github.com/prosedag/prosedag-experiments/issues/10) ended without a gap for links to close. What this means for issues #2, #3 and #4 is in the [recommendations of study 02](graph-usefulness/02-right-links/STUDY.md#recommendations). Two more open issues prepare later studies: [#5](https://github.com/prosedag/prosedag-experiments/issues/5) (right answers from real edits) and [#6](https://github.com/prosedag/prosedag-experiments/issues/6) (scripts that seed known defects).
+[OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) lists what the studies have shown to go wrong and not solved, what is not tested, and what is closed. Look there before planning a new study.
+
+The studies of [#10](https://github.com/prosedag/prosedag-experiments/issues/10) ended without a gap for links to close. So the plans in issues #2, #3 and #4, which all needed annotated documents, are closed. Issue [#5](https://github.com/prosedag/prosedag-experiments/issues/5) (right answers from real edits) is still open.
 
 ## Licence
 
