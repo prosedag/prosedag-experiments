@@ -15,7 +15,7 @@ These are defaults, not a checklist. If one does not fit, do something better an
 
 - A result page starts with "In plain words": the question, the result and what to do now, in about 150 words, and never more than 200. Explain the test case there in everyday words.
 - Use the common word for a thing. If a page needs a word of its own, explain it at first use or in [TERMS.md](TERMS.md).
-- Before the merge, give this part to a fresh reader that sees nothing else. If it cannot say what was asked, what came out and what to do, rewrite the part.
+- Before the merge, give this part to a fresh reader that sees nothing else. If it cannot say what was asked, what the result is and what to do, rewrite the part.
 
 ## Let git do the work
 
