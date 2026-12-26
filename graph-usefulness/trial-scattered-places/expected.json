@@ -1,7 +1,7 @@
 {
  "written": "2026-12-26, before any session",
  "by": "claude-opus-5-6",
- "meaning": "Expected share of sessions that name the place, in percent. The key says which place an id stands for.",
+ "meaning": "Expected share of sessions that find the place, in percent. The key says which place an id stands for.",
  "places": {
   "P01": {
    "level": "easy",
@@ -69,7 +69,19 @@
   "claude-sonnet-5-6": 92
  },
  "places_named_that_are_not_needed": {
-  "claude-haiku-5-5": 2,
-  "claude-sonnet-5-6": 2
+  "of": 4,
+  "claude-haiku-5-5": 1,
+  "claude-sonnet-5-6": 1
+ },
+ "memory_check": {
+  "meaning": "Expected number of the ten sections named without documents, and of other sections",
+  "claude-haiku-5-5": {
+   "right": 4,
+   "others": 3
+  },
+  "claude-sonnet-5-6": {
+   "right": 6,
+   "others": 3
+  }
  }
 }
