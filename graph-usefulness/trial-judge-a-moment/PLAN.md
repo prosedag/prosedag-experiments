@@ -28,7 +28,7 @@ It tested only whether a model *judges* a rule rightly. The rule was shown, so t
 | Price of the 12 sessions, list price | 0.04 dollars | 0.39 dollars |
 | Time for one session | 10 to 25 seconds | 8 to 20 seconds |
 
-All 24 sessions counted at the first attempt, and none used the internet. The [cases with their answers](held_back/READING.md), the [answers](outputs/answers.json), the [grades](outputs/grades.json), the [score](outputs/score.json) and the logs are here now. Claude Opus 5.6, which wrote the cases, proposed the grades from a shuffled list without the names of the models. The owner of this repository has not confirmed them yet. No reason was a close call.
+All 24 sessions counted at the first attempt, and none used the internet. The [cases with their answers](held_back/READING.md), the [answers](outputs/answers.json), the [grades](outputs/grades.json), the [score](outputs/score.json) and the logs are here now. Claude Opus 5.6, which wrote the cases, proposed the grades from a shuffled list without the names of the models. The owner of this repository confirmed them. No independent person graded. No reason was a close call.
 
 **Compared with the expected result:** the guess was too low. It expected 10.2 of 12 for Haiku, and only 65 % for case F. No case was harder than another, so the trial says nothing about the order easy, medium, hard.
 
