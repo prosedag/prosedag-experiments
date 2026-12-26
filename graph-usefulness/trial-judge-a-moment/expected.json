@@ -1,0 +1,17 @@
+{
+  "written": "2026-12-26, with the cases and before any session",
+  "by": "claude-opus-5-6",
+  "meaning": {
+    "right": "Expected share of sessions that call the target wrong and give the right reason, in percent",
+    "false_alarm": "Expected share of sessions that call at least one of the other three rules wrong, in percent"
+  },
+  "cases": {
+    "A": {"level": "easy", "right": {"claude-haiku-5-5": 97, "claude-sonnet-5-6": 99}},
+    "B": {"level": "easy", "right": {"claude-haiku-5-5": 97, "claude-sonnet-5-6": 99}},
+    "C": {"level": "medium", "right": {"claude-haiku-5-5": 85, "claude-sonnet-5-6": 95}},
+    "D": {"level": "hard", "right": {"claude-haiku-5-5": 75, "claude-sonnet-5-6": 92}},
+    "E": {"level": "medium", "right": {"claude-haiku-5-5": 90, "claude-sonnet-5-6": 98}},
+    "F": {"level": "hard", "right": {"claude-haiku-5-5": 65, "claude-sonnet-5-6": 88}}
+  },
+  "false_alarm": {"claude-haiku-5-5": 8, "claude-sonnet-5-6": 3}
+}
