@@ -12,7 +12,7 @@ An answer key is the list of correct answers that a session is graded against. H
 
 A key can also ask for too much. In the [trial on scattered places](graph-usefulness/trial-scattered-places/PLAN.md#result), an agent read three changed places and left them out, because other text already covers them. That can be defended, although the authority did change them.
 
-- **Cheapest next test:** for the five cases of the trials, compare every place that a session named with the whole later history of the documents. Count how many are later repairs, how many are wrong, and how many stay open. Issue [#5](https://github.com/prosedag/prosedag-experiments/issues/5) collects more real edits.
+- **Cheapest next test:** for the five cases of the trials, compare every place that a session named with the whole later history of the documents. Count how many are later repairs, how many are wrong, and how many stay open. Issue [#5](https://github.com/prosedag/prosedag-experiments/issues/5) planned keys from more real edits. Those keys would have the same gap, so it is closed until this problem is settled.
 - **If the history settles most of them:** make it a part of every key.
 - **If most stay open:** a person has to judge the extra answers, and studies have to be small enough for that.
 
