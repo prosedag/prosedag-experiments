@@ -49,7 +49,7 @@ The [edits and last messages](outputs/edits.json), the [grades](outputs/grades.j
 
 ### The extra edits
 
-These are places that the agent changed although neither the request nor the key names them, compared with the later history of the documents. Tables of contents and counts such as "three" to "four" are left out.
+These are places that the agent changed although the request did not ask for it and the key does not count them, compared with the later history of the documents. Tables of contents and counts such as "three" to "four" are left out.
 
 | Case | Extra edit | What the authors did later |
 |---|---|---|
