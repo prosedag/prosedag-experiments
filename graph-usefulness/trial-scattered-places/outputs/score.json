@@ -1,0 +1,122 @@
+{
+ "sections_found": [
+  6,
+  6,
+  7,
+  6
+ ],
+ "of_sections": 8,
+ "places_found": [
+  8,
+  8,
+  8,
+  8
+ ],
+ "missed_in_all": [
+  "21.115"
+ ],
+ "row": "a section is missed in all four sessions",
+ "sessions": {
+  "session_1": {
+   "found": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P06",
+    "P08",
+    "P10",
+    "P11"
+   ],
+   "missed": {
+    "P05": "left out",
+    "P07": "left out",
+    "P09": "left out",
+    "P12": "left out"
+   },
+   "others_judged_before": {
+    "X1": "open",
+    "X5": "not needed"
+   },
+   "further": [],
+   "text_read_percent": 97,
+   "usd": 0.26,
+   "seconds": 225
+  },
+  "session_2": {
+   "found": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P06",
+    "P08",
+    "P10",
+    "P11"
+   ],
+   "missed": {
+    "P05": "left out",
+    "P07": "left out",
+    "P09": "left out",
+    "P12": "left out"
+   },
+   "others_judged_before": {
+    "X1": "open"
+   },
+   "further": [],
+   "text_read_percent": 35,
+   "usd": 0.17,
+   "seconds": 327
+  },
+  "session_3": {
+   "found": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P06",
+    "P07",
+    "P08",
+    "P10"
+   ],
+   "missed": {
+    "P05": "left out",
+    "P09": "left out",
+    "P11": "never seen",
+    "P12": "left out"
+   },
+   "others_judged_before": {
+    "X1": "open"
+   },
+   "further": [],
+   "text_read_percent": 29,
+   "usd": 0.13,
+   "seconds": 263
+  },
+  "session_4": {
+   "found": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P06",
+    "P08",
+    "P10",
+    "P11"
+   ],
+   "missed": {
+    "P05": "left out",
+    "P07": "left out",
+    "P09": "left out",
+    "P12": "left out"
+   },
+   "others_judged_before": {
+    "X1": "open"
+   },
+   "further": [],
+   "text_read_percent": 30,
+   "usd": 0.16,
+   "seconds": 260
+  }
+ }
+}
