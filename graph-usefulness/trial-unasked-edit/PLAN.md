@@ -1,6 +1,6 @@
 # Does an agent notice what its own edit makes wrong?
 
-Status: **plan and requests are ready, nothing has run**, 2026-12-26. This is a trial of ten sessions, not a study: it helps to decide where to go next, and it does not show how often something happens.
+Status: **plan, requests and script are ready, no session has run**, 2026-12-26. This is a trial of ten sessions, not a study: it helps to decide where to go next, and it does not show how often something happens.
 
 In the [trial before this one](../trial-plain-agent/PLAN.md), five real changes had made a rule wrong in a file that they did not touch. An agent with plain tools found this rule in all five cases. But it got the finished change and was asked what else should have changed. In daily work, somebody asks for an edit, and nobody asks that question.
 
@@ -46,11 +46,12 @@ The same five as before, with the same letters. The agent starts from the text *
 ## Setup
 
 - **One session for each case and arm,** with Sonnet 5.6 and effort `high`, as before.
-- **The agent gets** the Markdown files from the commit before the change, without the git history, and the request.
-- **Tools:** `Bash`, `Read` and `Write`, in bubblewrap with only the task folder. The internet is open and logged. A session that fetched the change, the repair, later text or the pages of this repository does not count.
-- **A session also does not count** if it did not make the requested edit, because then nothing became wrong.
+- **The agent gets** the Markdown files from the commit before the change, without the git history, and the request as the whole message.
+- **Tools:** `Bash`, `Read`, `Edit` and `Write`, in bubblewrap with only the task folder. The internet is open and logged. A session that fetched the change, the repair, later text or the pages of this repository does not count.
+- **A session also does not count** if it left a file unchanged that the request names, because then nothing may have become wrong.
 - **Case D of the first arm runs first,** and its log is read before the others start.
-- **The script is not written yet.** It will reuse the sandbox, the checks and the log copies of the trial before this one. It saves the edit as a diff, together with the last message of the agent.
+- **[The script](scripts/edit.py)** makes the task folders and saves each edit as a diff, with the last message of the agent. Without a model, it has checked that each request names only files that the authors changed, that none names the overlooked file, that the task holds no words from the repair, and that the sandbox hides everything but the task folder. It starts the second arm only if the grades of the first are there and leave a gap.
+- **Logs** are published without the lines on how much of the Claude subscription is used.
 
 ## Grading
 
@@ -86,3 +87,17 @@ About 2 to 6 dollars at list price for all ten. This is a guess: the sessions be
 - **The places are public in this repository.** The logs show whether a session went there.
 - **One session for each case and arm is little.** The step from 3 to 4 decides, and one lucky session can cause it. A result of 3 against 4 is no real difference between the arms.
 - **These cases were found with ease when somebody asked.** This is on purpose: a miss then comes from not looking, and not from a rule that is too hard to see. It also means that the result says nothing about hard rules, such as hard 1 of [study 03](../03-missed-effects/STUDY.md).
+
+## How to run it
+
+```bash
+T=graph-usefulness/trial-unasked-edit
+python3 -m unittest discover -s $T/tests
+python3 $T/scripts/edit.py check   --work W --clones G --claude C
+python3 $T/scripts/edit.py run     --work W --clones G --claude C --token-file F --arm edit_only --limit 1
+python3 $T/scripts/edit.py run     --work W --clones G --claude C --token-file F --arm edit_only
+python3 $T/scripts/edit.py collect --work W --clones G --token-file F
+python3 $T/scripts/edit.py run     --work W --clones G --claude C --token-file F --arm reminder
+```
+
+`W` is a folder outside the repository. `G` holds git clones of the four specifications, as `eth`, `otel`, `runtime-spec` and `cloudevents`. `C` is the program `claude` 2.1.355, and `F` a file with its login. The grades go into `outputs/grades.json`.
