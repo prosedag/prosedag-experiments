@@ -8,17 +8,20 @@ Most of the evidence is one or a few sessions with Claude models. It shows that 
 
 ## 1. Edits that nobody asked for may be wrong
 
-One sentence, "Check whether other places in `docs/` need to change too, because of this change", raised the number of overlooked rules that an agent noticed from 2 of 5 to 4 of 5. It also led to edits that nobody asked for. In a specification for containers, the agent also relaxed a second requirement. In OpenTelemetry, a specification for monitoring software, the request was to give each recorded operation a type. The agent also passed this type to the part that decides which operations are recorded, and the authors did not do that. It said so each time. [Nobody checked whether all of these edits are right](graph-usefulness/trial-unasked-edit/PLAN.md#result).
+One sentence, "Check whether other places in `docs/` need to change too, because of this change", raised the number of overlooked rules that an agent noticed from 2 of 5 to 4 of 5. It also led to 13 edits that the request did not ask for. Without the sentence, there were none.
 
-- **Cheapest next test:** read the [saved edits](graph-usefulness/trial-unasked-edit/outputs/main) of the sessions with and without the sentence, and judge each one that the request did not ask for. Compare with what the authors changed later. This needs no new session.
-- **If most are right:** keep the sentence as it is.
-- **If many are wrong:** change the sentence, so that the agent reports other places and leaves them alone. Then test the new sentence on the same cases.
+**These edits have been [compared with the later history](graph-usefulness/trial-unasked-edit/PLAN.md#follow-up-are-the-extra-edits-right), and none is clearly wrong.** The authors later changed 8 of the 13 places in the same sense, and had already decided 2 more. For 3, the history says nothing. One of these relaxes a requirement in a specification for containers, and the authors kept it. An AI model proposed these grades, and the owner of this repository has not decided on them yet.
+
+- **If the owner agrees:** keep the sentence as it is, tell people to read the edits, and move this problem to [Closed](#closed).
+- **If the relaxed requirement counts as wrong:** think about a sentence that lets the agent report such places and leave them alone. Test it on the same cases before recommending it.
 
 ## 2. A page is overlooked because the new thing is missing from it
 
 OpenTelemetry describes three kinds of data: traces, metrics and logs. For traces and metrics, it already had a "provider", the object through which a program starts to produce such data. A new page added one for logs. Another page, on resources (what the data comes from), lists the providers, and it went on to name only the two old ones. The agent that made the edit [searched for places that mention logs](graph-usefulness/trial-unasked-edit/PLAN.md#result). The page does not mention them, and that is the gap. The agent missed it with and without the reminder.
 
 It can be found: when an agent was [asked what the change had left behind](graph-usefulness/trial-plain-agent/PLAN.md#result), it searched for places that name traces and metrics together, and found the page.
+
+**proseDAG does not close this gap by itself.** In a small test with version 0.4.2, a rule that lists the providers had links to the providers for traces and for metrics. Then a new page added a provider for logs. `prosedag diff` named the new provider, and did not name the list. It named the list only when the text of an old provider changed. The reason is that `diff` follows links that exist, and nothing links the list to a member that is new.
 
 - **Cheapest next test:** collect a few more real changes that add a member to a group, such as a new signal, type or role. Compare the reminder with one that also says to look for places that list the other members.
 - **If the longer reminder helps:** recommend it.
