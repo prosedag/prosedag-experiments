@@ -2,11 +2,11 @@
 
 ## In plain words
 
-**Question.** Somebody adds a new thing to a manual, such as a new way to send mail. Another sentence lists all the ways to send mail, and now one is missing. Does an AI agent that makes the edit notice this? In a [trial before](../trial-unasked-edit/PLAN.md), a reminder to check other places helped in most cases, but not in the one where a list lacked the new thing. This trial uses 11 real changes of this kind. In each one, the authors overlooked a list and completed it later.
+**Question.** Somebody adds a new thing to a manual, such as a new way to send mail. Another sentence lists all the ways to send mail, and is now out of date (*stale*). Does an AI agent that makes the edit notice this, if the request ends with a short reminder? The reminder is: "Check whether other places in `docs/` need to change too, because of this change." This trial uses 11 real changes. In each one, the authors overlooked such a list and completed it later.
 
-**Result.** Yes. With the short reminder, the agent completed the list in 10 of 11 cases. In the last one, it told the user about the gap and left the text alone. Each change ran once.
+**Result.** Yes. The agent (Claude Sonnet 5.6) completed the list in 10 of 11 cases. In the last one, it told the user about the gap and left the text alone. Each change ran once, always with the reminder. So the trial does not show what happens without it.
 
-**What to do.** Keep the short reminder: "Check whether other places in `docs/` need to change too, because of this change." Put your own folder in place of `docs/`. A longer reminder was ready and did not run, because the short one was enough. Read all the edits: the agent also changed places that nobody asked for, and two of these changes differ from what the authors wrote later.
+**What to do.** Add this reminder when you ask an agent for an edit, with your own folder in place of `docs/`. Then read all the edits. The agent also changed places that nobody asked for. In two of them, the authors' text says something else today, so the agent may be wrong there.
 
 ## Status and details
 
