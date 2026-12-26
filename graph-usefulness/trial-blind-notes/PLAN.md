@@ -4,11 +4,11 @@
 
 *Added on 2026-12-26, after the trial was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** Some rules are right only because something else is true, and they do not say so. An AI agent reads a specification and writes down what its rules rely on. It does not know which change will follow. Do its notes name the condition that the change breaks?
+**Question.** Some rules are right only because something else is true, and they do not say so. An AI agent reads a specification and writes notes on the conditions that its rules rely on. Later, somebody changes the specification, and one of these conditions no longer holds. Is it in the notes?
 
-**Result.** Yes in two of three cases. In one of the two, the model may have known the changed text from its training. But both notes were hard to find when the change came. Each one names the text that its rule relies on, and the change was made in other text.
+**Result.** Yes, in two of three cases. In one of the two, the agent may have known the changed specification from its training. But both notes are hard to find after the change. Each note names a passage that its rule relies on, but the change was made in a different passage.
 
-**What to do.** After a change, ask an agent which other rules are now wrong. In a [later trial](../trial-plain-agent/PLAN.md), this worked in all five cases, without any notes. Notes that are written in advance help only if somebody sees them when the change comes. So the larger study that this page announces was dropped.
+**What to do.** After a change, ask an agent which rules are now wrong because of it. In a [later trial](../trial-plain-agent/PLAN.md), this worked in all five cases, without any notes. Notes that are written in advance help only if somebody sees them at the time of the change. So the larger study that this page describes was cancelled.
 
 ## Status and details
 

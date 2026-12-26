@@ -4,13 +4,13 @@
 
 *Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** Somebody changes one rule, and other places become wrong. Does an AI model find more of these places if the documents also have links that say which passage depends on which?
+**Question.** Somebody changes one rule, and other passages are now wrong because of it. Does an AI model find more of these passages if the documents also have links that say which passage depends on which?
 
-**Result.** The study did not get that far, because the models needed no help. With reading and searching alone, two models found all 12 places that the study had prepared in short documents. In one task on 91 files, they found all 3. So the study stopped before any model got links.
+**Result.** The study did not get that far, because the models needed no help. Two models could only read and search. In short documents, each of them found all 12 passages that the study had prepared. In one task on 91 files, each found all 3. So the study stopped before it tested any model with links.
 
-**What to do.** Try an AI model that can only read and search on your documents first. Add links only if it misses something.
+**What to do.** First let an AI model work on your documents with reading and search alone. Add links only if it misses something.
 
-**How to read this page.** Much of it is the plan for a larger run. That run never took place.
+**How to read this page.** Much of it is the plan for a larger test. That test never took place.
 
 ## Status and details
 

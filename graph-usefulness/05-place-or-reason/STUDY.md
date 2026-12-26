@@ -4,11 +4,11 @@
 
 *Added on 2026-12-26, after the study was finished. The text below it is unchanged, except for one dated note. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** The case works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then pass on its bid. A change gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the next step refuses its bid. So the old rule for this check is no longer enough ([more on this case](../../TERMS.md#the-ethereum-case)). Two models had overlooked this rule before. Do they report it if it is on a list of 17 rules to check? One list only names the rules. The other one also says what each rule relies on.
+**Question.** The example in this study works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then forward its bid. A change gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the network forwards a bid that is refused later. So the old rule for this check may no longer be enough ([more on this case](../../TERMS.md#the-ethereum-case)). Two AI models had overlooked this before. Do they call the rule wrong if it is on a list of 17 rules to check? One list only names the rules. The other one also says what each rule relies on.
 
-**Result.** No, neither list helped. Each model worked twice with each list, and none of these eight sessions reported the rule. Three sessions saw that a bidder can now leave after the check, but did not call the rule wrong.
+**Result.** No. Each model tried each list twice, and none of these eight sessions called the rule wrong. But three of them saw that a bidder can now leave after the check.
 
-**What to do.** Do not expect such a list to make a model report an error. Ask two separate questions: what has to be checked, and what is wrong? This is one disputed case: the rule does not say when the bidder has to be active, so one can also read it as right.
+**What to do.** Do not expect such a list to make a model report an error. Ask it two separate questions: which rules need a check, and which are wrong? This is one case, and it is disputed: the rule does not say when the bidder has to be active, so one can also read it as right.
 
 ## Status and details
 

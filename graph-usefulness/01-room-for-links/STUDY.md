@@ -4,11 +4,11 @@
 
 *Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** A paragraph often depends on text in another place. Links between such places help to find more only if a text search misses some of them. How many does it miss? An AI model listed what 60 paragraphs from legal contracts and 60 from design proposals depend on. A script then searched for these places with the words of each paragraph. Below 10 %, links would have too little to offer.
+**Question.** A paragraph often depends on text in another place. With links between such places, a reader finds more only if a text search misses some of them. How many does it miss? An AI model listed what 60 paragraphs from legal contracts and 60 from design proposals depend on. A script then used the words of each paragraph to search for these places. If the search misses fewer than 10 %, links have too little to offer.
 
-**Result.** The search missed 6.4 % in the contracts and 5.4 % in the proposals. With the list of an AI model from another company, it was about 11 % and 10 %. So the study cannot say if the share is below 10 %. In the contracts, most missed places are limits: one clause gives a right, and another one restricts it.
+**Result.** The search missed 6.4 % in the contracts and 5.4 % in the proposals. An AI model from another company made a second list. With that list, the search missed about 11 % in the contracts and 10 % in the proposals. So the study cannot say if the share is below 10 %. In the contracts, most missed places are limits: one clause gives a right, and another one restricts it.
 
-**What to do.** When you rely on a clause that gives a right, look for limits in the rest of the document. Do not trust one search.
+**What to do.** When you rely on a clause that gives a right, look for limits in the rest of the document. Do not rely on a single search.
 
 ## Status and details
 

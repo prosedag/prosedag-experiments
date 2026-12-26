@@ -4,11 +4,11 @@
 
 *Added on 2026-12-26, after the trial was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** An edit in one place can make a rule in another place wrong. Does an AI agent notice this if nobody asks it to look? The agent got five requests for an edit, taken from real changes. Each edit makes a rule in another file wrong. The authors of the real changes had overlooked these rules.
+**Question.** If somebody edits one rule, a rule in another file may no longer be correct. Does an AI agent notice this if nobody asks it to look? The agent got five requests for an edit, taken from real changes. After each edit, a rule in another file is no longer correct. The authors of the real changes had overlooked these rules.
 
-**Result.** It noticed two of the five. With one more sentence in the request, it noticed four. Each request ran once without the sentence and once with it, so the numbers are rough.
+**Result.** It noticed two of the five rules, and either corrected them or told the user. With one more sentence in the request, it noticed four. Each request ran once without the sentence and once with it, so chance can play a part in these numbers.
 
-**What to do.** Add this sentence when you ask an agent for an edit: "Check whether other places in `docs/` need to change too, because of this change." Put your own folder in place of `docs/`. Then read all of its edits. The sentence also led to changes that nobody asked for, and nobody has checked whether all of them are right.
+**What to do.** Add this sentence when you ask an agent for an edit: "Check whether other places in `docs/` need to change too, because of this change." Put your own folder in place of `docs/`. Then read all of its edits. With the sentence, the agent also made other changes on its own, and nobody has checked whether all of them are right.
 
 ## Status and details
 

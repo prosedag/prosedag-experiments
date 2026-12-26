@@ -4,11 +4,11 @@
 
 *Added on 2026-12-26, after the study was finished. The text below it is unchanged, except for one dated note. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** Authors change one rule and overlook that another one no longer fits. Does an AI model find it if it can read and search? The study used three real changes to one specification. The main case works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then pass on its bid. A change to the specification gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the next step refuses its bid. So the old rule for this check is no longer enough ([more on this case](../../TERMS.md#the-ethereum-case)).
+**Question.** Authors change one rule and overlook that another rule no longer fits. Can an AI model with reading and search find that other rule? The study used three real changes to the Ethereum specification. The main case works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then forward its bid. A change gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the network forwards a bid that is refused later. So the old rule for this check may no longer be enough ([more on this case](../../TERMS.md#the-ethereum-case)).
 
-**Result.** Mostly not. Each case had four sessions. The models found the easiest case four times, the main case never, and the third case once. In the main case, they looked for old names and numbers, and not at the order of events.
+**Result.** Mostly not. Two models tried each case twice. They found the overlooked rule every time in the easiest case, never in the main case, and once in the third case. In the main case, they searched for old names and numbers, and did not consider the order of events.
 
-**What to do.** If a model says that nothing else has to change, do not take this as proof. In a [later trial](../trial-plain-agent/PLAN.md) with other changes, a model found the overlooked rule five times out of five. The studies do not show what makes the difference.
+**What to do.** If a model says that nothing else has to change, do not take this as proof. In a [later trial](../trial-plain-agent/PLAN.md) with other changes, a model found the overlooked rule in five of five cases. It is not known why.
 
 ## Status and details
 

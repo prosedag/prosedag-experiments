@@ -4,11 +4,11 @@
 
 *Added on 2026-12-26, after the trial was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** Five real changes each made a rule in another place wrong, and the authors overlooked it. For example, a specification for containers made the folder `/proc` optional, but another page still required shortcuts into it. In three of the five cases, a script that searched for names and words did not get to the rule. Does an AI agent get there if it can read, search and write its own scripts?
+**Question.** After each of five real changes, a rule in another place was no longer correct, and the authors overlooked it. For example, a specification for containers made the folder `/proc` optional, but another page still required shortcuts into it. In three of the five cases, a script that searched for names and words did not find the rule. Can an AI agent find it if it can read, search and write its own scripts?
 
 **Result.** Yes, in all five cases, and with the right reason. There was one session for each case. The agent was told that something may be missing.
 
-**What to do.** After a change, give an agent the documents and the change, and ask which other places should change too. No other preparation is needed. Do not take an empty answer as proof: in a [harder case](../03-missed-effects/STUDY.md), two models found nothing.
+**What to do.** After a change, give an agent the documents and the change, and ask which other places should change too. No other preparation is needed. But if the agent finds nothing, this does not prove that all is right. In a [harder case](../03-missed-effects/STUDY.md), two models found nothing.
 
 ## Status and details
 

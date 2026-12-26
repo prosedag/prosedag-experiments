@@ -4,11 +4,11 @@
 
 *Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** The case works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then pass on its bid. A change to the specification gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the next step refuses its bid. So the old rule for this check is no longer enough ([more on this case](../../TERMS.md#the-ethereum-case)). The authors overlooked that. Suppose an AI agent had marked beforehand which rule depends on which, and knew nothing of the change. Would these links lead from the change to the overlooked rule?
+**Question.** The example in this study works like an auction. Computers in the Ethereum network check that a bidder is still active, and only then forward its bid. A change gave bidders a new way to leave. Now a bidder can pass this check and then leave, and the network forwards a bid that is refused later. So the old rule for this check may no longer be enough ([more on this case](../../TERMS.md#the-ethereum-case)). The authors of the change overlooked that. Now suppose that, before the change, an AI agent had added links that say which rule depends on which. Would these links lead from the changed text to the overlooked rule?
 
-**Result.** No. Three agents worked separately, and in none of the three copies does a chain of links lead there. All three lack the same link. They connect the rule to the definition of "active", but not that definition to the rules on how a bidder leaves.
+**Result.** No. Three agents worked separately, and none of them made a chain of links that leads there. All three lack the same link. They connect the rule to the definition of "active", but not that definition to the rules on how a bidder leaves.
 
-**What to do.** Do not expect the links of an agent to show everything that a change affects. This is one case, so it does not prove that links never help.
+**What to do.** Do not expect an agent's links to show everything that a change affects. This is one case, so it does not prove that links never help.
 
 ## Status and details
 

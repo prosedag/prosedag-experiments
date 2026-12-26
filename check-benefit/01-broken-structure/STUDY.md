@@ -4,11 +4,11 @@
 
 *Added on 2026-12-26, after the study was finished. The text below it is unchanged. [Basic terms](../../TERMS.md) explains the words.*
 
-**Question.** proseDAG reads links between rules in a document. An edit can break these links. For example, a link can point to a rule that is gone, or two rules can each depend on the other. The command `prosedag check` reports this. Does an AI model see it without the command? The study planted 8 such defects in real documents and added 2 harmless edits.
+**Question.** proseDAG reads links between rules in a document. An edit can break these links. For example, a link can point to a rule that is gone, or two rules can each depend on the other. The command `prosedag check` reports this. Can an AI model find such defects without the command? The study made ten edits to real documents. Eight of them cause such a defect, and two are harmless.
 
-**Result.** Yes. Two models found all 8 defects and raised no false alarm. But they knew which kinds of defect to look for, and each model saw each edit only once. So the test is too small to say that a model never misses one.
+**Result.** Yes. Two models each found all 8 defects and raised no false alarms. But they knew which kinds of defect to look for, and each model saw each edit only once. So the test is too small to say that a model never misses one.
 
-**What to do.** Run `prosedag check` after an edit all the same. It took 0.4 seconds here, costs nothing and always gives the same answer.
+**What to do.** Still run `prosedag check` after an edit. It took 0.4 seconds in this study, costs nothing, and gives the same result every time for the same documents.
 
 ## Status and details
 
