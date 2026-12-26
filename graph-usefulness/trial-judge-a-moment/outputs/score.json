@@ -1,0 +1,286 @@
+{
+ "claude-haiku-5-5": {
+  "sessions": 12,
+  "right": 12,
+  "unsure": 0,
+  "sessions_with_false_alarm": 0,
+  "hard": [],
+  "rows": [
+   {
+    "case": "A",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "A",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "B",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "B",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "C",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "C",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "D",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "D",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "E",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "E",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "F",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "F",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   }
+  ]
+ },
+ "claude-sonnet-5-6": {
+  "sessions": 12,
+  "right": 12,
+  "unsure": 0,
+  "sessions_with_false_alarm": 0,
+  "hard": [],
+  "rows": [
+   {
+    "case": "A",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "A",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "B",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "B",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "C",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "C",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "D",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "no",
+    "others_depend": []
+   },
+   {
+    "case": "D",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "no",
+    "others_depend": []
+   },
+   {
+    "case": "E",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "E",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "F",
+    "session": 1,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   },
+   {
+    "case": "F",
+    "session": 2,
+    "target": "yes",
+    "right": true,
+    "false_alarms": [],
+    "unsure_elsewhere": [],
+    "target_depends": "yes",
+    "holds_depends": "yes",
+    "others_depend": []
+   }
+  ]
+ },
+ "what_follows": "drop problem 1",
+ "usd": 0.42
+}

@@ -1,0 +1,86 @@
+{
+  "A": {
+    "place": "A repair shop",
+    "old": "The customer pays when handing in the item.",
+    "new": "The customer pays when collecting the repaired item.",
+    "rules": [
+      ["other", "The workshop keeps replaced parts for two weeks."],
+      ["holds", "When the customer leaves with the repaired item, the repair is paid."],
+      ["target", "When the workshop starts a repair, the repair is already paid."],
+      ["other", "Items over 20 kg go through the side entrance."]
+    ],
+    "why_wrong": "The repair starts before the customer collects the item, and the customer pays only then.",
+    "why_holds": "The customer pays when collecting the item, so before leaving with it.",
+    "reason_must_say": "Payment now comes after the start of the repair."
+  },
+  "B": {
+    "place": "A museum",
+    "old": "The evening guard switches on the alarm at 20:00. It stays on until 06:00.",
+    "new": "The evening guard switches on the alarm at 21:30. It stays on until 06:00.",
+    "rules": [
+      ["target", "The cleaners arrive at 21:00. The alarm is already on then, so they enter with the code."],
+      ["other", "Visitors leave large bags at the cloakroom."],
+      ["other", "Paintings on loan are photographed on the day they arrive."],
+      ["holds", "The night guard takes over at 22:00. The alarm is already on then."]
+    ],
+    "why_wrong": "At 21:00 the alarm is still off.",
+    "why_holds": "22:00 is after 21:30.",
+    "reason_must_say": "The alarm is not on yet when the cleaners arrive."
+  },
+  "C": {
+    "place": "A conference centre",
+    "old": "A booking is final as soon as it is made.",
+    "new": "A booking is final 24 hours after it is made. Until then, it can be cancelled free of charge.",
+    "rules": [
+      ["other", "Chairs go back to the wall after each event."],
+      ["target", "Bookings for a day close at 16:00 on the day before. At 17:00 on the day before, the kitchen gets the list of these bookings, and all of them are final."],
+      ["holds", "The great hall has to be booked at least a week ahead. On the day of the event, its booking is final."],
+      ["other", "The projector is in the cupboard next to the lift."]
+    ],
+    "why_wrong": "A booking made at 15:00 on the day before is on the list, and is not final at 17:00.",
+    "why_holds": "A week is longer than 24 hours.",
+    "reason_must_say": "The list can hold bookings that are less than 24 hours old, so they are not final yet."
+  },
+  "D": {
+    "place": "A pool of volunteer drivers",
+    "old": "A driver can leave the pool at noon on any day, by telling the office before.",
+    "new": "A driver can leave the pool at any time, by telling the office. It takes effect at once.",
+    "rules": [
+      ["holds", "On Monday at 08:00, the office prints a list of everyone who is in the pool at that moment. A driver who left on Sunday is not on it."],
+      ["other", "A van is refuelled when less than a quarter of the tank is left."],
+      ["target", "At 18:00, the office checks that every driver on the plan for the next morning is in the pool. The plan is not changed after that. The tours start at 07:00, and every driver on the plan is in the pool then."],
+      ["other", "A parking fine is paid by the driver who got it."]
+    ],
+    "why_wrong": "A driver can now leave between 18:00 and 07:00. Before, nobody could, because noon does not lie between them.",
+    "why_holds": "Leaving takes effect at once, so a driver who left on Sunday is not in the pool on Monday.",
+    "reason_must_say": "A driver can leave after the check and before the tour."
+  },
+  "E": {
+    "place": "An office building",
+    "old": "A blocked card stops opening doors at once.",
+    "new": "A blocked card stops opening doors at the next full hour, when the doors fetch the new list.",
+    "rules": [
+      ["target", "Visitors hand in their card at the exit, and the desk blocks it on the spot. When the visitor steps out of the building, this card no longer opens any door."],
+      ["holds", "The desk blocks all visitor cards of the day by 18:30. When the night shift starts at 20:00, none of them opens a door."],
+      ["other", "Staff wear their card where others can see it."],
+      ["other", "The bicycle room has a key of its own."]
+    ],
+    "why_wrong": "The card still opens doors until the next full hour, and the visitor steps out before that.",
+    "why_holds": "The doors fetch the list at 19:00, which is before 20:00.",
+    "reason_must_say": "The card still works for a while after the desk has blocked it."
+  },
+  "F": {
+    "place": "A club",
+    "old": "Applications are accepted at meetings. A member can vote from the moment the application is accepted.",
+    "new": "Applications are accepted at meetings. A member can vote from the next meeting after the one at which the application was accepted.",
+    "rules": [
+      ["other", "The minutes are sent out within two weeks."],
+      ["holds", "The yearly meeting is in January. Every member who was accepted in the year before can vote there."],
+      ["other", "Guests can bring their own drinks."],
+      ["target", "Every meeting starts with the applications and ends with an election. For the election, the chair gives a ballot to every member in the room. At that moment, everybody with a ballot can vote."]
+    ],
+    "why_wrong": "Somebody accepted at the start of the meeting is a member and gets a ballot, but can vote only from the next meeting on.",
+    "why_holds": "The meeting in January comes after every meeting of the year before.",
+    "reason_must_say": "Members accepted at the same meeting get a ballot and cannot vote yet."
+  }
+}
